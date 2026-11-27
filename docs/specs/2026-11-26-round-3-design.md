@@ -1,11 +1,13 @@
 # Round 3 design: do the rules generalise, and can their gain be predicted?
 
-Status: draft revised 27 November 2026 with the owner's answers to O1 to O6 (section 11; recorded as
-D3-1 to D3-6 in `round3/DECISIONS.md`). Text marked **(owner-agreed, D3-n)** is decided. Written on
+Status: **owner-approved, 27 November 2026 (D3-7)**, with the owner's answers to O1 to O6 (section
+11; D3-1 to D3-6 in `round3/DECISIONS.md`) and three additions agreed at approval (sections 9 and
+13). Text marked **(owner-agreed, D3-n)** was decided item by item; the calls in section 12 were
+approved with the design as a whole. Written on
 26 November 2026 by the round 2 controller. The owner agreed the direction on 25 November 2026 (grow
 the rule sample, fix the gain estimate, run one detector for real, add a second codebase, get lower
-noise). Everything still marked **(controller call)** is listed in section 12 with its cost if wrong
-and awaits the owner's approval of the design as a whole.
+noise). Everything still marked **(controller call)** is listed in section 12 with its cost if wrong;
+those calls were the round 2 controller's and are now approved.
 
 Read with: `docs/results/2026-11-round-2-cqlite-hotspots.md` (round 2's write-up, sections 7 and 8),
 `docs/specs/2026-11-12-round-2-design.md` (the protocol this round inherits) and
@@ -224,7 +226,9 @@ One detector, for `default-siphash-on-hot-map`: a `HashMap`/`HashSet` with the d
 - **Recall check:** on CQLite at round 2's base `7f9abe36` the detector must report
   `IndexData::key_lookup` and rank it first for `partition_lookup`. If it does not, the detector is
   not ready and no scan of the second codebase is counted. This check uses round 2's profiles and
-  needs no new measurement.
+  needs no new measurement. Round 2 has two flat profiles of `partition_lookup` (A, R2-000011; B,
+  R2-000012), not three, so for the recall check only, "hot" means at least 3% in both
+  (owner-agreed, D3-7).
 - **Honest scope:** the detector is tuned on the one site it is checked against. Its hit rate on the
   second codebase is the only untuned number, and the write-up says which is which.
 
@@ -279,7 +283,11 @@ Round 2's section 10, plus:
 - the second codebase's ruler failing calibration, or its base suite failing in a way that blocks
   every branch;
 - the round 3 CQLite base failing round 2's ruler check;
-- three completed nulls with b above 5% on any workload (ruler broken), or R21's soft cap reached.
+- three completed nulls with b above 5% on any workload (ruler broken), or R21's soft cap reached;
+- an arrow-rs bench target with too many cases for a 40-session run to fit inside a quiet window:
+  the controller reports the case count and the time per session and proposes a case filter; the
+  owner approves the filter before any profile of that target is taken (D3-7);
+- the H6 branch failing to rebase cleanly onto the round 3 base: it is not adapted (D3-7).
 
 At a stop: report and wait, change nothing.
 
