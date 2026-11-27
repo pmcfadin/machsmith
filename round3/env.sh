@@ -73,9 +73,18 @@ r3_cb_env() { jq -r --arg c "$1" '.[$c].env // {} | to_entries[] | "\(.key)=\(.v
 # Script self-tests only (round3/test_scripts.sh). With R3_SCRIPT_TEST_DIR=<dir> set, build.sh and
 # test.sh read <dir>/codebases.json and write bins, the ledger, logs and cargo targets under <dir>,
 # and mark every manifest and record `script_test: true` (the referee refuses such a manifest
-# outside test mode). Returns 1 when the variable is unset.
+# outside test mode). Returns 1 when the variable is unset, and 2 with a message when the directory
+# resolves (links followed) to somewhere inside the machsmith repository: a self-test never writes
+# there. A caller must stop on 2, not carry on as a real run.
 r3_script_test() {
     [ -n "${R3_SCRIPT_TEST_DIR:-}" ] || return 1
+    local real root
+    real=$(realpath -m -- "$R3_SCRIPT_TEST_DIR") && root=$(realpath -m -- "$MSX_ROOT") || return 2
+    case "$real/" in
+        "$root"/*)
+            echo "r3: R3_SCRIPT_TEST_DIR=$R3_SCRIPT_TEST_DIR resolves to $real, inside $root; a script self-test writes outside the repository" >&2
+            return 2 ;;
+    esac
     export R3_CODEBASES=$R3_SCRIPT_TEST_DIR/codebases.json
     export R3_BINS=$R3_SCRIPT_TEST_DIR/bins
     export R3_LEDGER=$R3_SCRIPT_TEST_DIR/ledger.jsonl

@@ -24,6 +24,8 @@ pub const CRITERION_ARGS: [&str; 8] =
 pub const PERF_EVENTS: &str = "cycles:u,instructions:u";
 /// Names the probe counter file for a bench process (round 3 spec section 8, kind `probe`).
 pub const PROBE_OUT_VAR: &str = "R3_PROBE_OUT";
+/// The most a bench process may leave in its probe file and have stored in the ledger record.
+pub const PROBE_OUT_MAX_BYTES: u64 = 64 * 1024;
 const STDERR_TAIL: usize = 2048;
 
 #[derive(Clone, Debug, PartialEq, Eq, serde::Serialize)]
@@ -258,8 +260,13 @@ pub fn probe_out_path(dir: &Path, role: &str) -> PathBuf {
 }
 
 /// What a bench process left in its probe file: the parsed JSON, null when it wrote no file
-/// (a bench without counters is not an error), `{"unreadable": why}` for anything else.
+/// (a bench without counters is not an error), `{"error": "too large", "bytes": n}` when the file
+/// is over `PROBE_OUT_MAX_BYTES` (it is not read), `{"unreadable": why}` for anything else.
 pub fn read_probe_out(p: &Path) -> Value {
+    match std::fs::metadata(p) {
+        Ok(m) if m.len() > PROBE_OUT_MAX_BYTES => return json!({"error": "too large", "bytes": m.len()}),
+        _ => {}
+    }
     match std::fs::read(p) {
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => Value::Null,
         Err(e) => json!({"unreadable": e.to_string()}),
@@ -392,6 +399,12 @@ mod tests {
         assert_eq!(read_probe_out(&probe_out_path(&d, "base")), Value::Null);
         std::fs::write(probe_out_path(&d, "cand"), r#"{"hits": 3}"#).unwrap();
         assert_eq!(read_probe_out(&probe_out_path(&d, "cand")), json!({"hits": 3}));
+        // exactly 64 KiB is stored, one byte more is not
+        let at_cap = format!("\"{}\"", "x".repeat(PROBE_OUT_MAX_BYTES as usize - 2));
+        std::fs::write(probe_out_path(&d, "cand"), &at_cap).unwrap();
+        assert!(read_probe_out(&probe_out_path(&d, "cand")).is_string());
+        std::fs::write(probe_out_path(&d, "cand"), format!("{at_cap} ")).unwrap();
+        assert_eq!(read_probe_out(&probe_out_path(&d, "cand")), json!({"error": "too large", "bytes": 65537}));
         std::fs::write(probe_out_path(&d, "cand"), "{").unwrap();
         assert!(read_probe_out(&probe_out_path(&d, "cand"))["unreadable"].as_str().unwrap().contains("not JSON"));
     }

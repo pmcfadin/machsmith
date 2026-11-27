@@ -12,6 +12,12 @@ TOOL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "check_citations
 LEDGER = [
     {"id": "R3-000001", "kind": "confirm", "T": 0.0832409, "verdicts": {"targets": {"interval": {"point": 0.44187, "lo": 0.43712, "hi": 0.44580}}}},
     {"id": "R3-000002", "kind": "tests", "tests_passed": 10},
+    {"id": "R3-000003", "kind": "probe", "status": "OK", "target_interval": {"point": 0.97012}},
+    {"id": "R3-000004", "kind": "screen", "status": "OK", "provisional": True, "T": 0.05},
+    {"id": "R3-000005", "kind": "confirm", "status": "NOISE_GATE_FAILED"},
+    {"id": "R3-000006", "kind": "confirm", "status": "OK", "test_mode": True, "T": 0.05},
+    {"id": "R3-000007", "kind": "confirm", "status": "OK", "protocol_deviation": True, "T": 0.05},
+    {"id": "R3-000008", "kind": "confirm", "status": "OK", "protocol_deviation": False, "T": 0.0612},
 ]
 
 # The round 2 ledger (frozen). Its last line carries a round 3 id, which must not make that id citable.
@@ -109,7 +115,8 @@ class CheckCitations(unittest.TestCase):
         self.assertIn("R3-000001", out)
 
     def test_verdict_row_citing_only_round_2_is_checked_against_it(self):
-        ok = self.row(["h6 in round 2", "0.9316", "0.9001 to 0.9641", "0.0881", "R2-000042"])
+        ok = (TABLE % "0.4419") + ("\n<!-- verdict-table -->\n\n| rule | ratio | interval | T | record |\n|---|---|---|---|---|\n"
+                                    "| h6 in round 2 | 0.9316 | 0.9001 to 0.9641 | 0.0881 | R2-000042 |\n")
         self.assertEqual(self.run_tool(ok), (0, "OK\n"))
         code, out = self.run_tool(ok.replace("0.9316", "0.9317"))
         self.assertEqual(code, 1)
@@ -118,6 +125,41 @@ class CheckCitations(unittest.TestCase):
     def test_both_rounds_outside_a_verdict_table_is_allowed(self):
         text = TABLE % "0.4419" + "\nR3-000001 is reported beside R2-000042, never combined with it.\n"
         self.assertEqual(self.run_tool(text), (0, "OK\n"))
+
+    # ---- review fixes: the mixed-round rule is per table; some records are never a verdict ----
+
+    def test_verdict_table_with_rows_from_both_rounds_fails(self):
+        text = self.row(["h6 in round 2", "0.9316", "-", "0.0881", "R2-000042"])
+        code, out = self.run_tool(text)
+        self.assertEqual(code, 1)
+        self.assertIn("verdict table cites both round 2 and round 3 ledger ids", out)
+        # two tables, one per round, are fine
+        two = (TABLE % "0.4419") + "\n<!-- verdict-table -->\n\n| rule | ratio | record |\n|---|---|---|\n| h6 | 0.9316 | R2-000042 |\n"
+        self.assertEqual(self.run_tool(two), (0, "OK\n"))
+
+    def test_verdict_row_may_not_cite_a_non_result(self):
+        for rid, why in (("R3-000003", "kind probe"), ("R3-000004", "kind screen"),
+                         ("R3-000005", "status NOISE_GATE_FAILED"), ("R3-000006", "test_mode"),
+                         ("R3-000007", "protocol_deviation")):
+            code, out = self.run_tool(self.row(["x", "-", "-", "-", rid]))
+            self.assertEqual(code, 1, rid)
+            self.assertIn("%s cannot back a verdict-table row: %s" % (rid, why), out)
+        # a clean confirmation, and a record with no status at all (a tests record), may be cited
+        self.assertEqual(self.run_tool(self.row(["y", "-", "-", "0.0612", "R3-000008 R3-000002"])), (0, "OK\n"))
+        # outside a verdict table a probe or screen may be mentioned
+        self.assertEqual(self.run_tool(TABLE % "0.4419" + "\nThe probe was R3-000003, the screen R3-000004.\n"), (0, "OK\n"))
+
+    def test_round_2_write_up_still_passes(self):
+        """The frozen round 2 write-up against the frozen round 2 ledger: no new failure."""
+        root = os.path.dirname(os.path.dirname(TOOL))
+        doc = os.path.join(root, "docs", "results", "2026-11-round-2-cqlite-hotspots.md")
+        with tempfile.TemporaryDirectory() as d:
+            empty = os.path.join(d, "empty.jsonl")
+            open(empty, "w").close()
+            os.makedirs(os.path.join(d, "rules"))
+            p = subprocess.run([sys.executable, TOOL, "--ledger", empty, "--writeup", doc, "--rules", os.path.join(d, "rules")],
+                               capture_output=True, text=True)
+        self.assertEqual((p.returncode, p.stdout), (0, "OK\n"))
 
     def test_default_ledgers(self):
         sys.path.insert(0, os.path.dirname(TOOL))

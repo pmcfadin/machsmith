@@ -52,6 +52,12 @@ python3 round3/profile_record.py <codebase> <tag> <out.json> [workload ...]
 python3 round3/check_citations.py [--ledger L] [--ledger-r2 L2] [--writeup W] [--rules DIR]
 ```
 
+`build.sh` refuses to reuse a worktree with uncommitted changes. `test.sh` keeps each run's logs as
+`work/r3-gate/<codebase>/<sha12>.<UTC time>-<pid>.*`. `check_citations.py` fails a verdict table
+that cites both rounds, and a verdict-table row that cites a probe, a screen, a record whose status
+is not `OK`, or one with `test_mode` or `protocol_deviation` true. `profile_record.py` refuses a
+test-mode profile.
+
 A build manifest is `{codebase, commit (40 hex), branch, bench, package, features, sha256,
 built_at}`; a run record keeps both arms' manifests as `base.rev` and `cand.rev`. Pinned binaries
 are listed per codebase in `results/profile/<codebase>/binaries.json` (`{path, sha256, commit}` per
@@ -69,6 +75,11 @@ r3 report R3-NNNNNN | r3 quiet-wait | r3 choose-core | r3 ledger-append --kind <
 - `--workload` must be one of the codebase's. A run is refused when an arm's manifest names another
   codebase than `--codebase`. The datasets-root refusal applies to `cqlite` only; a bench process
   gets the inherited environment minus `CQLITE_DATASETS_ROOT`, plus exactly the codebase's `env`.
+- Outside test mode each arm's manifest `bench` must be `--workload`, and the base arm's manifest
+  `commit` must be the codebase's `base_commit`; a codebase whose `base_commit` is null cannot be
+  measured. A null with `protocol_deviation: true` backs nothing. A `--targets` file is a non-empty
+  array of distinct case ids, each a case of the null. A codebase's `env` may not set
+  `R3_PROBE_OUT`, `CRITERION_HOME` or `R3_PAD`.
 - Session counts (D3-4): null 40; confirm and calibration 40 when the target set has 1 to 3 cases
   and 20 when it has 4 or more (no `--targets` = the whole workload = the null's case count);
   screen 5; probe 5; cross-check 10; proposal 20. `--sessions N` with another count runs and is
@@ -82,6 +93,7 @@ r3 report R3-NNNNNN | r3 quiet-wait | r3 choose-core | r3 ledger-append --kind <
 - Kind `probe` (spec section 8): 5 sessions, the same sessions and noise gate, `--null` optional.
   Each bench process gets `R3_PROBE_OUT=<scratch>/s<attempt>/<role>.probe.json`; the record's
   `probe_counters` has, per valid session, each arm's parsed file (null when the bench wrote none).
+  A file over 64 KiB is stored as `{"error": "too large", "bytes": N}`.
   The record has per-case `results`, `target_interval`, `workload_interval`, and no `verdict`,
   `verdicts`, `b_*` or `T`. A probe is never a result.
 - `R3_TEST_MODE=1` is refused on the real ledger; only in test mode may `R3_CODEBASES` name another

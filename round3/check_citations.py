@@ -14,8 +14,11 @@ docs/rules.
    its data rows must cite at least one ledger id, and every number in the row printed with three or
    more decimals must equal, rounded to the printed precision, some number in one of the records the
    row cites.
-3. A verdict-table row may not cite both a round 2 and a round 3 id: the two rounds' numbers are
-   never put in one comparison (round 3 plan, "Reporting").
+3. A verdict table may not cite both round 2 and round 3 ids, in one row or across its rows: the two
+   rounds' numbers are never put in one comparison (round 3 plan, "Reporting").
+4. A verdict-table row may not cite a record that is not a result: kind `probe` or `screen`, a
+   `status` other than `OK` (a record without a status, such as a tests record, is accepted),
+   `test_mode` true or `protocol_deviation` true.
 
 Prints `OK` and exits 0, or prints each problem and exits 1. Standard library only.
 """
@@ -83,6 +86,18 @@ def check_ids(path, text, records, problems):
                 problems.append(f"{path}:{n}: {rid} is not in the {ROUND_OF[rid[:2]]} ledger")
 
 
+def not_a_result(rec):
+    """Why `rec` cannot back a verdict-table row, or None."""
+    if rec.get("kind") in ("probe", "screen"):
+        return "kind %s" % rec["kind"]
+    if "status" in rec and rec["status"] != "OK":
+        return "status %s" % rec["status"]
+    for flag in ("test_mode", "protocol_deviation"):
+        if rec.get(flag) is True:
+            return flag
+    return None
+
+
 def check_verdict_tables(path, text, records, problems):
     lines = text.splitlines()
     tables = 0
@@ -102,6 +117,9 @@ def check_verdict_tables(path, text, records, problems):
             problems.append(f"{path}:{start + 1}: no table after {MARKER}")
             continue
         tables += 1
+        table_rounds = sorted({r[:2] for _, row in rows[2:] for r in ID_RX.findall(row)})
+        if len(table_rounds) > 1:
+            problems.append(f"{path}:{start + 1}: verdict table cites both round 2 and round 3 ledger ids")
         for n, row in rows[2:]:
             cited = ID_RX.findall(row)
             rounds = sorted({r[:2] for r in cited})
@@ -114,6 +132,9 @@ def check_verdict_tables(path, text, records, problems):
                 continue
             values = []
             for rid in ids:
+                why = not_a_result(records[rid])
+                if why:
+                    problems.append(f"{path}:{n}: {rid} cannot back a verdict-table row: {why}")
                 floats_in(records[rid], values)
             for printed in NUM_RX.findall(row):
                 if not matches(printed, values):

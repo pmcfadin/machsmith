@@ -81,7 +81,8 @@ command -v jq >/dev/null || { echo "test.sh: jq is required" >&2; exit 1; }
 script_test=false
 tdir=/home/dev/.cache-dev/targets/machsmith-r3/r3-test-$cb
 gatedir=$MSX_WORK/r3-gate/$cb
-if r3_script_test; then script_test=true; tdir=$R3_SCRIPT_TEST_DIR/target; gatedir=$R3_SCRIPT_TEST_DIR/gate; fi
+r3_script_test; st_rc=$?
+case $st_rc in 0) script_test=true; tdir=$R3_SCRIPT_TEST_DIR/target; gatedir=$R3_SCRIPT_TEST_DIR/gate ;; 1) ;; *) exit 1 ;; esac
 r3_require_codebase "$cb" || exit 2
 
 # The referee is never built here (plan Task 9 builds the pinned one once). Prove it exists and
@@ -126,9 +127,11 @@ fi
 
 export CARGO_TARGET_DIR=$tdir
 mkdir -p "$gatedir"
-summary=$gatedir/$sha12.summary
-log=$gatedir/$sha12.log
-rm -f "$summary" "$summary.heartbeat" "$log"
+# Every run keeps its own logs (the base suite is run five times on one commit): files are named
+# <sha12>.<UTC time>-<pid>.*, and nothing of an earlier run is removed or overwritten.
+runp=$gatedir/$sha12.$(date -u +%Y%m%dT%H%M%SZ)-$$
+summary=$runp.summary
+log=$runp.log
 body=$(mktemp "$gatedir/$sha12.body.XXXXXX.json")
 fb=0 recorded=0 steps_so_far='{}'
 on_exit() {
@@ -163,7 +166,7 @@ cd "$wt" || exit 1
 if [ "$mode_cfg" = command ]; then
     mode=command
     while IFS= read -r kv; do [ -z "$kv" ] || export "$kv"; done < <(r3_cb_env "$cb")
-    tlog=$gatedir/$sha12.tests.log
+    tlog=$runp.tests.log
     echo "test.sh: running the test command of $cb in $wt (log $tlog)" >&2
     nice -n 10 bash -c "$test_cmd" >"$tlog" 2>&1
     t_rc=$?
@@ -176,15 +179,15 @@ if [ "$mode_cfg" = command ]; then
     append_record
 fi
 echo "test.sh: launching the gate detached in $wt (summary $summary)" >&2
-nice -n 10 bash scripts/flow/gate-detached.sh --summary "$summary" --log "$log" >"$gatedir/$sha12.launch" 2>&1
+nice -n 10 bash scripts/flow/gate-detached.sh --summary "$summary" --log "$log" >"$runp.launch" 2>&1
 gate_rc=$?
 result=""
 if [ "$gate_rc" -ne 0 ]; then
-    cat "$gatedir/$sha12.launch" >&2
+    cat "$runp.launch" >&2
     echo "test.sh: gate launch refused (exit $gate_rc)" >&2
     result="LAUNCH_FAILED"
 else
-    runid=$(launch_runid "$gatedir/$sha12.launch")
+    runid=$(launch_runid "$runp.launch")
     # gate-detached may return before the summary exists: poll for a run-id line, 2 s steps, 300 s max.
     waited=0
     while [ -z "$runid" ] && [ "$waited" -lt 300 ]; do
@@ -194,7 +197,7 @@ else
     [ -n "$runid" ] || { echo "test.sh: no run-id in $summary" >&2; result="NO_RUN_ID"; }
     bad=0
     while [ -n "$runid" ]; do
-        bash scripts/gate-liveness.sh "$summary" --run-id "$runid" >"$gatedir/$sha12.liveness" 2>&1
+        bash scripts/gate-liveness.sh "$summary" --run-id "$runid" >"$runp.liveness" 2>&1
         rc=$?
         case $rc in
             0) break ;;
@@ -222,9 +225,9 @@ case "$result" in PASS|FAIL|LAUNCH_FAILED|NO_RUN_ID|LIVENESS_LOST|NO_RESULT) ;; 
 if [ "$decision" = fallback ]; then
     mode=fallback fb=1
     echo "test.sh: gate cannot certify this clone (result=$result; cause: ${cs:-no component-set line}); running fallback cargo test + clippy" >&2
-    wlog=$gatedir/$sha12.fallback-workspace.log
-    klog=$gatedir/$sha12.fallback-core.log
-    clog=$gatedir/$sha12.fallback-clippy.log
+    wlog=$runp.fallback-workspace.log
+    klog=$runp.fallback-core.log
+    clog=$runp.fallback-clippy.log
     nice -n 10 cargo test --workspace --no-fail-fast --exclude cqlite-py --exclude cqlite-node >"$wlog" 2>&1
     w_rc=$?
     wj=$(jq -s add <(step_json "$wlog" "$w_rc" "$wlog") <(vol_json "$tdir")); steps_so_far=$(jq -n --argjson w "$wj" '{workspace:$w}')

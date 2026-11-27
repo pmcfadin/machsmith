@@ -86,6 +86,7 @@ fn env_in(dir: &Path, core: usize) -> RunEnv {
         quiet: false,
         test_mode: true,
         bench_env: cqlite_env(),
+        base_commit: None,
     }
 }
 
@@ -102,16 +103,21 @@ fn write_manifest(a: &Arm, sha: Option<&str>) {
 }
 
 fn write_manifest_for(a: &Arm, sha: Option<&str>, codebase: Value, commit: Value) {
+    write_manifest_bench(a, sha, codebase, commit, "read");
+}
+
+fn write_manifest_bench(a: &Arm, sha: Option<&str>, codebase: Value, commit: Value, bench: &str) {
     let m = json!({
-        "codebase": codebase, "commit": commit, "branch": null, "bench": "read", "package": "p",
+        "codebase": codebase, "commit": commit, "branch": null, "bench": bench, "package": "p",
         "features": "", "sha256": sha.unwrap_or(&a.sha256), "built_at": "2026-11-13T00:00:00Z",
     });
     std::fs::write(manifest_path(&a.bin), m.to_string()).unwrap();
 }
 
-/// A non-test-mode environment (still a temp ledger, no quiet wait).
+/// A non-test-mode environment (still a temp ledger, no quiet wait) whose codebase has `COMMIT`
+/// as its base commit, the commit `write_manifest` stamps.
 fn real_env_in(dir: &Path, core: usize) -> RunEnv {
-    RunEnv { test_mode: false, ..env_in(dir, core) }
+    RunEnv { test_mode: false, base_commit: Some(COMMIT.into()), ..env_in(dir, core) }
 }
 
 fn spec(kind: RunKind, base: &Arm, cand: &Arm, sessions: u32, targets: &[&str], null_ref: Option<&str>) -> RunSpec {
@@ -563,7 +569,7 @@ fn datasets_root_not_required_for_other_codebases() {
     let b = arm(&d, "a.sh", "base", &[]);
     let c = arm(&d, "b.sh", "cand", &[("FAKE_FACTOR", "0.9")]);
     for a in [&b, &c] {
-        write_manifest_for(a, None, json!("arrow-rs"), json!(COMMIT));
+        write_manifest_bench(a, None, json!("arrow-rs"), json!(COMMIT), "metadata");
     }
     let env = RunEnv { bench_env: BTreeMap::new(), ..real_env_in(&d, 8) };
     let s = RunSpec { codebase: "arrow-rs".into(), workload: "metadata".into(), ..spec(RunKind::Screen, &b, &c, 2, &[], Some("R3-000099")) };
@@ -588,6 +594,8 @@ fn bench_env_is_exactly_the_configured_one() {
     let (b, c) = (arm(&d, "a.sh", "base", &[("FAKE_ENVDUMP", "1")]), arm(&d, "b.sh", "cand", &[("FAKE_ENVDUMP", "1")]));
     let null = |codebase: &str| RunSpec { codebase: codebase.into(), ..spec(RunKind::Null, &b, &c, 1, &[], None) };
     std::env::set_var("CQLITE_DATASETS_ROOT", "/from/the/parent/process");
+    // a non-probe run must not pass a probe file name on, even one the parent process has
+    std::env::set_var("R3_PROBE_OUT", "/from/the/parent/process.json");
 
     let env = RunEnv { bench_env: BTreeMap::from([("FAKE_CFG".to_string(), "from-config".to_string())]), scratch: d.join("arrow"), ..env_in(&d, 5) };
     let r = record(&env, &run(&null("arrow-rs"), &env).unwrap());
@@ -802,7 +810,10 @@ fn cli_validates_codebase_and_workload() {
     let (ok, err) = run_with(&["--codebase", "arrow-rs", "--workload", "metadata"]);
     assert!(ok, "{err}");
     let r = ledger::read_all(&d.join("ledger.jsonl")).unwrap().pop().unwrap();
-    assert_eq!((&r["codebase"], &r["workload"], &r["bench_env"]), (&json!("arrow-rs"), &json!("metadata"), &json!({})));
+    // (whatever codebases.json gives arrow-rs today: Task 5 fills it in)
+    let cfg = r3_referee::codebase::get(&r3_referee::codebase::real_path(), "arrow-rs").unwrap();
+    assert_eq!((&r["codebase"], &r["workload"], &r["bench_env"]), (&json!("arrow-rs"), &json!("metadata"), &json!(cfg.env)));
+    assert!(r["bench_env"].get("CQLITE_DATASETS_ROOT").is_none());
 
     // nullband takes and checks the codebase too
     let nb = |cb: &[&str], wl: &str| {
@@ -1054,4 +1065,160 @@ fn cli_runs_a_probe() {
     let r = ledger::read_all(&d.join("ledger.jsonl")).unwrap().pop().unwrap();
     assert_eq!((&r["kind"], &r["sessions_completed"], &r["probe_counters"][4]["cand"]), (&json!("probe"), &json!(5), &json!({"n": 1})));
     assert!(r.get("verdict").is_none() && r.get("T").is_none());
+}
+
+// ---- round 3: Task 2 review fixes ----
+
+/// A: the targets file is a set of case ids of the workload.
+#[test]
+fn targets_file_is_checked() {
+    let d = tmpdir("targetsfile");
+    let env = env_in(&d, 8);
+    let id = synthetic_null(&env, "ab", None);
+    let nb = |text: &str| {
+        let tf = d.join("t.json");
+        std::fs::write(&tf, text).unwrap();
+        let o = r3(&d, &["nullband", "--null", &id, "--codebase", "cqlite", "--workload", "read", "--targets", tf.to_str().unwrap()]);
+        (o.status.success(), String::from_utf8_lossy(&o.stderr).into_owned())
+    };
+    let (ok, err) = nb(r#"["g/a", "g/b", "g/a"]"#);
+    assert!(!ok && err.contains("duplicate target g/a"), "{err}");
+    let (ok, err) = nb("[]");
+    assert!(!ok && err.contains("empty"), "{err}");
+    let (ok, err) = nb(r#"["g/a", "g/b"]"#);
+    assert!(ok, "{err}");
+    // the same checks guard `r3 run`, before anything is recorded
+    let (b, c) = (arm(&d, "a.sh", "base", &[]), arm(&d, "b.sh", "cand", &[("FAKE_FACTOR", "0.9")]));
+    std::fs::write(d.join("t.json"), r#"["g/a", "g/a"]"#).unwrap();
+    let before = std::fs::read(&env.ledger).unwrap();
+    let o = r3(&d, &["run", "--kind", "screen", "--codebase", "cqlite", "--workload", "read", "--null", &id, "--targets", d.join("t.json").to_str().unwrap(),
+        "--base", b.bin.to_str().unwrap(), "--cand", c.bin.to_str().unwrap()]);
+    assert!(!o.status.success() && String::from_utf8_lossy(&o.stderr).contains("duplicate target"));
+    assert_eq!(std::fs::read(&env.ledger).unwrap(), before);
+}
+
+/// A: a target that is not a case of the workload (of its null) is refused; no session runs.
+#[test]
+fn unknown_target_id_refused() {
+    let d = tmpdir("unknowntarget");
+    let b = arm(&d, "a.sh", "base", &[]);
+    let c = arm(&d, "b.sh", "cand", &[("FAKE_FACTOR", "0.9")]);
+    let env = env_in(&d, 8);
+    let null = synthetic_null(&env, &b.sha256, None);
+    for kind in [RunKind::Confirm, RunKind::Screen, RunKind::Probe] {
+        let r = record(&env, &run(&spec(kind, &b, &c, 2, &["g/a", "g/zzz"], Some(&null)), &env).unwrap());
+        assert_eq!(r["status"], "refused", "{kind:?}: {r}");
+        assert!(r["reason"].as_str().unwrap().contains("target g/zzz is not a case"), "{kind:?}: {r}");
+    }
+    assert!(!env.scratch.join("s0").exists(), "no session may run");
+}
+
+/// C: outside test mode a binary built from another bench target than --workload is refused.
+#[test]
+fn manifest_bench_must_be_the_workload() {
+    let d = tmpdir("benchname");
+    let b = arm(&d, "a.sh", "base", &[]);
+    let c = arm(&d, "b.sh", "cand", &[("FAKE_FACTOR", "0.9")]);
+    write_manifest(&b, None);
+    write_manifest_bench(&c, None, json!("cqlite"), json!(COMMIT), "decode");
+    let env = real_env_in(&d, 8);
+    let r = record(&env, &run(&spec(RunKind::Screen, &b, &c, 2, &[], Some("R3-000099")), &env).unwrap());
+    assert_eq!(r["status"], "refused", "{r}");
+    let reason = r["reason"].as_str().unwrap();
+    assert!(reason.contains("bench decode") && reason.contains("workload read"), "{reason}");
+    // test mode stays free of the rule
+    let env = env_in(&d, 8);
+    let r = record(&env, &run(&spec(RunKind::Screen, &b, &c, 2, &[], Some("R3-000099")), &env).unwrap());
+    assert!(r["reason"].as_str().unwrap().contains("R3-000099"), "{r}");
+}
+
+/// C: a null of another workload cannot back a run (through `run`, not only `nullband`).
+#[test]
+fn null_of_another_workload_refused() {
+    let d = tmpdir("nullwl");
+    let b = arm(&d, "a.sh", "base", &[]);
+    let c = arm(&d, "b.sh", "cand", &[("FAKE_FACTOR", "0.9")]);
+    let env = env_in(&d, 8);
+    let mut body = null_body(&b.sha256, 40, &["g/a", "g/b"], 0.0002, 0.0002);
+    body["workload"] = json!("decode");
+    let null = append_null(&env, body);
+    for kind in [RunKind::Confirm, RunKind::Probe] {
+        let r = record(&env, &run(&spec(kind, &b, &c, 2, &[], Some(&null)), &env).unwrap());
+        assert_eq!(r["status"], "refused", "{r}");
+        assert!(r["reason"].as_str().unwrap().contains("is for workload"), "{r}");
+    }
+}
+
+/// D: outside test mode the base arm is the codebase's recorded base commit, for every kind.
+#[test]
+fn base_arm_must_be_the_recorded_base_commit() {
+    let d = tmpdir("basecommit");
+    let b = arm(&d, "a.sh", "base", &[]);
+    let b2 = arm(&d, "a2.sh", "base", &[]);
+    let c = arm(&d, "b.sh", "cand", &[("FAKE_FACTOR", "0.9")]);
+    const OTHER: &str = "00000000000000000000000000000000000000aa";
+    for a in [&b, &b2] {
+        write_manifest_for(a, None, json!("cqlite"), json!(OTHER));
+    }
+    write_manifest(&c, None);
+    let env = real_env_in(&d, 8); // base_commit: COMMIT
+    let kinds = [RunKind::Calibration, RunKind::Screen, RunKind::Confirm, RunKind::Crosscheck, RunKind::Proposal, RunKind::Probe];
+    for kind in kinds {
+        let r = record(&env, &run(&spec(kind, &b, &c, 2, &[], Some("R3-000099")), &env).unwrap());
+        assert_eq!(r["status"], "refused", "{kind:?}: {r}");
+        let reason = r["reason"].as_str().unwrap();
+        assert!(reason.contains("base_commit") && reason.contains(OTHER) && reason.contains(COMMIT), "{kind:?}: {reason}");
+    }
+    let r = record(&env, &run(&spec(RunKind::Null, &b, &b2, 1, &[], None), &env).unwrap());
+    assert!(r["status"] == "refused" && r["reason"].as_str().unwrap().contains("base_commit"), "null: {r}");
+    // a codebase whose base commit is not recorded yet cannot be measured at all
+    for a in [&b, &b2] {
+        write_manifest(a, None);
+    }
+    let unset = RunEnv { base_commit: None, ..real_env_in(&d, 8) };
+    let r = record(&unset, &run(&spec(RunKind::Null, &b, &b2, 1, &[], None), &unset).unwrap());
+    assert_eq!(r["status"], "refused", "{r}");
+    assert!(r["reason"].as_str().unwrap().contains("no base_commit"), "{r}");
+    assert!(!env.scratch.join("s0").exists(), "no session may run");
+    // the candidate is free to be any commit; with the base right the run gets past this check
+    write_manifest_for(&c, None, json!("cqlite"), json!(OTHER));
+    let r = record(&env, &run(&spec(RunKind::Screen, &b, &c, 2, &[], Some("R3-000099")), &env).unwrap());
+    assert!(r["reason"].as_str().unwrap().contains("R3-000099"), "{r}");
+    // test mode: no base commit, any manifest commit
+    let t = env_in(&d, 8);
+    write_manifest_for(&b, None, json!("cqlite"), json!(OTHER));
+    let r = record(&t, &run(&spec(RunKind::Screen, &b, &c, 2, &[], Some("R3-000099")), &t).unwrap());
+    assert!(r["reason"].as_str().unwrap().contains("R3-000099"), "{r}");
+}
+
+/// E: a null that was itself off protocol backs nothing.
+#[test]
+fn off_protocol_null_refused() {
+    let d = tmpdir("devnull");
+    let b = arm(&d, "a.sh", "base", &[]);
+    let c = arm(&d, "b.sh", "cand", &[("FAKE_FACTOR", "0.9")]);
+    let env = env_in(&d, 8);
+    let mut body = null_body(&b.sha256, 40, &["g/a", "g/b"], 0.0002, 0.0002);
+    body["protocol_deviation"] = json!(true);
+    let null = append_null(&env, body);
+    for kind in [RunKind::Confirm, RunKind::Screen, RunKind::Probe] {
+        let r = record(&env, &run(&spec(kind, &b, &c, 2, &[], Some(&null)), &env).unwrap());
+        assert_eq!(r["status"], "refused", "{kind:?}: {r}");
+        assert!(r["reason"].as_str().unwrap().contains("protocol_deviation"), "{kind:?}: {r}");
+    }
+    assert!(!env.scratch.join("s0").exists());
+}
+
+/// J: a counter file larger than 64 KiB is not stored.
+#[test]
+fn oversized_probe_file_is_not_stored() {
+    let d = tmpdir("bigprobe");
+    let big = format!("[{}0]", "0,".repeat(40_000)); // valid JSON, 80 003 bytes
+    let b = arm(&d, "a.sh", "base", &[("FAKE_PROBE", r#"{"n": 1}"#)]);
+    let c = arm(&d, "b.sh", "cand", &[("FAKE_FACTOR", "0.99"), ("FAKE_PROBE", &big)]);
+    let env = env_in(&d, 11);
+    let r = record(&env, &run(&spec(RunKind::Probe, &b, &c, 1, &[], None), &env).unwrap());
+    assert_eq!(r["status"], "OK", "{r}");
+    assert_eq!(r["probe_counters"][0]["base"], json!({"n": 1}));
+    assert_eq!(r["probe_counters"][0]["cand"], json!({"error": "too large", "bytes": big.len()}));
 }

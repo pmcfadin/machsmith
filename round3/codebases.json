@@ -16,9 +16,13 @@
     "clone": "work/arrow-rs-r3",
     "worktrees": "work/arrow-rs-r3-wt",
     "package": "parquet",
-    "features": "",
+    "features": "arrow,test_common,experimental",
+    "toolchain": "1.97.1",
     "workloads": ["arrow_reader", "arrow_writer", "metadata"],
-    "env": {},
+    "env": {
+      "PARQUET_TEST_DATA": "/home/dev/projects/machsmith/work/arrow-rs-r3/parquet-testing/data",
+      "ARROW_TEST_DATA": "/home/dev/projects/machsmith/work/arrow-rs-r3/testing/data"
+    },
     "base_commit": "f90e061326bd821a7af09281d9e92de6f3b603d9",
     "source_marker": "/parquet/",
     "test": {"mode": "command", "command": null}

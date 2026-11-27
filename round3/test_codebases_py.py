@@ -221,6 +221,20 @@ class ProfileRecord(unittest.TestCase):
             with self.assertRaisesRegex(SystemExit, "codebase"):
                 profile_record.build_body(root, "arrow-rs", "A", ["metadata"])
 
+    def test_refuses_a_test_mode_profile(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = self.tree(d)
+            host = os.path.join(root, "work", "r3-profile", "arrow-rs", "A", "metadata", "host.json")
+            with open(host) as fh:
+                h = json.load(fh)
+            h["test_mode"] = True
+            write(host, h)
+            with self.assertRaisesRegex(SystemExit, "test_mode"):
+                profile_record.build_body(root, "arrow-rs", "A", ["metadata"])
+            h["test_mode"] = False
+            write(host, h)
+            self.assertEqual(profile_record.build_body(root, "arrow-rs", "A", ["metadata"])["codebase"], "arrow-rs")
+
     def test_refuses_changed_binary(self):
         with tempfile.TemporaryDirectory() as d:
             root = self.tree(d)

@@ -91,7 +91,16 @@ fn ledger_path(flags: &BTreeMap<String, String>) -> Result<PathBuf, String> {
 fn read_targets(flags: &BTreeMap<String, String>) -> Result<Vec<String>, String> {
     let Some(f) = flags.get("targets") else { return Ok(Vec::new()) };
     let text = std::fs::read_to_string(f).map_err(|e| format!("{f}: {e}"))?;
-    serde_json::from_str::<Vec<String>>(&text).map_err(|e| format!("{f}: not a JSON array of strings: {e}"))
+    let targets = serde_json::from_str::<Vec<String>>(&text).map_err(|e| format!("{f}: not a JSON array of strings: {e}"))?;
+    // a target set is a non-empty set: "no targets" is said by leaving --targets out
+    if targets.is_empty() {
+        return Err(format!("{f}: the target list is empty (leave --targets out for the whole workload)"));
+    }
+    let mut seen = std::collections::BTreeSet::new();
+    if let Some(t) = targets.iter().find(|t| !seen.insert(t.as_str())) {
+        return Err(format!("{f}: duplicate target {t}"));
+    }
+    Ok(targets)
 }
 
 fn find(ledger_path: &Path, id: &str) -> Result<Value, String> {
@@ -157,6 +166,7 @@ fn cmd_run(flags: &BTreeMap<String, String>) -> Result<i32, String> {
     let env = RunEnv { ledger: ledger_p.clone(), lock: PathBuf::from(lock), scratch, probe, quiet: !test_mode,
         test_mode,
         bench_env: cb.env,
+        base_commit: cb.base_commit,
     };
     install_signal_handlers();
     let id = run(&spec, &env)?;

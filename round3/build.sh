@@ -5,7 +5,7 @@
 #   <bench>     one of the codebase's workloads (the Criterion bench target of the same name)
 #   prints: <path> <sha256>
 # Binary:   $R3_BINS/<codebase>/<sha12>/<bench>   Manifest: the same path plus .meta.json, with
-#           {codebase, commit (40 hex), branch, bench, package, features, sha256, built_at}
+#           {codebase, commit (40 hex), branch, bench, package, features, sha256, built_at, rustc}
 # Cargo target: work/target/r3-bench-<codebase>, shared by every revision of that codebase.
 set -euo pipefail
 . /home/dev/projects/machsmith/round3/env.sh
@@ -15,7 +15,8 @@ cb=$1 rev=$2 bench=$3
 command -v jq >/dev/null || { echo "build.sh: jq is required" >&2; exit 1; }
 script_test=false
 tdir=$MSX_WORK/target/r3-bench-$cb
-if r3_script_test; then script_test=true; tdir=$R3_SCRIPT_TEST_DIR/target; fi
+st_rc=0; r3_script_test || st_rc=$?
+case $st_rc in 0) script_test=true; tdir=$R3_SCRIPT_TEST_DIR/target ;; 1) ;; *) exit 1 ;; esac
 r3_require_workload "$cb" "$bench" || exit 2
 r3_require_unlocked || exit 1
 
@@ -30,7 +31,15 @@ sha=$(git -C "$clone" rev-parse --verify "$rev^{commit}") || { echo "build.sh: c
 sha12=${sha:0:12}
 wt=$wtroot/$sha12
 
-if [ ! -e "$wt" ]; then
+if [ -e "$wt" ]; then
+    # an existing worktree is reused only as git left it: a binary is never built from edited sources
+    dirty=$(git -C "$wt" status --porcelain) || { echo "build.sh: git status failed in $wt" >&2; exit 1; }
+    if [ -n "$dirty" ]; then
+        echo "build.sh: worktree $wt has uncommitted changes; refusing to build from it:" >&2
+        printf '%s\n' "$dirty" | head -n 20 >&2
+        exit 1
+    fi
+else
     mkdir -p "$wtroot"
     git -C "$clone" worktree add --detach "$wt" "$sha" >&2
 fi
@@ -41,9 +50,15 @@ branch=""
 if git -C "$clone" show-ref --verify --quiet "refs/heads/$rev"; then branch=$rev
 else branch=$(git -C "$clone" for-each-ref --format='%(refname:short)' --points-at "$sha" refs/heads | head -n 1); fi
 
-# --features only when the codebase has any (arrow-rs's are unknown until Task 5 fills codebases.json).
+# --features only when the codebase has any.
 fargs=()
 [ -z "$features" ] || fargs=(--features "$features")
+# `toolchain` in codebases.json, when set, is exported as RUSTUP_TOOLCHAIN, which beats the
+# checkout's own rust-toolchain.toml (arrow-rs pins 1.96.1 there; round 3 builds on 1.97.1, and
+# rustup would otherwise download the file's toolchain). Unset: the checkout's file decides, as before.
+toolchain=$(r3_cb "$cb" .toolchain)
+[ -z "$toolchain" ] || export RUSTUP_TOOLCHAIN=$toolchain
+rustc_v=$(cd "$wt" && rustc -V) || { echo "build.sh: rustc -V failed in $wt" >&2; exit 1; }
 json=$(cd "$wt" && nice -n 10 bash -c '. /home/dev/projects/machsmith/round3/env.sh
     tdir=$1; shift
     CARGO_TARGET_DIR=$tdir cargo bench "$@" --no-run --message-format=json-render-diagnostics' \
@@ -60,8 +75,8 @@ mv -f "$out/$bench.tmp.$$" "$out/$bench"
 bin_sha=$(sha256sum "$out/$bench" | cut -d' ' -f1)
 
 jq -n --arg cb "$cb" --arg c "$sha" --arg br "$branch" --arg b "$bench" --arg p "$package" --arg f "$features" --arg s "$bin_sha" \
-    --arg t "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --argjson st "$script_test" \
-    '{codebase:$cb, commit:$c, branch:(if $br=="" then null else $br end), bench:$b, package:$p, features:$f, sha256:$s, built_at:$t}
+    --arg t "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --argjson st "$script_test" --arg rv "$rustc_v" \
+    '{codebase:$cb, commit:$c, branch:(if $br=="" then null else $br end), bench:$b, package:$p, features:$f, sha256:$s, built_at:$t, rustc:$rv}
      + (if $st then {script_test:true} else {} end)' \
     > "$out/$bench.meta.json"
 

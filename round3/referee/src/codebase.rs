@@ -31,6 +31,9 @@ pub struct Codebase {
     pub base_commit: Option<String>,
 }
 
+/// Variables the referee itself sets on a bench process; a codebase's `env` may not name them.
+pub const REFEREE_ENV: [&str; 3] = [crate::session::PROBE_OUT_VAR, "CRITERION_HOME", "R3_PAD"];
+
 pub fn real_path() -> PathBuf {
     Path::new(MACHSMITH_DIR).join(CODEBASES_REL)
 }
@@ -56,6 +59,9 @@ pub fn load(path: &Path) -> Result<BTreeMap<String, Codebase>, String> {
         }
         if c.env.keys().any(|k| k.is_empty() || k.contains('=')) {
             return bad("bad env variable name");
+        }
+        if let Some(k) = c.env.keys().find(|k| REFEREE_ENV.contains(&k.as_str())) {
+            return bad(&format!("env sets {k}, which the referee sets on every bench process"));
         }
     }
     Ok(all)
@@ -135,6 +141,11 @@ mod tests {
         assert!(load(&tmp("nowl", &base(r#""workloads": []"#))).unwrap_err().contains("no workloads"));
         assert!(load(&tmp("commit", &base(r#""workloads": ["a"], "base_commit": "f90e06""#))).unwrap_err().contains("40 hex"));
         assert!(load(&tmp("env", &base(r#""workloads": ["a"], "env": {"A=B": "1"}"#))).unwrap_err().contains("env"));
+        // variables the referee sets on every bench process are not the configuration's to set
+        for k in ["R3_PROBE_OUT", "CRITERION_HOME", "R3_PAD"] {
+            let e = load(&tmp("owned", &base(&format!(r#""workloads": ["a"], "env": {{"{k}": "x"}}"#)))).unwrap_err();
+            assert!(e.contains(k) && e.contains("referee"), "{e}");
+        }
         assert!(load(&tmp("json", "[")).is_err());
         assert!(load(Path::new("/nonexistent/codebases.json")).is_err());
     }

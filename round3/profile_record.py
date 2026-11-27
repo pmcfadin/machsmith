@@ -6,6 +6,7 @@ Usage: profile_record.py <codebase> <tag> <out.json> [workload ...]
 Reads work/r3-profile/<codebase>/<tag>/<workload>/host.json and the attribution file
 round3/results/profile/<codebase>/<tag>/<workload>.json. Default workloads: every
 subdirectory of work/r3-profile/<codebase>/<tag>/ that has a host.json. Exits non-zero if
+a host.json has test_mode true, if
 a profiled binary's sha256 differs from round3/results/profile/<codebase>/binaries.json
 (entries {path, sha256, commit}), if a host.json names another codebase, or if the
 workloads were not all built from one commit.
@@ -70,6 +71,8 @@ def workload_entry(root, codebase, tag, workload, binaries):
         raise SystemExit(
             f"profile_record: {wdir}/host.json is for codebase {host.get('codebase')!r}, not {codebase}"
         )
+    if host.get("test_mode"):
+        raise SystemExit(f"profile_record: {wdir}/host.json has test_mode true: a test-mode profile is never recorded")
     bin_path = rel(root, host["bin"])
     actual = sha256(os.path.join(root, bin_path))
     expected = binaries[workload]["sha256"]

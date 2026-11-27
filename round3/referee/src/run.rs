@@ -117,6 +117,9 @@ pub struct RunEnv {
     pub test_mode: bool,
     /// the codebase's `env` from codebases.json, given to every bench process
     pub bench_env: BTreeMap<String, String>,
+    /// the codebase's `base_commit` from codebases.json. Outside test mode the base arm's manifest
+    /// must name exactly this commit, and a codebase without one cannot be measured.
+    pub base_commit: Option<String>,
 }
 
 fn take_lock(path: &std::path::Path) -> Result<File, String> {
@@ -155,6 +158,9 @@ fn null_problem(spec: &RunSpec, env: &RunEnv, null: &Value) -> Option<String> {
     if null["workload"].as_str() != Some(spec.workload.as_str()) {
         return Some(format!("null {id} is for workload {}, not {}", null["workload"], spec.workload));
     }
+    if null["protocol_deviation"] == true {
+        return Some(format!("null {id} was run off protocol (protocol_deviation: true)"));
+    }
     if null["test_mode"] == true && !env.test_mode {
         return Some(format!("null {id} is a test-mode record"));
     }
@@ -182,7 +188,8 @@ pub fn manifest_path(bin: &std::path::Path) -> PathBuf {
 /// names the codebase and the 40-hex commit the binary was built from; one that names a codebase
 /// other than `codebase` is refused in every mode, so both arms always come from the codebase
 /// the run was asked for.
-fn manifest(arm: &Arm, codebase: &str, test_mode: bool) -> Result<Value, String> {
+fn manifest(arm: &Arm, role: &str, spec: &RunSpec, env: &RunEnv) -> Result<Value, String> {
+    let (codebase, test_mode) = (spec.codebase.as_str(), env.test_mode);
     let p = manifest_path(&arm.bin);
     let text = match std::fs::read_to_string(&p) {
         Ok(t) => t,
@@ -202,8 +209,24 @@ fn manifest(arm: &Arm, codebase: &str, test_mode: bool) -> Result<Value, String>
         None if test_mode => {}
         None => return Err(format!("build manifest {} names no codebase", p.display())),
     }
-    if !m["commit"].as_str().is_some_and(is_commit) && !test_mode {
+    if test_mode {
+        return Ok(m);
+    }
+    let Some(commit) = m["commit"].as_str().filter(|c| is_commit(c)) else {
         return Err(format!("build manifest {} has no 40-hex commit", p.display()));
+    };
+    if m["bench"].as_str() != Some(spec.workload.as_str()) {
+        return Err(format!("build manifest {} is for bench {}, not workload {}", p.display(), m["bench"].as_str().unwrap_or("?"), spec.workload));
+    }
+    // every kind compares against the base: the base arm is the codebase's recorded base commit
+    if role == "base" {
+        match env.base_commit.as_deref() {
+            None => return Err(format!("codebase {codebase} has no base_commit in codebases.json; nothing can be measured against an unrecorded base")),
+            Some(b) if !b.eq_ignore_ascii_case(commit) => {
+                return Err(format!("build manifest {} is at commit {commit}, but the base_commit of {codebase} is {b}", p.display()));
+            }
+            Some(_) => {}
+        }
     }
     Ok(m)
 }
@@ -249,7 +272,7 @@ fn preflight(spec: &RunSpec, env: &RunEnv, rec: &mut Map<String, Value>) -> Resu
             Ok(s) => return Ok(Err(format!("{} sha256 is {s}, not the given {}", a.bin.display(), a.sha256))),
             Err(e) => return Ok(Err(e)),
         }
-        match manifest(a, &spec.codebase, env.test_mode) {
+        match manifest(a, role, spec, env) {
             Ok(m) => {
                 rec[role]["rev"] = m;
             }
@@ -298,6 +321,11 @@ fn preflight(spec: &RunSpec, env: &RunEnv, rec: &mut Map<String, Value>) -> Resu
         return Ok(Err("no session count".into()));
     };
     if spec.kind == RunKind::Probe {
+        // no band, but the targets must still be cases of the workload
+        let known: BTreeSet<&str> = null["cases"].as_array().into_iter().flatten().filter_map(|v| v.as_str()).collect();
+        if let Some(t) = spec.targets.iter().find(|t| !known.contains(t.as_str())) {
+            return Ok(Err(format!("target {t} is not a case of null {nid}")));
+        }
         return Ok(Ok(Plan { null: Some(null), band: None, sessions }));
     }
     // D3-4: the band comes from the null's first 20 or 40 valid sessions, by the target-set size
