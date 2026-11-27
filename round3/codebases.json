@@ -25,6 +25,6 @@
     },
     "base_commit": "f90e061326bd821a7af09281d9e92de6f3b603d9",
     "source_marker": "/parquet/",
-    "test": {"mode": "command", "command": null}
+    "test": {"mode": "command", "command": "export RUSTUP_TOOLCHAIN=1.97.1 CARGO_BUILD_JOBS=10; cargo test -p parquet --no-fail-fast; a=$?; cargo test -p parquet --all-features --no-fail-fast; b=$?; [ \"$a\" -eq 0 ] && [ \"$b\" -eq 0 ]"}
   }
 }

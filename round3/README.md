@@ -22,6 +22,7 @@ cd round3 && nice -n 10 bash -c '. ./env.sh; msx_cargo r3-dev test -j 8'   # ref
 cd round3 && python3 -m unittest                                         # Python tool tests
 bash round3/test_preflight.sh && bash round3/test_testsh_detect.sh
 bash round3/test_scripts.sh      # build.sh / test.sh / profile.sh on a fixture crate; needs the r3-dev binary
+bash round3/probe/test_probe.sh  # the probe counter snippet (round3/probe/README.md)
 ```
 
 `env.sh` unsets `CARGO_TARGET_DIR`; `msx_cargo <name>` builds into `work/target/<name>`. Never
@@ -38,8 +39,14 @@ fail with a message when it is missing; none of them builds it.
 `package`, `features`, `workloads`, `env` (the bench's environment), `base_commit`, `source_marker`
 (where `callers.py` cuts source paths) and `test` (`mode` and `command` for `test.sh`). The referee
 and every script read this file; nothing about a codebase is compiled in except the CQLite
-datasets-root refusal. arrow-rs's `features`, `env` and `test.command` are empty until Task 5 fills
-them in, in JSON only.
+datasets-root refusal. An optional `toolchain` is exported by `build.sh` as `RUSTUP_TOOLCHAIN`, so
+that a checkout's own `rust-toolchain.toml` does not choose the compiler (arrow-rs's file names
+1.96.1; without the override rustup downloads it); the manifest records `rustc -V`. arrow-rs
+(Task 5): features `arrow,test_common,experimental`; `env` points `PARQUET_TEST_DATA` and
+`ARROW_TEST_DATA` at the clone's two submodules, because worktrees have none; `test.command` is its
+CI's two `cargo test -p parquet` runs and sets `RUSTUP_TOOLCHAIN` itself. The `metadata` bench opens
+`../parquet-testing/data/alltypes_tiny_pages.parquet` relative to its working directory, so it runs
+only from `work/arrow-rs-r3/parquet` (or a directory placed likewise).
 
 ```
 round3/build.sh <codebase> <rev> <bench>         # -> work/r3-bins/<codebase>/<sha12>/<bench> + .meta.json
