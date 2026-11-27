@@ -171,7 +171,7 @@ window. **Stop** if a base suite fails in a way that blocks every branch.
 **Task 8. Pinned bench binaries.** Build the base bench binaries for all six workloads; build each
 twice and compare sha256 as round 2's reproducibility check; write `binaries.json`.
 
-**Task 9. Build the referee once.** `msx_cargo r3-tool build -p r3_referee`; record its sha256 and
+**Task 9. Build the referee once (done before Task 7: `test.sh` appends its records with the pinned `r3` and never builds it).** `msx_cargo r3-tool build -p r3_referee`; record its sha256 and
 the machsmith commit in `DECISIONS.md`. `preflight.sh` checks that sha from here on.
 
 **Task 10. Profiles.** Ask the owner for the window hours first if not yet recorded (`windows.md`).
