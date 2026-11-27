@@ -1,0 +1,5 @@
+#!/bin/sh
+# Round 3's perf: the pin of round2/DECISIONS.md R26, the perf 7.0.14 binary every round 2 profile
+# and run used.
+# Ubuntu's /usr/bin/perf wrapper refuses to run when no linux-tools package matches `uname -r`.
+exec "${R3_PERF:?R3_PERF unset; source round3/env.sh}" "$@"
