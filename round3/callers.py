@@ -3,7 +3,11 @@
 
 Usage: callers.py <dir> <bench-binary> <out.json>
 
-<dir> is a branch-mode profile.sh directory (`$MSX_WORK/r3-profile/<tag>-br/<workload>`, recorded with
+<bench-binary> is a build.sh output: its manifest `<bench-binary>.meta.json` names the codebase and
+the commit (copied into the output), and the codebase's `source_marker` in codebases.json is where
+source paths are cut. Without a manifest nothing is written.
+
+<dir> is a branch-mode profile.sh directory (`$MSX_WORK/r3-profile/<codebase>/<tag>-br/<workload>`, recorded with
 `perf record -e cycles:u -j any_call,u`) holding one `<case-slug>.script` per case (plus `.mmap` and
 `cases.json`). The scripts come from `perf script --no-demangle -F ip,sym,symoff,dso,brstack`: one line
 per sample, the leaf frame followed by the branch stack (most recent call first).
@@ -38,7 +42,7 @@ Output (percentages; "with records" = the bucket's samples that carry at least o
   per_case_sites          {case: {bucket: top 10 [{site, share_of_bucket, share_of_case}]}}
                             share_of_bucket = over the case's bucket samples with records
                             share_of_case   = site samples / the case's samples
-  case_samples, workload_dir, cqlite_commit, branch: true
+  case_samples, workload_dir, codebase, commit, branch: true
 The output is structural evidence only (DECISIONS R23).
 """
 import bisect
@@ -53,6 +57,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import attribute  # noqa: E402
 
 CALLER_BUCKETS = ["allocator", "memcpy"]
+# Where a source path of the profiled codebase is cut. main() sets it from codebases.json
+# (`source_marker` of the codebase the binary's manifest names).
+SOURCE_MARKER = "/cqlite-core/"
 TOP_SITES = 25
 TOP_CASE_SITES = 10
 
@@ -97,10 +104,11 @@ def parse_sample(line):
     return (ip, sym, off, dso), parse_brstack(rest)
 
 
-def short_source(src):
-    """addr2line `file:line` without the discriminator, the path cut to the crate or std library root."""
+def short_source(src, marker=None):
+    """addr2line `file:line` without the discriminator, the path cut to the crate or std library root.
+    `marker` is the codebase's crate directory (default: SOURCE_MARKER)."""
     src = DISCRIM_RE.sub("", src)
-    for marker in ("/cqlite-core/", "/library/", "/.cargo/registry/src/"):
+    for marker in (marker or SOURCE_MARKER, "/library/", "/.cargo/registry/src/"):
         i = src.find(marker)
         if i >= 0:
             src = src[i + 1:]
@@ -383,6 +391,13 @@ def main(argv):
         print("usage: callers.py <dir> <bench-binary> <out.json>", file=sys.stderr)
         return 2
     dirpath, binary, out_path = argv[1:4]
+    global SOURCE_MARKER
+    try:
+        ident = attribute.build_identity(binary)
+        SOURCE_MARKER = attribute.codebase_config(ident["codebase"])["source_marker"]
+    except (attribute.ManifestError, KeyError) as e:
+        print("callers: %s" % e, file=sys.stderr)
+        return 2
     slugs = sorted(f[:-len(".script")] for f in os.listdir(dirpath) if f.endswith(".script"))
     if not slugs:
         print("callers: no .script files in %s" % dirpath, file=sys.stderr)
@@ -401,7 +416,8 @@ def main(argv):
     result = summarize(records)
     result.update({
         "workload_dir": os.path.abspath(dirpath),
-        "cqlite_commit": attribute.CQLITE_COMMIT,
+        "codebase": ident["codebase"],
+        "commit": ident["commit"],
         "branch": True,
         "case_samples": case_samples,
     })

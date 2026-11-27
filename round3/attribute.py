@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
-"""Round 3 attribution: bucket perf samples of a CQLite bench, per case and per workload.
+"""Round 3 attribution: bucket perf samples of a bench, per case and per workload.
 
 Usage: attribute.py <dir> <bench-binary> <out.json>
 
-<dir> is a profile.sh output directory (`$MSX_WORK/r3-profile/<tag>/<workload>`) holding one
+<bench-binary> is a build.sh output: its manifest `<bench-binary>.meta.json` names the codebase and
+the commit, which are copied into the output as `codebase` and `commit`. Without a manifest nothing
+is written. The buckets (own_decoding, other_cqlite, ...) are CQLite's; code of another codebase
+lands in `other`.
+
+<dir> is a profile.sh output directory (`$MSX_WORK/r3-profile/<codebase>/<tag>/<workload>`) holding one
 `<case-slug>.script` per case (plus `.mmap` and `cases.json`). The scripts come from
 `perf script --no-demangle -F ip,sym,symoff,dso`. A directory recorded with `--call-graph dwarf`
 (host.json `callgraph: true`, or a path component ending `-cg`) also gets inclusive call-tree
@@ -24,7 +29,42 @@ import re
 import subprocess
 import sys
 
-CQLITE_COMMIT = "7f9abe3663254724439dbe71aff77bb93faa1c2d"
+HERE = os.path.dirname(os.path.abspath(__file__))
+COMMIT_RE = re.compile(r"^[0-9a-fA-F]{40}$")
+
+
+class ManifestError(ValueError):
+    """A bench binary without a usable build manifest, or a codebase codebases.json does not have."""
+
+
+def build_identity(binary):
+    """{"codebase", "commit"} from `<binary>.meta.json` (written by build.sh). Raises ManifestError."""
+    path = binary + ".meta.json"
+    try:
+        with open(path) as fh:
+            m = json.load(fh)
+    except (OSError, ValueError) as e:
+        raise ManifestError("build manifest %s: %s" % (path, e))
+    codebase, commit = m.get("codebase"), m.get("commit")
+    if not isinstance(codebase, str) or not codebase:
+        raise ManifestError("build manifest %s names no codebase" % path)
+    if not isinstance(commit, str) or not COMMIT_RE.match(commit):
+        raise ManifestError("build manifest %s has no 40-hex commit" % path)
+    return {"codebase": codebase, "commit": commit}
+
+
+def codebase_config(name):
+    """The entry of `name` in codebases.json ($R3_CODEBASES, else the file beside this script)."""
+    path = os.environ.get("R3_CODEBASES") or os.path.join(HERE, "codebases.json")
+    try:
+        with open(path) as fh:
+            all_ = json.load(fh)
+    except (OSError, ValueError) as e:
+        raise ManifestError("%s: %s" % (path, e))
+    if name not in all_:
+        raise ManifestError("unknown codebase %s; %s has %s" % (name, path, sorted(all_)))
+    return all_[name]
+
 BUCKETS = ["own_decoding", "allocator", "memcpy", "decompression", "checksum",
            "sync", "other_cqlite", "bench_harness", "other"]
 
@@ -544,6 +584,11 @@ def main(argv):
         print("attribute: %s is a branch-stack profile (host.json branch: true); its brstack lines do not "
               "parse here. Use callers.py" % dirpath, file=sys.stderr)
         return 2
+    try:
+        ident = build_identity(binary)
+    except ManifestError as e:
+        print("attribute: %s" % e, file=sys.stderr)
+        return 2
     callgraph = detect_callgraph(dirpath)
     slugs = sorted(f[:-len(".script")] for f in os.listdir(dirpath) if f.endswith(".script"))
     if not slugs:
@@ -587,7 +632,8 @@ def main(argv):
     ranked = sorted(func_stats.items(), key=lambda kv: -kv[1]["count"])
     result.update({
         "workload_dir": os.path.abspath(dirpath),
-        "cqlite_commit": CQLITE_COMMIT,
+        "codebase": ident["codebase"],
+        "commit": ident["commit"],
         "callgraph": callgraph,
         "case_samples": {c: v[0] for c, v in per.items()},
         "top_self": [entry(fn, b, st, n) for (fn, b), st in ranked[:40]] if n else [],

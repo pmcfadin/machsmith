@@ -1,17 +1,21 @@
 #!/usr/bin/env python3
 """Traceability check for the round 3 write-up and rule entries.
 
-usage: check_citations.py [--ledger L] [--writeup W] [--rules DIR]
+usage: check_citations.py [--ledger L] [--ledger-r2 L2] [--writeup W] [--rules DIR]
 
-Defaults: round3/results/ledger.jsonl, DEFAULT_WRITEUP (the round 3 write-up, which does not exist
-yet; its final name is docs/results/2026-12-round-3-<slug>.md) and docs/rules.
+Defaults: round3/results/ledger.jsonl, round2/results/ledger.jsonl, DEFAULT_WRITEUP (the round 3
+write-up, which does not exist yet; its final name is docs/results/2026-12-round-3-<slug>.md) and
+docs/rules.
 
 1. Every `R3-NNNNNN` in the write-up and in every `*.md` under the rules directory must be the id of
-   a ledger record.
+   a record of the round 3 ledger, and every `R2-NNNNNN` the id of a record of the round 2 ledger.
+   An id is looked up in its own round's ledger only.
 2. In the write-up, a table that follows a `<!-- verdict-table -->` line is a verdict table. Each of
    its data rows must cite at least one ledger id, and every number in the row printed with three or
    more decimals must equal, rounded to the printed precision, some number in one of the records the
    row cites.
+3. A verdict-table row may not cite both a round 2 and a round 3 id: the two rounds' numbers are
+   never put in one comparison (round 3 plan, "Reporting").
 
 Prints `OK` and exits 0, or prints each problem and exits 1. Standard library only.
 """
@@ -23,15 +27,18 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-ID_RX = re.compile(r"R3-\d{6}")
+ID_RX = re.compile(r"R[23]-\d{6}")
+ROUND_OF = {"R2": "round 2", "R3": "round 3"}
 NUM_RX = re.compile(r"(?<![\w.-])\d+\.\d{3,}(?![\w]|\.\d)")
 MARKER = "<!-- verdict-table -->"
 DEFAULT_LEDGER = os.path.join(HERE, "results", "ledger.jsonl")
+DEFAULT_LEDGER_R2 = os.path.join(ROOT, "round2", "results", "ledger.jsonl")
 # Placeholder until the write-up has its slug: pass --writeup, or update this when it is named.
 DEFAULT_WRITEUP = os.path.join(ROOT, "docs", "results", "2026-12-round-3-writeup.md")
 
 
-def load_ledger(path):
+def load_ledger(path, prefix):
+    """Records of one ledger by id; only ids of that ledger's own round (`prefix`) are kept."""
     records = {}
     with open(path, encoding="utf-8") as f:
         for n, line in enumerate(f, 1):
@@ -42,7 +49,8 @@ def load_ledger(path):
             rid = rec.get("id")
             if rid in records:
                 raise SystemExit(f"{path}:{n}: duplicate id {rid}")
-            records[rid] = rec
+            if isinstance(rid, str) and rid.startswith(prefix + "-"):
+                records[rid] = rec
     return records
 
 
@@ -72,7 +80,7 @@ def check_ids(path, text, records, problems):
     for n, line in enumerate(text.splitlines(), 1):
         for rid in ID_RX.findall(line):
             if rid not in records:
-                problems.append(f"{path}:{n}: {rid} is not in the ledger")
+                problems.append(f"{path}:{n}: {rid} is not in the {ROUND_OF[rid[:2]]} ledger")
 
 
 def check_verdict_tables(path, text, records, problems):
@@ -95,7 +103,12 @@ def check_verdict_tables(path, text, records, problems):
             continue
         tables += 1
         for n, row in rows[2:]:
-            ids = [r for r in ID_RX.findall(row) if r in records]
+            cited = ID_RX.findall(row)
+            rounds = sorted({r[:2] for r in cited})
+            if len(rounds) > 1:
+                problems.append(f"{path}:{n}: verdict-table row cites both a round 2 and a round 3 ledger id "
+                                f"({', '.join(cited)})")
+            ids = [r for r in cited if r in records]
             if not ids:
                 problems.append(f"{path}:{n}: verdict-table row cites no ledger id")
                 continue
@@ -111,12 +124,14 @@ def check_verdict_tables(path, text, records, problems):
 
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--ledger", default=DEFAULT_LEDGER)
+    ap.add_argument("--ledger", default=DEFAULT_LEDGER, help="the round 3 ledger (R3- ids)")
+    ap.add_argument("--ledger-r2", default=DEFAULT_LEDGER_R2, help="the round 2 ledger (R2- ids)")
     ap.add_argument("--writeup", default=DEFAULT_WRITEUP)
     ap.add_argument("--rules", default=os.path.join(ROOT, "docs", "rules"))
     args = ap.parse_args(argv[1:])
 
-    records = load_ledger(args.ledger)
+    records = load_ledger(args.ledger, "R3")
+    records.update(load_ledger(args.ledger_r2, "R2"))
     problems = []
 
     with open(args.writeup, encoding="utf-8") as f:

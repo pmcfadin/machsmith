@@ -1,9 +1,16 @@
 #!/usr/bin/env bash
-# test.sh <rev>: run CQLite's test suite on <rev> in $R3_WT/<sha12>, wait for it to finish, and
-# append a kind "tests" ledger record. Mode "gate": CQLite's scripts/agent-gate.sh via
-# scripts/flow/gate-detached.sh (docs/development/gate-ops.md; completion = gate-liveness.sh exit 0,
-# verdict = the RESULT: PASS|FAIL token). Mode "fallback": cargo test + clippy, used only when the
-# gate cannot certify because the tree is a clone (behind origin/main, tree integrity, refusal).
+# test.sh <codebase> <rev>: run the codebase's test suite on <rev> in <worktrees>/<sha12>-test, wait
+# for it to finish, and append a kind "tests" ledger record that names the codebase. How the suite
+# is run is the codebase's `test.mode` in round3/codebases.json:
+#   "cqlite-gate"  Mode "gate": CQLite's scripts/agent-gate.sh via scripts/flow/gate-detached.sh
+#                  (docs/development/gate-ops.md; completion = gate-liveness.sh exit 0, verdict = the
+#                  RESULT: PASS|FAIL token). Mode "fallback": cargo test + clippy, used only when the
+#                  gate cannot certify because the tree is a clone (behind origin/main, tree
+#                  integrity, refusal).
+#   "command"      `test.command` run with bash in the worktree, with the codebase's `env` exported;
+#                  recorded as mode "command". A null command is refused (arrow-rs until Task 5).
+# The record is appended with the pinned referee work/target/r3-tool/debug/r3, or $R3_BIN. This
+# script never builds the referee: it fails at once when the binary is missing.
 # Exit status: 0 only if the suite passed.
 set -uo pipefail
 . /home/dev/projects/machsmith/round3/env.sh
@@ -64,29 +71,60 @@ vol_json() {
 }
 [ "${TESTSH_SOURCE_ONLY:-}" = 1 ] && return 0 2>/dev/null
 
-[ $# -eq 1 ] || { echo "usage: test.sh <rev>" >&2; exit 2; }
-r3_require_unlocked || exit 1
+[ $# -eq 2 ] || { echo "usage: test.sh <codebase> <rev>" >&2; exit 2; }
+cb=$1 rev=$2
 command -v jq >/dev/null || { echo "test.sh: jq is required" >&2; exit 1; }
 
+# Everything up to "side effects start here" only reads: a wrong argument, a missing referee or a
+# missing test command must leave no worktree, no build directory and no gate behind.
 # Build outputs live on the dev cache volume (development-environment.md), never in work/.
-tdir=/home/dev/.cache-dev/targets/machsmith-r3/r3-test
+script_test=false
+tdir=/home/dev/.cache-dev/targets/machsmith-r3/r3-test-$cb
+gatedir=$MSX_WORK/r3-gate/$cb
+if r3_script_test; then script_test=true; tdir=$R3_SCRIPT_TEST_DIR/target; gatedir=$R3_SCRIPT_TEST_DIR/gate; fi
+r3_require_codebase "$cb" || exit 2
+
+# The referee is never built here (plan Task 9 builds the pinned one once). Prove it exists and
+# has ledger-append before a multi-hour suite, with a kind that no round will ever accept.
+r3bin=${R3_BIN:-$MSX_WORK/target/r3-tool/debug/r3}
+[ -f "$r3bin" ] && [ -x "$r3bin" ] || {
+    echo "test.sh: r3 binary $r3bin is missing or not executable; test.sh never builds the referee (the pinned one is built once, plan Task 9; or set R3_BIN)" >&2
+    exit 1
+}
+probe=$("$r3bin" ledger-append --kind not-a-kind --body-file /dev/null 2>&1 >/dev/null)
+case "$probe" in *"only --kind tests"*) ;; *) echo "test.sh: $r3bin lacks a working ledger-append: $probe" >&2; exit 1 ;; esac
+
+mode_cfg=$(r3_cb "$cb" .test.mode)
+test_cmd=$(r3_cb "$cb" .test.command)
+case "$mode_cfg" in
+    cqlite-gate) ;;
+    command) [ -n "$test_cmd" ] || { echo "test.sh: codebase $cb has no test command (test.command in $R3_CODEBASES is null)" >&2; exit 1; } ;;
+    *) echo "test.sh: codebase $cb has test.mode '$mode_cfg' in $R3_CODEBASES; known: cqlite-gate, command" >&2; exit 1 ;;
+esac
+clone=$(r3_cb_path "$cb" clone)
+wtroot=$(r3_cb_path "$cb" worktrees)
+[ -d "$clone" ] || { echo "test.sh: the clone of $cb, $clone, does not exist" >&2; exit 1; }
+sha=$(git -C "$clone" rev-parse --verify "$rev^{commit}") || { echo "test.sh: cannot resolve $rev in $clone" >&2; exit 1; }
+sha12=${sha:0:12}
+r3_require_unlocked || exit 1
+
+# ---- side effects start here ----
 mkdir -p "$tdir" || exit 1
 need_free "$tdir" "${R3_TEST_MIN_FREE_GIB:-60}" "target volume" || exit 1
 need_free /home/dev/projects "${R3_TEST_MIN_PROJECTS_FREE_GIB:-10}" "projects volume" || exit 1
-mkdir -p "$MSX_WORK/target"
-[ -e "$MSX_WORK/target/r3-test" ] || [ -L "$MSX_WORK/target/r3-test" ] || ln -s "$tdir" "$MSX_WORK/target/r3-test"
+if [ "$script_test" = false ]; then
+    mkdir -p "$MSX_WORK/target"
+    [ -e "$MSX_WORK/target/r3-test-$cb" ] || [ -L "$MSX_WORK/target/r3-test-$cb" ] || ln -s "$tdir" "$MSX_WORK/target/r3-test-$cb"
+fi
 
-sha=$(git -C "$R3_CLONE" rev-parse --verify "$1^{commit}") || { echo "test.sh: cannot resolve $1 in $R3_CLONE" >&2; exit 1; }
-sha12=${sha:0:12}
-wt=$R3_WT/$sha12-test   # test.sh has its own worktree so build.sh can never dirty the gate's tree
+wt=$wtroot/$sha12-test   # test.sh has its own worktree so build.sh can never dirty the gate's tree
 if [ ! -e "$wt" ]; then
-    mkdir -p "$R3_WT"
-    git -C "$R3_CLONE" worktree add --detach "$wt" "$sha" >&2 || exit 1
+    mkdir -p "$wtroot"
+    git -C "$clone" worktree add --detach "$wt" "$sha" >&2 || exit 1
 fi
 [ "$(git -C "$wt" rev-parse HEAD)" = "$sha" ] || { echo "test.sh: $wt is not at $sha" >&2; exit 1; }
 
 export CARGO_TARGET_DIR=$tdir
-gatedir=$MSX_WORK/r3-gate
 mkdir -p "$gatedir"
 summary=$gatedir/$sha12.summary
 log=$gatedir/$sha12.log
@@ -97,8 +135,8 @@ on_exit() {
     local rc=$?
     if [ "$fb" = 1 ] && [ "$recorded" = 0 ]; then
         echo "test.sh: unexpected exit ($rc) during the fallback; recording ABORTED" >&2
-        jq -n --arg rev "$sha" --arg why "${cs:-} ${ti:-}" --argjson rc "$rc" --argjson steps "$steps_so_far" --argjson vol "$(vol_json "$tdir")" \
-            '{rev:$rev, mode:"fallback", result:"ABORTED", exit_status:1, exit_code:$rc, gate_why:$why, steps:$steps, volumes:$vol}' >"$body" 2>/dev/null \
+        jq -n --arg cb "$cb" --arg rev "$sha" --arg why "${cs:-} ${ti:-}" --argjson rc "$rc" --argjson steps "$steps_so_far" --argjson vol "$(vol_json "$tdir")" \
+            '{codebase:$cb, rev:$rev, mode:"fallback", result:"ABORTED", exit_status:1, exit_code:$rc, gate_why:$why, steps:$steps, volumes:$vol}' >"$body" 2>/dev/null \
             && "$r3bin" ledger-append --kind tests --body-file "$body" >&2
     fi
     rm -f "$body"
@@ -107,15 +145,36 @@ trap on_exit EXIT
 trap 'exit 143' TERM
 trap 'exit 130' INT
 
-# Always bring the r3 binary up to date now, and prove ledger-append exists before a multi-hour gate.
-(cd "$R3_ROOT" && nice -n 10 bash -c '. /home/dev/projects/machsmith/round3/env.sh; msx_cargo r3-tool build -p r3_referee --bin r3') >&2 || { echo "test.sh: cannot build r3" >&2; exit 1; }
-r3bin=$MSX_WORK/target/r3-tool/debug/r3
-probe=$("$r3bin" ledger-append --kind probe --body-file /dev/null 2>&1 >/dev/null)
-case "$probe" in *"only --kind tests"*) ;; *) echo "test.sh: $r3bin lacks a working ledger-append: $probe" >&2; exit 1 ;; esac
+# append_record: add script_test when set, append $body with the referee, print the summary line, exit.
+append_record() {
+    if [ "$script_test" = true ]; then
+        jq '. + {script_test:true}' "$body" >"$body.st" && mv -f "$body.st" "$body"
+    fi
+    id=$("$r3bin" ledger-append --kind tests --body-file "$body") || { echo "test.sh: ledger append failed" >&2; exit 1; }
+    recorded=1
+    echo "test.sh: $cb $sha12 mode=$mode result=${result:-n/a} exit_status=$status ledger=$id"
+    exit "$status"
+}
 
 export CARGO_PROFILE_DEV_DEBUG=0 CARGO_PROFILE_TEST_DEBUG=0   # no debuginfo: forwarded to the gate and used by the fallback
-mode=gate status=0 gate_rc=0
+mode=gate status=0 gate_rc=0 result=""
 cd "$wt" || exit 1
+
+if [ "$mode_cfg" = command ]; then
+    mode=command
+    while IFS= read -r kv; do [ -z "$kv" ] || export "$kv"; done < <(r3_cb_env "$cb")
+    tlog=$gatedir/$sha12.tests.log
+    echo "test.sh: running the test command of $cb in $wt (log $tlog)" >&2
+    nice -n 10 bash -c "$test_cmd" >"$tlog" 2>&1
+    t_rc=$?
+    tj=$(jq -s add <(step_json "$tlog" "$t_rc" "$tlog") <(vol_json "$tdir"))
+    [ "$t_rc" -eq 0 ] && status=0 || status=1
+    jq -n --arg cb "$cb" --arg rev "$sha" --arg cmd "$test_cmd" --argjson t "$tj" --argjson status "$status" \
+        '{codebase:$cb, rev:$rev, mode:"command", command:$cmd, steps:{tests:$t},
+          tests_passed:$t.passed, tests_failed:$t.failed, failing_tests:$t.failing_tests,
+          command_exit:$t.exit, exit_status:$status}' >"$body"
+    append_record
+fi
 echo "test.sh: launching the gate detached in $wt (summary $summary)" >&2
 nice -n 10 bash scripts/flow/gate-detached.sh --summary "$summary" --log "$log" >"$gatedir/$sha12.launch" 2>&1
 gate_rc=$?
@@ -176,9 +235,9 @@ if [ "$decision" = fallback ]; then
     clippy_rc=$?
     cj=$(jq -s add <(jq -n --argjson rc "$clippy_rc" --arg log "$clog" '{exit:$rc, log:$log}') <(vol_json "$tdir"))
     [ "$w_rc" -eq 0 ] && [ "$k_rc" -eq 0 ] && [ "$clippy_rc" -eq 0 ] && status=0 || status=1
-    jq -n --arg rev "$sha" --arg gate_result "$result" --arg why "${cs:-} ${ti:-}" \
+    jq -n --arg cb "$cb" --arg rev "$sha" --arg gate_result "$result" --arg why "${cs:-} ${ti:-}" \
         --argjson w "$wj" --argjson k "$kj" --argjson c "$cj" --argjson clippy_rc "$clippy_rc" --argjson status "$status" \
-        '{rev:$rev, mode:"fallback", gate_result:$gate_result, gate_why:$why,
+        '{codebase:$cb, rev:$rev, mode:"fallback", gate_result:$gate_result, gate_why:$why,
           steps:{workspace:$w, core_cli_helpers:$k, clippy:$c},
           tests_passed:($w.passed+$k.passed), tests_failed:($w.failed+$k.failed),
           failing_tests:(($w.failing_tests+$k.failing_tests)|unique),
@@ -186,15 +245,12 @@ if [ "$decision" = fallback ]; then
           exit_status:$status}' >"$body"
 else
     [ "$decision" = pass ] && status=0 || status=1
-    jq -n --arg rev "$sha" --arg mode gate --arg result "$result" --argjson status "$status" \
+    jq -n --arg cb "$cb" --arg rev "$sha" --arg mode gate --arg result "$result" --argjson status "$status" \
         --rawfile summary "$summary" --argjson gate_rc "$gate_rc" --arg log "$log" --arg why "${cs:-} ${ti:-}" \
-        '{rev:$rev, mode:$mode, result:$result, gate_why:$why, summary:$summary, gate_launch_exit:$gate_rc,
+        '{codebase:$cb, rev:$rev, mode:$mode, result:$result, gate_why:$why, summary:$summary, gate_launch_exit:$gate_rc,
           exit_status:$status, log:$log}' >"$body" 2>/dev/null \
-    || jq -n --arg rev "$sha" --arg result "$result" --argjson status "$status" \
-        '{rev:$rev, mode:"gate", result:$result, summary:null, exit_status:$status}' >"$body"
+    || jq -n --arg cb "$cb" --arg rev "$sha" --arg result "$result" --argjson status "$status" \
+        '{codebase:$cb, rev:$rev, mode:"gate", result:$result, summary:null, exit_status:$status}' >"$body"
 fi
 
-id=$("$r3bin" ledger-append --kind tests --body-file "$body") || { echo "test.sh: ledger append failed" >&2; exit 1; }
-recorded=1
-echo "test.sh: $sha12 mode=$mode result=${result:-n/a} exit_status=$status ledger=$id"
-exit "$status"
+append_record

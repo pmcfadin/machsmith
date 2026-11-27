@@ -3,13 +3,14 @@
 
 use crate::host::{choose_core, quiet_wait, snapshot, Probe, QUIET_HOLD, QUIET_MAX_LOAD};
 use crate::ledger;
+use crate::codebase::is_commit;
 use crate::session::{
-    fresh_nonce, run_session, session_seed, sha256_file, Arm, SessionInput, SessionOutcome, SessionRecord, CRITERION_ARGS,
-    PERF_EVENTS, SESSION_TIMEOUT,
+    fresh_nonce, probe_out_path, read_probe_out, run_session, session_seed, sha256_file, Arm, SessionInput, SessionOutcome,
+    SessionRecord, CRITERION_ARGS, PERF_EVENTS, SESSION_TIMEOUT,
 };
-use crate::verdicts::{null_fields, ratio_maps, verdict_fields};
+use crate::verdicts::{null_fields, probe_fields, ratio_maps, sessions_for_target_cases, target_case_count, verdict_fields, Band};
 use serde_json::{json, Map, Value};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs::{File, OpenOptions};
 use std::os::fd::AsRawFd;
 use std::path::PathBuf;
@@ -19,16 +20,22 @@ use std::time::Duration;
 
 pub use crate::verdicts::null_band;
 
-pub const CONFIRM_SESSIONS: u32 = 20;
+/// Round 3 spec section 6 and DECISIONS D3-4. Confirmation and calibration counts depend on the
+/// target-set size: `verdicts::sessions_for_target_cases`.
+pub const NULL_SESSIONS: u32 = crate::verdicts::SESSIONS_SMALL_SET;
 pub const SCREEN_SESSIONS: u32 = 5;
+pub const PROBE_SESSIONS: u32 = 5;
 pub const CROSSCHECK_SESSIONS: u32 = 10;
-pub const NULL_SESSIONS: u32 = 20;
+pub const PROPOSAL_SESSIONS: u32 = 20;
 pub const MAX_SESSION_REPLACEMENTS: u32 = 3;
 pub const MAX_CONFIRM_TRIES: u32 = 3;
 pub const NULL_BAND_MAX: f64 = 0.05;
 pub const NULL_MAX_AGE_DAYS: u64 = 7;
 const LOCK_GRACE: Duration = Duration::from_secs(5);
-/// The only datasets root a non-test run accepts (plan global constraints).
+/// The only datasets root a non-test CQLite run accepts (plan global constraints). Other
+/// codebases have no such variable: they get the `env` of codebases.json and nothing else.
+pub const DATASETS_ROOT_VAR: &str = "CQLITE_DATASETS_ROOT";
+pub const CQLITE: &str = "cqlite";
 pub const DATASETS_ROOT: &str = "/home/dev/projects/cqlite/test-data/datasets";
 pub const QUIET_TIMEOUT: Duration = Duration::from_secs(12 * 3600);
 
@@ -43,6 +50,9 @@ pub enum RunKind {
     Confirm,
     Crosscheck,
     Proposal,
+    /// round 3 spec section 8: a 5-session run of an instrumented branch; counters and ratios,
+    /// never a verdict
+    Probe,
 }
 
 impl RunKind {
@@ -54,23 +64,27 @@ impl RunKind {
             RunKind::Confirm => "confirm",
             RunKind::Crosscheck => "crosscheck",
             RunKind::Proposal => "proposal",
+            RunKind::Probe => "probe",
         }
     }
 
     pub fn parse(s: &str) -> Option<RunKind> {
-        [RunKind::Null, RunKind::Calibration, RunKind::Screen, RunKind::Confirm, RunKind::Crosscheck, RunKind::Proposal]
+        [RunKind::Null, RunKind::Calibration, RunKind::Screen, RunKind::Confirm, RunKind::Crosscheck, RunKind::Proposal, RunKind::Probe]
             .into_iter()
             .find(|k| k.as_str() == s)
     }
 
-    /// The protocol's session count (spec 6.2, 6.3). Calibration and proposal runs use the
-    /// confirmation count.
-    pub fn protocol_sessions(self) -> u32 {
+    /// The protocol's session count (round 3 spec section 6, D3-4). A confirmation or calibration
+    /// runs 40 sessions on 1 to 3 target cases and 20 on 4 or more, so its count is None until
+    /// the target-set size is known. A proposal sizing run is 20 (round 2's R32, adopted by D3-5).
+    pub fn protocol_sessions(self, target_cases: Option<usize>) -> Option<u32> {
         match self {
-            RunKind::Null => NULL_SESSIONS,
-            RunKind::Screen => SCREEN_SESSIONS,
-            RunKind::Crosscheck => CROSSCHECK_SESSIONS,
-            RunKind::Calibration | RunKind::Confirm | RunKind::Proposal => CONFIRM_SESSIONS,
+            RunKind::Null => Some(NULL_SESSIONS),
+            RunKind::Screen => Some(SCREEN_SESSIONS),
+            RunKind::Probe => Some(PROBE_SESSIONS),
+            RunKind::Crosscheck => Some(CROSSCHECK_SESSIONS),
+            RunKind::Proposal => Some(PROPOSAL_SESSIONS),
+            RunKind::Calibration | RunKind::Confirm => target_cases.map(sessions_for_target_cases),
         }
     }
 }
@@ -78,10 +92,14 @@ impl RunKind {
 #[derive(Clone, Debug)]
 pub struct RunSpec {
     pub kind: RunKind,
+    /// a key of codebases.json; both arms' build manifests must name it
+    pub codebase: String,
     pub workload: String,
     pub base: Arm,
     pub cand: Arm,
-    pub sessions: u32,
+    /// valid sessions to collect; None = the protocol's count. A count that differs from the
+    /// protocol's still runs, and the record says `protocol_deviation: true`.
+    pub sessions: Option<u32>,
     pub targets: Vec<String>,
     pub rule: Option<String>,
     pub null_ref: Option<String>,
@@ -97,8 +115,8 @@ pub struct RunEnv {
     pub quiet: bool,
     /// adds `"test_mode": true` to the record; allows missing build manifests and any datasets root
     pub test_mode: bool,
-    /// `CQLITE_DATASETS_ROOT` given to every bench process (the CLI passes its own environment's)
-    pub datasets_root: Option<String>,
+    /// the codebase's `env` from codebases.json, given to every bench process
+    pub bench_env: BTreeMap<String, String>,
 }
 
 fn take_lock(path: &std::path::Path) -> Result<File, String> {
@@ -131,6 +149,9 @@ fn null_problem(spec: &RunSpec, env: &RunEnv, null: &Value) -> Option<String> {
     if null["status"] != "OK" {
         return Some(format!("null {id} has status {}", null["status"]));
     }
+    if null["codebase"].as_str() != Some(spec.codebase.as_str()) {
+        return Some(format!("null {id} is for codebase {}, not {}", null["codebase"], spec.codebase));
+    }
     if null["workload"].as_str() != Some(spec.workload.as_str()) {
         return Some(format!("null {id} is for workload {}, not {}", null["workload"], spec.workload));
     }
@@ -157,8 +178,11 @@ pub fn manifest_path(bin: &std::path::Path) -> PathBuf {
     PathBuf::from(s)
 }
 
-/// The arm's build manifest (null if absent in test mode), or the reason to refuse.
-fn manifest(arm: &Arm, test_mode: bool) -> Result<Value, String> {
+/// The arm's build manifest (null if absent in test mode), or the reason to refuse. A manifest
+/// names the codebase and the 40-hex commit the binary was built from; one that names a codebase
+/// other than `codebase` is refused in every mode, so both arms always come from the codebase
+/// the run was asked for.
+fn manifest(arm: &Arm, codebase: &str, test_mode: bool) -> Result<Value, String> {
     let p = manifest_path(&arm.bin);
     let text = match std::fs::read_to_string(&p) {
         Ok(t) => t,
@@ -169,17 +193,54 @@ fn manifest(arm: &Arm, test_mode: bool) -> Result<Value, String> {
     if m["sha256"].as_str() != Some(arm.sha256.as_str()) {
         return Err(format!("build manifest {} has sha256 {}, but the binary's is {}", p.display(), m["sha256"], arm.sha256));
     }
-    let commit_ok = m["cqlite_commit"].as_str().is_some_and(|c| c.len() == 40 && c.bytes().all(|b| b.is_ascii_hexdigit()));
-    if !commit_ok && !test_mode {
-        return Err(format!("build manifest {} has no 40-hex cqlite_commit", p.display()));
+    if m["script_test"] == true && !test_mode {
+        return Err(format!("build manifest {} was written by a script self-test (script_test)", p.display()));
+    }
+    match m["codebase"].as_str() {
+        Some(c) if c == codebase => {}
+        Some(c) => return Err(format!("build manifest {} is for codebase {c}, not {codebase}", p.display())),
+        None if test_mode => {}
+        None => return Err(format!("build manifest {} names no codebase", p.display())),
+    }
+    if !m["commit"].as_str().is_some_and(is_commit) && !test_mode {
+        return Err(format!("build manifest {} has no 40-hex commit", p.display()));
     }
     Ok(m)
 }
 
+/// What `preflight` settled for a run that may go ahead.
+struct Plan {
+    null: Option<Value>,
+    /// the null band for this run's target set; None for a null run and for a probe
+    band: Option<Band>,
+    /// valid sessions to collect
+    sessions: u32,
+}
+
+/// Writes `target_cases`, `sessions_protocol`, `sessions_requested` and `protocol_deviation` into
+/// `rec` (null where the target-set size is not known yet) and returns the session count to run.
+fn stamp_counts(spec: &RunSpec, target_cases: Option<usize>, rec: &mut Map<String, Value>) -> Option<u32> {
+    let protocol = spec.kind.protocol_sessions(target_cases);
+    let sessions = spec.sessions.or(protocol);
+    rec.insert("target_cases".into(), json!(target_cases));
+    rec.insert("sessions_protocol".into(), json!(protocol));
+    rec.insert("sessions_requested".into(), json!(sessions));
+    let deviation = match (sessions, protocol) {
+        (Some(s), Some(p)) => json!(s != p),
+        _ => Value::Null,
+    };
+    rec.insert("protocol_deviation".into(), deviation);
+    sessions
+}
+
 /// Checks made before any session; records the build manifests in `rec` as `base.rev` and
-/// `cand.rev`. Ok(Err(reason)) means refuse; Ok(Ok(null record)) proceeds.
-fn preflight(spec: &RunSpec, env: &RunEnv, rec: &mut Map<String, Value>) -> Result<Result<Option<Value>, String>, String> {
-    if spec.sessions == 0 {
+/// `cand.rev`, and the target-set size and session counts. Ok(Err(reason)) means refuse;
+/// Ok(Ok(plan)) proceeds.
+fn preflight(spec: &RunSpec, env: &RunEnv, rec: &mut Map<String, Value>) -> Result<Result<Plan, String>, String> {
+    // a named target set has a size now; "the whole workload" has one once the null is read
+    let named = (!spec.targets.is_empty()).then(|| target_case_count(&spec.targets, 0));
+    stamp_counts(spec, named, rec);
+    if spec.sessions == Some(0) {
         return Ok(Err("sessions must be at least 1".into()));
     }
     for (role, a) in [("base", &spec.base), ("cand", &spec.cand)] {
@@ -188,15 +249,16 @@ fn preflight(spec: &RunSpec, env: &RunEnv, rec: &mut Map<String, Value>) -> Resu
             Ok(s) => return Ok(Err(format!("{} sha256 is {s}, not the given {}", a.bin.display(), a.sha256))),
             Err(e) => return Ok(Err(e)),
         }
-        match manifest(a, env.test_mode) {
+        match manifest(a, &spec.codebase, env.test_mode) {
             Ok(m) => {
                 rec[role]["rev"] = m;
             }
             Err(e) => return Ok(Err(e)),
         }
     }
-    if !env.test_mode && env.datasets_root.as_deref() != Some(DATASETS_ROOT) {
-        return Ok(Err(format!("CQLITE_DATASETS_ROOT is {:?}; a run needs {DATASETS_ROOT}", env.datasets_root)));
+    let root = env.bench_env.get(DATASETS_ROOT_VAR).map(|s| s.as_str());
+    if !env.test_mode && spec.codebase == CQLITE && root != Some(DATASETS_ROOT) {
+        return Ok(Err(format!("{DATASETS_ROOT_VAR} is {root:?}; a {CQLITE} run needs {DATASETS_ROOT}")));
     }
     if spec.kind == RunKind::Null {
         if spec.base.sha256 != spec.cand.sha256 {
@@ -209,12 +271,16 @@ fn preflight(spec: &RunSpec, env: &RunEnv, rec: &mut Map<String, Value>) -> Resu
         if !spec.targets.is_empty() {
             return Ok(Err("a null run takes no targets (nullband recomputes any target set)".into()));
         }
-        return Ok(Ok(None));
+        return Ok(Ok(Plan { null: None, band: None, sessions: stamp_counts(spec, None, rec).unwrap_or(NULL_SESSIONS) }));
     }
     if spec.base.sha256 == spec.cand.sha256 {
         return Ok(Err(format!("base and cand have the same sha256 {}", spec.base.sha256)));
     }
     let Some(nid) = &spec.null_ref else {
+        if spec.kind == RunKind::Probe {
+            // a probe issues no verdict, so it needs no band and no null
+            return Ok(Ok(Plan { null: None, band: None, sessions: stamp_counts(spec, named, rec).unwrap_or(PROBE_SESSIONS) }));
+        }
         return Ok(Err(format!("a {} run needs --null", spec.kind.as_str())));
     };
     let Some(null) = ledger::read_all(&env.ledger)?.into_iter().find(|r| r["id"].as_str() == Some(nid.as_str())) else {
@@ -223,10 +289,25 @@ fn preflight(spec: &RunSpec, env: &RunEnv, rec: &mut Map<String, Value>) -> Resu
     if let Some(p) = null_problem(spec, env, &null) {
         return Ok(Err(p));
     }
-    if let Err(e) = null_band(&null, &spec.workload, &spec.targets) {
-        return Ok(Err(e));
+    let workload_cases = null["cases"].as_array().map_or(0, |a| a.len());
+    if workload_cases == 0 {
+        return Ok(Err(format!("null {nid} has no case list")));
     }
-    Ok(Ok(Some(null)))
+    let target_cases = target_case_count(&spec.targets, workload_cases);
+    let Some(sessions) = stamp_counts(spec, Some(target_cases), rec) else {
+        return Ok(Err("no session count".into()));
+    };
+    if spec.kind == RunKind::Probe {
+        return Ok(Ok(Plan { null: Some(null), band: None, sessions }));
+    }
+    // D3-4: the band comes from the null's first 20 or 40 valid sessions, by the target-set size
+    // alone; a null with fewer cannot back this run, whatever --sessions says
+    let band = match null_band(&null, &spec.workload, &spec.targets) {
+        Ok(b) => b,
+        Err(e) => return Ok(Err(e)),
+    };
+    rec.insert("null_sessions_used".into(), json!(band.sessions_used));
+    Ok(Ok(Plan { null: Some(null), band: Some(band), sessions }))
 }
 
 fn header(spec: &RunSpec, env: &RunEnv) -> Map<String, Value> {
@@ -234,21 +315,20 @@ fn header(spec: &RunSpec, env: &RunEnv) -> Map<String, Value> {
     if env.test_mode {
         m.insert("test_mode".into(), json!(true));
     }
-    if spec.kind == RunKind::Screen {
+    if matches!(spec.kind, RunKind::Screen | RunKind::Probe) {
         m.insert("provisional".into(), json!(true));
     }
+    m.insert("codebase".into(), json!(spec.codebase));
     m.insert("workload".into(), json!(spec.workload));
     m.insert("base".into(), json!(spec.base));
     m.insert("cand".into(), json!(spec.cand));
     m.insert("rule".into(), json!(spec.rule));
     m.insert("null_ref".into(), json!(spec.null_ref));
     m.insert("targets".into(), json!(spec.targets));
-    m.insert("sessions_requested".into(), json!(spec.sessions));
-    m.insert("protocol_sessions".into(), json!(spec.kind.protocol_sessions()));
-    m.insert("protocol_deviation".into(), json!(spec.sessions != spec.kind.protocol_sessions()));
     m.insert("criterion_args".into(), json!(CRITERION_ARGS));
     m.insert("perf_events".into(), json!(PERF_EVENTS));
-    m.insert("datasets_root".into(), json!(env.datasets_root));
+    m.insert("bench_env".into(), json!(env.bench_env));
+    m.insert("datasets_root".into(), json!(env.bench_env.get(DATASETS_ROOT_VAR)));
     m.insert("session_timeout_s".into(), json!(SESSION_TIMEOUT.as_secs()));
     m.insert("max_session_replacements".into(), json!(MAX_SESSION_REPLACEMENTS));
     m.insert("quiet_wait_skipped".into(), json!(!env.quiet));
@@ -262,13 +342,15 @@ struct State {
     sessions: Vec<SessionRecord>,
     completed: u32,
     rejected: u32,
+    /// kind `probe`: per valid session, what each arm's process left in its `R3_PROBE_OUT` file
+    probe_counters: Vec<Value>,
 }
 
 /// `<scratch>/progress.json`, rewritten (atomically) after every session, for operators watching
 /// a long run. Advisory only; the ledger record is the result.
-fn write_progress(env: &RunEnv, spec: &RunSpec, st: &State) {
+fn write_progress(env: &RunEnv, spec: &RunSpec, sessions: u32, st: &State) {
     let v = json!({
-        "kind": spec.kind.as_str(), "sessions_requested": spec.sessions,
+        "kind": spec.kind.as_str(), "sessions_requested": sessions,
         "sessions_completed": st.completed, "sessions_rejected": st.rejected,
         "attempts": st.sessions.len(), "at_unix": now_unix(),
     });
@@ -285,7 +367,9 @@ enum End {
     Aborted,
 }
 
-fn measure(spec: &RunSpec, env: &RunEnv, null: Option<&Value>, st: &mut State) -> Result<End, String> {
+fn measure(spec: &RunSpec, env: &RunEnv, plan: &Plan, st: &mut State) -> Result<End, String> {
+    let null = plan.null.as_ref();
+    let probing = spec.kind == RunKind::Probe;
     let probe: &dyn Probe = &*env.probe;
     if env.quiet {
         let mut sleep = |d: Duration| {
@@ -322,7 +406,7 @@ fn measure(spec: &RunSpec, env: &RunEnv, null: Option<&Value>, st: &mut State) -
 
     let mut expected: BTreeSet<String> = spec.targets.iter().cloned().collect();
     let mut attempt = 0u32;
-    while st.completed < spec.sessions {
+    while st.completed < plan.sessions {
         if ABORT.load(Ordering::SeqCst) {
             return Ok(End::Aborted);
         }
@@ -337,7 +421,8 @@ fn measure(spec: &RunSpec, env: &RunEnv, null: Option<&Value>, st: &mut State) -
             cand: &spec.cand,
             dir: env.scratch.join(format!("s{attempt}")),
             expected: &expected,
-            datasets_root: env.datasets_root.clone(),
+            bench_env: &env.bench_env,
+            probe_out: probing,
             probe: env.probe.clone(),
             abort: &ABORT,
             timeout: SESSION_TIMEOUT,
@@ -351,13 +436,21 @@ fn measure(spec: &RunSpec, env: &RunEnv, null: Option<&Value>, st: &mut State) -
         if !rejected && st.completed == 0 {
             expected.extend(rec.cases.keys().cloned());
         }
+        if probing && !rejected {
+            let dir = env.scratch.join(format!("s{}", rec.attempt));
+            st.probe_counters.push(json!({
+                "index": rec.index, "attempt": rec.attempt,
+                "base": read_probe_out(&probe_out_path(&dir, "base")),
+                "cand": read_probe_out(&probe_out_path(&dir, "cand")),
+            }));
+        }
         st.sessions.push(rec);
         if rejected {
             st.rejected += 1;
         } else {
             st.completed += 1;
         }
-        write_progress(env, spec, st);
+        write_progress(env, spec, plan.sessions, st);
         if st.rejected > MAX_SESSION_REPLACEMENTS {
             return Ok(End::NoiseGate(format!("{} sessions rejected (max {MAX_SESSION_REPLACEMENTS} replaced)", st.rejected)));
         }
@@ -367,28 +460,40 @@ fn measure(spec: &RunSpec, env: &RunEnv, null: Option<&Value>, st: &mut State) -
     let maps = ratio_maps(&stored);
     let cases: Vec<String> = expected.into_iter().collect();
     st.rec.insert("cases".into(), json!(cases));
-    let fields = match null {
-        None => {
+    if st.rec.get("target_cases").map_or(true, |v| v.is_null()) {
+        // no targets and no null to size the workload from: the whole workload, as measured
+        st.rec.insert("target_cases".into(), json!(target_case_count(&spec.targets, cases.len())));
+    }
+    if let Some(n) = null {
+        // b must come from the same case set the verdict is on; otherwise issue no verdict
+        let null_cases: BTreeSet<&str> = n["cases"].as_array().into_iter().flatten().filter_map(|v| v.as_str()).collect();
+        let ours: BTreeSet<&str> = cases.iter().map(|s| s.as_str()).collect();
+        st.rec.insert("null_cases_match".into(), json!(null_cases == ours));
+        if null_cases != ours {
+            st.rec.insert("null_cases".into(), json!(null_cases));
+            return Ok(End::NullMismatch(format!(
+                "null case set differs: only in null {:?}, only in this run {:?}",
+                null_cases.difference(&ours).collect::<Vec<_>>(),
+                ours.difference(&null_cases).collect::<Vec<_>>()
+            )));
+        }
+    }
+    let fields = match (spec.kind, &plan.band) {
+        (RunKind::Null, _) => {
             let mut f = null_fields(&maps, &cases)?;
             let bw = f["b_workload"].as_f64().unwrap_or(f64::NAN);
             f.insert("null_band_over_max".into(), json!(bw > NULL_BAND_MAX));
             f
         }
-        Some(n) => {
-            // b must come from the same case set the verdict is on; otherwise issue no verdict
-            let null_cases: BTreeSet<&str> = n["cases"].as_array().into_iter().flatten().filter_map(|v| v.as_str()).collect();
-            let ours: BTreeSet<&str> = cases.iter().map(|s| s.as_str()).collect();
-            st.rec.insert("null_cases_match".into(), json!(null_cases == ours));
-            if null_cases != ours {
-                st.rec.insert("null_cases".into(), json!(null_cases));
-                return Ok(End::NullMismatch(format!(
-                    "null case set differs: only in null {:?}, only in this run {:?}",
-                    null_cases.difference(&ours).collect::<Vec<_>>(),
-                    ours.difference(&null_cases).collect::<Vec<_>>()
-                )));
-            }
-            let (bt, bw) = null_band(n, &spec.workload, &spec.targets)?;
-            let mut f = verdict_fields(&maps, &cases, &spec.targets, bt, bw)?;
+        (RunKind::Probe, _) => {
+            // round 3 spec sections 6 and 8: ratios and counters, never a verdict, b or T
+            let mut f = probe_fields(&maps, &cases, &spec.targets)?;
+            f.insert("probe_counters".into(), json!(st.probe_counters));
+            f
+        }
+        (_, None) => return Err("no null band for a verdict run".into()),
+        (_, Some(band)) => {
+            let mut f = verdict_fields(&maps, &cases, &spec.targets, band.b_targets, band.b_workload)?;
             if spec.kind == RunKind::Crosscheck {
                 // spec 6.2: a cross-check can flag REGRESSION but never issues a verdict
                 let w = f["verdicts"]["workload"]["interval"].clone();
@@ -441,8 +546,8 @@ pub fn run(spec: &RunSpec, env: &RunEnv) -> Result<String, String> {
         return Err(format!("test mode is refused on the real ledger {}", env.ledger.display()));
     }
     let _lock = take_lock(&env.lock)?;
-    let mut st = State { rec: header(spec, env), sessions: Vec::new(), completed: 0, rejected: 0 };
-    let null = match preflight(spec, env, &mut st.rec)? {
+    let mut st = State { rec: header(spec, env), sessions: Vec::new(), completed: 0, rejected: 0, probe_counters: Vec::new() };
+    let plan = match preflight(spec, env, &mut st.rec)? {
         Err(reason) => {
             st.rec.insert("status".into(), json!("refused"));
             st.rec.insert("reason".into(), json!(reason));
@@ -453,7 +558,7 @@ pub fn run(spec: &RunSpec, env: &RunEnv) -> Result<String, String> {
         }
         Ok(n) => n,
     };
-    let outcome = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| measure(spec, env, null.as_ref(), &mut st)));
+    let outcome = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| measure(spec, env, &plan, &mut st)));
     let (status, reason) = match outcome {
         Ok(Ok(End::Complete)) => ("OK", None),
         Ok(Ok(End::NoiseGate(r))) => ("NOISE_GATE_FAILED", Some(r)),
@@ -464,7 +569,7 @@ pub fn run(spec: &RunSpec, env: &RunEnv) -> Result<String, String> {
     };
     if status != "OK" {
         // no partial statistics on a run that did not finish
-        for k in ["verdict", "verdicts", "results", "regressions", "intervals", "workload_interval", "T", "T_workload", "b_targets", "b_workload", "null_band_over_max"] {
+        for k in ["verdict", "verdicts", "results", "regressions", "intervals", "workload_interval", "target_interval", "probe_counters", "T", "T_workload", "b_targets", "b_workload", "b_workload_first20", "null_band_over_max"] {
             st.rec.remove(k);
         }
     }
@@ -482,13 +587,29 @@ mod tests {
 
     #[test]
     fn kinds_round_trip() {
-        for k in ["null", "calibration", "screen", "confirm", "crosscheck", "proposal"] {
+        for k in ["null", "calibration", "screen", "confirm", "crosscheck", "proposal", "probe"] {
             assert_eq!(RunKind::parse(k).unwrap().as_str(), k);
         }
         assert!(RunKind::parse("x").is_none());
-        assert_eq!(RunKind::Screen.protocol_sessions(), 5);
-        assert_eq!(RunKind::Crosscheck.protocol_sessions(), 10);
-        assert_eq!(RunKind::Confirm.protocol_sessions(), 20);
+    }
+
+    /// Plan "Protocol constants": null 40; confirmation and calibration 40 on 1 to 3 target
+    /// cases and 20 on 4 or more; screen and probe 5; cross-check 10; proposal 20.
+    #[test]
+    fn protocol_session_counts() {
+        for n in [None, Some(1), Some(3), Some(4), Some(46)] {
+            assert_eq!(RunKind::Null.protocol_sessions(n), Some(40));
+            assert_eq!(RunKind::Screen.protocol_sessions(n), Some(5));
+            assert_eq!(RunKind::Probe.protocol_sessions(n), Some(5));
+            assert_eq!(RunKind::Crosscheck.protocol_sessions(n), Some(10));
+            assert_eq!(RunKind::Proposal.protocol_sessions(n), Some(20));
+        }
+        for kind in [RunKind::Confirm, RunKind::Calibration] {
+            assert_eq!(kind.protocol_sessions(None), None, "unknown until the target set is sized");
+            for (n, want) in [(1, 40), (2, 40), (3, 40), (4, 20), (5, 20), (46, 20)] {
+                assert_eq!(kind.protocol_sessions(Some(n)), Some(want), "{kind:?} on {n} target cases");
+            }
+        }
     }
 
     #[test]

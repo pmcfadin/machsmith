@@ -18,29 +18,79 @@ A citation of the form "DECISIONS Rn" or "ruling Rn" in the copied code and comm
 
 ```
 . round3/env.sh
-cd round3 && msx_cargo r3-dev test -j 8        # referee development build and tests
-cd round3 && python3 -m unittest                # Python tool tests
+cd round3 && nice -n 10 bash -c '. ./env.sh; msx_cargo r3-dev test -j 8'   # referee development build and tests
+cd round3 && python3 -m unittest                                         # Python tool tests
 bash round3/test_preflight.sh && bash round3/test_testsh_detect.sh
+bash round3/test_scripts.sh      # build.sh / test.sh / profile.sh on a fixture crate; needs the r3-dev binary
 ```
 
 `env.sh` unsets `CARGO_TARGET_DIR`; `msx_cargo <name>` builds into `work/target/<name>`. Never
 build into the shared cargo target dir, and never build or test while `work/r3.lock` is held
 (`r3_require_unlocked`).
 
-Development uses `work/target/r3-dev`. The pinned referee build, `work/target/r3-tool`, is made
-once in Task 9 and must not be built before then. `test.sh` builds `r3-tool` and `preflight.sh` and
-`profile.sh` look for `work/target/r3-tool/debug/r3`, so none of the three is run before Task 9.
+Development uses `work/target/r3-dev`. The pinned referee, `work/target/r3-tool/debug/r3`, is built
+exactly once (plan Task 9). `test.sh`, `preflight.sh` and `profile.sh` use it, or `$R3_BIN`, and
+fail with a message when it is missing; none of them builds it.
+
+### Codebases
+
+`codebases.json` describes each codebase: `clone`, `worktrees` (relative to the machsmith root),
+`package`, `features`, `workloads`, `env` (the bench's environment), `base_commit`, `source_marker`
+(where `callers.py` cuts source paths) and `test` (`mode` and `command` for `test.sh`). The referee
+and every script read this file; nothing about a codebase is compiled in except the CQLite
+datasets-root refusal. arrow-rs's `features`, `env` and `test.command` are empty until Task 5 fills
+them in, in JSON only.
+
+```
+round3/build.sh <codebase> <rev> <bench>         # -> work/r3-bins/<codebase>/<sha12>/<bench> + .meta.json
+round3/test.sh <codebase> <rev>                  # appends a kind "tests" record
+round3/preflight.sh <codebase>
+round3/profile.sh <codebase> <bin> <workload> <tag>   # -> work/r3-profile/<codebase>/<tag>/<workload>/
+python3 round3/attribute.py <dir> <bin> <out.json>    # codebase and commit come from <bin>.meta.json
+python3 round3/callers.py <dir> <bin> <out.json>
+python3 round3/profile_record.py <codebase> <tag> <out.json> [workload ...]
+python3 round3/check_citations.py [--ledger L] [--ledger-r2 L2] [--writeup W] [--rules DIR]
+```
+
+A build manifest is `{codebase, commit (40 hex), branch, bench, package, features, sha256,
+built_at}`; a run record keeps both arms' manifests as `base.rev` and `cand.rev`. Pinned binaries
+are listed per codebase in `results/profile/<codebase>/binaries.json` (`{path, sha256, commit}` per
+workload); attribution results go under `results/profile/<codebase>/<tag>/`.
+
+### The referee
+
+```
+r3 run --kind <null|calibration|screen|confirm|crosscheck|proposal|probe> --codebase C --workload W
+       --base <bin> --cand <bin> [--sessions N] [--targets f.json] [--rule id] [--null R3-NNNNNN]
+r3 nullband --null R3-NNNNNN --codebase C --workload W [--targets f.json]
+r3 report R3-NNNNNN | r3 quiet-wait | r3 choose-core | r3 ledger-append --kind <tests|profile> --body-file f
+```
+
+- `--workload` must be one of the codebase's. A run is refused when an arm's manifest names another
+  codebase than `--codebase`. The datasets-root refusal applies to `cqlite` only; a bench process
+  gets the inherited environment minus `CQLITE_DATASETS_ROOT`, plus exactly the codebase's `env`.
+- Session counts (D3-4): null 40; confirm and calibration 40 when the target set has 1 to 3 cases
+  and 20 when it has 4 or more (no `--targets` = the whole workload = the null's case count);
+  screen 5; probe 5; cross-check 10; proposal 20. `--sessions N` with another count runs and is
+  stamped `protocol_deviation: true`. Records carry `target_cases`, `sessions_protocol`,
+  `sessions_requested` and, for runs that use a band, `null_sessions_used`.
+- The band: `b` on the target statistic and on the whole-workload statistic come from the null's
+  first 20 valid sessions when the target set has 4 or more cases and from its first 40 when it has
+  1 to 3. The choice follows from the target-set size alone; `nullband` prints which it used. A
+  null with fewer valid sessions than that is refused (`status: refused`, no verdict).
+  `T = max(0.05, 2b)` and the verdict table are round 2's.
+- Kind `probe` (spec section 8): 5 sessions, the same sessions and noise gate, `--null` optional.
+  Each bench process gets `R3_PROBE_OUT=<scratch>/s<attempt>/<role>.probe.json`; the record's
+  `probe_counters` has, per valid session, each arm's parsed file (null when the bench wrote none).
+  The record has per-case `results`, `target_interval`, `workload_interval`, and no `verdict`,
+  `verdicts`, `b_*` or `T`. A probe is never a result.
+- `R3_TEST_MODE=1` is refused on the real ledger; only in test mode may `R3_CODEBASES` name another
+  codebases file.
 
 `R3_BASE` (the round 3 CQLite base commit) is unset until Task 6 records it in `DECISIONS.md`; a
 script that needs it calls `r3_require_base`, which fails with a message while it is unset.
+`codebases.json` has `base_commit` per codebase (`cqlite`: null until Task 6).
 
 perf is pinned to `/usr/lib/linux-tools/7.0.0-42-generic/perf` (perf 7.0.14) through `R3_PERF` and
 the `round3/bin/perf` shim that `env.sh` puts first on `PATH` (the pin of `round2/DECISIONS.md`
 R26).
-
-## State after Task 1
-
-The copy changes names only. Workloads (`read`, `decode`, `partition_lookup`), session counts, the
-`cqlite_commit` manifest check, the CQLite datasets root and the CQLite package and features are
-still hard-coded as in round 2; Task 2 generalises them. `r3 --help` (`referee/src/bin/r3.rs`) lists
-the commands, which are round 2's.

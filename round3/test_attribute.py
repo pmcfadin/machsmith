@@ -1,6 +1,7 @@
 import os
 import sys
 import unittest
+import unittest.mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import attribute  # noqa: E402
@@ -193,7 +194,12 @@ class BranchDirTest(unittest.TestCase):
         with open(os.path.join(d, "x.script"), "w") as fh:
             fh.write("     55aa10 foo+0x10 (/w/bench) 0x10/0x20/P/-/-/0\n")
         out = os.path.join(d, "out.json")
-        self.assertNotEqual(attribute.main(["attribute.py", d, "/nonexistent-bin", out]), 0)
+        import contextlib
+        import io
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), unittest.mock.patch.dict(os.environ, {"MSX_LLVM_BIN": "/x", "R3_PERF": "/y"}):
+            self.assertNotEqual(attribute.main(["attribute.py", d, "/nonexistent-bin", out]), 0)
+        self.assertIn("branch-stack profile", err.getvalue())
         self.assertFalse(os.path.exists(out))
 
 

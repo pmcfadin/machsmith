@@ -2,13 +2,15 @@
 //!
 //! Environment: `R3_LEDGER` (or `--ledger`), `R3_LOCK`, `R3_SCRATCH` (optional), and
 //! `R3_TEST_MODE=1` (skip the quiet wait, always-quiet probe, records marked `test_mode`;
-//! refused on the real ledger).
+//! refused on the real ledger). Codebases come from round3/codebases.json; `R3_CODEBASES` may
+//! name another file in test mode only.
 
+use r3_referee::codebase::{self, Codebase};
 use r3_referee::host::{quiet_wait, Probe, ProcProbe, QuietProbe, QUIET_HOLD, QUIET_MAX_LOAD};
 use r3_referee::ledger;
 use r3_referee::run::{null_band, run, RunEnv, RunKind, RunSpec, ABORT};
 use r3_referee::session::{sha256_file, Arm};
-use r3_referee::verdicts::{report, t_of};
+use r3_referee::verdicts::report;
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
@@ -16,15 +18,19 @@ use std::sync::atomic::Ordering;
 use std::sync::Arc;
 use std::time::Duration;
 
-const WORKLOADS: [&str; 3] = ["read", "decode", "partition_lookup"];
 const USAGE: &str = "usage:
   r3 quiet-wait [--hold-min 10] [--max-load 2.0] [--timeout-h 12]
-  r3 run --kind <null|calibration|screen|confirm|crosscheck|proposal> --workload <read|decode|partition_lookup>
+  r3 run --kind <null|calibration|screen|confirm|crosscheck|proposal|probe> --codebase <C> --workload <W>
          --base <bin> --cand <bin> [--sessions N] [--targets <file.json>] [--rule <id>] [--null <ledger-id>] [--ledger <path>]
+         C is a key of round3/codebases.json and W one of its workloads. Sessions default to the protocol's:
+         null 40; confirm and calibration 40 on 1 to 3 target cases, 20 on 4 or more; screen and probe 5;
+         crosscheck 10; proposal 20. Another N runs and is recorded as protocol_deviation.
+         A probe needs no --null and its record has no verdict, b or T.
   r3 choose-core
   r3 report <ledger-id> [--ledger <path>]
-  r3 nullband --null <ledger-id> --workload W [--targets <file.json>] [--ledger <path>]
-  r3 ledger-append --kind <k> --body-file <json-object-file> [--ledger <path>]";
+  r3 nullband --null <ledger-id> --codebase <C> --workload <W> [--targets <file.json>] [--ledger <path>]
+         b from the null's first 20 valid sessions for 4 or more target cases, its first 40 for 1 to 3
+  r3 ledger-append --kind <tests|profile> --body-file <json-object-file> [--ledger <path>]";
 
 extern "C" fn on_signal(_: libc::c_int) {
     ABORT.store(true, Ordering::SeqCst);
@@ -97,18 +103,37 @@ fn arm(name: &str, p: &str) -> Result<Arm, String> {
     Ok(Arm { name: name.into(), sha256: sha256_file(&bin)?, bin })
 }
 
+fn test_mode() -> bool {
+    std::env::var("R3_TEST_MODE").as_deref() == Ok("1")
+}
+
+/// The codebase `--codebase` names, with `--workload` checked against it. Outside test mode the
+/// only configuration read is round3/codebases.json.
+fn codebase_of(flags: &BTreeMap<String, String>) -> Result<(String, Codebase), String> {
+    let name = need(flags, "codebase")?;
+    let real = codebase::real_path();
+    let path = match std::env::var("R3_CODEBASES") {
+        Ok(p) if test_mode() => PathBuf::from(p),
+        Ok(p) if std::fs::canonicalize(&p).ok() != std::fs::canonicalize(&real).ok() => {
+            return Err(format!("R3_CODEBASES={p} is honoured in test mode only; a run reads {}", real.display()));
+        }
+        _ => real,
+    };
+    let cb = codebase::get(&path, name)?;
+    cb.require_workload(name, need(flags, "workload")?)?;
+    Ok((name.to_string(), cb))
+}
+
 fn cmd_run(flags: &BTreeMap<String, String>) -> Result<i32, String> {
-    allow(flags, &["kind", "workload", "base", "cand", "sessions", "targets", "rule", "null", "ledger"])?;
-    let test_mode = std::env::var("R3_TEST_MODE").as_deref() == Ok("1");
+    allow(flags, &["kind", "codebase", "workload", "base", "cand", "sessions", "targets", "rule", "null", "ledger"])?;
+    let test_mode = test_mode();
     let ledger_p = ledger_path(flags)?;
     if test_mode && ledger::is_real_ledger(&ledger_p) {
         return Err(format!("test mode (R3_TEST_MODE=1) is refused on the real ledger {}", ledger_p.display()));
     }
     let kind = RunKind::parse(need(flags, "kind")?).ok_or("bad --kind")?;
+    let (codebase, cb) = codebase_of(flags)?;
     let workload = need(flags, "workload")?;
-    if !WORKLOADS.contains(&workload) {
-        return Err(format!("--workload must be one of {WORKLOADS:?}"));
-    }
     let lock = std::env::var("R3_LOCK").map_err(|_| "R3_LOCK is not set (source round3/env.sh)")?;
     let scratch = std::env::var("R3_SCRATCH").map(PathBuf::from).unwrap_or_else(|_| {
         let t = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
@@ -116,10 +141,14 @@ fn cmd_run(flags: &BTreeMap<String, String>) -> Result<i32, String> {
     });
     let spec = RunSpec {
         kind,
+        codebase,
         workload: workload.into(),
         base: arm("base", need(flags, "base")?)?,
         cand: arm("cand", need(flags, "cand")?)?,
-        sessions: num(flags, "sessions", kind.protocol_sessions())?,
+        sessions: match flags.get("sessions") {
+            Some(v) => Some(v.parse().map_err(|_| format!("--sessions: bad number {v}"))?),
+            None => None,
+        },
         targets: read_targets(flags)?,
         rule: flags.get("rule").cloned(),
         null_ref: flags.get("null").cloned(),
@@ -127,7 +156,7 @@ fn cmd_run(flags: &BTreeMap<String, String>) -> Result<i32, String> {
     let probe: Arc<dyn Probe + Send + Sync> = if test_mode { Arc::new(QuietProbe) } else { Arc::new(ProcProbe) };
     let env = RunEnv { ledger: ledger_p.clone(), lock: PathBuf::from(lock), scratch, probe, quiet: !test_mode,
         test_mode,
-        datasets_root: std::env::var("CQLITE_DATASETS_ROOT").ok(),
+        bench_env: cb.env,
     };
     install_signal_handlers();
     let id = run(&spec, &env)?;
@@ -158,10 +187,28 @@ fn cmd_choose_core() -> Result<i32, String> {
 }
 
 fn cmd_nullband(flags: &BTreeMap<String, String>) -> Result<i32, String> {
-    allow(flags, &["null", "workload", "targets", "ledger"])?;
+    allow(flags, &["null", "codebase", "workload", "targets", "ledger"])?;
+    let (codebase, _) = codebase_of(flags)?;
     let rec = find(&ledger_path(flags)?, need(flags, "null")?)?;
-    let (bt, bw) = null_band(&rec, need(flags, "workload")?, &read_targets(flags)?)?;
-    println!("{}", json!({"b_targets": bt, "b_workload": bw, "T": t_of(bt, bw)}));
+    if rec["codebase"].as_str() != Some(codebase.as_str()) {
+        return Err(format!("null {} is for codebase {}, not {codebase}", need(flags, "null")?, rec["codebase"]));
+    }
+    let b = null_band(&rec, need(flags, "workload")?, &read_targets(flags)?)?;
+    // the session count follows from the target-set size alone (D3-4); say which was used
+    eprintln!(
+        "nullband: {} target case{}: b from the first {} valid sessions of the null ({} valid)",
+        b.target_cases,
+        if b.target_cases == 1 { "" } else { "s" },
+        b.sessions_used,
+        b.sessions_valid
+    );
+    println!(
+        "{}",
+        json!({
+            "b_targets": b.b_targets, "b_workload": b.b_workload, "T": b.t(),
+            "target_cases": b.target_cases, "null_sessions_used": b.sessions_used, "null_sessions_valid": b.sessions_valid,
+        })
+    );
     Ok(0)
 }
 
@@ -175,7 +222,8 @@ fn cmd_report(flags: &BTreeMap<String, String>, pos: &[String]) -> Result<i32, S
 fn cmd_ledger_append(flags: &BTreeMap<String, String>) -> Result<i32, String> {
     allow(flags, &["kind", "body-file", "ledger"])?;
     let kind = need(flags, "kind")?;
-    // DECISIONS R8, R19: only non-measurement kinds are hand-appended; test.sh probes this message.
+    // DECISIONS R8, R19: only non-measurement kinds are hand-appended; test.sh checks this message
+    // with a kind that is no kind at all (`probe` is a run kind in round 3, refused here like `null`).
     if kind != "tests" && kind != "profile" {
         return Err(format!(
             "ledger-append: only --kind tests or --kind profile is accepted (got {kind}); run records are written by `r3 run`"

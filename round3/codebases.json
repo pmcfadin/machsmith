@@ -1,0 +1,26 @@
+{
+  "cqlite": {
+    "clone": "work/cqlite-r3",
+    "worktrees": "work/cqlite-r3-wt",
+    "package": "cqlite-core",
+    "features": "cli-helpers,bench-internals",
+    "workloads": ["read", "decode", "partition_lookup"],
+    "env": {
+      "CQLITE_DATASETS_ROOT": "/home/dev/projects/cqlite/test-data/datasets"
+    },
+    "base_commit": null,
+    "source_marker": "/cqlite-core/",
+    "test": {"mode": "cqlite-gate", "command": null}
+  },
+  "arrow-rs": {
+    "clone": "work/arrow-rs-r3",
+    "worktrees": "work/arrow-rs-r3-wt",
+    "package": "parquet",
+    "features": "",
+    "workloads": ["arrow_reader", "arrow_writer", "metadata"],
+    "env": {},
+    "base_commit": "f90e061326bd821a7af09281d9e92de6f3b603d9",
+    "source_marker": "/parquet/",
+    "test": {"mode": "command", "command": null}
+  }
+}

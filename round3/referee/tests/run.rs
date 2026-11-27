@@ -5,6 +5,7 @@
 use r3_referee::host::{Probe, SIBLING_OFFSET};
 use r3_referee::ledger;
 use r3_referee::run::{manifest_path, null_band, run, RunEnv, RunKind, RunSpec, DATASETS_ROOT};
+use r3_referee::verdicts::Band;
 use r3_referee::session::{sha256_file, Arm};
 use serde_json::{json, Value};
 use std::os::unix::fs::PermissionsExt;
@@ -84,14 +85,25 @@ fn env_in(dir: &Path, core: usize) -> RunEnv {
         probe: Arc::new(CoreProbe { core, calls: AtomicU64::new(0), foreign: false }),
         quiet: false,
         test_mode: true,
-        datasets_root: Some(DATASETS_ROOT.into()),
+        bench_env: cqlite_env(),
     }
 }
 
+/// The `env` of `cqlite` in round3/codebases.json.
+fn cqlite_env() -> BTreeMap<String, String> {
+    BTreeMap::from([("CQLITE_DATASETS_ROOT".to_string(), DATASETS_ROOT.to_string())])
+}
+
+const COMMIT: &str = "7f9abe3663254724439dbe71aff77bb93faa1c2d";
+
 /// Writes `<bin>.meta.json` as round3/build.sh would; `sha` overrides the true sha256.
 fn write_manifest(a: &Arm, sha: Option<&str>) {
+    write_manifest_for(a, sha, json!("cqlite"), json!(COMMIT));
+}
+
+fn write_manifest_for(a: &Arm, sha: Option<&str>, codebase: Value, commit: Value) {
     let m = json!({
-        "cqlite_commit": "7f9abe3663254724439dbe71aff77bb93faa1c2d", "branch": null, "bench": "read",
+        "codebase": codebase, "commit": commit, "branch": null, "bench": "read", "package": "p",
         "features": "", "sha256": sha.unwrap_or(&a.sha256), "built_at": "2026-11-13T00:00:00Z",
     });
     std::fs::write(manifest_path(&a.bin), m.to_string()).unwrap();
@@ -105,10 +117,11 @@ fn real_env_in(dir: &Path, core: usize) -> RunEnv {
 fn spec(kind: RunKind, base: &Arm, cand: &Arm, sessions: u32, targets: &[&str], null_ref: Option<&str>) -> RunSpec {
     RunSpec {
         kind,
+        codebase: "cqlite".into(),
         workload: "read".into(),
         base: base.clone(),
         cand: cand.clone(),
-        sessions,
+        sessions: Some(sessions),
         targets: targets.iter().map(|s| s.to_string()).collect(),
         rule: None,
         null_ref: null_ref.map(String::from),
@@ -123,20 +136,10 @@ fn now() -> u64 {
     std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs()
 }
 
-/// A null record (10 tight sessions on g/a, g/b) for `base_sha`. `age_days` = None appends it
+/// A null record (40 tight sessions on g/a, g/b) for `base_sha`. `age_days` = None appends it
 /// normally; Some(d) writes it as the first ledger line with `at` d days ago.
 fn synthetic_null(env: &RunEnv, base_sha: &str, age_days: Option<u64>) -> String {
-    let sessions: Vec<Value> = (0..10)
-        .map(|i| {
-            let j = 1.0 + (i as f64 - 4.5) * 0.0002;
-            json!({"rejection": null, "cases": {"g/a": {"ratio": j}, "g/b": {"ratio": 2.0 - j}}})
-        })
-        .collect();
-    let body = json!({
-        "status": "OK", "workload": "read", "test_mode": true,
-        "base": {"sha256": base_sha}, "cand": {"sha256": base_sha},
-        "cases": ["g/a", "g/b"], "sessions": sessions,
-    });
+    let body = null_body(base_sha, 40, &["g/a", "g/b"], 0.0002, 0.0002);
     match age_days {
         None => ledger::append(&env.ledger, "null", body).unwrap(),
         Some(d) => {
@@ -150,6 +153,34 @@ fn synthetic_null(env: &RunEnv, base_sha: &str, age_days: Option<u64>) -> String
     }
 }
 
+/// The body of a null record with `n` valid sessions over `cases`. Session i's ratios are
+/// 1 +- k * spread (alternating by case), where spread is `early` for the first 20 sessions and
+/// `late` after them, so a band over the first 20 differs from a band over all of them. One
+/// rejected session with a wild ratio comes first: "first 20 valid" must skip it.
+fn null_body(base_sha: &str, n: usize, cases: &[&str], early: f64, late: f64) -> Value {
+    let mut sessions = vec![json!({"rejection": {"Load": 9.0}, "cases": cases.iter().map(|c| (c.to_string(), json!({"ratio": 3.0}))).collect::<serde_json::Map<_, _>>()})];
+    for i in 0..n {
+        let spread = if i < 20 { early } else { late };
+        // a drift within each half, so the set mean is not 1.0 and the band is not zero
+        let j = 1.0 + (i % 20) as f64 * spread;
+        let m: serde_json::Map<String, Value> =
+            cases.iter().enumerate().map(|(k, c)| (c.to_string(), json!({"ratio": if k % 2 == 0 { j } else { j * j }}))).collect();
+        sessions.push(json!({"rejection": null, "cases": m}));
+    }
+    json!({
+        "status": "OK", "codebase": "cqlite", "workload": "read", "test_mode": true,
+        "base": {"sha256": base_sha}, "cand": {"sha256": base_sha},
+        "cases": cases, "sessions": sessions,
+    })
+}
+
+fn append_null(env: &RunEnv, body: Value) -> String {
+    ledger::append(&env.ledger, "null", body).unwrap()
+}
+
+/// Fake-bench settings for runs of many sessions: no sleep.
+const FAST: [(&str, &str); 1] = [("FAKE_SLEEP", "0")];
+
 fn valid_sessions(r: &Value) -> usize {
     r["sessions"].as_array().unwrap().iter().filter(|s| s["rejection"].is_null()).count()
 }
@@ -157,10 +188,11 @@ fn valid_sessions(r: &Value) -> usize {
 #[test]
 fn null_on_identical_is_tied() {
     let d = tmpdir("null");
-    let (b, c) = (arm(&d, "a.sh", "base", &[]), arm(&d, "b.sh", "cand", &[]));
+    let (b, c) = (arm(&d, "a.sh", "base", &FAST), arm(&d, "b.sh", "cand", &FAST));
     assert_eq!(b.sha256, c.sha256);
     let env = env_in(&d, 2);
-    let id = run(&spec(RunKind::Null, &b, &c, 6, &[], None), &env).unwrap();
+    // no --sessions: a null runs the protocol's 40 (D3-4)
+    let id = run(&RunSpec { sessions: None, ..spec(RunKind::Null, &b, &c, 0, &[], None) }, &env).unwrap();
     let r = record(&env, &id);
     assert_eq!(r["kind"], "null");
     assert_eq!(r["status"], "OK", "{r}");
@@ -168,8 +200,16 @@ fn null_on_identical_is_tied() {
     assert_eq!(r["core"], 2);
     assert!(r["base"]["rev"].is_null() && r["cand"]["rev"].is_null());
     assert_eq!(r["datasets_root"], DATASETS_ROOT);
-    assert_eq!(r["sessions_completed"], 6);
-    assert_eq!(valid_sessions(&r), 6);
+    assert_eq!(r["codebase"], "cqlite");
+    assert_eq!(r["bench_env"], json!({"CQLITE_DATASETS_ROOT": DATASETS_ROOT}));
+    assert_eq!(r["sessions_completed"], 40);
+    assert_eq!(valid_sessions(&r), 40);
+    assert_eq!((&r["sessions_requested"], &r["sessions_protocol"], &r["protocol_deviation"]), (&json!(40), &json!(40), &json!(false)));
+    assert_eq!(r["target_cases"], 2, "a null's target set is its whole workload");
+    assert!(r["b_workload_first20"].as_f64().unwrap() < 0.01, "{}", r["b_workload_first20"]);
+    for k in ["null_sessions_used", "verdict", "T"] {
+        assert!(r.get(k).is_none(), "{k} in a null record");
+    }
     let w = &r["intervals"]["workload"];
     assert!(w["lo"].as_f64().unwrap() <= 1.0 && w["hi"].as_f64().unwrap() >= 1.0, "{w}");
     assert!(r["b_workload"].as_f64().unwrap() < 0.01, "{}", r["b_workload"]);
@@ -178,8 +218,9 @@ fn null_on_identical_is_tied() {
     let s0 = &r["sessions"][0];
     assert!(s0["cases"]["g/b"]["ratio"].is_number() && s0["cases"]["g/b"]["base_ns"].is_number());
     assert!(s0["perf"].is_object() && s0["order"].as_array().unwrap().len() == 2);
-    let (bt, bw) = null_band(&r, "read", &["g/a".to_string()]).unwrap();
-    assert!(bt.unwrap() < 0.01 && bw < 0.01);
+    let Band { b_targets, b_workload, sessions_used, .. } = null_band(&r, "read", &["g/a".to_string()]).unwrap();
+    assert!(b_targets.unwrap() < 0.01 && b_workload < 0.01);
+    assert_eq!(sessions_used, 40);
 }
 
 #[test]
@@ -200,12 +241,12 @@ fn slow_arm_loses() {
 #[test]
 fn fast_arm_wins_on_targets() {
     let d = tmpdir("fast");
-    let b = arm(&d, "a.sh", "base", &[]);
-    let b2 = arm(&d, "a2.sh", "base", &[]);
+    let b = arm(&d, "a.sh", "base", &FAST);
+    let b2 = arm(&d, "a2.sh", "base", &FAST);
     let c = arm(&d, "b.sh", "cand", &[("FAKE_FACTOR", "0.8"), ("FAKE_FACTOR_CASES", "g/a")]);
     let env = env_in(&d, 4);
     // a real null run feeds the confirmation
-    let null = run(&spec(RunKind::Null, &b, &b2, 5, &[], None), &env).unwrap();
+    let null = run(&spec(RunKind::Null, &b, &b2, 40, &[], None), &env).unwrap();
     let id = run(&spec(RunKind::Confirm, &b, &c, 5, &["g/a"], Some(&null)), &env).unwrap();
     let r = record(&env, &id);
     assert_eq!(r["status"], "OK", "{r}");
@@ -214,6 +255,8 @@ fn fast_arm_wins_on_targets() {
     let wp = r["verdicts"]["workload"]["interval"]["point"].as_f64().unwrap();
     assert!((wp - 0.8f64.sqrt()).abs() < 0.01, "workload point {wp}");
     assert!(r["b_targets"].is_number() && r["b_workload"].is_number());
+    assert_eq!((&r["target_cases"], &r["sessions_protocol"], &r["null_sessions_used"]), (&json!(1), &json!(40), &json!(40)));
+    assert_eq!(r["protocol_deviation"], true, "5 sessions on a 1-case target set");
     assert_eq!(r["null_ref"], null.as_str());
     assert!(r.get("provisional").is_none());
 }
@@ -363,8 +406,9 @@ fn nullband_rejects_wrong_workload() {
     let r = record(&env, &id);
     assert!(null_band(&r, "decode", &[]).is_err());
     assert!(null_band(&r, "read", &["g/zzz".to_string()]).is_err());
-    let (bt, bw) = null_band(&r, "read", &[]).unwrap();
-    assert!(bt.is_none() && bw < 0.01);
+    let b = null_band(&r, "read", &[]).unwrap();
+    assert!(b.b_targets.is_none() && b.b_workload < 0.01);
+    assert_eq!((b.target_cases, b.sessions_used, b.sessions_valid), (2, 40, 40), "no targets = the whole workload");
 }
 
 fn cli_env(cmd: &mut Command, d: &Path) {
@@ -380,7 +424,7 @@ fn abort_records() {
     let b = arm(&d, "a.sh", "base", &[("FAKE_SLEEP", "1")]);
     let c = arm(&d, "b.sh", "cand", &[("FAKE_SLEEP", "1")]);
     let mut cmd = Command::new(env!("CARGO_BIN_EXE_r3"));
-    cmd.args(["run", "--kind", "null", "--workload", "read", "--sessions", "20", "--base"])
+    cmd.args(["run", "--kind", "null", "--codebase", "cqlite", "--workload", "read", "--sessions", "20", "--base"])
         .arg(&b.bin)
         .arg("--cand")
         .arg(&c.bin);
@@ -419,7 +463,7 @@ fn test_mode_refuses_real_ledger() {
     let d = tmpdir("real");
     let (b, c) = (arm(&d, "a.sh", "base", &[]), arm(&d, "b.sh", "cand", &[]));
     let mut cmd = Command::new(env!("CARGO_BIN_EXE_r3"));
-    cmd.args(["run", "--kind", "null", "--workload", "read", "--sessions", "1", "--base"])
+    cmd.args(["run", "--kind", "null", "--codebase", "cqlite", "--workload", "read", "--sessions", "1", "--base"])
         .arg(&b.bin)
         .arg("--cand")
         .arg(&c.bin);
@@ -440,7 +484,7 @@ fn cli_nullband_prints_t() {
     let tf = d.join("targets.json");
     std::fs::write(&tf, r#"["g/a"]"#).unwrap();
     let out = Command::new(env!("CARGO_BIN_EXE_r3"))
-        .args(["nullband", "--null", &id, "--workload", "read", "--targets"])
+        .args(["nullband", "--null", &id, "--codebase", "cqlite", "--workload", "read", "--targets"])
         .arg(&tf)
         .env("R3_LEDGER", &env.ledger)
         .output()
@@ -449,6 +493,10 @@ fn cli_nullband_prints_t() {
     let v: Value = serde_json::from_slice(&out.stdout).unwrap();
     assert!(v["b_targets"].is_number() && v["b_workload"].is_number());
     assert_eq!(v["T"], 0.05);
+    // it says which band it used, and why
+    assert_eq!((&v["target_cases"], &v["null_sessions_used"], &v["null_sessions_valid"]), (&json!(1), &json!(40), &json!(40)));
+    let err = String::from_utf8_lossy(&out.stderr);
+    assert!(err.contains("first 40 valid sessions") && err.contains("1 target case"), "{err}");
 }
 
 #[test]
@@ -484,7 +532,9 @@ fn manifest_recorded() {
     let id = run(&spec(RunKind::Null, &b, &c, 1, &[], None), &env).unwrap();
     let r = record(&env, &id);
     assert_eq!(r["status"], "OK", "{r}");
-    assert_eq!(r["base"]["rev"]["cqlite_commit"], "7f9abe3663254724439dbe71aff77bb93faa1c2d");
+    assert_eq!(r["base"]["rev"]["commit"], COMMIT);
+    assert_eq!(r["base"]["rev"]["codebase"], "cqlite");
+    assert!(r["base"]["rev"].get("cqlite_commit").is_none());
     assert_eq!(r["cand"]["rev"]["sha256"], c.sha256.as_str());
 }
 
@@ -496,12 +546,63 @@ fn datasets_root_required_outside_test_mode() {
     write_manifest(&b, None);
     write_manifest(&c, None);
     for root in [None, Some("/tmp/elsewhere")] {
-        let env = RunEnv { datasets_root: root.map(String::from), ..real_env_in(&d, 8) };
+        let bench_env = root.map(|r| ("CQLITE_DATASETS_ROOT".to_string(), r.to_string())).into_iter().collect();
+        let env = RunEnv { bench_env, ..real_env_in(&d, 8) };
         let id = run(&spec(RunKind::Screen, &b, &c, 2, &[], Some("R3-000099")), &env).unwrap();
         let r = record(&env, &id);
         assert_eq!(r["status"], "refused");
         assert!(r["reason"].as_str().unwrap().contains("CQLITE_DATASETS_ROOT"), "{r}");
     }
+}
+
+/// The datasets-root refusal is CQLite's alone: another codebase runs with whatever its
+/// configuration gives, here nothing, and is refused only later (no such null).
+#[test]
+fn datasets_root_not_required_for_other_codebases() {
+    let d = tmpdir("datasets-arrow");
+    let b = arm(&d, "a.sh", "base", &[]);
+    let c = arm(&d, "b.sh", "cand", &[("FAKE_FACTOR", "0.9")]);
+    for a in [&b, &c] {
+        write_manifest_for(a, None, json!("arrow-rs"), json!(COMMIT));
+    }
+    let env = RunEnv { bench_env: BTreeMap::new(), ..real_env_in(&d, 8) };
+    let s = RunSpec { codebase: "arrow-rs".into(), workload: "metadata".into(), ..spec(RunKind::Screen, &b, &c, 2, &[], Some("R3-000099")) };
+    let r = record(&env, &run(&s, &env).unwrap());
+    assert_eq!(r["status"], "refused");
+    let reason = r["reason"].as_str().unwrap();
+    assert!(!reason.contains("CQLITE_DATASETS_ROOT") && reason.contains("R3-000099"), "{reason}");
+    assert_eq!(r["datasets_root"], Value::Null);
+    assert_eq!(r["bench_env"], json!({}));
+}
+
+fn envdump(env: &RunEnv, session: u32, role: &str) -> BTreeMap<String, String> {
+    let text = std::fs::read_to_string(env.scratch.join(format!("s{session}/{role}.envdump"))).unwrap();
+    text.lines().filter_map(|l| l.split_once('=')).map(|(k, v)| (k.to_string(), v.to_string())).collect()
+}
+
+/// A bench process gets exactly the configured variables: this test process has
+/// CQLITE_DATASETS_ROOT in its own environment, and an arrow-rs bench must not inherit it.
+#[test]
+fn bench_env_is_exactly_the_configured_one() {
+    let d = tmpdir("benchenv");
+    let (b, c) = (arm(&d, "a.sh", "base", &[("FAKE_ENVDUMP", "1")]), arm(&d, "b.sh", "cand", &[("FAKE_ENVDUMP", "1")]));
+    let null = |codebase: &str| RunSpec { codebase: codebase.into(), ..spec(RunKind::Null, &b, &c, 1, &[], None) };
+    std::env::set_var("CQLITE_DATASETS_ROOT", "/from/the/parent/process");
+
+    let env = RunEnv { bench_env: BTreeMap::from([("FAKE_CFG".to_string(), "from-config".to_string())]), scratch: d.join("arrow"), ..env_in(&d, 5) };
+    let r = record(&env, &run(&null("arrow-rs"), &env).unwrap());
+    assert_eq!(r["status"], "OK", "{r}");
+    assert_eq!((&r["codebase"], &r["bench_env"], &r["datasets_root"]), (&json!("arrow-rs"), &json!({"FAKE_CFG": "from-config"}), &Value::Null));
+    for role in ["base", "cand"] {
+        let e = envdump(&env, 0, role);
+        assert_eq!((e["CQLITE_DATASETS_ROOT"].as_str(), e["FAKE_CFG"].as_str()), ("<unset>", "from-config"), "{role}");
+        assert_eq!(e["R3_PROBE_OUT"], "<unset>", "only a probe run names a probe file");
+    }
+
+    let env = RunEnv { scratch: d.join("cqlite"), ..env_in(&d, 5) };
+    let r = record(&env, &run(&null("cqlite"), &env).unwrap());
+    assert_eq!(r["status"], "OK", "{r}");
+    assert_eq!(envdump(&env, 0, "base")["CQLITE_DATASETS_ROOT"], DATASETS_ROOT, "the configured value, not the parent's");
 }
 
 #[test]
@@ -576,8 +677,10 @@ fn ledger_append_subcommand() {
     assert_eq!(ledger::read_all(&led).unwrap()[2]["kind"].as_str(), Some("profile"));
     let before = std::fs::read(&led).unwrap();
     // Measurement kinds stay with `r3 run`; test.sh's probe matches this message prefix.
-    let o = run("null");
-    assert!(!o.status.success() && String::from_utf8_lossy(&o.stderr).contains("only --kind tests"));
+    for k in ["null", "probe", "not-a-kind"] {
+        let o = run(k);
+        assert!(!o.status.success() && String::from_utf8_lossy(&o.stderr).contains("only --kind tests"), "{k}");
+    }
     assert_eq!(std::fs::read(&led).unwrap(), before, "refused kind must write nothing");
     std::fs::write(&body, "[1]").unwrap();
     assert!(!run("tests").status.success());
@@ -589,4 +692,366 @@ fn choose_core_prints_a_measurement_core() {
     assert!(out.status.success());
     let core: usize = String::from_utf8(out.stdout).unwrap().trim().parse().unwrap();
     assert!((2..=15).contains(&core), "core {core}");
+}
+
+// ---- round 3: codebases ----
+
+#[test]
+fn arms_from_different_codebases_refused() {
+    let d = tmpdir("mixed");
+    let b = arm(&d, "a.sh", "base", &[]);
+    let c = arm(&d, "b.sh", "cand", &[("FAKE_FACTOR", "0.9")]);
+    write_manifest_for(&b, None, json!("cqlite"), json!(COMMIT));
+    write_manifest_for(&c, None, json!("arrow-rs"), json!(COMMIT));
+    // refused in test mode too: a manifest that is present is always checked
+    for env in [env_in(&d, 8), real_env_in(&d, 8)] {
+        let r = record(&env, &run(&spec(RunKind::Screen, &b, &c, 2, &[], Some("R3-000099")), &env).unwrap());
+        assert_eq!(r["status"], "refused", "{r}");
+        let reason = r["reason"].as_str().unwrap();
+        assert!(reason.contains("codebase") && reason.contains("arrow-rs") && reason.contains("cqlite"), "{reason}");
+        assert!(!env.scratch.join("s0").exists(), "no session may run");
+    }
+}
+
+#[test]
+fn arms_from_another_codebase_than_asked_refused() {
+    let d = tmpdir("othercb");
+    let b = arm(&d, "a.sh", "base", &[]);
+    let c = arm(&d, "b.sh", "cand", &[("FAKE_FACTOR", "0.9")]);
+    for a in [&b, &c] {
+        write_manifest_for(a, None, json!("arrow-rs"), json!(COMMIT));
+    }
+    let env = real_env_in(&d, 8);
+    // --codebase cqlite, both binaries built from arrow-rs
+    let r = record(&env, &run(&spec(RunKind::Screen, &b, &c, 2, &[], Some("R3-000099")), &env).unwrap());
+    assert_eq!(r["status"], "refused", "{r}");
+    let reason = r["reason"].as_str().unwrap();
+    assert!(reason.contains("codebase arrow-rs") && reason.contains("cqlite"), "{reason}");
+    assert_eq!(r["codebase"], "cqlite");
+}
+
+#[test]
+fn manifest_needs_codebase_and_40_hex_commit_outside_test_mode() {
+    let d = tmpdir("manifestkeys");
+    let b = arm(&d, "a.sh", "base", &[]);
+    let c = arm(&d, "b.sh", "cand", &[("FAKE_FACTOR", "0.9")]);
+    let env = real_env_in(&d, 8);
+    let refused = |what: &str| {
+        let r = record(&env, &run(&spec(RunKind::Screen, &b, &c, 2, &[], Some("R3-000099")), &env).unwrap());
+        assert_eq!(r["status"], "refused", "{r}");
+        assert!(r["reason"].as_str().unwrap().contains(what), "{what}: {r}");
+    };
+    write_manifest(&c, None);
+    write_manifest_for(&b, None, json!("cqlite"), json!("7f9abe36"));
+    refused("40-hex commit");
+    write_manifest_for(&b, None, Value::Null, json!(COMMIT));
+    refused("codebase");
+    // round 2's key is not accepted in place of `commit`
+    std::fs::write(manifest_path(&b.bin), json!({"codebase": "cqlite", "cqlite_commit": COMMIT, "sha256": b.sha256}).to_string()).unwrap();
+    refused("40-hex commit");
+    // a manifest written by a script self-test is never a measurement input
+    std::fs::write(manifest_path(&b.bin), json!({"codebase": "cqlite", "commit": COMMIT, "sha256": b.sha256, "script_test": true}).to_string()).unwrap();
+    refused("script_test");
+    write_manifest(&b, None);
+    refused("R3-000099"); // manifests accepted: the next refusal is the missing null
+}
+
+#[test]
+fn null_from_another_codebase_refused() {
+    let d = tmpdir("nullcb");
+    let b = arm(&d, "a.sh", "base", &[]);
+    let c = arm(&d, "b.sh", "cand", &[("FAKE_FACTOR", "0.9")]);
+    let env = env_in(&d, 8);
+    let mut body = null_body(&b.sha256, 40, &["g/a", "g/b"], 0.0002, 0.0002);
+    body["codebase"] = json!("arrow-rs");
+    let null = append_null(&env, body);
+    let r = record(&env, &run(&spec(RunKind::Confirm, &b, &c, 2, &[], Some(&null)), &env).unwrap());
+    assert_eq!(r["status"], "refused", "{r}");
+    assert!(r["reason"].as_str().unwrap().contains("codebase"), "{r}");
+}
+
+fn r3(d: &Path, args: &[&str]) -> std::process::Output {
+    let mut cmd = Command::new(env!("CARGO_BIN_EXE_r3"));
+    cmd.args(args);
+    cli_env(&mut cmd, d);
+    cmd.output().unwrap()
+}
+
+#[test]
+fn cli_validates_codebase_and_workload() {
+    let d = tmpdir("clicb");
+    let (b, c) = (arm(&d, "a.sh", "base", &[]), arm(&d, "b.sh", "cand", &[]));
+    let (bp, cp) = (b.bin.to_str().unwrap(), c.bin.to_str().unwrap());
+    let run_with = |extra: &[&str]| {
+        let mut a = vec!["run", "--kind", "null", "--sessions", "1", "--base", bp, "--cand", cp];
+        a.extend_from_slice(extra);
+        let o = r3(&d, &a);
+        (o.status.success(), String::from_utf8_lossy(&o.stderr).into_owned())
+    };
+    let (ok, err) = run_with(&["--workload", "read"]);
+    assert!(!ok && err.contains("--codebase is required"), "{err}");
+    let (ok, err) = run_with(&["--codebase", "scylla", "--workload", "read"]);
+    assert!(!ok && err.contains("unknown codebase scylla"), "{err}");
+    let (ok, err) = run_with(&["--codebase", "arrow-rs", "--workload", "read"]);
+    assert!(!ok && err.contains("read is not a workload of codebase arrow-rs"), "{err}");
+    let (ok, err) = run_with(&["--codebase", "cqlite", "--workload", "metadata"]);
+    assert!(!ok && err.contains("metadata is not a workload of codebase cqlite"), "{err}");
+    assert!(!d.join("ledger.jsonl").exists() && !d.join("scratch").exists(), "nothing may run or be recorded");
+
+    // the workload belongs to the codebase: the run goes ahead, with that codebase's environment
+    let (ok, err) = run_with(&["--codebase", "arrow-rs", "--workload", "metadata"]);
+    assert!(ok, "{err}");
+    let r = ledger::read_all(&d.join("ledger.jsonl")).unwrap().pop().unwrap();
+    assert_eq!((&r["codebase"], &r["workload"], &r["bench_env"]), (&json!("arrow-rs"), &json!("metadata"), &json!({})));
+
+    // nullband takes and checks the codebase too
+    let nb = |cb: &[&str], wl: &str| {
+        let mut a = vec!["nullband", "--null", r["id"].as_str().unwrap(), "--workload", wl];
+        a.extend_from_slice(cb);
+        let o = r3(&d, &a);
+        (o.status.success(), String::from_utf8_lossy(&o.stderr).into_owned())
+    };
+    let (ok, err) = nb(&[], "metadata");
+    assert!(!ok && err.contains("--codebase is required"), "{err}");
+    let (ok, err) = nb(&["--codebase", "cqlite"], "metadata");
+    assert!(!ok && err.contains("not a workload of codebase cqlite"), "{err}");
+    let (ok, err) = nb(&["--codebase", "arrow-rs"], "arrow_reader");
+    assert!(!ok && err.contains("is for workload"), "{err}");
+    // right codebase and workload: the only complaint left is the 1-session null
+    let (ok, err) = nb(&["--codebase", "arrow-rs"], "metadata");
+    assert!(!ok && err.contains("1 valid session"), "{err}");
+}
+
+#[test]
+fn cli_reads_another_codebases_file_only_in_test_mode() {
+    let d = tmpdir("clicfg");
+    let (b, c) = (arm(&d, "a.sh", "base", &[("FAKE_ENVDUMP", "1")]), arm(&d, "b.sh", "cand", &[("FAKE_ENVDUMP", "1")]));
+    let cfg = d.join("codebases.json");
+    std::fs::write(&cfg, r#"{"fix": {"clone": "c", "worktrees": "w", "package": "p", "workloads": ["wl"], "env": {"FAKE_CFG": "cfg-value"}}}"#).unwrap();
+    let args = |kind: &'static str| vec!["run", "--kind", kind, "--codebase", "fix", "--workload", "wl", "--sessions", "1", "--base", b.bin.to_str().unwrap(), "--cand", c.bin.to_str().unwrap()];
+    let mut cmd = Command::new(env!("CARGO_BIN_EXE_r3"));
+    cmd.args(args("null")).env("R3_CODEBASES", &cfg);
+    cli_env(&mut cmd, &d);
+    let o = cmd.output().unwrap();
+    assert!(o.status.success(), "{}", String::from_utf8_lossy(&o.stderr));
+    let text = std::fs::read_to_string(d.join("scratch/s0/base.envdump")).unwrap();
+    assert!(text.contains("FAKE_CFG=cfg-value") && text.contains("CQLITE_DATASETS_ROOT=<unset>"), "{text}");
+    // outside test mode only round3/codebases.json is read
+    let mut cmd = Command::new(env!("CARGO_BIN_EXE_r3"));
+    cmd.args(args("null")).env("R3_CODEBASES", &cfg);
+    cli_env(&mut cmd, &d);
+    cmd.env_remove("R3_TEST_MODE").env("R3_SCRATCH", d.join("scratch2"));
+    let o = cmd.output().unwrap();
+    let err = String::from_utf8_lossy(&o.stderr);
+    assert!(!o.status.success() && err.contains("R3_CODEBASES") && err.contains("test mode"), "{err}");
+    assert!(!d.join("scratch2").exists());
+}
+
+// ---- round 3: session counts by target-set size (D3-4) ----
+
+const FOUR: [&str; 4] = ["g/a", "g/b", "g/c", "g/d"];
+const FOUR_CASES: (&str, &str) = ("FAKE_CASES", "g/a,g/b,g/c,g/d");
+
+#[test]
+fn nullband_uses_first_20_valid_sessions_for_four_or_more_targets() {
+    let d = tmpdir("nb20");
+    let env = env_in(&d, 8);
+    // first 20 valid sessions tight, the next 20 loose
+    let id = append_null(&env, null_body("ab", 40, &FOUR, 0.0002, 0.004));
+    let r = record(&env, &id);
+    let t = |n: usize| FOUR[..n].iter().map(|s| s.to_string()).collect::<Vec<_>>();
+    // the same record cut to its first 21 stored sessions (1 rejected + 20 valid)
+    let mut first20 = r.clone();
+    first20["sessions"].as_array_mut().unwrap().truncate(21);
+
+    let four = null_band(&r, "read", &t(4)).unwrap();
+    assert_eq!((four.target_cases, four.sessions_used, four.sessions_valid), (4, 20, 40));
+    let cut = null_band(&first20, "read", &t(4)).unwrap();
+    assert_eq!((four.b_targets, four.b_workload), (cut.b_targets, cut.b_workload), "4 targets: only the first 20 valid sessions count");
+
+    let three = null_band(&r, "read", &t(3)).unwrap();
+    assert_eq!((three.target_cases, three.sessions_used), (3, 40));
+    assert!(three.b_workload > 2.0 * four.b_workload, "{} vs {}", three.b_workload, four.b_workload);
+    assert!(three.b_targets.unwrap() > 2.0 * four.b_targets.unwrap());
+
+    // no targets = the whole workload = its case count (4 here)
+    let whole = null_band(&r, "read", &[]).unwrap();
+    assert_eq!((whole.target_cases, whole.sessions_used, whole.b_targets), (4, 20, None));
+    assert_eq!(whole.b_workload, four.b_workload);
+    // a repeated target is one case
+    assert_eq!(null_band(&r, "read", &["g/a".to_string(), "g/a".to_string()]).unwrap().target_cases, 1);
+
+    // the first 20 valid sessions cannot back a 1-to-3-case band, and 19 back nothing
+    let e = null_band(&first20, "read", &t(3)).unwrap_err();
+    assert!(e.contains("20 valid sessions") && e.contains("needs 40"), "{e}");
+    first20["sessions"].as_array_mut().unwrap().truncate(20);
+    let e = null_band(&first20, "read", &t(4)).unwrap_err();
+    assert!(e.contains("19 valid sessions") && e.contains("needs 20"), "{e}");
+}
+
+/// Plan Task 2's "done when": a 3-case target set cannot be confirmed at 20 sessions without
+/// `protocol_deviation: true`.
+#[test]
+fn three_case_confirm_at_20_sessions_is_a_protocol_deviation() {
+    let d = tmpdir("dev3");
+    let b = arm(&d, "a.sh", "base", &[FOUR_CASES, FAST[0]]);
+    let c = arm(&d, "b.sh", "cand", &[FOUR_CASES, FAST[0], ("FAKE_FACTOR", "0.8")]);
+    let env = env_in(&d, 6);
+    let null = append_null(&env, null_body(&b.sha256, 40, &FOUR, 0.0002, 0.004));
+    let id = run(&spec(RunKind::Confirm, &b, &c, 20, &FOUR[..3], Some(&null)), &env).unwrap();
+    let r = record(&env, &id);
+    assert_eq!(r["status"], "OK", "{r}");
+    assert_eq!(r["protocol_deviation"], true);
+    assert_eq!((&r["target_cases"], &r["sessions_protocol"], &r["sessions_requested"]), (&json!(3), &json!(40), &json!(20)));
+    assert_eq!(r["sessions_completed"], 20);
+    // b and T still follow the target-set size, not the session count that was asked for
+    assert_eq!(r["null_sessions_used"], 40);
+    let band = null_band(&record(&env, &null), "read", &r3_targets(&FOUR[..3])).unwrap();
+    assert_eq!((r["b_targets"].as_f64(), r["b_workload"].as_f64()), (band.b_targets, Some(band.b_workload)));
+    assert_eq!(r["T"].as_f64().unwrap(), (2.0 * band.b_targets.unwrap().max(band.b_workload)).max(0.05));
+    assert_eq!(r["verdict"], "WON");
+    let md = String::from_utf8(r3(&d, &["report", &id]).stdout).unwrap();
+    assert!(md.contains("protocol deviation") && md.contains("20 sessions requested, protocol is 40"), "{md}");
+}
+
+fn r3_targets(t: &[&str]) -> Vec<String> {
+    t.iter().map(|s| s.to_string()).collect()
+}
+
+#[test]
+fn default_session_count_follows_the_target_set_size() {
+    let d = tmpdir("defaults");
+    let b = arm(&d, "a.sh", "base", &[FOUR_CASES, FAST[0]]);
+    let c = arm(&d, "b.sh", "cand", &[FOUR_CASES, FAST[0], ("FAKE_FACTOR", "1.2")]);
+    let env = env_in(&d, 7);
+    let null = append_null(&env, null_body(&b.sha256, 40, &FOUR, 0.0002, 0.004));
+    let go = |kind: RunKind, targets: &[&str]| {
+        let id = run(&RunSpec { sessions: None, ..spec(kind, &b, &c, 0, targets, Some(&null)) }, &env).unwrap();
+        record(&env, &id)
+    };
+    // 4 target cases: 20 sessions, band from the null's first 20
+    let r = go(RunKind::Confirm, &FOUR);
+    assert_eq!(r["status"], "OK", "{r}");
+    assert_eq!((&r["target_cases"], &r["sessions_protocol"], &r["sessions_completed"], &r["null_sessions_used"]), (&json!(4), &json!(20), &json!(20), &json!(20)));
+    assert_eq!(r["protocol_deviation"], false);
+    assert_eq!(r["verdict"], "LOST");
+    // 3 target cases: 40 sessions, band from all 40 (calibration follows the same rule)
+    let r = go(RunKind::Calibration, &FOUR[..3]);
+    assert_eq!(r["status"], "OK", "{r}");
+    assert_eq!((&r["target_cases"], &r["sessions_protocol"], &r["sessions_completed"], &r["null_sessions_used"]), (&json!(3), &json!(40), &json!(40), &json!(40)));
+    assert_eq!(r["protocol_deviation"], false);
+    // no targets file: the whole workload, 4 cases here
+    let r = go(RunKind::Confirm, &[]);
+    assert_eq!((&r["target_cases"], &r["sessions_protocol"], &r["null_sessions_used"]), (&json!(4), &json!(20), &json!(20)));
+    // screen 5, cross-check 10, proposal 20, whatever the target set
+    for (kind, n) in [(RunKind::Screen, 5), (RunKind::Crosscheck, 10), (RunKind::Proposal, 20)] {
+        let r = go(kind, &FOUR[..1]);
+        assert_eq!((&r["sessions_protocol"], &r["sessions_completed"], &r["protocol_deviation"]), (&json!(n), &json!(n), &json!(false)), "{kind:?}");
+        assert_eq!(r["null_sessions_used"], 40, "{kind:?}: the band still follows the 1-case target set");
+    }
+}
+
+#[test]
+fn short_null_cannot_back_a_small_target_set() {
+    let d = tmpdir("shortnull");
+    let b = arm(&d, "a.sh", "base", &[FOUR_CASES, FAST[0]]);
+    let c = arm(&d, "b.sh", "cand", &[FOUR_CASES, FAST[0], ("FAKE_FACTOR", "0.8")]);
+    let env = env_in(&d, 9);
+    let null = append_null(&env, null_body(&b.sha256, 20, &FOUR, 0.0002, 0.0002));
+    let r = record(&env, &run(&spec(RunKind::Confirm, &b, &c, 2, &FOUR[..3], Some(&null)), &env).unwrap());
+    assert_eq!(r["status"], "refused", "{r}");
+    let reason = r["reason"].as_str().unwrap();
+    assert!(reason.contains("20 valid sessions") && reason.contains("3-case target set needs 40"), "{reason}");
+    assert_eq!((&r["target_cases"], &r["sessions_protocol"]), (&json!(3), &json!(40)));
+    for k in ["verdict", "verdicts", "T", "b_targets", "b_workload", "results"] {
+        assert!(r.get(k).is_none(), "{k} present: {r}");
+    }
+    assert!(!env.scratch.join("s0").exists(), "no session may run");
+    // the same null does back a 4-case target set
+    let r = record(&env, &run(&spec(RunKind::Confirm, &b, &c, 2, &FOUR, Some(&null)), &env).unwrap());
+    assert_eq!(r["status"], "OK", "{r}");
+    assert_eq!((&r["null_sessions_used"], &r["verdict"]), (&json!(20), &json!("WON")));
+}
+
+// ---- round 3: kind probe ----
+
+#[test]
+fn probe_has_ratios_and_counters_but_no_verdict() {
+    let d = tmpdir("probe");
+    let b = arm(&d, "a.sh", "base", &[("FAKE_ENVDUMP", "1")]);
+    let c = arm(&d, "b.sh", "cand", &[("FAKE_ENVDUMP", "1"), ("FAKE_FACTOR", "1.02"), ("FAKE_PROBE", r#"{"window_covered": 7, "parses": {"hit": 3, "miss": 1}}"#)]);
+    let env = env_in(&d, 10);
+    let null = synthetic_null(&env, &b.sha256, None);
+    // no --sessions: a probe is 5 sessions
+    let id = run(&RunSpec { sessions: None, ..spec(RunKind::Probe, &b, &c, 0, &["g/a"], Some(&null)) }, &env).unwrap();
+    let r = record(&env, &id);
+    assert_eq!((&r["kind"], &r["status"]), (&json!("probe"), &json!("OK")), "{r}");
+    assert_eq!((&r["sessions_protocol"], &r["sessions_completed"], &r["protocol_deviation"]), (&json!(5), &json!(5), &json!(false)));
+    assert_eq!(r["provisional"], true);
+    for k in ["verdict", "verdicts", "T", "T_workload", "b_targets", "b_workload", "b", "regressions", "null_sessions_used"] {
+        assert!(r.get(k).is_none(), "{k} in a probe record: {r}");
+    }
+    assert!(!r.to_string().contains("REGRESSION"), "a probe has no T to flag a regression with");
+    // per-case and target ratios
+    let near = |v: &Value, x: f64| (v.as_f64().unwrap() - x).abs() < 0.005;
+    assert!(near(&r["results"]["g/a"]["point"], 1.02) && near(&r["results"]["g/b"]["point"], 1.02), "{}", r["results"]);
+    assert!(r["results"]["g/a"]["lo"].is_number() && r["results"]["g/a"]["hi"].is_number());
+    assert!(near(&r["target_interval"]["point"], 1.02) && near(&r["workload_interval"]["point"], 1.02));
+    assert_eq!(r["sessions"][0]["cases"]["g/a"]["ratio"].as_f64().map(|x| (x - 1.02).abs() < 0.005), Some(true));
+    // counters: one entry per valid session, each arm's file parsed; the base wrote none
+    let pc = r["probe_counters"].as_array().unwrap();
+    assert_eq!(pc.len(), 5);
+    let mut paths = std::collections::BTreeSet::new();
+    for (i, e) in pc.iter().enumerate() {
+        assert_eq!((&e["index"], &e["attempt"]), (&json!(i), &json!(i)));
+        assert_eq!(e["base"], Value::Null);
+        assert_eq!(e["cand"], json!({"window_covered": 7, "parses": {"hit": 3, "miss": 1}}));
+        for role in ["base", "cand"] {
+            let p = envdump(&env, i as u32, role)["R3_PROBE_OUT"].clone();
+            assert!(Path::new(&p).starts_with(&env.scratch), "{p} is not under scratch");
+            assert!(paths.insert(p), "R3_PROBE_OUT repeated");
+        }
+    }
+    assert_eq!(paths.len(), 10, "one file per process");
+    let md = String::from_utf8(r3(&d, &["report", &id]).stdout).unwrap();
+    assert!(md.contains("probe") && md.contains("no verdict") && !md.contains("verdict: **"), "{md}");
+}
+
+#[test]
+fn probe_needs_no_null_and_survives_bad_counter_files() {
+    let d = tmpdir("probenonull");
+    let b = arm(&d, "a.sh", "base", &[("FAKE_PROBE", "not json {")]);
+    let c = arm(&d, "b.sh", "cand", &[("FAKE_FACTOR", "0.99"), ("FAKE_PROBE", "[1, 2]")]);
+    let env = env_in(&d, 11);
+    let id = run(&spec(RunKind::Probe, &b, &c, 2, &[], None), &env).unwrap();
+    let r = record(&env, &id);
+    assert_eq!(r["status"], "OK", "{r}");
+    assert_eq!((&r["null_ref"], &r["target_cases"], &r["protocol_deviation"]), (&Value::Null, &json!(2), &json!(true)));
+    assert!(r.get("target_interval").is_none() && r["workload_interval"]["point"].is_number());
+    let pc = r["probe_counters"].as_array().unwrap();
+    assert_eq!(pc.len(), 2);
+    assert_eq!(pc[0]["cand"], json!([1, 2]));
+    assert!(pc[0]["base"]["unreadable"].as_str().unwrap().contains("not JSON"), "{}", pc[0]["base"]);
+    for k in ["verdict", "verdicts", "T", "b_targets", "b_workload"] {
+        assert!(r.get(k).is_none(), "{k}");
+    }
+    // a probe given a null is checked against it like any other run
+    let null = synthetic_null(&env, "0000", None);
+    let r = record(&env, &run(&spec(RunKind::Probe, &b, &c, 2, &[], Some(&null)), &env).unwrap());
+    assert_eq!(r["status"], "refused", "{r}");
+    // other kinds still need one
+    let r = record(&env, &run(&spec(RunKind::Screen, &b, &c, 2, &[], None), &env).unwrap());
+    assert!(r["status"] == "refused" && r["reason"].as_str().unwrap().contains("needs --null"), "{r}");
+}
+
+#[test]
+fn cli_runs_a_probe() {
+    let d = tmpdir("cliprobe");
+    let b = arm(&d, "a.sh", "base", &[]);
+    let c = arm(&d, "b.sh", "cand", &[("FAKE_FACTOR", "0.99"), ("FAKE_PROBE", r#"{"n": 1}"#)]);
+    let o = r3(&d, &["run", "--kind", "probe", "--codebase", "cqlite", "--workload", "read", "--base", b.bin.to_str().unwrap(), "--cand", c.bin.to_str().unwrap()]);
+    assert!(o.status.success(), "{}", String::from_utf8_lossy(&o.stderr));
+    let r = ledger::read_all(&d.join("ledger.jsonl")).unwrap().pop().unwrap();
+    assert_eq!((&r["kind"], &r["sessions_completed"], &r["probe_counters"][4]["cand"]), (&json!("probe"), &json!(5), &json!({"n": 1})));
+    assert!(r.get("verdict").is_none() && r.get("T").is_none());
 }

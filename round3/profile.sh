@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
-# profile.sh <bin> <workload> <tag>: per-case perf profile of a pinned bench binary (does not build).
-#   <bin>  the cargo-bench-profile binary the referee measures (build.sh output, spec D5)
-# Output: $MSX_WORK/r3-profile/<tag>/<workload>/<case-slug>.{data,script,mmap}, cases.json, host.json
+# profile.sh <codebase> <bin> <workload> <tag>: per-case perf profile of a pinned bench binary (does not build).
+#   <codebase>  a key of round3/codebases.json; <workload> must be one of its workloads, and the bench
+#               runs with exactly the codebase's configured environment on top of the inherited one
+#   <bin>       the cargo-bench-profile binary the referee measures (build.sh output, spec D5)
+# Output: $MSX_WORK/r3-profile/<codebase>/<tag>/<workload>/<case-slug>.{data,script,mmap}, cases.json, host.json
+# Uses the pinned referee work/target/r3-tool/debug/r3 (or $R3_BIN) for the quiet wait and the core
+# choice; never builds it (preflight.sh fails when it is missing).
 # Env:    R3_PROFILE_CALLGRAPH=1  dwarf call graphs at -F 999, written under <tag>-cg/
 #         R3_PROFILE_BRANCH=1     branch stacks (-j any_call,u, AMD LBRv2) at -F 999, written under <tag>-br/;
 #                                 the script gains a brstack field (callers.py). Not with R3_PROFILE_CALLGRAPH.
@@ -10,11 +14,14 @@
 set -euo pipefail
 . /home/dev/projects/machsmith/round3/env.sh
 
-[ $# -eq 3 ] || { echo "usage: profile.sh <bin> <workload> <tag>" >&2; exit 2; }
-bin=$1 workload=$2 tag=$3
-[ -x "$bin" ] || { echo "profile.sh: $bin is not an executable" >&2; exit 1; }
-case "$workload" in read|decode|partition_lookup) ;; *) echo "profile.sh: unknown workload $workload" >&2; exit 2 ;; esac
+[ $# -eq 4 ] || { echo "usage: profile.sh <codebase> <bin> <workload> <tag>" >&2; exit 2; }
+cb=$1 bin=$2 workload=$3 tag=$4
 command -v jq >/dev/null || { echo "profile.sh: jq is required" >&2; exit 1; }
+r3_require_workload "$cb" "$workload" || exit 2
+[ -x "$bin" ] || { echo "profile.sh: $bin is not an executable" >&2; exit 1; }
+# The bench's environment: CQLITE_DATASETS_ROOT only if the codebase configures it, plus its `env`.
+mapfile -t cbenv < <(r3_cb_env "$cb")
+benv=(env -u CQLITE_DATASETS_ROOT ${cbenv[@]+"${cbenv[@]}"})
 
 test_mode=${R3_TEST_MODE:-0}
 callgraph=${R3_PROFILE_CALLGRAPH:-0}
@@ -23,7 +30,7 @@ if [ "$callgraph" = 1 ] && [ "$branch" = 1 ]; then
     echo "profile.sh: R3_PROFILE_BRANCH=1 and R3_PROFILE_CALLGRAPH=1 are mutually exclusive; set one" >&2
     exit 2
 fi
-"$R3_ROOT/preflight.sh" || exit 1
+"$R3_ROOT/preflight.sh" "$cb" || exit 1
 r3_require_unlocked || exit 1
 short=${R3_PROFILE_SHORT:-0}
 r3bin=${R3_BIN:-$MSX_WORK/target/r3-tool/debug/r3}
@@ -37,7 +44,7 @@ if [ "$test_mode" = 1 ]; then
     snap=$(jq -n --argjson a "$(date +%s)" --argjson l1 "$l1" --argjson l5 "$l5" --argjson l15 "$l15" \
         '{at_unix:$a, load1:$l1, load5:$l5, load15:$l15, cargo_rustc_pids:[], core:null}')
 else
-    [ -x "$r3bin" ] || { echo "profile.sh: $r3bin missing; build r3_referee first" >&2; exit 1; }
+    [ -x "$r3bin" ] || { echo "profile.sh: r3 binary $r3bin missing (the pinned referee is built once, plan Task 9; or set R3_BIN)" >&2; exit 1; }
     snap=$("$r3bin" quiet-wait)
 fi
 core=$(jq -r '.core // empty' <<<"$snap")
@@ -56,19 +63,19 @@ elif [ "$branch" = 1 ]; then
 else
     tagdir="$tag"; freq=4999; cgargs=()
 fi
-out=$MSX_WORK/r3-profile/$tagdir/$workload
+out=$MSX_WORK/r3-profile/$cb/$tagdir/$workload
 mkdir -p "$out"
 ptime=20; [ "$short" = 1 ] && ptime=2
 
-jq --arg tag "$tagdir" --arg workload "$workload" --arg bin "$bin" --argjson test "$([ "$test_mode" = 1 ] && echo true || echo false)" \
+jq --arg cb "$cb" --arg tag "$tagdir" --arg workload "$workload" --arg bin "$bin" --argjson test "$([ "$test_mode" = 1 ] && echo true || echo false)" \
     --argjson core "$core" --arg csrc "$core_source" --argjson freq "$freq" --argjson ptime "$ptime" --argjson cg "$([ "$callgraph" = 1 ] && echo true || echo false)" \
     --argjson br "$([ "$branch" = 1 ] && echo true || echo false)" \
     --arg perf "$(perf --version)" --arg kernel "$(uname -r)" \
-    '. + {tag:$tag, workload:$workload, bin:$bin, test_mode:$test, core:$core, core_source:$csrc, freq:$freq, profile_time:$ptime, callgraph:$cg, branch:$br, perf:$perf, kernel:$kernel}' \
+    '. + {codebase:$cb, tag:$tag, workload:$workload, bin:$bin, test_mode:$test, core:$core, core_source:$csrc, freq:$freq, profile_time:$ptime, callgraph:$cg, branch:$br, perf:$perf, kernel:$kernel}' \
     <<<"$snap" > "$out/host.json"
 
 # Case ids: lines ending ": benchmark" (Criterion's --list), without the suffix.
-mapfile -t ids < <("$bin" --list 2>/dev/null | sed -n 's/: benchmark$//p')
+mapfile -t ids < <("${benv[@]}" "$bin" --list 2>/dev/null | sed -n 's/: benchmark$//p')
 [ "${#ids[@]}" -gt 0 ] || { echo "profile.sh: $bin lists no benchmark cases" >&2; exit 1; }
 [ "$short" = 1 ] && ids=("${ids[0]}")
 
@@ -84,7 +91,7 @@ for id in "${ids[@]}"; do
     cases=$(jq --arg s "$slug" --arg id "$id" '. + {($s): $id}' <<<"$cases")
     re="^$(escape_regex "$id")\$"
     echo "profile.sh: $slug ($ptime s, core $core)" >&2
-    taskset -c "$core" perf record -e cycles:u -F "$freq" "${cgargs[@]}" -o "$out/$slug.data" -- \
+    "${benv[@]}" taskset -c "$core" perf record -e cycles:u -F "$freq" "${cgargs[@]}" -o "$out/$slug.data" -- \
         "$bin" --bench --profile-time "$ptime" "$re" >"$out/$slug.run.log" 2>&1
     perf script --no-demangle -i "$out/$slug.data" -F "$scriptfields" > "$out/$slug.script" 2>/dev/null
     # Load addresses of the executable mappings; attribute.py needs the libc bias to name stripped-libc functions.

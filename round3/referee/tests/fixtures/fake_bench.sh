@@ -6,6 +6,9 @@
 # FAKE_EXIT          exit code (default 0)
 # FAKE_ZERO_CASE     a case id whose sample times are all 0 (a zero median)
 # FAKE_SLEEP         seconds to sleep before writing (default 0.2)
+# FAKE_PROBE         text written to the file named by R3_PROBE_OUT, when both are set
+# FAKE_ENVDUMP       when set, writes <CRITERION_HOME>.envdump: one KEY=value line (value <unset> if
+#                    absent) for CQLITE_DATASETS_ROOT, R3_PROBE_OUT and FAKE_CFG
 # Writes <CRITERION_HOME>/<group>/<function>/new/{benchmark,sample}.json in Criterion 0.5.1 format,
 # 50 samples, time per iteration = 1000 ns x factor x (1 + jitter), jitter uniform in +-0.5%.
 # The jitter is seeded by the case's position only, so two arms with the same factor report
@@ -37,6 +40,16 @@ for my $c (@cases) {
     open my $s, ">", "$dir/sample.json" or die "$dir: $!\n";
     print $s q({"sampling_mode":"Linear","iters":[), join(",", @iters), q(],"times":[), join(",", @times), "]}\n";
     close $s;
+}
+if (defined $ENV{FAKE_PROBE} && defined $ENV{R3_PROBE_OUT}) {
+    open my $p, ">", $ENV{R3_PROBE_OUT} or die "$ENV{R3_PROBE_OUT}: $!\n";
+    print $p $ENV{FAKE_PROBE};
+    close $p;
+}
+if (defined $ENV{FAKE_ENVDUMP}) {
+    open my $e, ">", "$home.envdump" or die "$home.envdump: $!\n";
+    print $e "$_=", ($ENV{$_} // "<unset>"), "\n" for qw(CQLITE_DATASETS_ROOT R3_PROBE_OUT FAKE_CFG);
+    close $e;
 }
 my $code = $ENV{FAKE_EXIT} // 0;
 print STDERR "fake bench: failing with exit $code\n" if $code;

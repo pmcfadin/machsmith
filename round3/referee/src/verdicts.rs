@@ -30,9 +30,59 @@ fn strings(v: &Value) -> Vec<String> {
     v.as_array().map(|a| a.iter().filter_map(|x| x.as_str().map(String::from)).collect()).unwrap_or_default()
 }
 
+/// Valid sessions of a null run, and of a confirmation or calibration on 1 to 3 target cases
+/// (round 3 spec section 6, DECISIONS D3-4).
+pub const SESSIONS_SMALL_SET: u32 = 40;
+/// Valid sessions of a confirmation or calibration on 4 or more target cases, and the number of
+/// leading valid null sessions its band is computed from (D3-4).
+pub const SESSIONS_LARGE_SET: u32 = 20;
+/// The largest target set that counts as small.
+pub const SMALL_SET_MAX_CASES: usize = 3;
+
+/// D3-4: 40 sessions for 1 to 3 target cases, 20 for 4 or more. The one place the rule lives:
+/// the confirmation's session count and the number of null sessions behind `b` both come from it.
+pub fn sessions_for_target_cases(target_cases: usize) -> u32 {
+    if target_cases > SMALL_SET_MAX_CASES {
+        SESSIONS_LARGE_SET
+    } else {
+        SESSIONS_SMALL_SET
+    }
+}
+
+/// Size of a target set: its distinct cases, or the whole workload when no targets are named.
+pub fn target_case_count(targets: &[String], workload_cases: usize) -> usize {
+    if targets.is_empty() {
+        return workload_cases;
+    }
+    targets.iter().collect::<std::collections::BTreeSet<_>>().len()
+}
+
+/// A null band and how it was computed.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Band {
+    /// `b` over the target cases, when targets are named
+    pub b_targets: Option<f64>,
+    /// `b` over the null's whole workload, from the same sessions
+    pub b_workload: f64,
+    pub target_cases: usize,
+    /// leading valid null sessions used: 20 or 40, by `sessions_for_target_cases`
+    pub sessions_used: usize,
+    /// valid sessions the null has
+    pub sessions_valid: usize,
+}
+
+impl Band {
+    pub fn t(&self) -> f64 {
+        t_of(self.b_targets, self.b_workload)
+    }
+}
+
 /// The null band (spec 6.3) for a target set, from a null record's per-session per-case ratios:
-/// (`b` over `targets` if any, `b` over the null's whole workload).
-pub fn null_band(null_record: &Value, workload: &str, targets: &[String]) -> Result<(Option<f64>, f64), String> {
+/// `b` over `targets` if any and `b` over the null's whole workload, both from the null's first
+/// 20 valid sessions when the target set has 4 or more cases and from its first 40 when it has
+/// 1 to 3 (D3-4). The count follows from the target-set size alone. A null with fewer valid
+/// sessions than that backs nothing: `Err`.
+pub fn null_band(null_record: &Value, workload: &str, targets: &[String]) -> Result<Band, String> {
     let id = null_record["id"].as_str().unwrap_or("?");
     if null_record["workload"].as_str() != Some(workload) {
         return Err(format!("null {id} is for workload {}, not {workload}", null_record["workload"]));
@@ -45,12 +95,18 @@ pub fn null_band(null_record: &Value, workload: &str, targets: &[String]) -> Res
         return Err(format!("target {t} is not a case of null {id}"));
     }
     let sessions = ratio_maps(&null_record["sessions"]);
-    if sessions.is_empty() {
-        return Err(format!("null {id} has no valid sessions"));
+    let target_cases = target_case_count(targets, cases.len());
+    let need = sessions_for_target_cases(target_cases) as usize;
+    if sessions.len() < need {
+        return Err(format!(
+            "null {id} has {} valid sessions; a {target_cases}-case target set needs {need} (D3-4)",
+            sessions.len()
+        ));
     }
-    let bt = if targets.is_empty() { None } else { Some(band_of(&set_interval(&sessions, targets)?)) };
-    let bw = band_of(&set_interval(&sessions, &cases)?);
-    Ok((bt, bw))
+    let used = &sessions[..need];
+    let bt = if targets.is_empty() { None } else { Some(band_of(&set_interval(used, targets)?)) };
+    let bw = band_of(&set_interval(used, &cases)?);
+    Ok(Band { b_targets: bt, b_workload: bw, target_cases, sessions_used: need, sessions_valid: sessions.len() })
 }
 
 /// `T = threshold(max(b_targets, b_workload))`.
@@ -71,14 +127,36 @@ pub fn case_intervals(sessions: &[BTreeMap<String, f64>], cases: &[String]) -> R
     Ok(out)
 }
 
-/// Fields for a null record: per-case and workload intervals, its workload band and T.
+/// Fields for a null record: per-case and workload intervals, its workload band and T over all
+/// its valid sessions (as round 2), and `b_workload_first20`, the whole-workload band of its
+/// first 20 valid sessions (null when it has fewer). A verdict never reads these: `null_band`
+/// recomputes the band for the verdict's own target set.
 pub fn null_fields(sessions: &[BTreeMap<String, f64>], cases: &[String]) -> Result<Map<String, Value>, String> {
     let w = set_interval(sessions, cases)?;
     let bw = band_of(&w);
+    let n20 = SESSIONS_LARGE_SET as usize;
+    let b20 = if sessions.len() >= n20 { Some(band_of(&set_interval(&sessions[..n20], cases)?)) } else { None };
     let mut m = Map::new();
     m.insert("intervals".into(), json!({"cases": case_intervals(sessions, cases)?, "workload": w}));
     m.insert("b_workload".into(), json!(bw));
+    m.insert("b_workload_first20".into(), json!(b20));
     m.insert("T_workload".into(), json!(threshold(bw)));
+    Ok(m)
+}
+
+/// Fields for a probe record (round 3 spec sections 6 and 8): per-case ratios with intervals and
+/// the target and workload intervals. No band, no T, no verdict, and so no REGRESSION flag.
+pub fn probe_fields(sessions: &[BTreeMap<String, f64>], cases: &[String], targets: &[String]) -> Result<Map<String, Value>, String> {
+    let mut results = Map::new();
+    for (c, iv) in case_intervals(sessions, cases)? {
+        results.insert(c, json!({"point": iv.point, "lo": iv.lo, "hi": iv.hi}));
+    }
+    let mut m = Map::new();
+    m.insert("results".into(), Value::Object(results));
+    if !targets.is_empty() {
+        m.insert("target_interval".into(), json!(set_interval(sessions, targets)?));
+    }
+    m.insert("workload_interval".into(), json!(set_interval(sessions, cases)?));
     Ok(m)
 }
 
@@ -139,18 +217,23 @@ fn iv_text(v: &Value) -> String {
 pub fn report(r: &Value) -> String {
     let s = |k: &str| r[k].as_str().unwrap_or("-").to_string();
     let mut o = format!("# {} {} — {}\n\n", s("id"), s("kind"), s("status"));
-    o += &format!("- workload: {}\n- at: {}\n", s("workload"), s("at"));
+    o += &format!("- codebase: {}\n- workload: {}\n- at: {}\n", s("codebase"), s("workload"), s("at"));
     if r["test_mode"] == true {
         o += "- **test mode** (not a result)\n";
     }
-    if r["provisional"] == true {
+    if r["kind"] == "probe" {
+        o += "- **probe** (counters and ratios only; no verdict, never a reported result)\n";
+    } else if r["provisional"] == true {
         o += "- **provisional** (screening run; never a reported result)\n";
     }
     if r["protocol_deviation"] == true {
         o += &format!(
             "- **protocol deviation**: {} sessions requested, protocol is {}\n",
-            r["sessions_requested"], r["protocol_sessions"]
+            r["sessions_requested"], r["sessions_protocol"]
         );
+    }
+    if !r["target_cases"].is_null() {
+        o += &format!("- target cases: {}\n", r["target_cases"]);
     }
     if r["null_cases_match"] == false {
         o += "- **null case set differs** from this run's cases; no verdict\n";
@@ -167,7 +250,15 @@ pub fn report(r: &Value) -> String {
     if !r["null_ref"].is_null() {
         o += &format!("- null: {}\n", txt(&r["null_ref"]));
     }
-    o += &format!("- b_targets: {}, b_workload: {}, T: {}\n", num(&r["b_targets"]), num(&r["b_workload"]), num(&r["T"]));
+    if !r["null_sessions_used"].is_null() {
+        o += &format!("- band from the null's first {} valid sessions\n", r["null_sessions_used"]);
+    }
+    if r["kind"] != "probe" {
+        o += &format!("- b_targets: {}, b_workload: {}, T: {}\n", num(&r["b_targets"]), num(&r["b_workload"]), num(&r["T"]));
+    }
+    if r["target_interval"].is_object() {
+        o += &format!("- target interval (no verdict): {}\n", iv_text(&r["target_interval"]));
+    }
     let v = &r["verdicts"];
     if v.is_object() {
         for k in ["targets", "workload"] {
@@ -212,6 +303,37 @@ mod tests {
         assert_eq!(m["results"]["b"]["perf_gate_10pct"], false);
         assert_eq!(m["results"]["a"]["REGRESSION"], false);
         assert_eq!(m["verdicts"]["targets"], Value::Null);
+    }
+
+    #[test]
+    fn session_count_by_target_set_size() {
+        for (n, want) in [(1, 40), (2, 40), (3, 40), (4, 20), (5, 20), (46, 20)] {
+            assert_eq!(sessions_for_target_cases(n), want, "{n} target cases");
+        }
+        let t = |v: &[&str]| v.iter().map(|s| s.to_string()).collect::<Vec<_>>();
+        assert_eq!(target_case_count(&[], 7), 7, "no targets = the whole workload");
+        assert_eq!(target_case_count(&t(&["a", "b", "a"]), 7), 2);
+    }
+
+    #[test]
+    fn null_fields_report_the_first_20_band() {
+        let cases = vec!["a".to_string(), "b".to_string()];
+        let mut s = sessions(20, 1.0, 1.0);
+        s.extend(sessions(20, 1.2, 1.2));
+        let m = null_fields(&s, &cases).unwrap();
+        let (b20, b40) = (m["b_workload_first20"].as_f64().unwrap(), m["b_workload"].as_f64().unwrap());
+        assert!(b20 < 0.01 && b40 > 0.05, "{b20} {b40}");
+        assert_eq!(null_fields(&s[..19], &cases).unwrap()["b_workload_first20"], Value::Null);
+    }
+
+    #[test]
+    fn probe_fields_carry_no_band_or_verdict() {
+        let cases = vec!["a".to_string(), "b".to_string()];
+        let m = probe_fields(&sessions(5, 1.0, 1.06), &cases, &["b".to_string()]).unwrap();
+        assert_eq!(m.keys().map(|k| k.as_str()).collect::<Vec<_>>(), ["results", "target_interval", "workload_interval"]);
+        assert_eq!(m["results"]["b"].as_object().unwrap().keys().map(|k| k.as_str()).collect::<Vec<_>>(), ["hi", "lo", "point"]);
+        assert!((m["target_interval"]["point"].as_f64().unwrap() - 1.06).abs() < 1e-9);
+        assert!(probe_fields(&sessions(5, 1.0, 1.0), &cases, &[]).unwrap().get("target_interval").is_none());
     }
 
     #[test]

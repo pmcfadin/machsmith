@@ -1,50 +1,68 @@
 #!/usr/bin/env bash
-# build.sh <rev> <bench>: build a CQLite bench at <rev> into a pinned binary plus manifest.
-#   <rev>   sha or branch name in $R3_CLONE;  <bench>  read | decode | partition_lookup
+# build.sh <codebase> <rev> <bench>: build a bench of a codebase at <rev> into a pinned binary plus manifest.
+#   <codebase>  a key of round3/codebases.json (clone, worktrees, package and features come from it)
+#   <rev>       sha or branch name in the codebase's clone
+#   <bench>     one of the codebase's workloads (the Criterion bench target of the same name)
 #   prints: <path> <sha256>
-# Binary:   $R3_BINS/<sha12>/<bench>   Manifest: $R3_BINS/<sha12>/<bench>.meta.json
+# Binary:   $R3_BINS/<codebase>/<sha12>/<bench>   Manifest: the same path plus .meta.json, with
+#           {codebase, commit (40 hex), branch, bench, package, features, sha256, built_at}
+# Cargo target: work/target/r3-bench-<codebase>, shared by every revision of that codebase.
 set -euo pipefail
 . /home/dev/projects/machsmith/round3/env.sh
 
-[ $# -eq 2 ] || { echo "usage: build.sh <rev> <bench>" >&2; exit 2; }
-rev=$1 bench=$2
-case "$bench" in read|decode|partition_lookup) ;; *) echo "build.sh: unknown bench $bench" >&2; exit 2 ;; esac
-r3_require_unlocked || exit 1
+[ $# -eq 3 ] || { echo "usage: build.sh <codebase> <rev> <bench>" >&2; exit 2; }
+cb=$1 rev=$2 bench=$3
 command -v jq >/dev/null || { echo "build.sh: jq is required" >&2; exit 1; }
+script_test=false
+tdir=$MSX_WORK/target/r3-bench-$cb
+if r3_script_test; then script_test=true; tdir=$R3_SCRIPT_TEST_DIR/target; fi
+r3_require_workload "$cb" "$bench" || exit 2
+r3_require_unlocked || exit 1
 
-sha=$(git -C "$R3_CLONE" rev-parse --verify "$rev^{commit}") || { echo "build.sh: cannot resolve $rev in $R3_CLONE" >&2; exit 1; }
+clone=$(r3_cb_path "$cb" clone)
+wtroot=$(r3_cb_path "$cb" worktrees)
+package=$(r3_cb "$cb" .package)
+features=$(r3_cb "$cb" .features)
+[ -d "$clone" ] || { echo "build.sh: the clone of $cb, $clone, does not exist" >&2; exit 1; }
+[ -n "$package" ] || { echo "build.sh: codebase $cb has no package in $R3_CODEBASES" >&2; exit 1; }
+
+sha=$(git -C "$clone" rev-parse --verify "$rev^{commit}") || { echo "build.sh: cannot resolve $rev in $clone" >&2; exit 1; }
 sha12=${sha:0:12}
-features="cli-helpers,bench-internals"
-wt=$R3_WT/$sha12
+wt=$wtroot/$sha12
 
 if [ ! -e "$wt" ]; then
-    mkdir -p "$R3_WT"
-    git -C "$R3_CLONE" worktree add --detach "$wt" "$sha" >&2
+    mkdir -p "$wtroot"
+    git -C "$clone" worktree add --detach "$wt" "$sha" >&2
 fi
 [ "$(git -C "$wt" rev-parse HEAD)" = "$sha" ] || { echo "build.sh: $wt is not at $sha" >&2; exit 1; }
 
 # The branch the caller named if <rev> is one, else the first local branch at that commit.
 branch=""
-if git -C "$R3_CLONE" show-ref --verify --quiet "refs/heads/$rev"; then branch=$rev
-else branch=$(git -C "$R3_CLONE" for-each-ref --format='%(refname:short)' --points-at "$sha" refs/heads | head -n 1); fi
+if git -C "$clone" show-ref --verify --quiet "refs/heads/$rev"; then branch=$rev
+else branch=$(git -C "$clone" for-each-ref --format='%(refname:short)' --points-at "$sha" refs/heads | head -n 1); fi
 
-# One shared target dir for every revision (work/target/r3-bench).
+# --features only when the codebase has any (arrow-rs's are unknown until Task 5 fills codebases.json).
+fargs=()
+[ -z "$features" ] || fargs=(--features "$features")
 json=$(cd "$wt" && nice -n 10 bash -c '. /home/dev/projects/machsmith/round3/env.sh
-    msx_cargo r3-bench bench -p cqlite-core --features "$1" --bench "$2" --no-run --message-format=json-render-diagnostics' _ "$features" "$bench") \
+    tdir=$1; shift
+    CARGO_TARGET_DIR=$tdir cargo bench "$@" --no-run --message-format=json-render-diagnostics' \
+    _ "$tdir" -p "$package" ${fargs[@]+"${fargs[@]}"} --bench "$bench") \
     || { echo "build.sh: cargo bench --no-run failed" >&2; exit 1; }
 exe=$(printf '%s\n' "$json" | jq -r --arg b "$bench" \
     'select(.reason=="compiler-artifact" and .executable!=null and .target.name==$b and (.target.kind|index("bench"))) | .executable' | tail -n 1)
 [ -n "$exe" ] && [ -x "$exe" ] || { echo "build.sh: cargo reported no executable for bench $bench" >&2; exit 1; }
 
-out=$R3_BINS/$sha12
+out=$R3_BINS/$cb/$sha12
 mkdir -p "$out"
 cp -f "$exe" "$out/$bench.tmp.$$"
 mv -f "$out/$bench.tmp.$$" "$out/$bench"
 bin_sha=$(sha256sum "$out/$bench" | cut -d' ' -f1)
 
-jq -n --arg c "$sha" --arg br "$branch" --arg b "$bench" --arg f "$features" --arg s "$bin_sha" \
-    --arg t "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
-    '{cqlite_commit:$c, branch:(if $br=="" then null else $br end), bench:$b, features:$f, sha256:$s, built_at:$t}' \
+jq -n --arg cb "$cb" --arg c "$sha" --arg br "$branch" --arg b "$bench" --arg p "$package" --arg f "$features" --arg s "$bin_sha" \
+    --arg t "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --argjson st "$script_test" \
+    '{codebase:$cb, commit:$c, branch:(if $br=="" then null else $br end), bench:$b, package:$p, features:$f, sha256:$s, built_at:$t}
+     + (if $st then {script_test:true} else {} end)' \
     > "$out/$bench.meta.json"
 
 echo "$out/$bench $bin_sha"

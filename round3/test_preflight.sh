@@ -18,10 +18,13 @@ printf '{"read":{"path":"bins/read","sha256":"%s"}}\n' "$sha" > "$T/good.json"
 printf '{"read":{"path":"bins/read","sha256":"%064d"}}\n' 0 > "$T/badsha.json"
 printf '{"read":{"path":"bins/gone","sha256":"%s"}}\n' "$sha" > "$T/missing.json"
 
-# run [VAR=value ...]; sets $rc $out $err
+# run [VAR=value ...]; sets $rc $out $err. The codebase argument is $CB (default cqlite);
+# ARGS, when set, replaces the whole argument list.
 run() {
+    local args=("${CB:-cqlite}")
+    [ -z "${ARGS+x}" ] || args=($ARGS)
     env "R3_PREFLIGHT_BINARIES=$T/good.json" "R3_PREFLIGHT_ROOT=$T/root" "R3_PREFLIGHT_LOCK=$T/lock" \
-        "R3_BIN=$good_r3" "R3_PERF=$good_perf" "$@" bash "$PRE" >"$T/out" 2>"$T/err"
+        "R3_BIN=$good_r3" "R3_PERF=$good_perf" "$@" bash "$PRE" ${args[@]+"${args[@]}"} >"$T/out" 2>"$T/err"
     rc=$?; out=$(cat "$T/out"); err=$(cat "$T/err")
 }
 ok() { echo "PASS: $1"; }
@@ -45,6 +48,17 @@ run "R3_PERF=$bad_perf";                     expect_fail "broken perf" "perf"
 run "R3_BIN=$T/nonexistent-r3";              expect_fail "missing r3" "r3"
 run "R3_BIN=$noexec_r3";                     expect_fail "non-exec r3" "r3"
 run "CQLITE_DATASETS_ROOT=/somewhere/else";  expect_fail "wrong datasets root" "/somewhere/else"
+
+# the codebase argument
+ARGS="" run;                                 expect_fail "no codebase argument" "usage: preflight.sh <codebase>"
+ARGS="cqlite extra" run;                     expect_fail "two arguments" "usage"
+CB=scylla run;                               expect_fail "unknown codebase" "unknown codebase 'scylla'"
+# the datasets-root check is CQLite's alone
+CB=arrow-rs run "CQLITE_DATASETS_ROOT=/somewhere/else"
+if [ "$rc" -eq 0 ] && [ "$(tail -n1 <<<"$out")" = "preflight: ok" ]; then ok "arrow-rs ignores CQLITE_DATASETS_ROOT"; else bad "arrow-rs ignores CQLITE_DATASETS_ROOT" "rc=$rc err=$err"; fi
+# each codebase has its own binaries.json
+CB=arrow-rs run "R3_PREFLIGHT_BINARIES=";    expect_fail "per-codebase binaries.json" "results/profile/arrow-rs/binaries.json not found"
+CB=cqlite run "R3_PREFLIGHT_BINARIES=";      expect_fail "per-codebase binaries.json (cqlite)" "results/profile/cqlite/binaries.json not found"
 
 ( exec 8>"$T/lock"; flock -n 8 && sleep 30 ) &
 sleep 0.3

@@ -22,6 +22,8 @@ pub const SESSION_TIMEOUT: Duration = Duration::from_secs(1800);
 pub const CRITERION_ARGS: [&str; 8] =
     ["--bench", "--warm-up-time", "1", "--measurement-time", "3", "--sample-size", "50", "--noplot"];
 pub const PERF_EVENTS: &str = "cycles:u,instructions:u";
+/// Names the probe counter file for a bench process (round 3 spec section 8, kind `probe`).
+pub const PROBE_OUT_VAR: &str = "R3_PROBE_OUT";
 const STDERR_TAIL: usize = 2048;
 
 #[derive(Clone, Debug, PartialEq, Eq, serde::Serialize)]
@@ -111,8 +113,11 @@ pub struct SessionInput<'a> {
     pub dir: PathBuf,
     /// case ids both arms must report (targets, then the first valid session's cases)
     pub expected: &'a BTreeSet<String>,
-    /// `CQLITE_DATASETS_ROOT` for the bench; None removes it from the bench's environment
-    pub datasets_root: Option<String>,
+    /// The codebase's configured variables (`env` in codebases.json), set on each bench process.
+    /// `CQLITE_DATASETS_ROOT` is removed first, so a bench has it only when it is configured.
+    pub bench_env: &'a BTreeMap<String, String>,
+    /// kind `probe`: each bench process is given `R3_PROBE_OUT=<dir>/<role>.probe.json`
+    pub probe_out: bool,
     pub probe: Arc<dyn Probe + Send + Sync>,
     pub abort: &'a AtomicBool,
     pub timeout: Duration,
@@ -187,10 +192,13 @@ fn run_arm(role: &str, arm: &Arm, inp: &SessionInput, pad_len: usize, deadline: 
         .stdout(out)
         .stderr(err)
         .process_group(0); // so an abort or timeout can kill perf and the bench together
-    match &inp.datasets_root {
-        Some(d) => cmd.env("CQLITE_DATASETS_ROOT", d),
-        None => cmd.env_remove("CQLITE_DATASETS_ROOT"),
-    };
+    cmd.env_remove("CQLITE_DATASETS_ROOT").env_remove(PROBE_OUT_VAR);
+    cmd.envs(inp.bench_env);
+    if inp.probe_out {
+        let p = probe_out_path(&inp.dir, role);
+        let _ = std::fs::remove_file(&p);
+        cmd.env(PROBE_OUT_VAR, p);
+    }
     let busy0 = inp.probe.cpu_times().get(&inp.core).map(|t| t.0);
     let child = cmd.spawn().map_err(|e| format!("spawn taskset/perf for {role}: {e}"))?;
     let pid = child.id();
@@ -241,6 +249,22 @@ fn run_arm(role: &str, arm: &Arm, inp: &SessionInput, pad_len: usize, deadline: 
         (None, None, None) => Some(format!("{role}: unknown wait status {status}")),
     };
     Ok(ArmRun { stat, failure, aborted: killed == Some("abort") })
+}
+
+/// The file a probe run asks the bench process of `role` to write its counters to: one per
+/// process, since `dir` is the session attempt's own scratch directory.
+pub fn probe_out_path(dir: &Path, role: &str) -> PathBuf {
+    dir.join(format!("{role}.probe.json"))
+}
+
+/// What a bench process left in its probe file: the parsed JSON, null when it wrote no file
+/// (a bench without counters is not an error), `{"unreadable": why}` for anything else.
+pub fn read_probe_out(p: &Path) -> Value {
+    match std::fs::read(p) {
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Value::Null,
+        Err(e) => json!({"unreadable": e.to_string()}),
+        Ok(bytes) => serde_json::from_slice(&bytes).unwrap_or_else(|e| json!({"unreadable": format!("not JSON: {e}")})),
+    }
 }
 
 fn ratio(b: &CaseStat, c: &CaseStat) -> CaseRatio {
@@ -358,6 +382,18 @@ mod tests {
         std::fs::write(&p, "# started on x\n\n534854,,cycles:u,364108,100.00,,\n<not counted>,,instructions:u,0,0.00,,\n").unwrap();
         assert_eq!(parse_perf(&p), json!({"cycles:u": 534854, "instructions:u": null}));
         assert_eq!(parse_perf(&d.join("none")), Value::Null);
+    }
+
+    #[test]
+    fn probe_file_absent_is_null_and_garbage_is_not_an_error() {
+        let d = std::env::temp_dir().join(format!("r3-probeout-{}", std::process::id()));
+        std::fs::create_dir_all(&d).unwrap();
+        assert_eq!(probe_out_path(&d, "cand"), d.join("cand.probe.json"));
+        assert_eq!(read_probe_out(&probe_out_path(&d, "base")), Value::Null);
+        std::fs::write(probe_out_path(&d, "cand"), r#"{"hits": 3}"#).unwrap();
+        assert_eq!(read_probe_out(&probe_out_path(&d, "cand")), json!({"hits": 3}));
+        std::fs::write(probe_out_path(&d, "cand"), "{").unwrap();
+        assert!(read_probe_out(&probe_out_path(&d, "cand"))["unreadable"].as_str().unwrap().contains("not JSON"));
     }
 
     #[test]
