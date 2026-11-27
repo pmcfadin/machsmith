@@ -1,10 +1,11 @@
 # Round 3 design: do the rules generalise, and can their gain be predicted?
 
-Status: draft, 26 November 2026, written by the round 2 controller for the owner's review. The owner
-agreed the direction on 25 November 2026 (grow the rule sample, fix the gain estimate, run one
-detector for real, add a second codebase, get lower noise). Everything else here is a
-**(controller call)** until the owner approves it; the calls are listed in section 12 with their cost
-if wrong, and the decisions only the owner can make are in section 11.
+Status: draft revised 27 November 2026 with the owner's answers to O1 to O6 (section 11; recorded as
+D3-1 to D3-6 in `round3/DECISIONS.md`). Text marked **(owner-agreed, D3-n)** is decided. Written on
+26 November 2026 by the round 2 controller. The owner agreed the direction on 25 November 2026 (grow
+the rule sample, fix the gain estimate, run one detector for real, add a second codebase, get lower
+noise). Everything still marked **(controller call)** is listed in section 12 with its cost if wrong
+and awaits the owner's approval of the design as a whole.
 
 Read with: `docs/results/2026-11-round-2-cqlite-hotspots.md` (round 2's write-up, sections 7 and 8),
 `docs/specs/2026-11-12-round-2-design.md` (the protocol this round inherits) and
@@ -62,9 +63,13 @@ Inherited from round 2 unless stated:
 - CQLite and the second codebase are read only at their home paths. Work in fresh clones
   `work/cqlite-r3` and `work/<name>-r3`; one branch per rule, `r3/<rule-id>`, cut from the recorded
   base commit. Probe branches are `r3-probe/<rule-id>`, proposal branches `r3-proposal/<rule-id>`.
-- **CQLite base (controller call):** CQLite's HEAD on the day the round starts, recorded once and not
-  moved. Round 2's `7f9abe36` is not reused: its profiles and nulls are more than 7 days old, and if
-  the owner has landed the H1 fix the new base contains it.
+- **CQLite base (owner-agreed, D3-6):** CQLite's GitHub `main` immediately after the H1 fix's PR is
+  merged, recorded once in `round3/DECISIONS.md` and not moved. The controller rebases
+  `r2/default-siphash-on-hot-map` onto current `main` in a fresh clone, runs CQLite's gate and opens
+  the PR; the owner merges. Round 2's `7f9abe36` is not reused: its profiles and nulls are more than
+  7 days old and `main` has moved 50 commits since. The owner's local checkout (still at `7f9abe36`)
+  is not the source of the base. Until the merge, only work that needs no round 3 base goes ahead:
+  the plan, the detector and its recall check (section 9).
 - Builds via the env script and `msx_cargo`, into `work/target/`; test builds on the cache volume
   (R12). Toolchain as pinned; perf pinned through the shim (R26).
 - Rounds 1 and 2 are frozen: `experiment/`, `round2/`, `work/cqlite`, `work/cqlite-r2`,
@@ -82,21 +87,29 @@ Inherited from round 2 unless stated:
 
 **CQLite:** the same three workloads (`read`, `decode`, `partition_lookup`), all cases.
 
-**Second codebase (owner decides, section 11, O1).** It must:
+**Second codebase (owner-agreed, D3-1):** `apache/arrow-rs`, the `parquet` crate, at tag `59.3.0`
+(commit `f90e061326bd821a7af09281d9e92de6f3b603d9`, the version CQLite's `Cargo.lock` pins), cloned
+to `work/arrow-rs-r3`. Workloads: the bench targets `arrow_reader`, `arrow_writer` and `metadata`.
+It was chosen from three candidates before any detector existed and without reading any candidate's
+source for hash maps. Still to verify, before anything else is done with it: that the crate and the
+three benches build and run offline on the pinned toolchain, and that its tests can gate a branch. A
+bench target that cannot be built or run is dropped, not replaced, unless the owner says otherwise.
+
+The requirements it was chosen against:
 - be Rust, build on the pinned toolchain, and be something the owner cares about being faster;
 - ship its own Criterion benches for user-visible operations, runnable offline;
 - have a test suite that can gate a branch;
 - be chosen, with its workloads (at most 3 bench targets), **before** the detector is run on it.
 
-The controller proposes three candidates with a one-paragraph case each; the owner picks one. The
-choice, the commit and the workloads are recorded in `round3/DECISIONS.md` before any scan.
+The choice, the commit and the workloads were recorded in `round3/DECISIONS.md` (D3-1) before any
+scan.
 
 ## 5. Profiling and hot-spot stability
 
 Round 2's method (spec section 5 and R17, R23, R26, R27), with two changes fixed now:
 
 - **Three profiles per workload, same core, at different times**, instead of two.
-- **Stability is judged on a group, on its lowest share (controller call).** A hot spot is a named
+- **Stability is judged on a group, on its lowest share (owner-agreed, D3-3).** A hot spot is a named
   group of frames, written down before profile B is taken. It is confirmed when its share is at least
   3% in all three profiles. The share used for prediction is the **range** from lowest to highest of
   the three; a prediction made from it must use the lowest for the gain and may not assume the
@@ -107,15 +120,15 @@ Why: the 2-point rule exists to reject hot spots that are not there. H2 read 64.
 the lowest share rejects phantoms; a range carries the instability into the prediction, where it
 belongs. Cost: a spot that swings between 3% and 30% is confirmed, with a wide and honest range.
 
-This is a change to a measurement rule between rounds, made before any round 3 profile exists. It
-needs the owner's approval with the rest of this spec.
+This is a change to a measurement rule between rounds, made before any round 3 profile exists. The
+owner approved it as drafted on 27 November 2026 (D3-3).
 
 ## 6. The referee
 
 Round 2's sections 6.1 to 6.7 as amended (R15, R18, R20, R21), with these changes, all fixed before
 the first null:
 
-- **Session counts by target-set size (controller call).** 20 valid sessions when the rule has 4 or
+- **Session counts by target-set size (owner-agreed, D3-4).** 20 valid sessions when the rule has 4 or
   more target cases; **40** when it has 1 to 3, for both the null statistic and the confirmation.
   The null for a workload therefore runs 40 sessions, and a 20-session band is computed from its
   first 20. Reason: with two target cases round 2's band was 0.0441 (T 0.0881), three times the
@@ -130,13 +143,16 @@ the first null:
   fails in some runs but not all is listed as intermittent, one that fails in all as pre-existing. A
   branch is blocked by any failure outside both lists. No test joins a list after a branch has been
   tested. (R31's situation, decided in advance.)
-- **Proposal sizing rules are part of this spec:** round 2's R32 as written, including the
-  three-try cap.
+- **Proposal sizing rules are part of this spec (owner-agreed, D3-5):** round 2's R32 as written,
+  including the three-try cap.
 - **Probe screens** (section 8) are 5-session screening runs, kind `probe`, never a verdict.
 - **Second codebase:** its own null, its own ruler calibration (planted slowdown must be LOST,
   planted no-op must be TIED), its own base-suite runs. Nothing is carried over from CQLite.
-- **Quiet windows (owner decides, O2).** The gate and its thresholds are unchanged. If the owner can
-  reserve windows when no other agent builds, the plan schedules nulls and confirmations in them.
+- **Quiet windows (owner-agreed, D3-2).** The owner reserves windows when no other agent builds;
+  every null, calibration, confirmation, cross-check and sizing run is scheduled inside one. The gate
+  and its thresholds are unchanged. The hours are not yet named; the controller asks for them before
+  the first null. On 27 November the host's load average was about 10 from outside the dev
+  container, so without a window no run can start.
 
 T, the verdict table, the noise gate, the three-try cap, cross-checks and the record format are
 unchanged. The citation checker (`round2/check_citations.py`) is copied and pointed at both ledgers.
@@ -225,25 +241,28 @@ One detector, for `default-siphash-on-hot-map`: a `HashMap`/`HashSet` with the d
 
 ## 11. Decisions only the owner can make
 
-| # | decision | controller's recommendation |
-|---|---|---|
-| O1 | Which second codebase, at which commit, with which bench targets | pick from three the controller proposes; prefer one with a hash-map-heavy benchmarked path that is not known in advance to be slow |
-| O2 | Whether quiet windows can be reserved (hours when no other agent builds) | yes if possible: eight round 2 runs failed the gate on other work's load |
-| O3 | Approve section 5's stability rule (lowest share ≥ 3% over three profiles, replacing "within 2 points") | approve |
-| O4 | Approve 40 sessions for target sets of 1 to 3 cases | approve; it roughly doubles the quiet time those runs need |
-| O5 | Rulings on round 2's R30, R31, R32 (recorded as R33) | independent of round 3; round 3 fixes each situation in advance (section 6) whatever the ruling |
-| O6 | Whether the H1 fix lands in CQLite before round 3's base is taken | land it first, so round 3 profiles the code users will run |
+All six were answered on 26 and 27 November 2026, one question at a time, and recorded in
+`round3/DECISIONS.md` before any measurement.
+
+| # | decision | owner's answer | ruling |
+|---|---|---|---|
+| O1 | Which second codebase, at which commit, with which bench targets | `apache/arrow-rs` `parquet` at tag `59.3.0` (`f90e0613`); `arrow_reader`, `arrow_writer`, `metadata` | D3-1 |
+| O2 | Whether quiet windows can be reserved | yes; the owner names the hours before the first null | D3-2 |
+| O3 | Section 5's stability rule (lowest share ≥ 3% over three profiles, replacing "within 2 points") | approved as drafted | D3-3 |
+| O4 | 40 sessions for target sets of 1 to 3 cases | approved as drafted | D3-4 |
+| O5 | Rulings on round 2's R30, R31, R32 (recorded as R33) | all three upheld, process errors noted; R32 adopted for round 3. H5's row in the round 2 write-up and catalogue is unchanged and no correction is appended | D3-5 |
+| O6 | Whether the H1 fix lands in CQLite before round 3's base is taken | yes, the internal route: the controller prepares the PR, the owner merges, and the base is `main` right after the merge | D3-6 |
 
 ## 12. Controller calls
 
 | # | decision | why | cost if wrong |
 |---|---|---|---|
-| C1 | New CQLite base at HEAD, fresh clone | old profiles and nulls are stale; base should include any landed fix | round 2's numbers are not comparable with round 3's; they are never mixed in one table row |
-| C2 | Three profiles, group share, lowest-share floor | H2 was lost to a rule aimed at phantoms | a wildly unstable spot is confirmed; its range shows it |
-| C3 | 40 sessions for small target sets | round 2 could not call H6 | twice the quiet time; may still not be enough |
+| C1 | New CQLite base, fresh clone (now owner-agreed, D3-6: GitHub `main` after the H1 merge) | old profiles and nulls are stale; base should include the landed fix | round 2's numbers are not comparable with round 3's; they are never mixed in one table row |
+| C2 | Three profiles, group share, lowest-share floor (now owner-agreed, D3-3) | H2 was lost to a rule aimed at phantoms | a wildly unstable spot is confirmed; its range shows it |
+| C3 | 40 sessions for small target sets (now owner-agreed, D3-4) | round 2 could not call H6 | twice the quiet time; may still not be enough |
 | C4 | Two predictions per rule, probe counts only | share alone held 1 of 5 | probes cost an agent task and a screen each; 4 data points settle little |
 | C5 | One detector, for the one paid rule | a detector for an unpaid rule finds things not worth fixing | the paid rule may be the least general of the four |
-| C6 | Second codebase chosen before any scan | hit rate must be untuned | the chosen codebase may have no hot map at all; that is reported as the result |
+| C6 | Second codebase chosen before any scan (done, D3-1) | hit rate must be untuned | the chosen codebase may have no hot map at all; that is reported as the result |
 | C7 | At most 4 fixes, fixed order, empty slots stay empty | bounded effort; no refilling after seeing results | fewer data points than round 2 |
 | C8 | H6 re-measured once, outside the 4 | the result is open and the branch exists | a second look can be read as fishing; both results are shown |
 | C9 | H3 gets one regrouping attempt, then closes | stable 31% share with no rule is worth one more look | an agent task spent for a likely "no rule" |
