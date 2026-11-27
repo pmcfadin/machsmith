@@ -24,12 +24,14 @@ const USAGE: &str = "usage:
          --base <bin> --cand <bin> [--sessions N] [--targets <file.json>] [--rule <id>] [--null <ledger-id>] [--ledger <path>]
          C is a key of round3/codebases.json and W one of its workloads. Sessions default to the protocol's:
          null 40; confirm and calibration 40 on 1 to 3 target cases, 20 on 4 or more; screen and probe 5;
-         crosscheck 10; proposal 20. Another N runs and is recorded as protocol_deviation.
+         crosscheck 10; proposal 20. Another N runs and is recorded as protocol_deviation; a confirm or
+         calibration at another N records intervals and no verdict.
          A probe needs no --null and its record has no verdict, b or T.
   r3 choose-core
   r3 report <ledger-id> [--ledger <path>]
   r3 nullband --null <ledger-id> --codebase <C> --workload <W> [--targets <file.json>] [--ledger <path>]
-         b from the null's first 20 valid sessions for 4 or more target cases, its first 40 for 1 to 3
+         prints the 20-session and the 40-session band of the target set and which each run kind uses:
+         a band is over as many valid null sessions as the run's protocol session count (D3-13)
   r3 ledger-append --kind <tests|profile> --body-file <json-object-file> [--ledger <path>]";
 
 extern "C" fn on_signal(_: libc::c_int) {
@@ -203,20 +205,31 @@ fn cmd_nullband(flags: &BTreeMap<String, String>) -> Result<i32, String> {
     if rec["codebase"].as_str() != Some(codebase.as_str()) {
         return Err(format!("null {} is for codebase {}, not {codebase}", need(flags, "null")?, rec["codebase"]));
     }
-    let b = null_band(&rec, need(flags, "workload")?, &read_targets(flags)?)?;
-    // the session count follows from the target-set size alone (D3-4); say which was used
+    // D3-13: a band is over as many valid null sessions as the run's protocol session count, so a
+    // target set has a 20-session band and a 40-session band; print both and who uses which.
+    let (workload, targets) = (need(flags, "workload")?, read_targets(flags)?);
+    let b20 = null_band(&rec, workload, &targets, 20)?;
+    let b40 = null_band(&rec, workload, &targets, 40).ok();
+    let show = |b: &r3_referee::verdicts::Band| json!({"b_targets": b.b_targets, "b_workload": b.b_workload, "T": b.t()});
+    let uses = |k: RunKind| k.band_sessions(b20.target_cases);
+    let own = uses(RunKind::Confirm).unwrap_or(0);
     eprintln!(
-        "nullband: {} target case{}: b from the first {} valid sessions of the null ({} valid)",
-        b.target_cases,
-        if b.target_cases == 1 { "" } else { "s" },
-        b.sessions_used,
-        b.sessions_valid
+        "nullband: {} target case{}: confirm, calibration and screen use the first {own} valid null sessions; \
+         proposal and crosscheck use the first 20 (the null has {} valid{})",
+        b20.target_cases,
+        if b20.target_cases == 1 { "" } else { "s" },
+        b20.sessions_valid,
+        if b40.is_none() { ": too few for a 40-session band" } else { "" }
     );
     println!(
         "{}",
         json!({
-            "b_targets": b.b_targets, "b_workload": b.b_workload, "T": b.t(),
-            "target_cases": b.target_cases, "null_sessions_used": b.sessions_used, "null_sessions_valid": b.sessions_valid,
+            "target_cases": b20.target_cases, "null_sessions_valid": b20.sessions_valid,
+            "bands": {"20": show(&b20), "40": b40.as_ref().map(show)},
+            "band_sessions": {
+                "confirm": uses(RunKind::Confirm), "calibration": uses(RunKind::Calibration), "screen": uses(RunKind::Screen),
+                "proposal": uses(RunKind::Proposal), "crosscheck": uses(RunKind::Crosscheck),
+            },
         })
     );
     Ok(0)

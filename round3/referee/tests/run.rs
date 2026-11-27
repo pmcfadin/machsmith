@@ -216,6 +216,7 @@ fn null_on_identical_is_tied() {
     for k in ["null_sessions_used", "verdict", "T"] {
         assert!(r.get(k).is_none(), "{k} in a null record");
     }
+    assert_eq!(r["band_sessions"], 40, "a null's own b_workload is over all its valid sessions");
     let w = &r["intervals"]["workload"];
     assert!(w["lo"].as_f64().unwrap() <= 1.0 && w["hi"].as_f64().unwrap() >= 1.0, "{w}");
     assert!(r["b_workload"].as_f64().unwrap() < 0.01, "{}", r["b_workload"]);
@@ -224,7 +225,7 @@ fn null_on_identical_is_tied() {
     let s0 = &r["sessions"][0];
     assert!(s0["cases"]["g/b"]["ratio"].is_number() && s0["cases"]["g/b"]["base_ns"].is_number());
     assert!(s0["perf"].is_object() && s0["order"].as_array().unwrap().len() == 2);
-    let Band { b_targets, b_workload, sessions_used, .. } = null_band(&r, "read", &["g/a".to_string()]).unwrap();
+    let Band { b_targets, b_workload, sessions_used, .. } = null_band(&r, "read", &["g/a".to_string()], 40).unwrap();
     assert!(b_targets.unwrap() < 0.01 && b_workload < 0.01);
     assert_eq!(sessions_used, 40);
 }
@@ -232,11 +233,12 @@ fn null_on_identical_is_tied() {
 #[test]
 fn slow_arm_loses() {
     let d = tmpdir("slow");
-    let b = arm(&d, "a.sh", "base", &[]);
-    let c = arm(&d, "b.sh", "cand", &[("FAKE_FACTOR", "1.2")]);
+    let b = arm(&d, "a.sh", "base", &FAST);
+    let c = arm(&d, "b.sh", "cand", &[FAST[0], ("FAKE_FACTOR", "1.2")]);
     let env = env_in(&d, 3);
     let null = synthetic_null(&env, &b.sha256, None);
-    let id = run(&spec(RunKind::Calibration, &b, &c, 5, &[], Some(&null)), &env).unwrap();
+    // at the protocol's count (40 for a 2-case workload): only then is there a verdict (D3-13)
+    let id = run(&RunSpec { sessions: None, ..spec(RunKind::Calibration, &b, &c, 0, &[], Some(&null)) }, &env).unwrap();
     let r = record(&env, &id);
     assert_eq!(r["status"], "OK", "{r}");
     assert_eq!(r["verdicts"]["workload"]["verdict"], "LOST");
@@ -249,11 +251,11 @@ fn fast_arm_wins_on_targets() {
     let d = tmpdir("fast");
     let b = arm(&d, "a.sh", "base", &FAST);
     let b2 = arm(&d, "a2.sh", "base", &FAST);
-    let c = arm(&d, "b.sh", "cand", &[("FAKE_FACTOR", "0.8"), ("FAKE_FACTOR_CASES", "g/a")]);
+    let c = arm(&d, "b.sh", "cand", &[FAST[0], ("FAKE_FACTOR", "0.8"), ("FAKE_FACTOR_CASES", "g/a")]);
     let env = env_in(&d, 4);
     // a real null run feeds the confirmation
     let null = run(&spec(RunKind::Null, &b, &b2, 40, &[], None), &env).unwrap();
-    let id = run(&spec(RunKind::Confirm, &b, &c, 5, &["g/a"], Some(&null)), &env).unwrap();
+    let id = run(&spec(RunKind::Confirm, &b, &c, 40, &["g/a"], Some(&null)), &env).unwrap();
     let r = record(&env, &id);
     assert_eq!(r["status"], "OK", "{r}");
     assert_eq!(r["verdicts"]["targets"]["verdict"], "WON");
@@ -261,8 +263,9 @@ fn fast_arm_wins_on_targets() {
     let wp = r["verdicts"]["workload"]["interval"]["point"].as_f64().unwrap();
     assert!((wp - 0.8f64.sqrt()).abs() < 0.01, "workload point {wp}");
     assert!(r["b_targets"].is_number() && r["b_workload"].is_number());
-    assert_eq!((&r["target_cases"], &r["sessions_protocol"], &r["null_sessions_used"]), (&json!(1), &json!(40), &json!(40)));
-    assert_eq!(r["protocol_deviation"], true, "5 sessions on a 1-case target set");
+    assert_eq!((&r["target_cases"], &r["sessions_protocol"], &r["band_sessions"]), (&json!(1), &json!(40), &json!(40)));
+    assert_eq!(r["protocol_deviation"], false);
+    assert!(r.get("null_sessions_used").is_none(), "one name for the count: band_sessions");
     assert_eq!(r["null_ref"], null.as_str());
     assert!(r.get("provisional").is_none());
 }
@@ -410,9 +413,9 @@ fn nullband_rejects_wrong_workload() {
     let env = env_in(&d, 8);
     let id = synthetic_null(&env, "ab", None);
     let r = record(&env, &id);
-    assert!(null_band(&r, "decode", &[]).is_err());
-    assert!(null_band(&r, "read", &["g/zzz".to_string()]).is_err());
-    let b = null_band(&r, "read", &[]).unwrap();
+    assert!(null_band(&r, "decode", &[], 40).is_err());
+    assert!(null_band(&r, "read", &["g/zzz".to_string()], 40).is_err());
+    let b = null_band(&r, "read", &[], 40).unwrap();
     assert!(b.b_targets.is_none() && b.b_workload < 0.01);
     assert_eq!((b.target_cases, b.sessions_used, b.sessions_valid), (2, 40, 40), "no targets = the whole workload");
 }
@@ -497,12 +500,18 @@ fn cli_nullband_prints_t() {
         .unwrap();
     assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
     let v: Value = serde_json::from_slice(&out.stdout).unwrap();
-    assert!(v["b_targets"].is_number() && v["b_workload"].is_number());
-    assert_eq!(v["T"], 0.05);
-    // it says which band it used, and why
-    assert_eq!((&v["target_cases"], &v["null_sessions_used"], &v["null_sessions_valid"]), (&json!(1), &json!(40), &json!(40)));
+    // both bands of the target set (D3-13), each with its own T
+    for n in ["20", "40"] {
+        let b = &v["bands"][n];
+        assert!(b["b_targets"].is_number() && b["b_workload"].is_number(), "{n}: {v}");
+        assert_eq!(b["T"], 0.05, "{n}");
+    }
+    assert_eq!((&v["target_cases"], &v["null_sessions_valid"]), (&json!(1), &json!(40)));
+    // and which one each run kind uses for this 1-case target set
+    assert_eq!(v["band_sessions"], json!({"confirm": 40, "calibration": 40, "screen": 40, "proposal": 20, "crosscheck": 20}));
+    assert!(v.get("b_targets").is_none() && v.get("T").is_none(), "no unlabelled band: {v}");
     let err = String::from_utf8_lossy(&out.stderr);
-    assert!(err.contains("first 40 valid sessions") && err.contains("1 target case"), "{err}");
+    assert!(err.contains("1 target case") && err.contains("confirm, calibration and screen use the first 40") && err.contains("proposal and crosscheck use the first 20"), "{err}");
 }
 
 #[test]
@@ -875,33 +884,38 @@ fn nullband_uses_first_20_valid_sessions_for_four_or_more_targets() {
     let mut first20 = r.clone();
     first20["sessions"].as_array_mut().unwrap().truncate(21);
 
-    let four = null_band(&r, "read", &t(4)).unwrap();
+    // the band is over exactly the first `n` valid sessions asked for (the rejected one is skipped)
+    let four = null_band(&r, "read", &t(4), 20).unwrap();
     assert_eq!((four.target_cases, four.sessions_used, four.sessions_valid), (4, 20, 40));
-    let cut = null_band(&first20, "read", &t(4)).unwrap();
-    assert_eq!((four.b_targets, four.b_workload), (cut.b_targets, cut.b_workload), "4 targets: only the first 20 valid sessions count");
+    let cut = null_band(&first20, "read", &t(4), 20).unwrap();
+    assert_eq!((four.b_targets, four.b_workload), (cut.b_targets, cut.b_workload), "only the first 20 valid sessions count");
 
-    let three = null_band(&r, "read", &t(3)).unwrap();
+    let three = null_band(&r, "read", &t(3), 40).unwrap();
     assert_eq!((three.target_cases, three.sessions_used), (3, 40));
     assert!(three.b_workload > 2.0 * four.b_workload, "{} vs {}", three.b_workload, four.b_workload);
     assert!(three.b_targets.unwrap() > 2.0 * four.b_targets.unwrap());
+    // a small target set has a 20-session band too (a proposal uses it, D3-13)
+    let three20 = null_band(&r, "read", &t(3), 20).unwrap();
+    assert_eq!(three20.b_targets, null_band(&first20, "read", &t(3), 20).unwrap().b_targets);
+    assert!(three20.b_targets.unwrap() < three.b_targets.unwrap());
 
     // no targets = the whole workload = its case count (4 here)
-    let whole = null_band(&r, "read", &[]).unwrap();
+    let whole = null_band(&r, "read", &[], 20).unwrap();
     assert_eq!((whole.target_cases, whole.sessions_used, whole.b_targets), (4, 20, None));
     assert_eq!(whole.b_workload, four.b_workload);
     // a repeated target is one case
-    assert_eq!(null_band(&r, "read", &["g/a".to_string(), "g/a".to_string()]).unwrap().target_cases, 1);
+    assert_eq!(null_band(&r, "read", &["g/a".to_string(), "g/a".to_string()], 40).unwrap().target_cases, 1);
 
-    // the first 20 valid sessions cannot back a 1-to-3-case band, and 19 back nothing
-    let e = null_band(&first20, "read", &t(3)).unwrap_err();
+    // 20 valid sessions cannot give a 40-session band, and 19 give none
+    let e = null_band(&first20, "read", &t(3), 40).unwrap_err();
     assert!(e.contains("20 valid sessions") && e.contains("needs 40"), "{e}");
     first20["sessions"].as_array_mut().unwrap().truncate(20);
-    let e = null_band(&first20, "read", &t(4)).unwrap_err();
+    let e = null_band(&first20, "read", &t(4), 20).unwrap_err();
     assert!(e.contains("19 valid sessions") && e.contains("needs 20"), "{e}");
 }
 
 /// Plan Task 2's "done when": a 3-case target set cannot be confirmed at 20 sessions without
-/// `protocol_deviation: true`.
+/// `protocol_deviation: true`. D3-13: such a run reports intervals and no verdict.
 #[test]
 fn three_case_confirm_at_20_sessions_is_a_protocol_deviation() {
     let d = tmpdir("dev3");
@@ -909,20 +923,30 @@ fn three_case_confirm_at_20_sessions_is_a_protocol_deviation() {
     let c = arm(&d, "b.sh", "cand", &[FOUR_CASES, FAST[0], ("FAKE_FACTOR", "0.8")]);
     let env = env_in(&d, 6);
     let null = append_null(&env, null_body(&b.sha256, 40, &FOUR, 0.0002, 0.004));
-    let id = run(&spec(RunKind::Confirm, &b, &c, 20, &FOUR[..3], Some(&null)), &env).unwrap();
-    let r = record(&env, &id);
-    assert_eq!(r["status"], "OK", "{r}");
-    assert_eq!(r["protocol_deviation"], true);
-    assert_eq!((&r["target_cases"], &r["sessions_protocol"], &r["sessions_requested"]), (&json!(3), &json!(40), &json!(20)));
-    assert_eq!(r["sessions_completed"], 20);
-    // b and T still follow the target-set size, not the session count that was asked for
-    assert_eq!(r["null_sessions_used"], 40);
-    let band = null_band(&record(&env, &null), "read", &r3_targets(&FOUR[..3])).unwrap();
-    assert_eq!((r["b_targets"].as_f64(), r["b_workload"].as_f64()), (band.b_targets, Some(band.b_workload)));
-    assert_eq!(r["T"].as_f64().unwrap(), (2.0 * band.b_targets.unwrap().max(band.b_workload)).max(0.05));
-    assert_eq!(r["verdict"], "WON");
-    let md = String::from_utf8(r3(&d, &["report", &id]).stdout).unwrap();
-    assert!(md.contains("protocol deviation") && md.contains("20 sessions requested, protocol is 40"), "{md}");
+    for kind in [RunKind::Confirm, RunKind::Calibration] {
+        let id = run(&spec(kind, &b, &c, 20, &FOUR[..3], Some(&null)), &env).unwrap();
+        let r = record(&env, &id);
+        assert_eq!(r["status"], "OK", "{r}");
+        assert_eq!(r["protocol_deviation"], true);
+        assert_eq!((&r["target_cases"], &r["sessions_protocol"], &r["sessions_requested"]), (&json!(3), &json!(40), &json!(20)));
+        assert_eq!(r["sessions_completed"], 20);
+        // no verdict at an off-protocol count; the intervals are there
+        assert!(r.get("verdict").is_none() && r.get("verdicts").is_none(), "{kind:?}: {r}");
+        let near = |v: &Value| (v.as_f64().unwrap() - 0.8).abs() < 0.005;
+        assert!(near(&r["target_interval"]["point"]) && near(&r["workload_interval"]["point"]) && near(&r["results"]["g/a"]["point"]), "{r}");
+        // the band is the protocol's (40 sessions for 3 cases), not the count that was asked for
+        assert_eq!(r["band_sessions"], 40);
+        let band = null_band(&record(&env, &null), "read", &r3_targets(&FOUR[..3]), 40).unwrap();
+        assert_eq!((r["b_targets"].as_f64(), r["b_workload"].as_f64()), (band.b_targets, Some(band.b_workload)));
+        assert_eq!(r["T"].as_f64().unwrap(), (2.0 * band.b_targets.unwrap().max(band.b_workload)).max(0.05));
+        let md = String::from_utf8(r3(&d, &["report", &id]).stdout).unwrap();
+        assert!(md.contains("protocol deviation") && md.contains("20 sessions requested, protocol is 40"), "{md}");
+        assert!(md.contains("no verdict") && !md.contains("verdict: **"), "{md}");
+    }
+    // at the protocol's 40 the same confirmation has its verdict
+    let r = record(&env, &run(&spec(RunKind::Confirm, &b, &c, 40, &FOUR[..3], Some(&null)), &env).unwrap());
+    assert_eq!((&r["protocol_deviation"], &r["verdict"], &r["verdicts"]["targets"]["verdict"]), (&json!(false), &json!("WON"), &json!("WON")));
+    assert!(r.get("target_interval").is_none());
 }
 
 fn r3_targets(t: &[&str]) -> Vec<String> {
@@ -943,23 +967,53 @@ fn default_session_count_follows_the_target_set_size() {
     // 4 target cases: 20 sessions, band from the null's first 20
     let r = go(RunKind::Confirm, &FOUR);
     assert_eq!(r["status"], "OK", "{r}");
-    assert_eq!((&r["target_cases"], &r["sessions_protocol"], &r["sessions_completed"], &r["null_sessions_used"]), (&json!(4), &json!(20), &json!(20), &json!(20)));
+    assert_eq!((&r["target_cases"], &r["sessions_protocol"], &r["sessions_completed"], &r["band_sessions"]), (&json!(4), &json!(20), &json!(20), &json!(20)));
     assert_eq!(r["protocol_deviation"], false);
     assert_eq!(r["verdict"], "LOST");
     // 3 target cases: 40 sessions, band from all 40 (calibration follows the same rule)
     let r = go(RunKind::Calibration, &FOUR[..3]);
     assert_eq!(r["status"], "OK", "{r}");
-    assert_eq!((&r["target_cases"], &r["sessions_protocol"], &r["sessions_completed"], &r["null_sessions_used"]), (&json!(3), &json!(40), &json!(40), &json!(40)));
+    assert_eq!((&r["target_cases"], &r["sessions_protocol"], &r["sessions_completed"], &r["band_sessions"]), (&json!(3), &json!(40), &json!(40), &json!(40)));
     assert_eq!(r["protocol_deviation"], false);
     // no targets file: the whole workload, 4 cases here
     let r = go(RunKind::Confirm, &[]);
-    assert_eq!((&r["target_cases"], &r["sessions_protocol"], &r["null_sessions_used"]), (&json!(4), &json!(20), &json!(20)));
-    // screen 5, cross-check 10, proposal 20, whatever the target set
-    for (kind, n) in [(RunKind::Screen, 5), (RunKind::Crosscheck, 10), (RunKind::Proposal, 20)] {
-        let r = go(kind, &FOUR[..1]);
-        assert_eq!((&r["sessions_protocol"], &r["sessions_completed"], &r["protocol_deviation"]), (&json!(n), &json!(n), &json!(false)), "{kind:?}");
-        assert_eq!(r["null_sessions_used"], 40, "{kind:?}: the band still follows the 1-case target set");
+    assert_eq!((&r["target_cases"], &r["sessions_protocol"], &r["band_sessions"]), (&json!(4), &json!(20), &json!(20)));
+}
+
+/// D3-13: the band comes from as many valid null sessions as the run's protocol session count.
+#[test]
+fn band_follows_the_protocol_session_count() {
+    let d = tmpdir("bandrule");
+    let b = arm(&d, "a.sh", "base", &[FOUR_CASES, FAST[0]]);
+    let c = arm(&d, "b.sh", "cand", &[FOUR_CASES, FAST[0], ("FAKE_FACTOR", "1.2")]);
+    let env = env_in(&d, 7);
+    let null = append_null(&env, null_body(&b.sha256, 40, &FOUR, 0.0002, 0.004));
+    let nrec = record(&env, &null);
+    // (kind, target cases, protocol sessions, band sessions)
+    let table = [
+        (RunKind::Proposal, 1, 20, 20),   // a proposal is 20 sessions on any target set
+        (RunKind::Proposal, 4, 20, 20),
+        (RunKind::Crosscheck, 1, 10, 20), // no verdict; the 20-session band, as in round 2
+        (RunKind::Crosscheck, 4, 10, 20),
+        (RunKind::Screen, 1, 5, 40),      // the band its confirmation would use
+        (RunKind::Screen, 4, 5, 20),
+    ];
+    for (kind, n, sessions, band_sessions) in table {
+        let id = run(&RunSpec { sessions: None, ..spec(kind, &b, &c, 0, &FOUR[..n], Some(&null)) }, &env).unwrap();
+        let r = record(&env, &id);
+        assert_eq!(r["status"], "OK", "{kind:?} {n}: {r}");
+        assert_eq!((&r["sessions_protocol"], &r["sessions_completed"], &r["protocol_deviation"]), (&json!(sessions), &json!(sessions), &json!(false)), "{kind:?} {n}");
+        assert_eq!(r["band_sessions"], band_sessions, "{kind:?} on {n} target cases");
+        let band = null_band(&nrec, "read", &r3_targets(&FOUR[..n]), band_sessions).unwrap();
+        assert_eq!((r["b_targets"].as_f64(), r["b_workload"].as_f64()), (band.b_targets, Some(band.b_workload)), "{kind:?} {n}");
+        assert_eq!(r["T"].as_f64(), Some(band.t()), "{kind:?} {n}");
     }
+    // a proposal on a small set needs only 20 valid null sessions; its confirmation would need 40
+    let short = append_null(&env, null_body(&b.sha256, 20, &FOUR, 0.0002, 0.0002));
+    let r = record(&env, &run(&RunSpec { sessions: None, ..spec(RunKind::Proposal, &b, &c, 0, &FOUR[..1], Some(&short)) }, &env).unwrap());
+    assert_eq!((&r["status"], &r["band_sessions"], &r["verdict"]), (&json!("OK"), &json!(20), &json!("LOST")), "{r}");
+    let r = record(&env, &run(&spec(RunKind::Screen, &b, &c, 5, &FOUR[..1], Some(&short)), &env).unwrap());
+    assert!(r["status"] == "refused" && r["reason"].as_str().unwrap().contains("needs 40"), "{r}");
 }
 
 #[test]
@@ -972,16 +1026,16 @@ fn short_null_cannot_back_a_small_target_set() {
     let r = record(&env, &run(&spec(RunKind::Confirm, &b, &c, 2, &FOUR[..3], Some(&null)), &env).unwrap());
     assert_eq!(r["status"], "refused", "{r}");
     let reason = r["reason"].as_str().unwrap();
-    assert!(reason.contains("20 valid sessions") && reason.contains("3-case target set needs 40"), "{reason}");
+    assert!(reason.contains("20 valid sessions") && reason.contains("needs 40"), "{reason}");
     assert_eq!((&r["target_cases"], &r["sessions_protocol"]), (&json!(3), &json!(40)));
     for k in ["verdict", "verdicts", "T", "b_targets", "b_workload", "results"] {
         assert!(r.get(k).is_none(), "{k} present: {r}");
     }
     assert!(!env.scratch.join("s0").exists(), "no session may run");
     // the same null does back a 4-case target set
-    let r = record(&env, &run(&spec(RunKind::Confirm, &b, &c, 2, &FOUR, Some(&null)), &env).unwrap());
+    let r = record(&env, &run(&spec(RunKind::Confirm, &b, &c, 20, &FOUR, Some(&null)), &env).unwrap());
     assert_eq!(r["status"], "OK", "{r}");
-    assert_eq!((&r["null_sessions_used"], &r["verdict"]), (&json!(20), &json!("WON")));
+    assert_eq!((&r["band_sessions"], &r["verdict"]), (&json!(20), &json!("WON")));
 }
 
 // ---- round 3: kind probe ----
@@ -999,7 +1053,7 @@ fn probe_has_ratios_and_counters_but_no_verdict() {
     assert_eq!((&r["kind"], &r["status"]), (&json!("probe"), &json!("OK")), "{r}");
     assert_eq!((&r["sessions_protocol"], &r["sessions_completed"], &r["protocol_deviation"]), (&json!(5), &json!(5), &json!(false)));
     assert_eq!(r["provisional"], true);
-    for k in ["verdict", "verdicts", "T", "T_workload", "b_targets", "b_workload", "b", "regressions", "null_sessions_used"] {
+    for k in ["verdict", "verdicts", "T", "T_workload", "b_targets", "b_workload", "b", "regressions", "null_sessions_used", "band_sessions"] {
         assert!(r.get(k).is_none(), "{k} in a probe record: {r}");
     }
     assert!(!r.to_string().contains("REGRESSION"), "a probe has no T to flag a regression with");

@@ -39,8 +39,9 @@ pub const SESSIONS_LARGE_SET: u32 = 20;
 /// The largest target set that counts as small.
 pub const SMALL_SET_MAX_CASES: usize = 3;
 
-/// D3-4: 40 sessions for 1 to 3 target cases, 20 for 4 or more. The one place the rule lives:
-/// the confirmation's session count and the number of null sessions behind `b` both come from it.
+/// D3-4: 40 sessions for 1 to 3 target cases, 20 for 4 or more: the session count of a
+/// confirmation or calibration. Which null sessions a band uses is `RunKind::band_sessions`
+/// (D3-13: as many as the run's protocol session count).
 pub fn sessions_for_target_cases(target_cases: usize) -> u32 {
     if target_cases > SMALL_SET_MAX_CASES {
         SESSIONS_LARGE_SET
@@ -65,7 +66,7 @@ pub struct Band {
     /// `b` over the null's whole workload, from the same sessions
     pub b_workload: f64,
     pub target_cases: usize,
-    /// leading valid null sessions used: 20 or 40, by `sessions_for_target_cases`
+    /// leading valid null sessions used (20 or 40)
     pub sessions_used: usize,
     /// valid sessions the null has
     pub sessions_valid: usize,
@@ -79,10 +80,10 @@ impl Band {
 
 /// The null band (spec 6.3) for a target set, from a null record's per-session per-case ratios:
 /// `b` over `targets` if any and `b` over the null's whole workload, both from the null's first
-/// 20 valid sessions when the target set has 4 or more cases and from its first 40 when it has
-/// 1 to 3 (D3-4). The count follows from the target-set size alone. A null with fewer valid
-/// sessions than that backs nothing: `Err`.
-pub fn null_band(null_record: &Value, workload: &str, targets: &[String]) -> Result<Band, String> {
+/// `band_sessions` valid sessions. The caller takes that count from the run's protocol session
+/// count (D3-13, `RunKind::band_sessions`), never from a flag. A null with fewer valid sessions
+/// than that backs nothing: `Err`.
+pub fn null_band(null_record: &Value, workload: &str, targets: &[String], band_sessions: u32) -> Result<Band, String> {
     let id = null_record["id"].as_str().unwrap_or("?");
     if null_record["workload"].as_str() != Some(workload) {
         return Err(format!("null {id} is for workload {}, not {workload}", null_record["workload"]));
@@ -96,10 +97,10 @@ pub fn null_band(null_record: &Value, workload: &str, targets: &[String]) -> Res
     }
     let sessions = ratio_maps(&null_record["sessions"]);
     let target_cases = target_case_count(targets, cases.len());
-    let need = sessions_for_target_cases(target_cases) as usize;
-    if sessions.len() < need {
+    let need = band_sessions as usize;
+    if need == 0 || sessions.len() < need {
         return Err(format!(
-            "null {id} has {} valid sessions; a {target_cases}-case target set needs {need} (D3-4)",
+            "null {id} has {} valid sessions; the band for this run needs {need} (D3-4, D3-13)",
             sessions.len()
         ));
     }
@@ -250,8 +251,8 @@ pub fn report(r: &Value) -> String {
     if !r["null_ref"].is_null() {
         o += &format!("- null: {}\n", txt(&r["null_ref"]));
     }
-    if !r["null_sessions_used"].is_null() {
-        o += &format!("- band from the null's first {} valid sessions\n", r["null_sessions_used"]);
+    if !r["band_sessions"].is_null() {
+        o += &format!("- band from the first {} valid null sessions\n", r["band_sessions"]);
     }
     if r["kind"] != "probe" {
         o += &format!("- b_targets: {}, b_workload: {}, T: {}\n", num(&r["b_targets"]), num(&r["b_workload"]), num(&r["T"]));

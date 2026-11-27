@@ -84,12 +84,16 @@ r3 report R3-NNNNNN | r3 quiet-wait | r3 choose-core | r3 ledger-append --kind <
   and 20 when it has 4 or more (no `--targets` = the whole workload = the null's case count);
   screen 5; probe 5; cross-check 10; proposal 20. `--sessions N` with another count runs and is
   stamped `protocol_deviation: true`. Records carry `target_cases`, `sessions_protocol`,
-  `sessions_requested` and, for runs that use a band, `null_sessions_used`.
-- The band: `b` on the target statistic and on the whole-workload statistic come from the null's
-  first 20 valid sessions when the target set has 4 or more cases and from its first 40 when it has
-  1 to 3. The choice follows from the target-set size alone; `nullband` prints which it used. A
-  null with fewer valid sessions than that is refused (`status: refused`, no verdict).
-  `T = max(0.05, 2b)` and the verdict table are round 2's.
+  `sessions_requested` and, wherever there is a b, `band_sessions`. A confirm or calibration at
+  an off-protocol count records `target_interval`, `workload_interval` and per-case results, and
+  no `verdict` or `verdicts` (D3-13).
+- The band (D3-13): `b` on the target statistic and on the whole-workload statistic come from as
+  many leading valid null sessions as the run's protocol session count. Confirm and calibration:
+  40 for 1 to 3 target cases, 20 for 4 or more. Proposal: 20 on any target set. Cross-check: 20.
+  Screen: what its confirmation would use. `nullband` prints both the 20- and the 40-session band
+  of a target set and which each kind uses. A null with fewer valid sessions than the run's band
+  needs is refused (`status: refused`, no verdict). `T = max(0.05, 2b)` and the verdict table are
+  round 2's.
 - Kind `probe` (spec section 8): 5 sessions, the same sessions and noise gate, `--null` optional.
   Each bench process gets `R3_PROBE_OUT=<scratch>/s<attempt>/<role>.probe.json`; the record's
   `probe_counters` has, per valid session, each arm's parsed file (null when the bench wrote none).

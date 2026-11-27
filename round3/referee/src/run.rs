@@ -74,6 +74,20 @@ impl RunKind {
             .find(|k| k.as_str() == s)
     }
 
+    /// How many leading valid null sessions the band of a run of this kind uses (D3-13): as many
+    /// as the run's protocol session count. A confirmation or calibration: 40 or 20 by its
+    /// target-set size. A proposal sizing run: 20 on any target set. A cross-check (10 sessions,
+    /// no verdict): 20, as in round 2. A screen (5 sessions, provisional): what its eventual
+    /// confirmation would use. A null and a probe use no band.
+    pub fn band_sessions(self, target_cases: usize) -> Option<u32> {
+        match self {
+            RunKind::Null | RunKind::Probe => None,
+            RunKind::Confirm | RunKind::Calibration | RunKind::Screen => Some(sessions_for_target_cases(target_cases)),
+            RunKind::Proposal => Some(PROPOSAL_SESSIONS),
+            RunKind::Crosscheck => Some(crate::verdicts::SESSIONS_LARGE_SET),
+        }
+    }
+
     /// The protocol's session count (round 3 spec section 6, D3-4). A confirmation or calibration
     /// runs 40 sessions on 1 to 3 target cases and 20 on 4 or more, so its count is None until
     /// the target-set size is known. A proposal sizing run is 20 (round 2's R32, adopted by D3-5).
@@ -328,13 +342,16 @@ fn preflight(spec: &RunSpec, env: &RunEnv, rec: &mut Map<String, Value>) -> Resu
         }
         return Ok(Ok(Plan { null: Some(null), band: None, sessions }));
     }
-    // D3-4: the band comes from the null's first 20 or 40 valid sessions, by the target-set size
-    // alone; a null with fewer cannot back this run, whatever --sessions says
-    let band = match null_band(&null, &spec.workload, &spec.targets) {
+    // D3-13: the band comes from as many valid null sessions as this kind's protocol session
+    // count; a null with fewer cannot back this run, whatever --sessions says
+    let Some(band_sessions) = spec.kind.band_sessions(target_cases) else {
+        return Ok(Err(format!("a {} run has no band", spec.kind.as_str())));
+    };
+    let band = match null_band(&null, &spec.workload, &spec.targets, band_sessions) {
         Ok(b) => b,
         Err(e) => return Ok(Err(e)),
     };
-    rec.insert("null_sessions_used".into(), json!(band.sessions_used));
+    rec.insert("band_sessions".into(), json!(band.sessions_used));
     Ok(Ok(Plan { null: Some(null), band: Some(band), sessions }))
 }
 
@@ -511,6 +528,8 @@ fn measure(spec: &RunSpec, env: &RunEnv, plan: &Plan, st: &mut State) -> Result<
             let mut f = null_fields(&maps, &cases)?;
             let bw = f["b_workload"].as_f64().unwrap_or(f64::NAN);
             f.insert("null_band_over_max".into(), json!(bw > NULL_BAND_MAX));
+            // b_workload of a null record is over all its valid sessions
+            f.insert("band_sessions".into(), json!(maps.len()));
             f
         }
         (RunKind::Probe, _) => {
@@ -522,12 +541,19 @@ fn measure(spec: &RunSpec, env: &RunEnv, plan: &Plan, st: &mut State) -> Result<
         (_, None) => return Err("no null band for a verdict run".into()),
         (_, Some(band)) => {
             let mut f = verdict_fields(&maps, &cases, &spec.targets, band.b_targets, band.b_workload)?;
-            if spec.kind == RunKind::Crosscheck {
-                // spec 6.2: a cross-check can flag REGRESSION but never issues a verdict
+            // spec 6.2: a cross-check can flag REGRESSION but never issues a verdict. D3-13: nor
+            // does a confirmation or calibration at an off-protocol session count; it keeps its
+            // intervals.
+            let off_protocol = matches!(spec.kind, RunKind::Confirm | RunKind::Calibration) && st.rec.get("protocol_deviation") != Some(&json!(false));
+            if spec.kind == RunKind::Crosscheck || off_protocol {
                 let w = f["verdicts"]["workload"]["interval"].clone();
+                let t = f["verdicts"]["targets"]["interval"].clone();
                 f.remove("verdict");
                 f.remove("verdicts");
                 f.insert("workload_interval".into(), w);
+                if off_protocol && !t.is_null() {
+                    f.insert("target_interval".into(), t);
+                }
             }
             f
         }
@@ -597,7 +623,7 @@ pub fn run(spec: &RunSpec, env: &RunEnv) -> Result<String, String> {
     };
     if status != "OK" {
         // no partial statistics on a run that did not finish
-        for k in ["verdict", "verdicts", "results", "regressions", "intervals", "workload_interval", "target_interval", "probe_counters", "T", "T_workload", "b_targets", "b_workload", "b_workload_first20", "null_band_over_max"] {
+        for k in ["verdict", "verdicts", "results", "regressions", "intervals", "workload_interval", "target_interval", "probe_counters", "T", "T_workload", "b_targets", "b_workload", "b_workload_first20", "null_band_over_max", "band_sessions"] {
             st.rec.remove(k);
         }
     }
@@ -638,6 +664,22 @@ mod tests {
                 assert_eq!(kind.protocol_sessions(Some(n)), Some(want), "{kind:?} on {n} target cases");
             }
         }
+    }
+
+    /// D3-13: the band uses as many valid null sessions as the run's protocol session count.
+    #[test]
+    fn band_sessions_by_kind() {
+        for n in [1, 3, 4, 46] {
+            assert_eq!(RunKind::Null.band_sessions(n), None);
+            assert_eq!(RunKind::Probe.band_sessions(n), None);
+            assert_eq!(RunKind::Proposal.band_sessions(n), Some(20), "a proposal is 20 sessions on any target set");
+            assert_eq!(RunKind::Crosscheck.band_sessions(n), Some(20));
+            for kind in [RunKind::Confirm, RunKind::Calibration] {
+                assert_eq!(kind.band_sessions(n), kind.protocol_sessions(Some(n)), "{kind:?} on {n}");
+            }
+            assert_eq!(RunKind::Screen.band_sessions(n), RunKind::Confirm.band_sessions(n), "a screen uses its confirmation's band");
+        }
+        assert_eq!((RunKind::Confirm.band_sessions(3), RunKind::Confirm.band_sessions(4)), (Some(40), Some(20)));
     }
 
     #[test]
