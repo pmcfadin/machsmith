@@ -1,5 +1,7 @@
 use std::collections::HashMap;
 
+pub mod x;
+
 pub struct Table {
     pub rows: HashMap<u64, String>, //~ map
 }

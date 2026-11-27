@@ -34,8 +34,16 @@ pub enum Ty {
     Seq(Box<Ty>),
     /// An iterator over `T`.
     Iter(Box<Ty>),
-    /// A struct or enum defined in the scanned tree, by canonical path.
-    Named(String),
+    /// A keyed map that is not a default-hasher std map (`BTreeMap`, a map with another hasher,
+    /// ...), with its value type. Accesses on it are not reported.
+    OtherMap(Box<Ty>),
+    /// A tuple.
+    Tuple(Vec<Ty>),
+    /// std's `RandomState`, as a type argument.
+    StdRandomState,
+    /// A struct or enum defined in the scanned tree, by canonical path, with the types its
+    /// generic parameters are bound to.
+    Named(String, Vec<Ty>),
 }
 
 impl Ty {

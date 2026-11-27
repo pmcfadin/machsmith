@@ -3,8 +3,8 @@
 //! resolved through local scopes, struct fields, wrappers and function return types.
 
 use crate::index::{
-    generic_names, is_cfg_test, key_of, seg_names, text, type_args, Index, MapClass, MapOcc, Res, TyCx, LOCK_NAMES,
-    ONCE_NAMES, PTR_NAMES,
+    body_scope, generic_defaults, generic_names, is_cfg_test, key_of, seg_names, text, type_args, Index, MapClass,
+    MapOcc, Res, TyCx, LOCK_NAMES, ONCE_NAMES, PTR_NAMES,
 };
 use crate::ty::{boxed, DeclKey, Ty};
 use std::collections::{BTreeMap, HashMap};
@@ -136,6 +136,10 @@ struct Scanner<'a> {
     /// (canonical self type or the type as written, trait as written)
     impls: Vec<(Option<String>, Option<String>, Option<String>)>,
     generics: Vec<Vec<String>>,
+    /// Defaults of the generic parameters of the struct or alias being declared.
+    defaults: Vec<Vec<(String, syn::Type)>>,
+    /// Resolution scopes of the enclosing function bodies that declare items or imports.
+    body_scopes: Vec<String>,
     scopes: Vec<HashMap<String, Ty>>,
     closure_depth: usize,
     cfg_test: usize,
@@ -159,6 +163,8 @@ pub fn scan(ix: &Index) -> Collected {
             fn_names: Vec::new(),
             impls: Vec::new(),
             generics: Vec::new(),
+            defaults: Vec::new(),
+            body_scopes: Vec::new(),
             scopes: Vec::new(),
             closure_depth: 0,
             cfg_test,
@@ -212,10 +218,20 @@ pub fn terminal_name(e: &syn::Expr) -> Option<String> {
 impl Scanner<'_> {
     fn cx(&self) -> TyCx {
         TyCx {
-            module: self.module.join("::"),
+            module: self.scope(),
             file: self.file,
             generics: self.generics.iter().flatten().cloned().collect(),
+            defaults: self.defaults.iter().flatten().cloned().collect(),
             self_ty: self.impls.last().and_then(|i| i.0.clone()),
+            alias: false,
+        }
+    }
+
+    /// Where names are resolved: the innermost function-body scope, else the module.
+    fn scope(&self) -> String {
+        match self.body_scopes.last() {
+            Some(s) => s.clone(),
+            None => self.module.join("::"),
         }
     }
 
@@ -318,34 +334,66 @@ impl Scanner<'_> {
             }
             syn::Pat::TupleStruct(ts) => {
                 let last = ts.path.segments.last().map(|s| s.ident.to_string()).unwrap_or_default();
-                let inner = match ty.peel() {
-                    Ty::Opt(i) if (last == "Some" || last == "Ok") && ts.elems.len() == 1 => Some(*i),
+                let ty = ty.peel();
+                let inner = match &ty {
+                    Ty::Opt(i) if (last == "Some" || last == "Ok") && ts.elems.len() == 1 => Some((**i).clone()),
                     _ => None,
                 };
+                let path = if inner.is_none() { self.local_path(&ts.path) } else { None };
                 for (n, e) in ts.elems.iter().enumerate() {
-                    let t = if n == 0 { inner.clone().unwrap_or(Ty::Unknown) } else { Ty::Unknown };
+                    let t = match (&inner, &path) {
+                        (Some(i), _) if n == 0 => i.clone(),
+                        (None, Some(p)) => self.pattern_field(p, &ty, &n.to_string()),
+                        _ => Ty::Unknown,
+                    };
                     self.bind_pat(e, t);
                 }
             }
             syn::Pat::Struct(ps) => {
-                let strukt = match ty.peel() {
-                    Ty::Named(p) => Some(p),
+                let ty = ty.peel();
+                // The pattern's own path names the struct or the enum variant; without one that
+                // resolves, the scrutinee's type does.
+                let path = self.local_path(&ps.path).or(match &ty {
+                    Ty::Named(p, _) => Some(p.clone()),
                     _ => None,
-                };
+                });
                 for f in &ps.fields {
-                    let t = match (&strukt, &f.member) {
-                        (Some(s), syn::Member::Named(i)) => self.ix.field_ty(s, &i.to_string()),
-                        (Some(s), syn::Member::Unnamed(i)) => self.ix.field_ty(s, &i.index.to_string()),
-                        _ => Ty::Unknown,
+                    let name = match &f.member {
+                        syn::Member::Named(i) => i.to_string(),
+                        syn::Member::Unnamed(i) => i.index.to_string(),
+                    };
+                    let t = match &path {
+                        Some(p) => self.pattern_field(p, &ty, &name),
+                        None => Ty::Unknown,
                     };
                     self.bind_pat(&f.pat, t);
                 }
             }
-            syn::Pat::Tuple(t) => t.elems.iter().for_each(|e| self.bind_pat(e, Ty::Unknown)),
+            syn::Pat::Tuple(t) => {
+                let elems = match ty.peel() {
+                    Ty::Tuple(e) if e.len() == t.elems.len() => e,
+                    _ => Vec::new(),
+                };
+                for (n, e) in t.elems.iter().enumerate() {
+                    self.bind_pat(e, elems.get(n).cloned().unwrap_or(Ty::Unknown));
+                }
+            }
             syn::Pat::Slice(s) => s.elems.iter().for_each(|e| self.bind_pat(e, Ty::Unknown)),
             syn::Pat::Or(o) => o.cases.iter().for_each(|c| self.bind_pat(c, ty.clone())),
             _ => {}
         }
+    }
+
+    /// The type of field `name` of the struct or enum variant a pattern names.
+    fn pattern_field(&self, path: &str, scrutinee: &Ty, name: &str) -> Ty {
+        if self.ix.structs.contains_key(path) {
+            let args: &[Ty] = match scrutinee {
+                Ty::Named(p, a) if p == path => a,
+                _ => &[],
+            };
+            return self.ix.field_ty(path, args, name);
+        }
+        self.ix.variant_field_ty(path, name).unwrap_or(Ty::Unknown)
     }
 
     // ---- expressions -----------------------------------------------------------------------
@@ -354,15 +402,26 @@ impl Scanner<'_> {
     /// `Some(Other)` for a constructor that takes a hasher, `None` when it is not one.
     fn ctor(&mut self, call: &syn::ExprCall) -> Option<Ty> {
         let syn::Expr::Path(ep) = &*call.func else { return None };
-        if ep.qself.is_some() || ep.path.segments.len() < 2 {
-            return None;
-        }
-        let method = ep.path.segments.last().unwrap().ident.to_string();
-        let mut prefix = ep.path.clone();
-        prefix.segments.pop();
-        prefix.segments.pop_punct();
-        let explicit = !type_args(prefix.segments.last().unwrap()).is_empty();
-        let tp = syn::TypePath { qself: None, path: prefix };
+        let method = ep.path.segments.last()?.ident.to_string();
+        let tp = match &ep.qself {
+            // `<HashMap<K, V>>::new()`
+            Some(q) => match &*q.ty {
+                syn::Type::Path(tp) if q.position == 0 && ep.path.segments.len() == 1 && tp.qself.is_none() => {
+                    tp.clone()
+                }
+                _ => return None,
+            },
+            None => {
+                if ep.path.segments.len() < 2 {
+                    return None;
+                }
+                let mut prefix = ep.path.clone();
+                prefix.segments.pop();
+                prefix.segments.pop_punct();
+                syn::TypePath { qself: None, path: prefix }
+            }
+        };
+        let explicit = !type_args(tp.path.segments.last()?).is_empty();
         match self.ix.map_class(&self.cx(), &tp, 0) {
             MapClass::NotMap => None,
             MapClass::NonDefault => Some(Ty::Other),
@@ -379,7 +438,7 @@ impl Scanner<'_> {
                     "with_hasher" | "with_capacity_and_hasher" => return Some(Ty::Other),
                     _ => return None,
                 };
-                let key = key_of(self.file, &ep.path);
+                let key = key_of(self.file, &tp.path);
                 let set = occ.set;
                 self.ctors.entry(key.clone()).or_insert_with(|| CtorInfo { occ, hasher, method, text: text(call) });
                 Some(Ty::Map { decl: key, set, value: boxed(if set { Ty::Other } else { Ty::Unknown }) })
@@ -411,15 +470,20 @@ impl Scanner<'_> {
                     syn::Member::Unnamed(i) => i.index.to_string(),
                 };
                 match self.infer(&f.base).peel() {
-                    Ty::Named(p) => self.ix.field_ty(&p, &name),
+                    Ty::Named(p, args) => self.ix.field_ty(&p, &args, &name),
+                    Ty::Tuple(mut elems) => match name.parse::<usize>() {
+                        Ok(i) if i < elems.len() => elems.swap_remove(i),
+                        _ => Ty::Unknown,
+                    },
                     _ => Ty::Unknown,
                 }
             }
             syn::Expr::Index(i) => match self.infer(&i.expr).peel() {
                 Ty::Seq(t) => *t,
-                Ty::Map { value, set: false, .. } => *value,
+                Ty::Map { value, set: false, .. } | Ty::OtherMap(value) => *value,
                 _ => Ty::Unknown,
             },
+            syn::Expr::Tuple(t) if !t.elems.is_empty() => Ty::Tuple(t.elems.iter().map(|e| self.infer(e)).collect()),
             syn::Expr::Struct(s) => self.named_from_path(&s.path),
             syn::Expr::Block(b) => self.infer_block(&b.block),
             syn::Expr::Match(m) => {
@@ -474,7 +538,7 @@ impl Scanner<'_> {
             all.extend(segs[1..].iter().cloned());
             return Some(all.join("::"));
         }
-        match self.ix.resolve(&self.module.join("::"), &segs) {
+        match self.ix.resolve(&self.scope(), &segs) {
             Res::Local(p) => Some(p),
             Res::Extern(_) => None,
         }
@@ -482,7 +546,7 @@ impl Scanner<'_> {
 
     fn named_from_path(&self, path: &syn::Path) -> Ty {
         match self.local_path(path) {
-            Some(p) if self.ix.structs.contains_key(&p) || self.ix.enums.contains(&p) => Ty::Named(p),
+            Some(p) if self.ix.structs.contains_key(&p) || self.ix.enums.contains_key(&p) => Ty::Named(p, Vec::new()),
             _ => Ty::Unknown,
         }
     }
@@ -522,7 +586,7 @@ impl Scanner<'_> {
             return Ty::Opt(boxed(arg0(self)));
         }
         if segs.len() >= 2 && matches!(segs[segs.len() - 1].as_str(), "new" | "from" | "pin") {
-            if let Res::Extern(resolved) = self.ix.resolve(&self.module.join("::"), &segs[..segs.len() - 1]) {
+            if let Res::Extern(resolved) = self.ix.resolve(&self.scope(), &segs[..segs.len() - 1]) {
                 let owner = resolved.rsplit("::").next().unwrap_or(&resolved);
                 if PTR_NAMES.contains(&owner) {
                     return Ty::Ptr(boxed(arg0(self)));
@@ -548,7 +612,7 @@ impl Scanner<'_> {
             }
         }
         if self.ix.structs.contains_key(&path) {
-            return Ty::Named(path);
+            return Ty::Named(path, Vec::new());
         }
         Ty::Unknown
     }
@@ -578,13 +642,13 @@ impl Scanner<'_> {
         };
         match recv.clone().peel() {
             Ty::Unknown => Ty::Unknown,
-            Ty::Named(p) => {
+            Ty::Named(p, _) => {
                 if let Some(f) = self.ix.methods.get(&p).and_then(|ms| ms.get(m)) {
                     return self.ix.ret_ty(f);
                 }
                 if let Some(d) = self.ix.derefs.get(&p) {
                     let target = self.ix.ty_of(&d.cx, &d.ty, 0, None);
-                    if target != Ty::Named(p.clone()) {
+                    if !matches!(&target, Ty::Named(t, _) if *t == p) {
                         return self.method_ty(target, mc);
                     }
                 }
@@ -654,7 +718,14 @@ impl Scanner<'_> {
                     Ty::Unknown
                 }
             }
-            Ty::Other => Ty::Unknown,
+            Ty::OtherMap(value) => match m {
+                "get" | "get_mut" | "remove" => Ty::Opt(value),
+                "entry" => Ty::Entry(value),
+                "values" | "values_mut" | "into_values" => Ty::Iter(value),
+                _ if IDENTITY.contains(&m) => recv,
+                _ => Ty::Unknown,
+            },
+            Ty::Other | Ty::Tuple(_) | Ty::StdRandomState => Ty::Unknown,
             Ty::Ptr(_) | Ty::LockRes(_) => Ty::Unknown,
         }
     }
@@ -693,7 +764,7 @@ impl Scanner<'_> {
                 }
             }
             Ty::Unknown => self.push_pending(mc),
-            Ty::Named(p) => {
+            Ty::Named(p, _) => {
                 if self.ix.methods.get(&p).is_some_and(|ms| ms.contains_key(&method)) {
                     self.counts().resolved_other += 1;
                 } else if let (Some(d), true) = (self.ix.derefs.get(&p), depth < 4) {
@@ -722,6 +793,11 @@ impl Scanner<'_> {
         self.names.push(sig.ident.to_string());
         self.fn_names.push(sig.ident.to_string());
         self.generics.push(generic_names(&sig.generics));
+        let body = body_scope(&self.scope(), &sig.ident);
+        let has_body_scope = self.ix.modules.contains_key(&body);
+        if has_body_scope {
+            self.body_scopes.push(body);
+        }
         let saved_scopes = std::mem::take(&mut self.scopes);
         let saved_closure = std::mem::replace(&mut self.closure_depth, 0);
         self.scopes.push(HashMap::new());
@@ -753,6 +829,9 @@ impl Scanner<'_> {
 
         self.scopes = saved_scopes;
         self.closure_depth = saved_closure;
+        if has_body_scope {
+            self.body_scopes.pop();
+        }
         self.generics.pop();
         self.fn_names.pop();
         self.names.pop();
@@ -777,7 +856,9 @@ impl<'ast> Visit<'ast> for Scanner<'_> {
         }
         self.module.push(m.ident.to_string());
         let saved = std::mem::take(&mut self.names);
+        let saved_bodies = std::mem::take(&mut self.body_scopes);
         visit::visit_item_mod(self, m);
+        self.body_scopes = saved_bodies;
         self.names = saved;
         self.module.pop();
         if test {
@@ -788,8 +869,10 @@ impl<'ast> Visit<'ast> for Scanner<'_> {
     fn visit_item_struct(&mut self, s: &'ast syn::ItemStruct) {
         self.names.push(s.ident.to_string());
         self.generics.push(generic_names(&s.generics));
+        self.defaults.push(generic_defaults(&s.generics));
         self.with_ctx(KIND_OTHER, String::new(), |this| this.visit_generics(&s.generics));
         self.fields(&s.fields);
+        self.defaults.pop();
         self.generics.pop();
         self.names.pop();
     }
@@ -818,7 +901,9 @@ impl<'ast> Visit<'ast> for Scanner<'_> {
 
     fn visit_item_type(&mut self, t: &'ast syn::ItemType) {
         self.generics.push(generic_names(&t.generics));
+        self.defaults.push(generic_defaults(&t.generics));
         self.with_ctx(KIND_ALIAS, t.ident.to_string(), |s| s.visit_type(&t.ty));
+        self.defaults.pop();
         self.generics.pop();
     }
 
@@ -842,7 +927,7 @@ impl<'ast> Visit<'ast> for Scanner<'_> {
         if test {
             self.cfg_test += 1;
         }
-        let canonical = self.ix.impl_self(&self.module.join("::"), &i.self_ty);
+        let canonical = self.ix.impl_self(&self.scope(), &i.self_ty);
         let written = text(&*i.self_ty);
         let short = match &canonical {
             Some(c) => c.rsplit("::").next().unwrap_or(c).to_string(),
@@ -1031,6 +1116,34 @@ impl<'ast> Visit<'ast> for Scanner<'_> {
             }
             self.visit_expr(&arm.body);
             self.scopes.pop();
+        }
+    }
+
+    fn visit_expr_assign(&mut self, a: &'ast syn::ExprAssign) {
+        visit::visit_expr_assign(self, a);
+        // `let m; m = HashMap::new();`: a variable with no known type learns it from the first
+        // assignment that has one.
+        let syn::Expr::Path(p) = &*a.left else { return };
+        if p.qself.is_some() || p.path.segments.len() != 1 {
+            return;
+        }
+        let name = p.path.segments[0].ident.to_string();
+        if !matches!(self.lookup_var(&name), Some(Ty::Unknown)) {
+            return;
+        }
+        let t = self.infer(&a.right);
+        if matches!(t, Ty::Unknown) {
+            return;
+        }
+        if let Some(k) = t.first_map_key().cloned() {
+            let (s, e) = (a.right.span().start(), a.right.span().end());
+            let pos = (k.line, k.col - 1);
+            if k.file == self.file && pos >= (s.line, s.column) && pos < (e.line, e.column) {
+                self.ensure_ctor_decl(&k, Some(&name));
+            }
+        }
+        if let Some(scope) = self.scopes.iter_mut().rev().find(|s| s.contains_key(&name)) {
+            scope.insert(name, t);
         }
     }
 

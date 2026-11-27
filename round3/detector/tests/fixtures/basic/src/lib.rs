@@ -10,6 +10,8 @@ pub mod idioms;
 pub mod macros;
 pub mod nested;
 pub mod returned;
+pub mod review;
+pub mod scoped;
 pub mod sets;
 pub mod unresolved;
 pub mod wrappers;

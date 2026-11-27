@@ -20,6 +20,6 @@ pub fn generic<T: AsRef<Routes>>(t: &T, items: &[Routes]) -> bool {
 }
 
 pub fn not_listed(lookup_object: &dyn Lookup) -> bool {
-    // Unresolved receiver whose name matches no reported map: counted, not listed.
-    lookup_object.get(1)
+    // Unresolved receiver whose name matches no reported map: listed in `unresolved`.
+    lookup_object.get(1) //~ unres
 }

@@ -54,9 +54,6 @@ pub fn render(ix: &Index, c: &Collected, root_label: &str, packages: &[String]) 
     let file_selected = |file: usize| selected[ix.files[file].entry.package];
     let rel = |file: usize| ix.files[file].entry.rel.as_str();
 
-    // Diagnostic only: lists on stderr the unresolved calls that are counted but not listed.
-    let debug = std::env::var_os("MACHSMITH_DETECTOR_DEBUG").is_some();
-
     // Names of reported declarations, per package, for the `unattributed` rule.
     let mut by_name: HashMap<(usize, &str), Vec<&DeclKey>> = HashMap::new();
     for (k, d) in &c.decls {
@@ -110,24 +107,20 @@ pub fn render(ix: &Index, c: &Collected, root_label: &str, packages: &[String]) 
     let mut unattributed_json = Vec::new();
     let mut unattributed_by_method = BTreeMap::new();
     let mut unattributed_production = 0u64;
-    let mut not_listed = 0u64;
+    let mut unresolved_json = Vec::new();
+    let mut unresolved_by_method = BTreeMap::new();
+    let mut unresolved_production = 0u64;
     for p in &pending {
         let package = ix.files[p.call.file].entry.package;
         let candidates = p.name.as_deref().and_then(|n| by_name.get(&(package, n)));
         let Some(candidates) = candidates else {
-            not_listed += 1;
-            if debug {
-                let c = &p.call;
-                eprintln!(
-                    "not-listed\t{}:{}\t{}\t{}\t{}\t{}",
-                    rel(c.file),
-                    c.line,
-                    if production(ix.files[c.file].entry.target, c.cfg_test) { "production" } else { "test" },
-                    c.method,
-                    c.receiver,
-                    c.function
-                );
+            // Not resolved and no name match: listed on its own, so that a profile join can
+            // still classify the line.
+            bump(&mut unresolved_by_method, &p.call.method);
+            if production(ix.files[p.call.file].entry.target, p.call.cfg_test) {
+                unresolved_production += 1;
             }
+            unresolved_json.push(Value::Object(call_json(ix, &p.call)));
             continue;
         };
         bump(&mut unattributed_by_method, &p.call.method);
@@ -226,7 +219,10 @@ pub fn render(ix: &Index, c: &Collected, root_label: &str, packages: &[String]) 
         "unattributed_production": unattributed_production,
         "access_calls": access,
         "access_calls_resolved_to_other_types": other,
-        "access_calls_unresolved_not_listed": not_listed,
+        "access_calls_unresolved_not_listed": unresolved_json.len(),
+        "unresolved": unresolved_json.len(),
+        "unresolved_by_method": unresolved_by_method,
+        "unresolved_production": unresolved_production,
         "constructor_calls": ctor,
         "macro_calls_scanned": mp,
         "macro_calls_not_scanned": mu,
@@ -238,6 +234,7 @@ pub fn render(ix: &Index, c: &Collected, root_label: &str, packages: &[String]) 
         "maps": maps_json,
         "sites": sites_json,
         "unattributed": unattributed_json,
+        "unresolved": unresolved_json,
         "counts": counts,
     });
     let mut text = serde_json::to_string_pretty(&doc).expect("serializable");

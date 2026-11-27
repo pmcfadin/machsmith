@@ -15,12 +15,14 @@ The hot half (joining sites with a profile) is Task 4 and is not here.
 
 ## Run
 
+`msx_cargo` is a shell function, so it runs inside the `bash -c` that `nice` starts:
+
 ```sh
-. round3/env.sh
-r3_require_unlocked
-(cd round3/detector && nice -n 10 msx_cargo r3-detector build --release --offline -j 8)
+cd /home/dev/projects/machsmith
+. round3/env.sh && r3_require_unlocked
+nice -n 10 bash -c '. round3/env.sh; cd round3/detector && msx_cargo r3-detector build --release -j 6 --offline'
 cd <tree>            # give the root as a relative path: it is echoed in the output
-$MSX_WORK/target/r3-detector/release/machsmith-detector . --package cqlite-core --out /path/out.json
+/home/dev/projects/machsmith/work/target/r3-detector/release/machsmith-detector . --package cqlite-core --out /path/out.json
 ```
 
 `machsmith-detector <root> [--package NAME]... [--out FILE]`. Without `--out` the document goes to
@@ -28,10 +30,11 @@ stdout. `--package` (repeatable, `[package] name` as in the manifest) limits wha
 whole tree is always read, so a site in one crate can resolve to a map declared in another. Exit
 code 1 on an error (unknown package, unreadable root), 2 on bad usage.
 
-Tests: `(cd round3/detector && nice -n 10 msx_cargo r3-detector test --offline -j 8)`.
+Tests:
 
-`MACHSMITH_DETECTOR_DEBUG=1` prints to stderr the calls that are counted in
-`access_calls_unresolved_not_listed` (below). It does not change the document.
+```sh
+nice -n 10 bash -c '. round3/env.sh; cd round3/detector && msx_cargo r3-detector test -j 6 --offline'
+```
 
 ## What is reported as a map
 
@@ -44,15 +47,33 @@ A type path is a default-hasher map when it resolves (below) to `std::collection
 
 - it has no hasher argument (`HashMap<K, V>`, `HashSet<T>`, or no arguments): `hasher: "default"`;
 - or its hasher argument resolves to std's `RandomState`: `hasher: "std-random-state-explicit"`
-  (the same SipHash hasher, spelled out).
+  (the same SipHash hasher, spelled out);
+- or its hasher argument is a generic parameter of the enclosing struct or alias
+  (`hasher: "default-via-type-param"`), in one of two cases. The parameter defaults to
+  `RandomState` (`struct Cache<K, V, S = RandomState> { map: HashMap<K, V, S> }`,
+  `type Gen<K, V, S = RandomState> = HashMap<K, V, S>`): the field or alias is reported, and so is
+  each use of the alias that leaves the parameter out. Or an alias is used with `RandomState`
+  written for the parameter (`Bare<u8, u8, RandomState>`): that use is reported. A use that writes
+  another hasher for the parameter (`Gen<u8, u8, Fx>`, a field reached through `Cache<u8, u8, Fx>`)
+  is not reported. Inside code that is generic over the parameter (`impl<K, V, S> Cache<K, V, S>`)
+  accesses are sites of the reported field.
+
+When the name has several imports and only some of them are std's map
+(`#[cfg(feature = "std")] use std::collections::HashMap;` beside
+`#[cfg(not(feature = "std"))] use hashbrown::HashMap;`), the detector cannot tell which is compiled.
+The map is reported with `hasher: "cfg-ambiguous"`, whatever the order of the imports. Each
+`hasher` value has its own count in `counts.maps_by_hasher`.
 
 Any other hasher argument (`BuildHasherDefault<…>`, `FxBuildHasher`, …) is not reported. Types that
 do not resolve to the four std paths are not reported: `FxHashMap`, `AHashMap`, `hashbrown::HashMap`,
 `IndexMap`, `DashMap`, `BTreeMap`.
 
 `kind` is where the type is written: `field` (struct, enum variant, union), `param`, `return`,
-`local` (a `let` annotation), `static`, `const`, `type_alias` (the alias definition), `other` (any
-other place: a turbofish, an impl header, a bound, an associated type). A map nested in another type
+`local` (a `let` annotation, or a constructor call bound to a variable), `static`, `const`,
+`type_alias` (the alias definition), `other` (a type written in any other place: a turbofish, an
+impl header, a bound, an associated type), `expression` (a constructor call that is the receiver of
+a site without being bound to a variable first, as in `HashMap::new().insert(k, v)`; it has
+`evidence: "constructor:<fn>"` and its `name` is the enclosing function). A map nested in another type
 (`Arc<RwLock<HashMap<…>>>`, `Vec<HashMap<…>>`, a map as a map's value) is its own declaration with
 the kind and name of the declaration it is written in.
 
@@ -61,9 +82,11 @@ of use, with `via_alias` set. Its key type is the alias's key as written; if tha
 alias's own parameters, the argument written at the use.
 
 Constructor calls: `HashMap::new()`, `with_capacity(…)`, `from(…)`, `default()`, `from_iter(…)` on a
-path that is a default-hasher map (also through an alias or rename). A call bound by an unannotated
-`let` (directly, or inside `Arc::new(…)`, `Mutex::new(…)`, `Some(…)` and the like) is a `local`
-declaration with `evidence: "constructor:<fn>"`. `new`, `with_capacity` and `from` exist only for
+path that is a default-hasher map (also through an alias or rename, and in the qualified form
+`<HashMap<K, V>>::new()`). A call bound by an unannotated `let` (directly, or inside `Arc::new(…)`,
+`Mutex::new(…)`, `Some(…)` and the like), or assigned to a variable declared without a type and
+without an initializer (`let m; m = HashMap::new();`), is a `local` declaration with
+`evidence: "constructor:<fn>"`. `new`, `with_capacity` and `from` exist only for
 `RandomState`, so `hasher` is `"default"`. `default()` and `from_iter()` written without type
 arguments take their hasher from inference, which this tool cannot see: `hasher: "inferred"`.
 `.collect::<HashMap<…>>()` bound by `let` is a `local` at the turbofish type. A constructor call
@@ -83,18 +106,30 @@ of its own, since the field, return type or parameter it flows into is; it is co
    `crate::a::b`; files under `tests/`, `benches/`, `examples/`, `src/bin/` are roots named
    `stem[test]`, `stem[bench]`, `stem[example]`, `stem[bin]`. A top-level `#[path = "…"] mod x;`
    moves the named file to that module.
-2. **Names.** Per module: its items, its `use` names (renames, groups, `self`, uses written inside
-   function bodies) and its glob imports. A path is resolved through `crate` / `self` / `super`,
-   items, `use` chains and re-exports, globs of scanned modules, and crate names of scanned
-   packages. A glob of `std::collections` provides `HashMap` and `HashSet`. A name nothing explains
-   is external and keeps its written path.
+2. **Names.** Per module: its items, its `use` names (renames, groups, `self`) and its glob
+   imports. A path is resolved through `crate` / `self` / `super`, items, `use` chains and
+   re-exports, globs of scanned modules and enums, and crate names of scanned packages. A glob of
+   `std::collections` provides `HashMap` and `HashSet`. A name nothing explains is external and
+   keeps its written path. A function body that contains `use` declarations or items (a struct, an
+   alias, a nested function) is a scope of its own: those names are visible in that body only, hide
+   the module's names there, and everything else falls through to the enclosing body or module. A
+   name imported from several targets (`cfg`-switched) keeps all of them; the first written is used
+   for everything except the std-map test above, which looks at all.
 3. **Receiver types.** For each access call the receiver expression is typed with a small model:
-   - variables: parameters, `let` (annotation, else the initializer), `if let` / `while let` /
-     `match` / `let else` patterns (`Some(x)`, `Ok(x)`, struct patterns, `&x`), `for` over a
-     sequence, closure parameters with a written type. Every other binding shadows as unknown;
-   - `self`, `Self`, struct fields (by the struct's definition in the scanned tree), statics and
-     consts, calls to functions and methods of the scanned tree (their written return type),
-     `Deref` impls with a written `Target`;
+   - variables: parameters, `let` (annotation, else the initializer, else the first assignment
+     with a known type), `if let` / `while let` / `match` / `let else` patterns (`Some(x)`,
+     `Ok(x)`, struct patterns, enum variant patterns `En::A { m }` and `En::B(m)`, tuple struct
+     patterns, tuple patterns, `&x`), `for` over a sequence, closure parameters with a written
+     type. Every other binding shadows as unknown;
+   - `self`, `Self`, struct fields by the struct's definition in the scanned tree (named and
+     positional, with the struct's generic parameters bound to the arguments written where the
+     struct is used), tuple elements (`x.0`), statics and consts, calls to functions and methods of
+     the scanned tree (their written return type), `Deref` impls with a written `Target`;
+   - keyed maps that are not default-hasher std maps, by resolved name: `BTreeMap`, `IndexMap`,
+     `FxIndexMap`, `FxHashMap`, `AHashMap`, `DashMap`, any non-std `HashMap`, and a std map with
+     another hasher. Their own accesses are counted as resolved to another type; their value type
+     is followed (`get`, `get_mut`, `remove`, `entry(..).or_default()`, `[k]`, `values()`), so a
+     default-hasher set inside a `BTreeMap` is reached;
    - wrappers, by the last segment of the resolved name: `&`, `Box`, `Arc`, `Rc`, `Cow`, `Pin`,
      `Lazy`, `LazyLock`, `LazyCell`, lock guards and `Ref`/`RefMut` (transparent); `Option`,
      `Result` (`unwrap`, `expect`, `?`, `as_ref`, `get_or_insert_with`, …); `Mutex`, `RwLock`,
@@ -113,11 +148,13 @@ of its own, since the field, return type or parameter it flows into is; it is co
    - the receiver resolved to something else (a `Vec`, an `Option`, a struct of the tree with its
      own method of that name, an external type, a non-default-hasher map):
      `counts.access_calls_resolved_to_other_types`;
-   - the receiver did not resolve: `unattributed` if the rule below holds, else
-     `counts.access_calls_unresolved_not_listed`.
+   - the receiver did not resolve: `unattributed` if the rule below holds, else `unresolved`.
+     Both are lists of full call records.
 
-   `access_calls = sites + unattributed + access_calls_resolved_to_other_types +
-   access_calls_unresolved_not_listed` always holds (tested), so no call is dropped without a count.
+   `access_calls = sites + unattributed + unresolved + access_calls_resolved_to_other_types` always
+   holds, also under `--package` (tested). Three of the four terms are lists in the document; only
+   calls resolved to another type are a bare count. That count is not guaranteed free of real
+   default-hasher accesses: see "Known blind spots".
 
 Arguments of a function-like macro call are scanned when the whole argument list parses as
 expressions separated by `,` or by `;` (`assert!`, `println!`, `vec!`, `format!`, …);
@@ -128,7 +165,12 @@ expressions separated by `,` or by `;` (`assert!`, `println!`, `vec!`, `format!`
 A call goes to `unattributed` when all of these hold:
 
 1. its method is one of `get`, `contains_key`, `contains`, `insert`, `entry`;
-2. its receiver's type did not resolve (unknown, not "resolved to something else");
+2. its receiver's type did not resolve. That is either "unknown" (some step of the expression
+   could not be typed), or a struct or enum of the scanned tree that has no method of that name in
+   any of its impls and no `Deref` impl with a written `Target` (the method then comes from a
+   trait, a macro, or a `Deref` this tool does not see). A receiver that resolved to anything else
+   (a `Vec`, an `Option`, a `BTreeMap`, an external type, a tree type that has the method) is never
+   unattributed, whatever its name;
 3. the receiver has a **terminal name**: strip, repeatedly, parentheses, a leading `&` / `&mut` /
    `*`, a trailing `?` or `.await`, and a trailing call to one of `lock`, `read`, `write`,
    `try_lock`, `try_read`, `try_write`, `blocking_lock`, `blocking_read`, `blocking_write`,
@@ -140,8 +182,9 @@ A call goes to `unattributed` when all of these hold:
    on the name only: method, map kind and module are not compared.
 
 The record carries `matched_name` and `candidates` (the ids of every declaration with that name in
-the package). Nothing else decides membership. A call that fails 3 or 4 is counted in
-`access_calls_unresolved_not_listed` and can be listed with `MACHSMITH_DETECTOR_DEBUG=1`.
+the package). Nothing else decides membership. A call that meets 1 and 2 but fails 3 or 4 goes to
+`unresolved`, with the same call fields and no name-match fields.
+`counts.access_calls_unresolved_not_listed` is kept and always equals `counts.unresolved`.
 
 ## Known blind spots
 
@@ -151,18 +194,35 @@ Misses (a real default-hasher map or access that is in neither list):
   macros) is never seen. Macro calls whose arguments are not a plain expression list
   (`tokio::select!`, `lazy_static!`, `thread_local!`, `matches!` with some patterns) are skipped
   whole, including map declarations inside them: `counts.macro_calls_not_scanned`.
-- **Unresolved receivers whose name matches no reported map** (closure parameters, tuple
-  destructuring, iterator adaptor results, trait objects, generic parameters, values from external
-  crates): counted only. The largest class on CQLite; mostly `str::contains` and `Vec::get`, but it
-  holds real map accesses too.
+- **Unresolved receivers** (closure parameters without a written type, iterator adaptor results,
+  trait objects, generic parameters, values returned by external crates): they are in
+  `unattributed` or `unresolved`, not in `sites`. On CQLite these are mostly `str::contains` and
+  `Vec::get`, but they hold real map accesses too.
+- **"Resolved to other types" can hide real default-hasher accesses.** That bucket is a count, not
+  a list. The known classes: a type alias or newtype defined outside the scanned tree that is a std
+  default-hasher map (`use dep::Registry;` is taken for an external non-map type); a struct with a
+  hasher parameter that has no `RandomState` default, used with `RandomState`
+  (`struct C<K, V, S> { m: HashMap<K, V, S> }` as `C<u8, u8, RandomState>`: neither the field nor
+  its accesses are reported); a hasher argument that is an alias of `RandomState`
+  (`type S = RandomState; HashMap<K, V, S>`); an external type with a wrapper's or map's name
+  (`Option`, `Vec`, `BTreeMap`, …) that behaves differently; a tree struct that has its own method
+  of the access name and also derefs to a map.
+- **`cfg`-switched definitions other than `use`.** Two `type Map = …` aliases, two glob imports or
+  two struct definitions under opposite `cfg`s: the first written wins, without a flag. Only
+  `use` names get `cfg-ambiguous`.
+- **A map inside a generic type this tool does not model** (`ArcSwap<HashMap<…>>`,
+  `Wrapper<HashMap<…>>` from another crate): the declaration is reported, but an access through
+  the wrapper is `unattributed` or `unresolved`.
+- **Scopes not modelled:** a `mod` written inside a function body; `use` or items inside the
+  initializer of a `static` or `const`.
 - **Other ways to hash:** `map[&k]`, `get_mut`, `remove`, `get_or_insert_with`, `extend`,
   `get_key_value`, `retain`, UFCS (`HashMap::get(&m, k)`), and `VacantEntry::insert` are outside
   the rule's method set and are not reported. Construction by `collect()` / `extend()` hashes every
   element and is not a site.
-- **Maps reached only through things this tool does not model:** struct generic parameters
-  (`Wrapper<HashMap<…>>` with field `inner: T`), trait associated types, `impl Trait` returns,
-  aliases and types defined outside the scanned tree (a dependency's `type Map = HashMap<…>`),
-  `HashMap::default()` flowing into an unannotated place.
+- **Maps reached only through things this tool does not model:** enum generic parameters, trait
+  associated types, `impl Trait` returns, generic parameters of functions and methods (a method's
+  return type that mentions the impl's parameters is unknown), aliases and types defined outside
+  the scanned tree, `HashMap::default()` flowing into an unannotated place.
 - Files that fail to parse (`counts.files_unparsed`, listed) and `#[path]` on inline-nested modules.
 
 False positives (reported, but not a default-hasher access at run time):
@@ -171,13 +231,16 @@ False positives (reported, but not a default-hasher access at run time):
   reported. `cfg_test` marks `#[cfg(test)]` modules and `#[test]` functions; `target` says `src`,
   `tests`, `benches`, `examples`, `build` or `other`. `counts.*_production` is `target == "src"`
   and not `cfg_test`.
-- **`hasher: "inferred"`** declarations may be non-default maps.
+- **`hasher: "inferred"`** declarations may be non-default maps. **`hasher: "cfg-ambiguous"`**
+  declarations are non-default maps in the builds that select the other import.
+- **`default-via-type-param` in an impl for one instantiation.** `self` carries no type arguments,
+  so inside `impl Cache<u8, u8, Fx> { … }` an access to `self.map` is reported although that impl
+  never uses `RandomState`.
 - **Name-based wrappers.** A type from outside the tree named `Mutex`, `Arc`, `Option`, … is
   assumed to behave like std's. A user method named like a wrapper's (`unwrap`, `read`, …) on an
   unresolved type is not checked.
-- **Shadowed names and first-match rules.** One `use` name per module (the first written, even when
-  two are under different `cfg`s); method lookup is by type and name without trait or arity checks;
-  a `use` inside one function body is visible to its whole module.
+- **First-match rules.** Method lookup is by type and name without trait or arity checks; a `use`
+  or item in a nested block is visible in the whole function body, not only in that block.
 - `unattributed` is name matching: most entries with common names (`values`, `row`, `m`) are not
   map accesses. It must be reported as its own number, never added to `sites`.
 - Dead code and never-called functions are sites like any other; only the profile join says what
@@ -185,13 +248,16 @@ False positives (reported, but not a default-hasher access at run time):
 
 The tool was developed against the fixtures and CQLite at `7f9abe36` only. Four resolver features
 (alias argument substitution, renamed wrapper imports, `match`/`if` as a value, `#[path]` modules)
-were added after looking at what stayed unresolved on CQLite. Its numbers on any other tree are
-untuned.
+were added after looking at what stayed unresolved on CQLite. The review fixes that followed
+(function-body scopes, `cfg`-switched imports, hasher type parameters, enum payloads and tuples,
+maps of other kinds, late-initialised locals, the `unresolved` list) were driven by synthetic
+fixtures only. Its numbers on any other tree are untuned.
 
 ## Output
 
 One JSON document, keys sorted, two-space indent, trailing newline. No timestamps, no absolute
-paths. `maps`, `sites` and `unattributed` are sorted by (`file`, `line`, `column`).
+paths. `maps`, `sites`, `unattributed` and `unresolved` are sorted by (`file`, `line`, `column`),
+`file` in plain order of the relative path (`a.rs` before `a/b.rs`).
 
 | key | content |
 |---|---|
@@ -200,6 +266,7 @@ paths. `maps`, `sites` and `unattributed` are sorted by (`file`, `line`, `column
 | `maps` | declarations |
 | `sites` | attributed access calls |
 | `unattributed` | access calls matching the rule above |
+| `unresolved` | access calls with an unresolved receiver that do not match it |
 | `counts` | totals |
 
 `maps[]`: `id` (`file:line:column`), `file` (relative to the root), `line`, `column` (1-based,
@@ -219,11 +286,14 @@ null), `in_closure`, `in_macro` (macro name or null), `package`, `target`, `cfg_
 
 `unattributed[]`: the same call fields (through `cfg_test`), plus `matched_name` and `candidates`.
 
+`unresolved[]`: the same call fields (through `cfg_test`), nothing else.
+
 `counts`: `packages`, `files_scanned`, `files_unparsed`, `maps`, `maps_by_kind`,
 `maps_by_collection`, `maps_by_hasher`, `maps_production`, `maps_with_sites`, `sites`,
 `sites_by_method`, `sites_production`, `unattributed`, `unattributed_by_method`,
-`unattributed_production`, `access_calls`, `access_calls_resolved_to_other_types`,
-`access_calls_unresolved_not_listed`, `constructor_calls`, `macro_calls_scanned`,
+`unattributed_production`, `unresolved`, `unresolved_by_method`, `unresolved_production`,
+`access_calls`, `access_calls_resolved_to_other_types`, `access_calls_unresolved_not_listed` (equal
+to `unresolved`), `constructor_calls`, `macro_calls_scanned`,
 `macro_calls_not_scanned`, `macro_definitions`.
 
 With `--package`, a site may point to a map declared in a package that is not reported; its `map`

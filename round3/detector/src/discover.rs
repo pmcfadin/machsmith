@@ -157,6 +157,10 @@ pub fn discover(root: &Path) -> Result<(Vec<Package>, Vec<FileEntry>), String> {
     let mut manifests = Vec::new();
     let mut sources = Vec::new();
     walk(root, "", &mut manifests, &mut sources)?;
+    // Plain order of the relative path: `a.rs` before `a/b.rs`. File indexes follow it, and
+    // every list in the output is ordered by file index.
+    manifests.sort();
+    sources.sort();
 
     let mut packages: Vec<Package> = Vec::new();
     let mut crate_names: Vec<String> = Vec::new();

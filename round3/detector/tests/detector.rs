@@ -95,6 +95,140 @@ fn basic_fixture_unattributed_match_markers() {
 }
 
 #[test]
+fn unresolved_calls_are_listed_and_match_markers() {
+    for root in [BASIC, WS] {
+        let doc = scan(root, &[]);
+        assert_eq!(reported(&doc, "unresolved"), markers(root, "unres", ""), "{root}");
+    }
+    let doc = scan(BASIC, &[]);
+    let f = "src/unresolved.rs";
+    let u = at(&doc, "unresolved", f, line_of(BASIC, f, "lookup_object.get(1)"));
+    assert_eq!(u.len(), 1);
+    assert_eq!(u[0]["method"], "get");
+    assert_eq!(u[0]["receiver"], "lookup_object");
+    assert_eq!(u[0]["function"], "basic_fixture::unresolved::not_listed");
+    assert_eq!(u[0]["function_name"], "not_listed");
+    assert_eq!(u[0]["target"], "src");
+    assert_eq!(u[0]["cfg_test"], false);
+    // Same call fields as `unattributed`, without the name-match fields.
+    let ua = &doc["unattributed"][0];
+    let mut want: Vec<&String> =
+        ua.as_object().unwrap().keys().filter(|k| *k != "matched_name" && *k != "candidates").collect();
+    want.sort();
+    let got: Vec<&String> = u[0].as_object().unwrap().keys().collect();
+    assert_eq!(got, want);
+    let c = &doc["counts"];
+    assert_eq!(c["unresolved"], 1);
+    assert_eq!(c["unresolved_production"], 1);
+    assert_eq!(c["unresolved_by_method"]["get"], 1);
+    assert_eq!(c["access_calls_unresolved_not_listed"], 1);
+}
+
+#[test]
+fn cfg_switched_imports_are_reported_as_ambiguous() {
+    let doc = scan(WS, &["ws-d"]);
+    let f = "d/src/lib.rs";
+    for needle in ["m: HashMap<u8, u8>, //~ map", "let mut s: HashSet<u8>"] {
+        let m = at(&doc, "maps", f, line_of(WS, f, needle));
+        assert_eq!(m.len(), 1, "{needle}");
+        assert_eq!(m[0]["hasher"], "cfg-ambiguous", "{needle}");
+    }
+    let site = at(&doc, "sites", f, line_of(WS, f, "self.m.contains_key"));
+    assert_eq!(site[0]["hasher"], "cfg-ambiguous");
+    assert_eq!(doc["counts"]["maps_by_hasher"]["cfg-ambiguous"], 2);
+    assert_eq!(doc["counts"]["maps_by_hasher"]["default"], 1);
+}
+
+#[test]
+fn function_body_imports_and_types_stay_in_their_body() {
+    let doc = scan(WS, &["ws-d"]);
+    let f = "d/src/lib.rs";
+    let b = at(&doc, "maps", f, line_of(WS, f, "let mut m: Map<u8, u8> = Map::new()"));
+    assert_eq!(b.len(), 1);
+    assert_eq!(b[0]["path"], "ws_d::scoped::b::m");
+    assert_eq!(b[0]["hasher"], "default");
+    for function in ["ws_d::scoped::a", "ws_d::scoped::c", "ws_d::scoped::d"] {
+        for list in ["maps", "sites", "unattributed", "unresolved"] {
+            for r in doc[list].as_array().unwrap() {
+                let at = if list == "maps" { &r["path"] } else { &r["function"] };
+                assert!(!at.as_str().unwrap().starts_with(function), "{list}: {r}");
+            }
+        }
+    }
+    let doc = scan(BASIC, &[]);
+    let f = "src/scoped.rs";
+    let all: Vec<_> = doc["maps"].as_array().unwrap().iter().filter(|m| m["file"] == f).collect();
+    let paths: Vec<&str> = all.iter().map(|m| m["path"].as_str().unwrap()).collect();
+    assert_eq!(
+        paths,
+        [
+            "basic_fixture::scoped::scoped_std::m",
+            "basic_fixture::scoped::after_local_type::m",
+            "basic_fixture::scoped::nested_fn::inner::b",
+            "basic_fixture::scoped::nested_fn::bag",
+        ]
+    );
+}
+
+#[test]
+fn hasher_type_parameter_defaulting_to_random_state() {
+    let doc = scan(BASIC, &[]);
+    let f = "src/review.rs";
+    let hasher = |needle: &str| {
+        let m = at(&doc, "maps", f, line_of(BASIC, f, needle));
+        assert_eq!(m.len(), 1, "{needle}");
+        m[0]["hasher"].as_str().unwrap().to_string()
+    };
+    assert_eq!(hasher("pub type Gen<K, V, S = RandomState>"), "default-via-type-param");
+    assert_eq!(hasher("g: Gen<u8, u8>,"), "default-via-type-param");
+    assert_eq!(hasher("spelled: Bare<u8, u8, RandomState>"), "default-via-type-param");
+    assert_eq!(hasher("map: HashMap<K, V, S>, //~ map"), "default-via-type-param");
+    for needle in ["fast: Gen<u8, u8, Fixed>", "pub type Bare<K, V, S>", "fast: Cache<u8, u8, Fixed>"] {
+        assert!(at(&doc, "maps", f, line_of(BASIC, f, needle)).is_empty(), "{needle}");
+    }
+    let slow = at(&doc, "sites", f, line_of(BASIC, f, "self.slow.map.contains_key"));
+    assert_eq!(slow[0]["map"]["name"], "Cache::map");
+    assert!(at(&doc, "sites", f, line_of(BASIC, f, "self.fast.map.contains_key")).is_empty());
+    let generic = at(&doc, "sites", f, line_of(BASIC, f, "self.map.contains_key(k) //~ site"));
+    assert_eq!(generic[0]["function"], "basic_fixture::review::Cache::has");
+    assert_eq!(generic[0]["hasher"], "default-via-type-param");
+    assert_eq!(doc["counts"]["maps_by_hasher"]["default-via-type-param"], 4);
+}
+
+#[test]
+fn enum_payloads_tuples_nested_containers_and_late_locals() {
+    let doc = scan(BASIC, &[]);
+    let f = "src/review.rs";
+    let name = |needle: &str| -> Vec<String> {
+        at(&doc, "sites", f, line_of(BASIC, f, needle))
+            .iter()
+            .map(|s| s["map"]["name"].as_str().unwrap().to_string())
+            .collect()
+    };
+    assert_eq!(name("En::A { m } =>"), ["En::A::m"]);
+    assert_eq!(name("En::B(m) =>"), ["En::B::0"]);
+    assert_eq!(name("s.t.0.get(&1)"), ["Tup::t", "Wrapped::0"]);
+    assert_eq!(name("m.contains_key(&1) //~ site"), ["p"]);
+    // The BTreeMap access is not reported anywhere; the nested set's access is a site.
+    let line = line_of(BASIC, f, "self.bt.get(&1).unwrap().contains(&1)");
+    let nested = at(&doc, "sites", f, line);
+    assert_eq!(nested.len(), 1);
+    assert_eq!(nested[0]["method"], "contains");
+    assert_eq!(nested[0]["collection"], "HashSet");
+    assert_eq!(nested[0]["map"]["name"], "Nest::bt");
+    assert!(at(&doc, "unattributed", f, line).is_empty());
+    assert!(at(&doc, "unresolved", f, line).is_empty());
+    let late = at(&doc, "maps", f, line_of(BASIC, f, "m = HashMap::new();"));
+    assert_eq!(late[0]["kind"], "local");
+    assert_eq!(late[0]["name"], "m");
+    let q = at(&doc, "maps", f, line_of(BASIC, f, "let q = <HashMap<u8, u8>>::new()"));
+    assert_eq!(q.len(), 1);
+    assert_eq!(q[0]["kind"], "local");
+    assert_eq!(q[0]["name"], "q");
+    assert_eq!(q[0]["key_type"], "u8");
+}
+
+#[test]
 fn struct_field_site_through_once_cell_is_attributed_to_the_field() {
     let doc = scan(BASIC, &[]);
     let line = line_of(BASIC, "src/fields.rs", "   .get(key) //~ site");
@@ -253,25 +387,32 @@ fn unattributed_records_name_the_criterion_match() {
 
 #[test]
 fn every_access_call_is_accounted_for() {
-    for root in [BASIC, WS] {
-        let doc = scan(root, &[]);
+    for (root, packages) in [(BASIC, vec![]), (WS, vec![]), (WS, vec!["ws-a"]), (WS, vec!["ws-b", "ws-d"])] {
+        let doc = scan(root, &packages);
         let c = &doc["counts"];
         let n = |k: &str| c[k].as_u64().unwrap_or_else(|| panic!("counts.{k}"));
         assert_eq!(n("maps"), doc["maps"].as_array().unwrap().len() as u64);
         assert_eq!(n("sites"), doc["sites"].as_array().unwrap().len() as u64);
         assert_eq!(n("unattributed"), doc["unattributed"].as_array().unwrap().len() as u64);
+        assert_eq!(n("unresolved"), doc["unresolved"].as_array().unwrap().len() as u64);
+        assert_eq!(n("unresolved"), n("access_calls_unresolved_not_listed"));
         assert_eq!(
             n("access_calls"),
-            n("sites")
-                + n("unattributed")
-                + n("access_calls_resolved_to_other_types")
-                + n("access_calls_unresolved_not_listed")
+            n("sites") + n("unattributed") + n("unresolved") + n("access_calls_resolved_to_other_types"),
+            "{root} {packages:?}"
         );
-        assert!(n("access_calls_resolved_to_other_types") > 0);
+        for list in ["maps", "sites", "unattributed", "unresolved"] {
+            let production = doc[list]
+                .as_array()
+                .unwrap()
+                .iter()
+                .filter(|r| r["target"] == "src" && r["cfg_test"] == false)
+                .count() as u64;
+            assert_eq!(n(&format!("{list}_production")), production, "{root} {packages:?} {list}");
+        }
     }
-    let doc = scan(BASIC, &[]);
-    // `lookup_object.get(1)` in unresolved.rs.
-    assert_eq!(doc["counts"]["access_calls_unresolved_not_listed"], 1);
+    assert!(scan(BASIC, &[])["counts"]["access_calls_resolved_to_other_types"].as_u64().unwrap() > 0);
+    assert_eq!(scan(WS, &["ws-b"])["counts"]["access_calls"], 1);
 }
 
 #[test]
@@ -293,8 +434,8 @@ fn package_filter_and_cross_crate_attribution() {
         a["sites"].as_array().unwrap().iter().filter(|s| s["cfg_test"] == true).collect();
     assert_eq!(test_site.len(), 1);
     assert_eq!(test_site[0]["function"], "ws_a::tests::t");
-    assert_eq!(a["counts"]["sites_production"], 1);
-    assert_eq!(a["counts"]["maps_production"], 1);
+    assert_eq!(a["counts"]["sites_production"], 3);
+    assert_eq!(a["counts"]["maps_production"], 3);
     let err = machsmith_detector::run(Path::new(WS), WS, &["no-such-package".to_string()]);
     assert!(err.is_err());
 }
@@ -354,11 +495,16 @@ fn output_is_deterministic_sorted_and_free_of_absolute_paths() {
     assert!(!text.contains("/home/"), "no absolute paths");
     let doc: Value = serde_json::from_str(&text).unwrap();
     let top: Vec<&String> = doc.as_object().unwrap().keys().collect();
-    assert_eq!(top, ["counts", "maps", "root", "sites", "tool_version", "unattributed"]);
+    assert_eq!(top, ["counts", "maps", "root", "sites", "tool_version", "unattributed", "unresolved"]);
     assert_eq!(doc["root"], WS);
     assert!(doc["tool_version"].as_str().unwrap().starts_with("machsmith-detector "));
     sorted_keys(&doc);
-    for list in ["maps", "sites", "unattributed"] {
+    // `a/src/x.rs` sorts before `a/src/x/y.rs` (plain order of the relative path).
+    let files: Vec<&str> = doc["maps"].as_array().unwrap().iter().map(|m| m["file"].as_str().unwrap()).collect();
+    let x = files.iter().position(|f| *f == "a/src/x.rs").expect("x.rs has a map");
+    let y = files.iter().position(|f| *f == "a/src/x/y.rs").expect("x/y.rs has a map");
+    assert!(x < y);
+    for list in ["maps", "sites", "unattributed", "unresolved"] {
         let keys: Vec<(String, u64, u64)> = doc[list]
             .as_array()
             .unwrap()
@@ -382,4 +528,15 @@ fn output_does_not_depend_on_the_package_filter_order_or_trailing_slash() {
     let a = machsmith_detector::run(Path::new(WS), WS, &["ws-a".into(), "ws-b".into()]).unwrap();
     let b = machsmith_detector::run(Path::new(WS), WS, &["ws-b".into(), "ws-a".into()]).unwrap();
     assert_eq!(a, b);
+    // A trailing slash on the root changes nothing but the echoed `root`.
+    let slash = format!("{WS}/");
+    let plain = machsmith_detector::run(Path::new(WS), WS, &[]).unwrap();
+    assert_eq!(machsmith_detector::run(Path::new(&slash), WS, &[]).unwrap(), plain);
+    let bin = env!("CARGO_BIN_EXE_machsmith-detector");
+    let o = Command::new(bin).arg(&slash).output().expect("run detector binary");
+    assert!(o.status.success());
+    let mut with: Value = serde_json::from_slice(&o.stdout).unwrap();
+    assert_eq!(with["root"], slash.as_str());
+    with["root"] = Value::from(WS);
+    assert_eq!(with, serde_json::from_str::<Value>(&plain).unwrap());
 }
