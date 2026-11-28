@@ -46,6 +46,19 @@ pub fn cached_two(c: &mut HashMap<u64, u64>, k: u64) -> u64 {
         .or_insert_with(|| heavy(k))
 }
 
+// The closure's body is standard-library helpers only. They are called by the closure, not by the
+// map: their instructions are not hashing.
+#[inline(never)]
+pub fn cached_std(c: &mut HashMap<u64, u64>, k: u64) -> u64 {
+    *c.entry(k).or_insert_with(|| { // CACHED-STD
+        let mut x = k;
+        for i in 0..64u32 {
+            x = x.rotate_left(i % 63).wrapping_mul(0x9E37_79B9).swap_bytes() ^ u64::from(x.count_ones());
+        }
+        x
+    })
+}
+
 // A lookup made by a closure that runs under `HashMap: FromIterator`.
 #[inline(never)]
 pub fn rebuild_one(ix: &HashMap<u64, u64>, keys: &[u64]) -> HashMap<u64, u64> {
@@ -95,6 +108,7 @@ fn main() {
     for k in &keys {
         hits += cached_one(black_box(&mut cache), *k) as usize & 1;
         hits += cached_two(black_box(&mut cache), *k) as usize & 1;
+        hits += cached_std(black_box(&mut cache), *k) as usize & 1;
     }
     hits += rebuild_one(black_box(&cache), black_box(&keys)).len();
     hits += rebuild_two(black_box(&cache), black_box(&keys)).len();

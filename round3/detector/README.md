@@ -360,27 +360,39 @@ For a method written `<Type as Trait>::m` the test is applied to `Type` and to `
 are group frames. A map type or hasher that appears only as a generic argument does not make a
 frame a group frame.
 
-**Group samples and the caller (D3-19).** A sample is a group sample only when its **innermost**
-frame is a group frame. Walk outward over the unbroken run of group frames: the first frame that
-is not a group frame is the **caller**, the code that performed the map operation, with the line
-it did so on. The walk stops there, whatever lies further out.
+**Group samples and the caller (D3-19, corrected by D3-20).** A sample is a group sample when
 
-- A closure body that runs inside a map call is therefore not hashing:
-  in `cache.entry(k).or_insert_with(|| heavy(k))` the instructions of `heavy` have a non-group
-  innermost frame, written on one line or on two.
+- its **innermost** frame is a group frame; or
+- its innermost frames are **Rust standard-library leaf code directly inside a group frame**:
+  starting at the innermost frame, take the unbroken run of frames that are not group frames and
+  whose source file is under `/rustc/<hash>/library/core/`, `library/alloc/` or `library/std/`;
+  the frame right after that run must be a group frame. Nothing may lie between: no frame of the
+  tree, of a dependency, or of anything else. This is `rotate_left` and `wrapping_add` inside a
+  SipHash round, a pointer read inside the probe, the slice comparison of the key. A helper is
+  recognised by where its source is, never by its name.
+
+From that first group frame, walk outward over the unbroken run of group frames: the first frame
+that is not a group frame is the **caller**, the code that performed the map operation, with the
+line it did so on. The walk stops there, whatever lies further out.
+
+- A closure body that runs inside a map call is not hashing: in
+  `cache.entry(k).or_insert_with(|| heavy(k))` the instructions of `heavy` have a tree frame as
+  their innermost frame, written on one line or on two. The same holds when the closure's body is
+  library calls (`or_insert_with(|| k.rotate_left(7))`): the helper's innermost run ends at the
+  closure, a tree frame, not at a group frame.
 - A lookup made by a closure that itself runs under a map-typed frame belongs to the closure's
   line: `keys.iter().map(|k| ix.get(k)).collect::<HashMap<_, _>>()`,
   `m.values().filter(|v| set.contains(v)).count()`.
-- What the rule does not count, and so what makes every share a lower bound:
-  - **library helpers inlined into hashing.** An instruction whose innermost frame is
-    `core::intrinsics::rotate_left`, `u64::wrapping_add`, a pointer read or a slice comparison
-    is not a group sample although it sits inside a SipHash round or the probe. These are counted
-    per case in `std_leaf_samples` and per finding in `samples_std_leaf` (leading frames whose
-    source is `/rustc/<hash>/library/{core,alloc,std}/`, directly inside a group frame, then the
-    same walk), and shown as `share_with_std_leaf`. They are **not** in the share and decide
-    nothing. On CQLite's `partition_lookup` they are 24 to 27% of all samples, against 44 to
-    48% attributed;
-  - a user `impl Hash` or `impl PartialEq` body, or a third-party one, inlined into the probe.
+- What the rule does not count: a user `impl Hash` or `impl PartialEq` body, or a dependency's,
+  inlined into the probe (its innermost frame is tree or dependency code), and library helpers
+  that such a body calls.
+- What it counts although it is not hashing: a library function passed straight to a map call
+  with no closure of the tree in between (`or_insert_with(Vec::new)`, `or_default()` building a
+  library type): its frames are library leaf code directly inside a group frame.
+
+`std_leaf_samples` (per case) and `samples_std_leaf` (per finding) say how many of the group
+samples, and of a finding's line-matched samples, came in through the library-leaf clause. They
+are a breakdown: those samples are already in `group_samples` and in the finding's counts.
 
 **Matching the caller to the static half.** With the caller's file under the scanned tree (the
 tree's real path, or a `--source-prefix`), relative path `f`, and line `L`:
@@ -447,8 +459,9 @@ samples; a static JSON without `functions`; debug info `machsmith-hotsym` cannot
 
 - A finding's attributed samples in a case of a profile are
   `samples_line_exact + samples_line_range + samples_function + samples_out_of_line`. Its
-  **share** is `100 × attributed / samples of the case`; it is a **lower bound** (see above and
-  "Limits"). The shares in the output are rounded to 4 decimals; nothing is decided on them.
+  **share** is `100 × attributed / samples of the case`. There is one share; it is a
+  **lower bound** (see "Limits"). The shares in the output are rounded to 4 decimals; nothing is
+  decided on them.
 - A finding is **shown hot in a case** when, in every profile given,
   `100 × attributed >= 3 × samples of the case`, in integers. A case missing from a profile is
   not hot. A finding is **shown hot** when it is shown hot in at least one case. A finding that is
@@ -457,14 +470,13 @@ samples; a static JSON without `functions`; debug info `machsmith-hotsym` cannot
   (0 where the case is missing). Its **score** is the maximum over cases of its lowest share.
   Findings are ranked by score, highest first, compared as exact fractions; equal scores in order
   of the finding id (`file:line`, as a string). Rank 1 is the first. Only findings with at least
-  one attributed, shared-candidate or library-leaf sample are listed.
+  one attributed or shared-candidate sample are listed.
 - `hot_depends_on_inference` is true for a finding that is shown hot but would not be on
   `samples_line_exact + samples_line_range` alone, that is, whose status rests on the out-of-line
   rule or the function-level match.
-- `share_with_shared_callee` (attributed plus `samples_shared_candidate`) and
-  `share_with_std_leaf` (attributed plus `samples_std_leaf`) are for information. Neither is a
-  bound: libc compare, `no_caller` and `no_line` samples are in neither, and a shared callee's
-  samples are added to every candidate.
+- `share_with_shared_callee` (attributed plus `samples_shared_candidate`) is for information. It
+  is not a bound: libc compare, `no_caller` and `no_line` samples are not in it, and a shared
+  callee's samples are added to every candidate.
 
 One `scan.sh` call is one workload; ranks are per workload.
 
@@ -479,8 +491,8 @@ Keys sorted, no timestamps. `tool_version`, `static_tool_version`, `name`, `thre
   `hot_depends_on_inference`, `file`, `line`, `expr_line`, `function`, `package`, `target`,
   `cfg_test`, `sites[]` (the static half's fields), and `per_case.<case>`: `min_share`, `hot`,
   `profiles[]` in the order given, each with `share`, `share_with_shared_callee`,
-  `share_with_std_leaf`, `samples_line_exact`, `samples_line_range`, `samples_line` (their sum),
-  `samples_function`, `samples_out_of_line`, `samples_shared_candidate`, `samples_std_leaf`,
+  `samples_line_exact`, `samples_line_range`, `samples_line` (their sum), `samples_function`,
+  `samples_out_of_line`, `samples_shared_candidate`, `samples_std_leaf` (a breakdown, see above),
   `in_profile`;
 - `profiles[]`: `dir`, `samples`, `kernel_samples_dropped`, `lines_unparsed`,
   `libc_compare_available`, and `cases.<case>`: `samples`, `samples_other_dso`,
@@ -495,14 +507,23 @@ depends on which `memcmp` this host's libc and CPU select.
 
 ### Limits of the hot half
 
-- **Every share is a lower bound, by a wide margin.** Not in any finding's share: library helpers
-  inlined into hashing (`std_leaf_samples`), samples in an out-of-line function that several live
-  callers share, libc's `memcmp`, user `Hash` / `PartialEq` bodies inlined into the probe. On
-  CQLite's `partition_lookup` the known site's lowest share per case is 37.9 to 47.6%, against
-  59.9 to 67.5% with the library helpers; round 2's hand-defined group (all of
-  `lookup_partition`, `Hasher::write` and `bcmp`) was 96 to 97% of the workload. A
-  site with a true share a little above 3% can therefore go unshown. Code built with less
-  inlining (no LTO, `opt-level` below 3) is hit harder.
+- **Every share is a lower bound.** Not in any finding's share: samples in an out-of-line
+  function that several live callers share, libc's `memcmp`, user or dependency `Hash` /
+  `PartialEq` bodies inlined into the probe. On CQLite's `partition_lookup` the known site's
+  lowest share per case is 59.9 to 67.5%; round 2's hand-defined group (all of `lookup_partition`,
+  `Hasher::write` and `bcmp`) was 96 to 97% of the workload. A site with a true share a little
+  above 3% can therefore go unshown. Code built with less inlining (no LTO, `opt-level` below 3)
+  is hit harder.
+- **The library-leaf clause depends on where the standard library's source is recorded.** It
+  recognises `/rustc/<hash>/library/{core,alloc,std}/`, the paths of the toolchain's prebuilt
+  standard library. A binary built with `-Z build-std`, with remapped paths, or with a
+  locally-built toolchain records other paths; its helpers then do not count and shares drop to
+  the innermost-frame-only level (on `partition_lookup`, 37.9 to 47.6%).
+- **The caller rule was changed twice before the freeze, both times around a run on CQLite.**
+  "Outside the outermost group frame" (`86fbef7`) became "innermost frame is a group frame"
+  (D3-19, `445fb85`), then library leaf helpers were added back (D3-20).
+  `round3/results/detector/recall-check.md` reports all three runs. CQLite is the codebase the
+  detector is tuned on; the rule has met no other.
 - **The liveness test can misattribute.** An out-of-line function's samples go to the one live
   caller. A caller is not live when it has no sample of its own in the case, which happens to a
   caller that never got sampled and equally to one that runs rarely but whose callee is heavy

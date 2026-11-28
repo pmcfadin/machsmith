@@ -181,23 +181,42 @@ class Chains(unittest.TestCase):
         chain = [HB_GET, FROM_ITER, fr("core::iter::traits::iterator::Iterator::collect::<_>", RUST + "core/src/iter/traits/iterator.rs", 2000), user(22)]
         self.assertEqual(hotjoin.classify_chain(chain)[1][0], "core::iter::traits::iterator::Iterator::collect::<_>")
 
-    def test_innermost_frame_must_be_a_group_frame(self):
-        self.assertEqual(hotjoin.classify_chain([EQ, HB_GET, STD_GET, user(12)]), ("none", None))
-        self.assertEqual(hotjoin.classify_chain([ROTATE, SIP, HASH_ONE, HB_GET, user(12)]), ("none", None))
+    def test_library_leaf_helpers_directly_inside_a_group_frame_are_hashing(self):
+        # D3-20: rotate_left inside a SipHash round, the slice comparison inside the probe.
+        self.assertEqual(hotjoin.classify_chain([ROTATE, SIP, HASH_ONE, HB_GET, user(12)]), ("loc", user(12)))
+        self.assertEqual(hotjoin.classify_chain([EQ, HB_GET, STD_GET, user(12)]), ("loc", user(12)))
+        self.assertEqual(hotjoin.classify_chain([ROTATE, EQ, HB_GET, STD_GET, user(12)]), ("loc", user(12)))
+        # Inside an out-of-line group function the caller is still not in the chain.
+        self.assertEqual(hotjoin.classify_chain([ROTATE, SIP]), ("callee", None))
+        self.assertEqual(hotjoin.std_leaf_skip([ROTATE, SIP, HASH_ONE, user(12)]), 1)
+        self.assertEqual(hotjoin.std_leaf_skip([ROTATE, EQ, HB_GET, user(12)]), 2)
+        self.assertEqual(hotjoin.std_leaf_skip([SIP, user(12)]), 0)
+
+    def test_a_library_helper_is_not_hashing_unless_it_sits_directly_inside_a_group_frame(self):
+        closure = fr("app::cached::{closure#0}", TREE + "/app/src/reader.rs", 12)
+        dep = fr("dep::mix", "/home/x/.cargo/registry/src/dep-1.0/src/lib.rs", 9)
+        # c.entry(k).or_insert_with(|| k.rotate_left(7)): the helper is called by the closure, a
+        # tree frame lies between it and the map frame.
+        self.assertEqual(hotjoin.classify_chain([ROTATE, closure, OR_INSERT, user(12)]), ("none", None))
+        self.assertEqual(hotjoin.std_leaf_skip([ROTATE, closure, OR_INSERT, user(12)]), 0)
+        # The same with a dependency's frame between.
+        self.assertEqual(hotjoin.classify_chain([ROTATE, dep, SIP, HASH_ONE, user(12)]), ("none", None))
+        # A helper with no group frame at all, or as the whole chain.
+        self.assertEqual(hotjoin.classify_chain([ROTATE, user(12)]), ("none", None))
+        self.assertEqual(hotjoin.classify_chain([ROTATE]), ("none", None))
+        # Tree or dependency code as the innermost frame is never hashing.
+        self.assertEqual(hotjoin.classify_chain([user(70), OR_INSERT, user(12)]), ("none", None))
+        self.assertEqual(hotjoin.classify_chain([dep, HB_GET, user(12)]), ("none", None))
+        # A helper is recognised by where its source is, not by its name.
+        fake = fr("core::num::<impl u64>::rotate_left", TREE + "/app/src/core.rs", 3)
+        self.assertEqual(hotjoin.classify_chain([fake, SIP, user(12)]), ("none", None))
+
+    def test_innermost_frame_decides(self):
         self.assertEqual(hotjoin.classify_chain([user(12)]), ("none", None))
         self.assertEqual(hotjoin.classify_chain([]), ("none", None))
         # Every frame up to the physical function is a group frame: the caller is not in the chain.
         self.assertEqual(hotjoin.classify_chain([SIP]), ("callee", None))
         self.assertEqual(hotjoin.classify_chain([HASH_ONE, HB_GET]), ("callee", None))
-
-    def test_standard_library_leaf_frames_inside_a_group_frame_are_recognised(self):
-        self.assertEqual(hotjoin.std_leaf_skip([ROTATE, SIP, HASH_ONE, user(12)]), 1)
-        self.assertEqual(hotjoin.std_leaf_skip([ROTATE, EQ, HB_GET, user(12)]), 2)
-        self.assertEqual(hotjoin.std_leaf_skip([SIP, user(12)]), 0)
-        self.assertEqual(hotjoin.std_leaf_skip([ROTATE, user(12)]), 0)
-        self.assertEqual(hotjoin.std_leaf_skip([ROTATE]), 0)
-        # User code inside a group frame is not a library leaf.
-        self.assertEqual(hotjoin.std_leaf_skip([user(70), OR_INSERT, user(12)]), 0)
 
 
 class Matching(unittest.TestCase):
@@ -312,13 +331,14 @@ class Join(unittest.TestCase):
         self.assertEqual(r["samples"], 100)
         f = r["findings"][self.F + ":12"]
         self.assertEqual((f["samples_line_exact"], f["samples_line_range"], f["samples_function"],
-                          f["samples_out_of_line"]), (50, 0, 0, 0))
-        # The slice comparison's own instructions are not group samples; they are counted apart.
+                          f["samples_out_of_line"]), (70, 0, 0, 0))
+        # The slice comparison's own instructions are group samples (D3-20); how many of the
+        # finding's samples are such library leaf frames is kept as a breakdown.
         self.assertEqual(f["samples_std_leaf"], 20)
         self.assertEqual(r["std_leaf_samples"], 20)
         b = r["buckets"]
-        self.assertEqual(b["group_samples"], 70)
-        self.assertEqual(b["attributed_to_sites"], 50)
+        self.assertEqual(b["group_samples"], 90)
+        self.assertEqual(b["attributed_to_sites"], 70)
         self.assertEqual(b["hash_samples_no_site"], 7)
         self.assertEqual(b["hash_samples_outside_tree"], 5)
         self.assertEqual(b["hash_samples_no_line"], 8)
@@ -383,6 +403,17 @@ class Join(unittest.TestCase):
             self.assertEqual(f["samples_shared_candidate"], 20, other_site)
             self.assertEqual(r["buckets"]["hash_samples_shared_callee"], 20, other_site)
             self.assertEqual(r["shared_callees"][0]["candidates"], ["finding:" + self.F + ":12", "no_line"])
+
+    def test_a_library_helper_called_by_a_closure_inside_a_map_call_is_not_counted(self):
+        closure = fr("<app::Reader>::lookup::{closure#0}", TREE + "/" + self.F, 12)
+        chains = {0x1010: [SIP, HASH_ONE, OR_INSERT, user(12)],          # the entry lookup
+                  0x1020: [ROTATE, SIP, HASH_ONE, OR_INSERT, user(12)],  # a helper inside its hashing
+                  0x1030: [ROTATE, closure, OR_INSERT, user(12)],        # a helper the closure calls
+                  0x1040: [closure, OR_INSERT, user(12)]}                # the closure's own code
+        r = self.run_case(chains, {0x1010: 5, 0x1020: 3, 0x1030: 100, 0x1040: 50}, sites=[site(self.F, 12, method="entry")])
+        f = r["findings"][self.F + ":12"]
+        self.assertEqual((f["samples_line_exact"], f["samples_std_leaf"]), (8, 3))
+        self.assertEqual(r["buckets"]["group_samples"], 8)
 
     def test_range_matches_are_counted_apart_from_exact_ones(self):
         chains = {0x1010: [HB_GET, STD_GET, user(12)], 0x1020: [HB_GET, STD_GET, user(11)]}
@@ -487,11 +518,16 @@ class Ranking(unittest.TestCase):
             self.assertTrue(row["hot_depends_on_inference"], key)
         cold = hotjoin.rank([{"c": self.case(100, x={"samples_out_of_line": 1})}], 3.0)[0]
         self.assertFalse(cold["hot_depends_on_inference"])
-        # Shared-callee and library-leaf samples never make a finding hot.
-        row = hotjoin.rank([{"c": self.case(100, x={"samples_shared_candidate": 50, "samples_std_leaf": 40})}], 3.0)[0]
+        # Shared-callee samples never make a finding hot.
+        row = hotjoin.rank([{"c": self.case(100, x={"samples_shared_candidate": 50})}], 3.0)[0]
         self.assertFalse(row["hot"])
         p = row["per_case"]["c"]["profiles"][0]
-        self.assertEqual((p["share"], p["share_with_shared_callee"], p["share_with_std_leaf"]), (0.0, 50.0, 40.0))
+        self.assertEqual((p["share"], p["share_with_shared_callee"]), (0.0, 50.0))
+        # There is one share. The library-leaf count is a breakdown of it, never added to it.
+        row = hotjoin.rank([{"c": self.case(100, x={"samples_line_exact": 10, "samples_std_leaf": 4})}], 3.0)[0]
+        p = row["per_case"]["c"]["profiles"][0]
+        self.assertEqual((p["share"], p["samples_std_leaf"]), (10.0, 4))
+        self.assertNotIn("share_with_std_leaf", p)
 
 
 class Script(unittest.TestCase):
@@ -673,6 +709,7 @@ class Report(unittest.TestCase):
         self.assertIn("not a bound", text)
         self.assertIn("rank is trivial", text)
         self.assertNotIn("upper bound", text)
+        self.assertNotIn("not counted", text)
         self.assertIn("| 1 | `a.rs:1` | `T::m` | get | `u8` | `f` | 40.0000 | yes | 1/1 | no | 40/40 |", text)
 
 
@@ -773,15 +810,26 @@ class EndToEnd(unittest.TestCase):
     def source_line(self, frame):
         return frame[2] if frame[1].endswith("/fixture/src/main.rs") else None
 
+    def is_library(self, frame):
+        return re.match(r"^/rustc/[0-9a-f]+/library/(core|alloc|std)/", frame[1] or "") is not None
+
+    def caller_of_map_operation(self, chain):
+        """Independent of hotjoin.classify_chain: skip library frames at the innermost end, require
+        a group frame next, then return the first frame that is not a group frame (or None)."""
+        i = 0
+        while i < len(chain) and not hotjoin.is_anchor(chain[i][0]) and self.is_library(chain[i]):
+            i += 1
+        if i == len(chain) or not hotjoin.is_anchor(chain[i][0]):
+            return None
+        return next((f for f in chain[i:] if not hotjoin.is_anchor(f[0])), None)
+
     def map_operation_instructions(self, line, closure=None):
-        """Instructions whose innermost frame is a group frame and whose first frame that is not
-        one is fixture code at `line` (in a closure, not in one, or either)."""
+        """Instructions of a map operation (group frames, and library helpers directly inside
+        them, at the innermost end) whose caller is fixture code at `line` (in a closure, not in
+        one, or either)."""
         n = 0
         for addr, _, _, pretty in self.instructions:
-            chain = self.chains[addr]
-            if not chain or not hotjoin.is_anchor(chain[0][0]):
-                continue
-            caller = next((f for f in chain if not hotjoin.is_anchor(f[0])), None)
+            caller = self.caller_of_map_operation(self.chains[addr])
             if caller is None or self.source_line(caller) != line:
                 continue
             if closure is None or closure == ("{closure" in caller[0]):
@@ -845,6 +893,30 @@ class EndToEnd(unittest.TestCase):
             want = self.map_operation_instructions(self.marker(word))
             self.assertGreater(want, 0, word)
             self.assertEqual(got, want, word)
+
+    def test_a_library_helper_called_by_a_closure_inside_a_map_call_is_not_credited(self):
+        # c.entry(k).or_insert_with(|| mix(k)) where the closure's body is library calls only.
+        line = self.marker("CACHED-STD")
+        helper = 0
+        for addr, _, _, _ in self.instructions:
+            chain = self.chains[addr]
+            lead = [f for f in chain if self.is_library(f) and not hotjoin.is_anchor(f[0])]
+            if (chain and self.is_library(chain[0]) and not hotjoin.is_anchor(chain[0][0])
+                    and self.caller_of_map_operation(chain) is None
+                    and any("cached_std::{closure" in f[0] for f in chain)
+                    and any(hotjoin.is_anchor(f[0]) for f in chain) and lead):
+                helper += 1
+        self.assertGreater(helper, 0, "the fixture must inline a library helper into the closure below a map frame")
+        prof, _ = self.synth_profile("prof-cached-std")
+        doc = self.scan([prof], "out-cached-std")
+        got, finding = self.line_samples(doc, "CACHED-STD")
+        want = self.map_operation_instructions(line)
+        self.assertGreater(want, 0)
+        self.assertEqual(got, want)
+        # Some of what is credited is library leaf code inside the hashing itself.
+        p = finding["per_case"]["group/all"]["profiles"][0]
+        self.assertGreater(p["samples_std_leaf"], 0)
+        self.assertLessEqual(p["samples_std_leaf"], got)
 
     def test_a_lookup_in_a_closure_under_collect_or_fold_is_credited_on_one_line_or_two(self):
         prof, _ = self.synth_profile("prof-closures")

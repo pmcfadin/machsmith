@@ -22,7 +22,7 @@ import re
 import subprocess
 import sys
 
-VERSION = "machsmith-hotjoin 2"
+VERSION = "machsmith-hotjoin 3"
 THRESHOLD = 3.0
 
 # A frame is a group frame ("anchor") when the path of the function it belongs to, or of the type
@@ -148,33 +148,38 @@ def function_id(name):
 
 # ---- inline chains -------------------------------------------------------------------------------
 
-def classify_chain(chain):
-    """chain: frames (function, file, line), innermost first, the last being the physical function.
-    A sample is a group sample only when its innermost frame is a group frame. Walking outward
-    over the unbroken run of group frames:
-    -> ("loc", frame): the first frame that is not a group frame, the caller of the map operation,
-       with the line it was called from;
-       ("callee", None): every frame up to the physical function is a group frame, so the caller
-       is not in the chain;
-       ("none", None): the innermost frame is not a group frame (or there is no frame)."""
-    if not chain or not is_anchor(chain[0][0]):
-        return ("none", None)
-    for f in chain[1:]:
-        if not is_anchor(f[0]):
-            return ("loc", f)
-    return ("callee", None)
-
-
 def std_leaf_skip(chain):
-    """Number of leading frames that are standard-library code (by source path) directly inside a
-    group frame: `rotate_left` inside a SipHash round, a slice comparison inside the probe. Such a
-    sample is not a group sample under the rule; it is counted separately, for information."""
+    """Number of frames, from the innermost outward, that are Rust standard-library code (source
+    under `/rustc/<hash>/library/{core,alloc,std}/`) and not group frames, when the frame right
+    after that unbroken run is a group frame: `rotate_left` inside a SipHash round, a slice
+    comparison inside the probe. 0 when the run is empty, when it reaches the physical function,
+    or when anything else (tree code, a dependency, library code that is not followed by a group
+    frame) comes before a group frame."""
     n = 0
     while n < len(chain) and not is_anchor(chain[n][0]) and STD_FILE.match(chain[n][1] or ""):
         n += 1
     if n == 0 or n == len(chain) or not is_anchor(chain[n][0]):
         return 0
     return n
+
+
+def classify_chain(chain):
+    """chain: frames (function, file, line), innermost first, the last being the physical function.
+    A sample is a group sample when its innermost frame is a group frame, or when its innermost
+    frames are standard-library leaf code directly inside a group frame (`std_leaf_skip`).
+    Walking outward from that first group frame over the unbroken run of group frames:
+    -> ("loc", frame): the first frame that is not a group frame, the caller of the map operation,
+       with the line it was called from;
+       ("callee", None): every frame up to the physical function is a group frame, so the caller
+       is not in the chain;
+       ("none", None): not a group sample."""
+    start = std_leaf_skip(chain)
+    if start == len(chain) or not is_anchor(chain[start][0]):
+        return ("none", None)
+    for f in chain[start + 1:]:
+        if not is_anchor(f[0]):
+            return ("loc", f)
+    return ("callee", None)
 
 
 # ---- matching a caller location to the static half ----------------------------------------------
@@ -343,19 +348,16 @@ def join_case(binary, samples, matcher, bench_dso, libc):
             tree_samples += n
         kind, frame = classify_chain(chain)
         if kind == "none":
-            skip = std_leaf_skip(chain)
-            if skip:
-                # Not a group sample under the rule. Counted, and credited for information only.
-                std_leaf += n
-                kind, frame = classify_chain(chain[skip:])
-                if kind == "loc":
-                    label = matcher.match(frame)
-                    if label[0] == "finding":
-                        counters(label[1])["samples_std_leaf"] += n
             continue
         buckets["group_samples"] += n
+        leaf = std_leaf_skip(chain) > 0
+        if leaf:
+            std_leaf += n          # a breakdown of the group, not a separate count
         if kind == "loc":
-            bucket(matcher.match(frame), frame, n, False)
+            label = matcher.match(frame)
+            bucket(label, frame, n, False)
+            if leaf and label[0] == "finding":
+                counters(label[1])["samples_std_leaf"] += n
         else:
             start = binary.function_start(addr)
             callee_samples[start] += n
@@ -464,7 +466,6 @@ def rank(profiles, threshold):
                 c["samples_line"] = by_line
                 c["share"] = _share(attributed, total)
                 c["share_with_shared_callee"] = _share(attributed + c["samples_shared_candidate"], total)
-                c["share_with_std_leaf"] = _share(attributed + c["samples_std_leaf"], total)
                 c["in_profile"] = res is not None
                 entries.append(c)
             low = min(exact)

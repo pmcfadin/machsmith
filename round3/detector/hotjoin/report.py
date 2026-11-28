@@ -65,13 +65,11 @@ def render(doc, top):
                      "%d/%d" % (len(f["hot_cases"]), len(doc["cases"])),
                      "yes" if f["hot_depends_on_inference"] else "no",
                      "%d/%d" % (exact, attributed),
-                     "%.4f" % max(p["share_with_shared_callee"] for p in entries),
-                     "%.4f" % max(p["share_with_std_leaf"] for p in entries)])
+                     "%.4f" % max(p["share_with_shared_callee"] for p in entries)])
     if rows:
         lines += [table(["rank", "finding", "map", "method", "key", "function", "score % (lower bound)", "shown hot",
                          "hot cases", "hot depends on inference", "exact-line / attributed samples",
-                         "highest share with shared callees % (not a bound)",
-                         "highest share with library leaf frames % (not counted)"], rows), ""]
+                         "highest share with shared callees % (not a bound)"], rows), ""]
         if len(doc["findings"]) == 1:
             lines += ["(One finding has samples: its rank is trivial.)", ""]
         if len(doc["findings"]) > top:
@@ -81,12 +79,13 @@ def render(doc, top):
     keys = ["group_samples", "attributed_to_sites", "hash_samples_unattributed", "hash_samples_unresolved",
             "hash_samples_no_site", "hash_samples_outside_tree", "hash_samples_no_line",
             "hash_samples_shared_callee", "hash_samples_no_caller"]
-    other = ["std_leaf_samples", "samples_no_debug", "unsymbolised_bench_samples", "lines_unparsed"]
+    other = ["samples_no_debug", "unsymbolised_bench_samples", "lines_unparsed"]
     rows = []
     for p in doc["profiles"]:
         tot = dict.fromkeys(keys + other, 0)
-        libc, any_none = 0, False
+        libc, any_none, leaf = 0, False, 0
         for c in p["cases"].values():
+            leaf += c["std_leaf_samples"]
             for k in keys:
                 tot[k] += c["buckets"][k]
             for k in other:
@@ -95,12 +94,14 @@ def render(doc, top):
                 any_none = True
             else:
                 libc += c["libc_compare_samples"]
-        rows.append(["`%s`" % p["dir"], p["samples"]] + [tot[k] for k in keys + other] + ["n/a" if any_none else libc])
-    lines += ["Samples, summed over the cases of each profile. The first nine columns after `samples` are the group "
-              "(`group_samples` and where each of its samples went); the last five are outside the group:", "",
-              table(["profile", "samples"] + [k.replace("hash_samples_", "") for k in keys]
-                    + ["library leaf frames", "no debug info", "unknown symbol", "script lines not parsed",
-                       "libc memcmp/bcmp"], rows), ""]
+        rows.append(["`%s`" % p["dir"], p["samples"], tot[keys[0]], leaf] + [tot[k] for k in keys[1:] + other]
+                    + ["n/a" if any_none else libc])
+    lines += ["Samples, summed over the cases of each profile. `group_samples` is the group; `of which library leaf` "
+              "is the part of it whose innermost frames are standard-library helpers; the next eight columns say "
+              "where each group sample went; the last four are outside the group:", "",
+              table(["profile", "samples", "group_samples", "of which library leaf"]
+                    + [k.replace("hash_samples_", "") for k in keys[1:]]
+                    + ["no debug info", "unknown symbol", "script lines not parsed", "libc memcmp/bcmp"], rows), ""]
     return "\n".join(lines)
 
 
