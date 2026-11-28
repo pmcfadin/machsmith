@@ -6,7 +6,8 @@
 #   prints: <path> <sha256>
 # Binary:   $R3_BINS/<codebase>/<sha12>/<bench>   Manifest: the same path plus .meta.json, with
 #           {codebase, commit (40 hex), branch, bench, package, features, sha256, built_at, rustc}
-# Cargo target: work/target/r3-bench-<codebase>, shared by every revision of that codebase.
+# Cargo target: work/target/r3-bench-<codebase>/<sha12>, one per commit, so a build of one revision
+#           can never hand another revision its artifact (remove one with prune-targets.sh).
 set -euo pipefail
 . /home/dev/projects/machsmith/round3/env.sh
 
@@ -14,9 +15,8 @@ set -euo pipefail
 cb=$1 rev=$2 bench=$3
 command -v jq >/dev/null || { echo "build.sh: jq is required" >&2; exit 1; }
 script_test=false
-tdir=$MSX_WORK/target/r3-bench-$cb
 st_rc=0; r3_script_test || st_rc=$?
-case $st_rc in 0) script_test=true; tdir=$R3_SCRIPT_TEST_DIR/target ;; 1) ;; *) exit 1 ;; esac
+case $st_rc in 0) script_test=true ;; 1) ;; *) exit 1 ;; esac
 r3_require_workload "$cb" "$bench" || exit 2
 r3_require_unlocked || exit 1
 
@@ -30,6 +30,15 @@ features=$(r3_cb "$cb" .features)
 sha=$(git -C "$clone" rev-parse --verify "$rev^{commit}") || { echo "build.sh: cannot resolve $rev in $clone" >&2; exit 1; }
 sha12=${sha:0:12}
 wt=$wtroot/$sha12
+tdir=$(r3_target_root bench "$cb")/$sha12
+mkdir -p "$tdir"
+have=$(df -BG --output=avail "$tdir" 2>/dev/null | tail -n 1 | tr -dc '0-9')
+min=${R3_BUILD_MIN_FREE_GIB:-10}
+if [ -z "$have" ] || [ "$have" -lt "$min" ]; then
+    echo "build.sh: refusing to start: the volume of $tdir has ${have:-unknown} GiB available, need >= $min GiB" >&2
+    exit 1
+fi
+echo "build.sh: cargo target dir $tdir" >&2
 
 if [ -e "$wt" ]; then
     # an existing worktree is reused only as git left it: a binary is never built from edited sources

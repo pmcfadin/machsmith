@@ -87,6 +87,8 @@ fn env_in(dir: &Path, core: usize) -> RunEnv {
         test_mode: true,
         bench_env: cqlite_env(),
         base_commit: None,
+        case_filter: None,
+        bench_cwd: None,
     }
 }
 
@@ -1275,4 +1277,143 @@ fn oversized_probe_file_is_not_stored() {
     assert_eq!(r["status"], "OK", "{r}");
     assert_eq!(r["probe_counters"][0]["base"], json!({"n": 1}));
     assert_eq!(r["probe_counters"][0]["cand"], json!({"error": "too large", "bytes": big.len()}));
+}
+
+// ---- round 3: Task 2b (case filters D3-17, bench cwd) ----
+
+const THREE_CASES: (&str, &str) = ("FAKE_CASES", "g/a,g/b,h/c(2)");
+const FILTER: &str = r"^(g/a|h/c\(2\))$";
+
+fn filtered_env(d: &Path, core: usize, scratch: &str) -> RunEnv {
+    RunEnv { case_filter: Some(FILTER.into()), scratch: d.join(scratch), ..env_in(d, core) }
+}
+
+/// The workload's filter is Criterion's positional filter for every bench process, both arms,
+/// whatever the kind; the record carries it; the workload is the filtered case set.
+#[test]
+fn case_filter_reaches_every_bench_process_and_is_recorded() {
+    let d = tmpdir("filter");
+    let vars = [THREE_CASES, FAST[0], ("FAKE_ENVDUMP", "1")];
+    let (b, b2) = (arm(&d, "a.sh", "base", &vars), arm(&d, "a2.sh", "base", &vars));
+    let c = arm(&d, "b.sh", "cand", &[THREE_CASES, FAST[0], ("FAKE_ENVDUMP", "1"), ("FAKE_FACTOR", "0.9")]);
+    let env = filtered_env(&d, 5, "null");
+    let null = run(&spec(RunKind::Null, &b, &b2, 40, &[], None), &env).unwrap();
+    let n = record(&env, &null);
+    assert_eq!(n["status"], "OK", "{n}");
+    assert_eq!((&n["case_filter"], &n["cases"], &n["target_cases"]), (&json!(FILTER), &json!(["g/a", "h/c(2)"]), &json!(2)));
+    for (kind, sessions, scratch) in [(RunKind::Screen, 1, "screen"), (RunKind::Probe, 1, "probe"), (RunKind::Crosscheck, 1, "cross"), (RunKind::Confirm, 40, "confirm")] {
+        let env = filtered_env(&d, 5, scratch);
+        let r = record(&env, &run(&spec(kind, &b, &c, sessions, &[], Some(&null)), &env).unwrap());
+        assert_eq!(r["status"], "OK", "{kind:?}: {r}");
+        assert_eq!(r["case_filter"], FILTER, "{kind:?}");
+        assert_eq!(r["cases"], json!(["g/a", "h/c(2)"]), "{kind:?}");
+        assert!(r["results"].get("g/b").is_none(), "{kind:?}: a filtered-out case was measured");
+        for role in ["base", "cand"] {
+            let args = envdump(&env, 0, role)["ARGS"].clone();
+            assert_eq!(args, format!("--bench|--warm-up-time|1|--measurement-time|3|--sample-size|50|--noplot|{FILTER}"), "{kind:?} {role}");
+        }
+    }
+    // without a filter no positional argument is passed at all (CQLite, metadata)
+    let env = RunEnv { scratch: d.join("plain"), ..env_in(&d, 5) };
+    let r = record(&env, &run(&spec(RunKind::Null, &b, &b2, 1, &[], None), &env).unwrap());
+    assert_eq!((&r["case_filter"], r["cases"].as_array().unwrap().len()), (&Value::Null, 3));
+    assert!(r.as_object().unwrap().contains_key("case_filter"), "the key is always there");
+    assert!(envdump(&env, 0, "base")["ARGS"].ends_with("|--noplot"));
+}
+
+/// A null taken under another filter (or none) cannot back a run, even if the case sets agree.
+#[test]
+fn null_with_another_case_filter_refused() {
+    let d = tmpdir("filternull");
+    let b = arm(&d, "a.sh", "base", &[]);
+    let c = arm(&d, "b.sh", "cand", &[("FAKE_FACTOR", "0.9")]);
+    let env = RunEnv { case_filter: Some("^g/".into()), ..env_in(&d, 8) };
+    let mut other = null_body(&b.sha256, 40, &["g/a", "g/b"], 0.0002, 0.0002);
+    other["case_filter"] = json!("^g/(a|b)$");
+    let unfiltered = synthetic_null(&env, &b.sha256, None); // no case_filter key at all
+    for null in [append_null(&env, other), unfiltered] {
+        for kind in [RunKind::Confirm, RunKind::Screen, RunKind::Probe] {
+            let r = record(&env, &run(&spec(kind, &b, &c, 2, &[], Some(&null)), &env).unwrap());
+            assert_eq!(r["status"], "refused", "{kind:?}: {r}");
+            assert!(r["reason"].as_str().unwrap().contains("case filter"), "{kind:?}: {r}");
+        }
+    }
+    // and a filtered null does not back an unfiltered run
+    let plain = env_in(&d, 8);
+    let mut body = null_body(&b.sha256, 40, &["g/a", "g/b"], 0.0002, 0.0002);
+    body["case_filter"] = json!("^g/");
+    let null = append_null(&plain, body.clone());
+    let r = record(&plain, &run(&spec(RunKind::Screen, &b, &c, 2, &[], Some(&null)), &plain).unwrap());
+    assert!(r["status"] == "refused" && r["reason"].as_str().unwrap().contains("case filter"), "{r}");
+    // the same filter: accepted
+    let r = record(&env, &run(&spec(RunKind::Screen, &b, &c, 2, &[], Some(&null)), &env).unwrap());
+    assert_eq!(r["status"], "OK", "{r}");
+    assert!(!env.scratch.join("s1").exists() || true);
+}
+
+/// Every bench process runs in the codebase's bench directory; a directory that is not there
+/// refuses the run.
+#[test]
+fn bench_cwd_is_applied_recorded_and_must_exist() {
+    let d = tmpdir("cwd");
+    let cwd = d.join("clone/parquet");
+    std::fs::create_dir_all(&cwd).unwrap();
+    let vars = [("FAKE_ENVDUMP", "1")];
+    let (b, c) = (arm(&d, "a.sh", "base", &vars), arm(&d, "b.sh", "cand", &vars));
+    // a relative scratch must still work when the bench runs elsewhere
+    let env = RunEnv { bench_cwd: Some(cwd.clone()), ..env_in(&d, 6) };
+    let r = record(&env, &run(&spec(RunKind::Null, &b, &c, 1, &[], None), &env).unwrap());
+    assert_eq!(r["status"], "OK", "{r}");
+    assert_eq!(r["bench_cwd"], json!(cwd));
+    for role in ["base", "cand"] {
+        assert_eq!(Path::new(&envdump(&env, 0, role)["CWD"]), std::fs::canonicalize(&cwd).unwrap(), "{role}");
+    }
+    let gone = RunEnv { bench_cwd: Some(d.join("clone/nope")), scratch: d.join("s2"), ..env_in(&d, 6) };
+    let r = record(&gone, &run(&spec(RunKind::Null, &b, &c, 1, &[], None), &gone).unwrap());
+    assert_eq!(r["status"], "refused", "{r}");
+    assert!(r["reason"].as_str().unwrap().contains("bench_cwd") && r["reason"].as_str().unwrap().contains("nope"), "{r}");
+    assert!(!gone.scratch.exists());
+    // none configured: the record says null and the bench inherits the referee's directory
+    let plain = RunEnv { scratch: d.join("s3"), ..env_in(&d, 6) };
+    let r = record(&plain, &run(&spec(RunKind::Null, &b, &c, 1, &[], None), &plain).unwrap());
+    assert_eq!(r["bench_cwd"], Value::Null);
+    assert_eq!(Path::new(&envdump(&plain, 0, "base")["CWD"]), std::env::current_dir().unwrap());
+}
+
+/// The CLI takes filter and cwd from codebases.json and from nowhere else.
+#[test]
+fn cli_takes_filter_and_cwd_from_the_configuration_only() {
+    let d = tmpdir("clifilter");
+    let vars = [THREE_CASES, ("FAKE_ENVDUMP", "1")];
+    let (b, c) = (arm(&d, "a.sh", "base", &vars), arm(&d, "b.sh", "cand", &vars));
+    std::fs::create_dir_all(d.join("clone/sub")).unwrap();
+    let cfg = d.join("codebases.json");
+    std::fs::write(&cfg, json!({"fix": {"clone": d.join("clone"), "worktrees": "w", "package": "p", "workloads": ["wl", "plain"],
+        "filters": {"wl": FILTER}, "bench_cwd": "sub"}}).to_string()).unwrap();
+    let go = |workload: &str, scratch: &str, extra: &[&str]| {
+        let mut cmd = Command::new(env!("CARGO_BIN_EXE_r3"));
+        cmd.args(["run", "--kind", "null", "--codebase", "fix", "--workload", workload, "--sessions", "1", "--base", b.bin.to_str().unwrap(), "--cand", c.bin.to_str().unwrap()]).args(extra);
+        cli_env(&mut cmd, &d);
+        cmd.env("R3_CODEBASES", &cfg).env("R3_SCRATCH", d.join(scratch)).env("R3_CASE_FILTER", "^g/b$").env("CRITERION_FILTER", "^g/b$");
+        let o = cmd.output().unwrap();
+        (o.status.success(), String::from_utf8_lossy(&o.stderr).into_owned())
+    };
+    let (ok, err) = go("wl", "s-wl", &[]);
+    assert!(ok, "{err}");
+    let r = ledger::read_all(&d.join("ledger.jsonl")).unwrap().pop().unwrap();
+    assert_eq!((&r["case_filter"], &r["cases"]), (&json!(FILTER), &json!(["g/a", "h/c(2)"])), "environment variables do not change the filter");
+    assert_eq!(r["bench_cwd"], json!(d.join("clone/sub")));
+    let (ok, err) = go("plain", "s-plain", &[]);
+    assert!(ok, "{err}");
+    let r = ledger::read_all(&d.join("ledger.jsonl")).unwrap().pop().unwrap();
+    assert_eq!((&r["case_filter"], r["cases"].as_array().unwrap().len()), (&Value::Null, 3));
+    for flag in ["--filter", "--case-filter", "--cwd"] {
+        let (ok, err) = go("wl", "s-flag", &[flag, "x"]);
+        assert!(!ok && err.contains("unknown flag"), "{flag}: {err}");
+    }
+    // the real file: arrow-rs's D3-17 filters reach a run (test mode, fake bench)
+    let o = r3(&d, &["run", "--kind", "null", "--codebase", "arrow-rs", "--workload", "arrow_writer", "--sessions", "1", "--base", b.bin.to_str().unwrap(), "--cand", c.bin.to_str().unwrap()]);
+    let r = ledger::read_all(&d.join("ledger.jsonl")).unwrap().pop().unwrap();
+    assert_eq!(r["case_filter"], "/default$", "{}", String::from_utf8_lossy(&o.stderr));
+    assert_eq!(r["bench_cwd"], "/home/dev/projects/machsmith/work/arrow-rs-r3/parquet");
 }

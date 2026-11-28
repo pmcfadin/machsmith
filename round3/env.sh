@@ -12,7 +12,10 @@ export R3_LEDGER=$R3_ROOT/results/ledger.jsonl
 # Per codebase: clone, worktrees, package, features, workloads, bench environment, test command.
 # The scripts read it with the r3_cb* helpers below; the referee reads the same file.
 export R3_CODEBASES=$R3_ROOT/codebases.json
-export CQLITE_DATASETS_ROOT=/home/dev/projects/cqlite/test-data/datasets
+# D3-14: round 3's own dataset copy. The path is written in codebases.json (and pinned in the
+# referee, run.rs DATASETS_ROOT); every script takes it from here, never from the caller.
+CQLITE_DATASETS_ROOT=$(jq -r '.cqlite.env.CQLITE_DATASETS_ROOT // empty' "$R3_CODEBASES" 2>/dev/null)
+export CQLITE_DATASETS_ROOT
 # R3_BASE: set in Task 6 (DECISIONS). Until then it is unset; a script that needs it calls
 # r3_require_base.
 unset R3_BASE
@@ -69,6 +72,33 @@ r3_cb_path() {
 
 # r3_cb_env <codebase>: one KEY=value line per variable of the codebase's bench environment.
 r3_cb_env() { jq -r --arg c "$1" '.[$c].env // {} | to_entries[] | "\(.key)=\(.value)"' "$R3_CODEBASES"; }
+
+# r3_cb_filter <codebase> <workload>: the workload's Criterion case filter (D3-17), or an empty line.
+r3_cb_filter() { jq -r --arg c "$1" --arg w "$2" '.[$c].filters[$w] // ""' "$R3_CODEBASES"; }
+
+# r3_cb_cwd <codebase>: the absolute working directory of the codebase's bench processes
+# (<clone>/<bench_cwd>), or an empty line when none is configured.
+r3_cb_cwd() {
+    local d
+    d=$(r3_cb "$1" .bench_cwd)
+    [ -n "$d" ] && echo "$(r3_cb_path "$1" clone)/$d" || echo ""
+}
+
+# r3_target_root <bench|test> <codebase>: the directory that holds one cargo target dir per commit
+# (<root>/<sha12>) for build.sh (work/target/r3-bench-<codebase>) or test.sh (the dev cache volume,
+# .../machsmith-r3/r3-test-<codebase>). One dir per commit: cargo names a workspace member's
+# artifacts the same in every checkout and trusts file times, so a shared dir can hand one
+# revision another revision's binary.
+r3_target_root() {
+    local base
+    case "$1" in
+        bench) base=$MSX_WORK/target ;;
+        test) base=/home/dev/.cache-dev/targets/machsmith-r3 ;;
+        *) echo "r3: r3_target_root: bench or test, not '$1'" >&2; return 1 ;;
+    esac
+    [ -z "${R3_SCRIPT_TEST_DIR:-}" ] || base=$R3_SCRIPT_TEST_DIR/target
+    echo "$base/r3-$1-$2"
+}
 
 # Script self-tests only (round3/test_scripts.sh). With R3_SCRIPT_TEST_DIR=<dir> set, build.sh and
 # test.sh read <dir>/codebases.json and write bins, the ledger, logs and cargo targets under <dir>,

@@ -164,9 +164,16 @@ fn cmd_run(flags: &BTreeMap<String, String>) -> Result<i32, String> {
         rule: flags.get("rule").cloned(),
         null_ref: flags.get("null").cloned(),
     };
+    // The bench directory is under machsmith's work/ (the clone); only test mode may point elsewhere.
+    let bench_cwd = cb.bench_cwd_abs();
+    if let Some(d) = bench_cwd.as_deref().filter(|d| !test_mode && !d.starts_with(Path::new(ledger::MACHSMITH_DIR).join("work"))) {
+        return Err(format!("bench_cwd {} is not under {}/work", d.display(), ledger::MACHSMITH_DIR));
+    }
     let probe: Arc<dyn Probe + Send + Sync> = if test_mode { Arc::new(QuietProbe) } else { Arc::new(ProcProbe) };
     let env = RunEnv { ledger: ledger_p.clone(), lock: PathBuf::from(lock), scratch, probe, quiet: !test_mode,
         test_mode,
+        case_filter: cb.filter(workload).map(String::from),
+        bench_cwd,
         bench_env: cb.env,
         base_commit: cb.base_commit,
     };

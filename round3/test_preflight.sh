@@ -18,12 +18,34 @@ printf '{"read":{"path":"bins/read","sha256":"%s"}}\n' "$sha" > "$T/good.json"
 printf '{"read":{"path":"bins/read","sha256":"%064d"}}\n' 0 > "$T/badsha.json"
 printf '{"read":{"path":"bins/gone","sha256":"%s"}}\n' "$sha" > "$T/missing.json"
 
+# A configuration of its own: preflight's checks on base_commit, the dataset root and the bench
+# directory are about what codebases.json says, and the real file's CQLite entries are not
+# filled in before the round 3 base exists.
+C=0123456789abcdef0123456789abcdef01234567
+mkdir -p "$T/ds" "$T/ds-empty" "$T/aclone/parquet"; echo x > "$T/ds/bundle"
+cb_json() { # <datasets root> <cqlite base_commit json> <arrow bench_cwd>
+    cat <<JSON
+{"cqlite":   {"clone": "$T/cclone", "worktrees": "$T/w", "package": "p", "workloads": ["read"],
+              "env": {"CQLITE_DATASETS_ROOT": "$1"}, "base_commit": $2},
+ "arrow-rs": {"clone": "$T/aclone", "worktrees": "$T/w", "package": "p", "workloads": ["metadata"],
+              "env": {}, "bench_cwd": "$3", "base_commit": "$C"},
+ "plain":    {"clone": "$T/aclone", "worktrees": "$T/w", "package": "p", "workloads": ["x"], "env": {}, "base_commit": "$C"}}
+JSON
+}
+cb_json "$T/ds" "\"$C\"" parquet > "$T/codebases.json"
+cb_json "$T/ds" null parquet > "$T/nobase.json"
+cb_json "$T/ds-missing" "\"$C\"" parquet > "$T/nods.json"
+cb_json "$T/ds-empty" "\"$C\"" parquet > "$T/emptyds.json"
+cb_json "$T/ds" "\"$C\"" nowhere > "$T/nocwd.json"
+
 # run [VAR=value ...]; sets $rc $out $err. The codebase argument is $CB (default cqlite);
 # ARGS, when set, replaces the whole argument list.
 run() {
     local args=("${CB:-cqlite}")
     [ -z "${ARGS+x}" ] || args=($ARGS)
-    env "R3_PREFLIGHT_BINARIES=$T/good.json" "R3_PREFLIGHT_ROOT=$T/root" "R3_PREFLIGHT_LOCK=$T/lock" \
+    env -u CQLITE_DATASETS_ROOT "R3_PREFLIGHT_CODEBASES=$T/codebases.json" \
+        "R3_PREFLIGHT_BINARIES=$T/good.json" "R3_PREFLIGHT_ROOT=$T/root" "R3_PREFLIGHT_LOCK=$T/lock" \
+        "R3_PREFLIGHT_REFEREE_SHA=$T/no-referee.sha256" \
         "R3_BIN=$good_r3" "R3_PERF=$good_perf" "$@" bash "$PRE" ${args[@]+"${args[@]}"} >"$T/out" 2>"$T/err"
     rc=$?; out=$(cat "$T/out"); err=$(cat "$T/err")
 }
@@ -48,6 +70,7 @@ run "R3_PERF=$bad_perf";                     expect_fail "broken perf" "perf"
 run "R3_BIN=$T/nonexistent-r3";              expect_fail "missing r3" "r3"
 run "R3_BIN=$noexec_r3";                     expect_fail "non-exec r3" "r3"
 run "CQLITE_DATASETS_ROOT=/somewhere/else";  expect_fail "wrong datasets root" "/somewhere/else"
+run "CQLITE_DATASETS_ROOT=/home/dev/projects/cqlite/test-data/datasets"; expect_fail "round 2's datasets root" "pinned value is '$T/ds'"
 
 # the codebase argument
 ARGS="" run;                                 expect_fail "no codebase argument" "usage: preflight.sh <codebase>"
@@ -59,6 +82,29 @@ if [ "$rc" -eq 0 ] && [ "$(tail -n1 <<<"$out")" = "preflight: ok" ]; then ok "ar
 # each codebase has its own binaries.json
 CB=arrow-rs run "R3_PREFLIGHT_BINARIES=";    expect_fail "per-codebase binaries.json" "results/profile/arrow-rs/binaries.json not found"
 CB=cqlite run "R3_PREFLIGHT_BINARIES=";      expect_fail "per-codebase binaries.json (cqlite)" "results/profile/cqlite/binaries.json not found"
+
+# ---- Task 2b: per-codebase checks ----
+run; [[ $out == *"base_commit: $C"* ]] && [[ $out == *"datasets: $T/ds"* ]] && ok "cqlite reports base commit and dataset root" || bad "cqlite reports base commit and dataset root" "$out"
+run "CQLITE_DATASETS_ROOT=$T/ds"; [ "$rc" -eq 0 ] && ok "the pinned root in the caller's environment is fine" || bad "pinned root in env" "$err"
+run "R3_PREFLIGHT_CODEBASES=$T/nobase.json";  expect_fail "no base_commit" "no base_commit"
+run "R3_PREFLIGHT_CODEBASES=$T/nods.json";    expect_fail "dataset root missing" "ds-missing does not exist"
+run "R3_PREFLIGHT_CODEBASES=$T/emptyds.json"; expect_fail "dataset root empty" "ds-empty is empty"
+CB=arrow-rs run; [ "$rc" -eq 0 ] && [[ $out == *"bench_cwd: $T/aclone/parquet"* ]] && [[ $out != *"datasets:"* ]] && ok "arrow-rs checks its bench directory, no dataset root" || bad "arrow-rs bench directory" "rc=$rc out=$out err=$err"
+CB=arrow-rs run "R3_PREFLIGHT_CODEBASES=$T/nocwd.json"; expect_fail "bench directory missing" "aclone/nowhere of codebase arrow-rs does not exist"
+CB=plain run; [ "$rc" -eq 0 ] && [[ $out != *"bench_cwd:"* ]] && ok "a codebase without bench_cwd or dataset root" || bad "plain codebase" "rc=$rc err=$err"
+# the pinned referee's recorded sha256, once the file exists
+sha256sum "$good_r3" | cut -d' ' -f1 > "$T/referee.sha256"
+run "R3_PREFLIGHT_REFEREE_SHA=$T/referee.sha256"
+[ "$rc" -eq 0 ] && [[ $out == *"referee: $(cat "$T/referee.sha256")"* ]] && ok "referee sha256 matches the record" || bad "referee sha256 matches the record" "rc=$rc err=$err"
+printf '%064d  r3\n' 7 > "$T/other.sha256"
+run "R3_PREFLIGHT_REFEREE_SHA=$T/other.sha256"; expect_fail "referee is not the recorded build" "records 0000"
+echo "not a hash" > "$T/junk.sha256"
+run "R3_PREFLIGHT_REFEREE_SHA=$T/junk.sha256"; expect_fail "referee record unreadable" "holds no sha256"
+# the real configuration: CQLite cannot be measured before its base commit is recorded, and its
+# dataset root is the one the referee pins
+run "R3_PREFLIGHT_CODEBASES="
+if [ -z "$(jq -r '.cqlite.base_commit // empty' "$HERE/codebases.json")" ]; then expect_fail "real cqlite: no base commit yet" "no base_commit"
+else [[ $err == *"cqlite-datasets-r3"* ]] || [ "$rc" -eq 0 ] && ok "real cqlite: base commit recorded" || bad "real cqlite" "$err"; fi
 
 ( exec 8>"$T/lock"; flock -n 8 && sleep 30 ) &
 sleep 0.3

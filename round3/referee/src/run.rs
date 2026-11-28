@@ -29,14 +29,15 @@ pub const CROSSCHECK_SESSIONS: u32 = 10;
 pub const PROPOSAL_SESSIONS: u32 = 20;
 pub const MAX_SESSION_REPLACEMENTS: u32 = 3;
 pub const MAX_CONFIRM_TRIES: u32 = 3;
-pub const NULL_BAND_MAX: f64 = 0.05;
+pub use crate::verdicts::NULL_BAND_MAX;
 pub const NULL_MAX_AGE_DAYS: u64 = 7;
 const LOCK_GRACE: Duration = Duration::from_secs(5);
-/// The only datasets root a non-test CQLite run accepts (plan global constraints). Other
+/// The only datasets root a non-test CQLite run accepts: round 3's own copy, fetched at the base
+/// (D3-14). round3/codebases.json names the same path; env.sh and preflight.sh read it from there. Other
 /// codebases have no such variable: they get the `env` of codebases.json and nothing else.
 pub const DATASETS_ROOT_VAR: &str = "CQLITE_DATASETS_ROOT";
 pub const CQLITE: &str = "cqlite";
-pub const DATASETS_ROOT: &str = "/home/dev/projects/cqlite/test-data/datasets";
+pub const DATASETS_ROOT: &str = "/home/dev/projects/machsmith/work/cqlite-datasets-r3";
 pub const QUIET_TIMEOUT: Duration = Duration::from_secs(12 * 3600);
 
 /// Raised by the CLI's SIGINT/SIGTERM handlers; the run kills the running arm and records `aborted`.
@@ -131,6 +132,11 @@ pub struct RunEnv {
     pub test_mode: bool,
     /// the codebase's `env` from codebases.json, given to every bench process
     pub bench_env: BTreeMap<String, String>,
+    /// the workload's `filter` from codebases.json (D3-17): Criterion's positional filter, given
+    /// to every bench process of the run. No flag or environment variable sets it.
+    pub case_filter: Option<String>,
+    /// the codebase's `bench_cwd`, resolved: the working directory of every bench process
+    pub bench_cwd: Option<PathBuf>,
     /// the codebase's `base_commit` from codebases.json. Outside test mode the base arm's manifest
     /// must name exactly this commit, and a codebase without one cannot be measured.
     pub base_commit: Option<String>,
@@ -171,6 +177,11 @@ fn null_problem(spec: &RunSpec, env: &RunEnv, null: &Value) -> Option<String> {
     }
     if null["workload"].as_str() != Some(spec.workload.as_str()) {
         return Some(format!("null {id} is for workload {}, not {}", null["workload"], spec.workload));
+    }
+    // D3-17: a workload is the bench target restricted to its filter; a null under another
+    // filter (or none) is a null of another workload
+    if null["case_filter"].as_str() != env.case_filter.as_deref() {
+        return Some(format!("null {id} was taken with case filter {}, this run's is {:?}", null["case_filter"], env.case_filter));
     }
     if null["protocol_deviation"] == true {
         return Some(format!("null {id} was run off protocol (protocol_deviation: true)"));
@@ -293,6 +304,9 @@ fn preflight(spec: &RunSpec, env: &RunEnv, rec: &mut Map<String, Value>) -> Resu
             Err(e) => return Ok(Err(e)),
         }
     }
+    if let Some(d) = env.bench_cwd.as_deref().filter(|d| !d.is_dir()) {
+        return Ok(Err(format!("bench_cwd {} does not exist", d.display())));
+    }
     let root = env.bench_env.get(DATASETS_ROOT_VAR).map(|s| s.as_str());
     if !env.test_mode && spec.codebase == CQLITE && root != Some(DATASETS_ROOT) {
         return Ok(Err(format!("{DATASETS_ROOT_VAR} is {root:?}; a {CQLITE} run needs {DATASETS_ROOT}")));
@@ -365,6 +379,8 @@ fn header(spec: &RunSpec, env: &RunEnv) -> Map<String, Value> {
     }
     m.insert("codebase".into(), json!(spec.codebase));
     m.insert("workload".into(), json!(spec.workload));
+    m.insert("case_filter".into(), json!(env.case_filter));
+    m.insert("bench_cwd".into(), json!(env.bench_cwd));
     m.insert("base".into(), json!(spec.base));
     m.insert("cand".into(), json!(spec.cand));
     m.insert("rule".into(), json!(spec.rule));
@@ -467,6 +483,8 @@ fn measure(spec: &RunSpec, env: &RunEnv, plan: &Plan, st: &mut State) -> Result<
             dir: env.scratch.join(format!("s{attempt}")),
             expected: &expected,
             bench_env: &env.bench_env,
+            case_filter: env.case_filter.as_deref(),
+            bench_cwd: env.bench_cwd.as_deref(),
             probe_out: probing,
             probe: env.probe.clone(),
             abort: &ABORT,
@@ -526,8 +544,6 @@ fn measure(spec: &RunSpec, env: &RunEnv, plan: &Plan, st: &mut State) -> Result<
     let fields = match (spec.kind, &plan.band) {
         (RunKind::Null, _) => {
             let mut f = null_fields(&maps, &cases)?;
-            let bw = f["b_workload"].as_f64().unwrap_or(f64::NAN);
-            f.insert("null_band_over_max".into(), json!(bw > NULL_BAND_MAX));
             // b_workload of a null record is over all its valid sessions
             f.insert("band_sessions".into(), json!(maps.len()));
             f

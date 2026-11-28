@@ -4,13 +4,22 @@
     "worktrees": "work/cqlite-r3-wt",
     "package": "cqlite-core",
     "features": "cli-helpers,bench-internals",
-    "workloads": ["read", "decode", "partition_lookup"],
+    "workloads": [
+      "read",
+      "decode",
+      "partition_lookup"
+    ],
+    "filters": {},
+    "bench_cwd": null,
     "env": {
-      "CQLITE_DATASETS_ROOT": "/home/dev/projects/cqlite/test-data/datasets"
+      "CQLITE_DATASETS_ROOT": "/home/dev/projects/machsmith/work/cqlite-datasets-r3"
     },
     "base_commit": null,
     "source_marker": "/cqlite-core/",
-    "test": {"mode": "cqlite-gate", "command": null}
+    "test": {
+      "mode": "cqlite-gate",
+      "command": null
+    }
   },
   "arrow-rs": {
     "clone": "work/arrow-rs-r3",
@@ -18,13 +27,25 @@
     "package": "parquet",
     "features": "arrow,test_common,experimental",
     "toolchain": "1.97.1",
-    "workloads": ["arrow_reader", "arrow_writer", "metadata"],
+    "workloads": [
+      "arrow_reader",
+      "arrow_writer",
+      "metadata"
+    ],
+    "filters": {
+      "arrow_reader": "^arrow_array_reader/(Int32Array|BooleanArray|StringArray|FixedLenByteArray\\(2\\)|struct/Int32Array|ListArray/StringList)/",
+      "arrow_writer": "/default$"
+    },
+    "bench_cwd": "parquet",
     "env": {
       "PARQUET_TEST_DATA": "/home/dev/projects/machsmith/work/arrow-rs-r3/parquet-testing/data",
       "ARROW_TEST_DATA": "/home/dev/projects/machsmith/work/arrow-rs-r3/testing/data"
     },
     "base_commit": "f90e061326bd821a7af09281d9e92de6f3b603d9",
     "source_marker": "/parquet/",
-    "test": {"mode": "command", "command": "export RUSTUP_TOOLCHAIN=1.97.1 CARGO_BUILD_JOBS=10; cargo test -p parquet --no-fail-fast; a=$?; cargo test -p parquet --all-features --no-fail-fast; b=$?; [ \"$a\" -eq 0 ] && [ \"$b\" -eq 0 ]"}
+    "test": {
+      "mode": "command",
+      "command": "export RUSTUP_TOOLCHAIN=1.97.1 CARGO_BUILD_JOBS=10; cargo test -p parquet --no-fail-fast; a=$?; cargo test -p parquet --all-features --no-fail-fast; b=$?; [ \"$a\" -eq 0 ] && [ \"$b\" -eq 0 ]"
+    }
   }
 }

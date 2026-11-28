@@ -77,12 +77,13 @@ command -v jq >/dev/null || { echo "test.sh: jq is required" >&2; exit 1; }
 
 # Everything up to "side effects start here" only reads: a wrong argument, a missing referee or a
 # missing test command must leave no worktree, no build directory and no gate behind.
-# Build outputs live on the dev cache volume (development-environment.md), never in work/.
+# Build outputs live on the dev cache volume (development-environment.md), never in work/: one
+# cargo target dir per codebase and commit, .../machsmith-r3/r3-test-<codebase>/<sha12>, so a suite
+# never runs another revision's test binaries (remove one with prune-targets.sh).
 script_test=false
-tdir=/home/dev/.cache-dev/targets/machsmith-r3/r3-test-$cb
 gatedir=$MSX_WORK/r3-gate/$cb
 r3_script_test; st_rc=$?
-case $st_rc in 0) script_test=true; tdir=$R3_SCRIPT_TEST_DIR/target; gatedir=$R3_SCRIPT_TEST_DIR/gate ;; 1) ;; *) exit 1 ;; esac
+case $st_rc in 0) script_test=true; gatedir=$R3_SCRIPT_TEST_DIR/gate ;; 1) ;; *) exit 1 ;; esac
 r3_require_codebase "$cb" || exit 2
 
 # The referee is never built here (plan Task 9 builds the pinned one once). Prove it exists and
@@ -107,15 +108,18 @@ wtroot=$(r3_cb_path "$cb" worktrees)
 [ -d "$clone" ] || { echo "test.sh: the clone of $cb, $clone, does not exist" >&2; exit 1; }
 sha=$(git -C "$clone" rev-parse --verify "$rev^{commit}") || { echo "test.sh: cannot resolve $rev in $clone" >&2; exit 1; }
 sha12=${sha:0:12}
+troot=$(r3_target_root test "$cb")
+tdir=$troot/$sha12
 r3_require_unlocked || exit 1
 
 # ---- side effects start here ----
 mkdir -p "$tdir" || exit 1
+echo "test.sh: cargo target dir $tdir" >&2
 need_free "$tdir" "${R3_TEST_MIN_FREE_GIB:-60}" "target volume" || exit 1
 need_free /home/dev/projects "${R3_TEST_MIN_PROJECTS_FREE_GIB:-10}" "projects volume" || exit 1
 if [ "$script_test" = false ]; then
     mkdir -p "$MSX_WORK/target"
-    [ -e "$MSX_WORK/target/r3-test-$cb" ] || [ -L "$MSX_WORK/target/r3-test-$cb" ] || ln -s "$tdir" "$MSX_WORK/target/r3-test-$cb"
+    [ -e "$MSX_WORK/target/r3-test-$cb" ] || [ -L "$MSX_WORK/target/r3-test-$cb" ] || ln -s "$troot" "$MSX_WORK/target/r3-test-$cb"
 fi
 
 wt=$wtroot/$sha12-test   # test.sh has its own worktree so build.sh can never dirty the gate's tree
@@ -163,9 +167,12 @@ export CARGO_PROFILE_DEV_DEBUG=0 CARGO_PROFILE_TEST_DEBUG=0   # no debuginfo: fo
 mode=gate status=0 gate_rc=0 result=""
 cd "$wt" || exit 1
 
+# The codebase's environment from codebases.json, in both modes: the CQLite gate reads
+# CQLITE_DATASETS_ROOT (D3-14) from the same single source as the referee's benches.
+while IFS= read -r kv; do [ -z "$kv" ] || export "$kv"; done < <(r3_cb_env "$cb")
+
 if [ "$mode_cfg" = command ]; then
     mode=command
-    while IFS= read -r kv; do [ -z "$kv" ] || export "$kv"; done < <(r3_cb_env "$cb")
     tlog=$runp.tests.log
     echo "test.sh: running the test command of $cb in $wt (log $tlog)" >&2
     nice -n 10 bash -c "$test_cmd" >"$tlog" 2>&1

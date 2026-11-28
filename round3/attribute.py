@@ -50,7 +50,42 @@ def build_identity(binary):
         raise ManifestError("build manifest %s names no codebase" % path)
     if not isinstance(commit, str) or not COMMIT_RE.match(commit):
         raise ManifestError("build manifest %s has no 40-hex commit" % path)
-    return {"codebase": codebase, "commit": commit}
+    ident = {"codebase": codebase, "commit": commit}
+    if isinstance(m.get("bench"), str):
+        ident["bench"] = m["bench"]
+    return ident
+
+
+def config_filter(codebase, workload):
+    """The workload's Criterion case filter in codebases.json (D3-17), or None."""
+    return (codebase_config(codebase).get("filters") or {}).get(workload) or None
+
+
+def profile_filter(dirpath, ident):
+    """The case filter a profile directory was taken under, checked. A workload is the bench target
+    restricted to its filter, so: host.json's `case_filter` must be the one codebases.json gives the
+    binary's bench (no host.json counts as "no filter"), and every profiled case (cases.json) must
+    match it. Raises ManifestError otherwise."""
+    want = config_filter(ident["codebase"], ident.get("bench"))
+    try:
+        with open(os.path.join(dirpath, "host.json")) as fh:
+            got = json.load(fh).get("case_filter") or None
+    except (OSError, ValueError):
+        got = None
+    if got != want:
+        raise ManifestError("%s was profiled with case filter %r, but %s %s has %r in codebases.json"
+                            % (dirpath, got, ident["codebase"], ident.get("bench"), want))
+    if want:
+        try:
+            with open(os.path.join(dirpath, "cases.json")) as fh:
+                ids = list(json.load(fh).values())
+        except (OSError, ValueError):
+            ids = []
+        rx = re.compile(want)
+        outside = [i for i in ids if not rx.search(i)]
+        if outside:
+            raise ManifestError("%s holds cases outside the case filter %r: %s" % (dirpath, want, ", ".join(outside[:5])))
+    return want
 
 
 def codebase_config(name):
@@ -586,6 +621,7 @@ def main(argv):
         return 2
     try:
         ident = build_identity(binary)
+        case_filter = profile_filter(dirpath, ident)
     except ManifestError as e:
         print("attribute: %s" % e, file=sys.stderr)
         return 2
@@ -634,6 +670,7 @@ def main(argv):
         "workload_dir": os.path.abspath(dirpath),
         "codebase": ident["codebase"],
         "commit": ident["commit"],
+        "case_filter": case_filter,
         "callgraph": callgraph,
         "case_samples": {c: v[0] for c, v in per.items()},
         "top_self": [entry(fn, b, st, n) for (fn, b), st in ranked[:40]] if n else [],

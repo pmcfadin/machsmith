@@ -118,6 +118,10 @@ pub struct SessionInput<'a> {
     /// The codebase's configured variables (`env` in codebases.json), set on each bench process.
     /// `CQLITE_DATASETS_ROOT` is removed first, so a bench has it only when it is configured.
     pub bench_env: &'a BTreeMap<String, String>,
+    /// Criterion's positional filter, appended after `CRITERION_ARGS` for both arms (D3-17)
+    pub case_filter: Option<&'a str>,
+    /// working directory of each bench process; None = inherited
+    pub bench_cwd: Option<&'a Path>,
     /// kind `probe`: each bench process is given `R3_PROBE_OUT=<dir>/<role>.probe.json`
     pub probe_out: bool,
     pub probe: Arc<dyn Probe + Send + Sync>,
@@ -175,6 +179,9 @@ fn wait4(pid: i32, flags: i32) -> Result<Option<(i32, libc::rusage)>, String> {
 }
 
 fn run_arm(role: &str, arm: &Arm, inp: &SessionInput, pad_len: usize, deadline: Instant) -> Result<ArmRun, String> {
+    // absolute: the bench may run in another directory (bench_cwd), and these paths go to it
+    let dir = std::path::absolute(&inp.dir).map_err(|e| format!("{}: {e}", inp.dir.display()))?;
+    let inp = &SessionInput { dir, probe: inp.probe.clone(), ..*inp };
     let home = inp.dir.join(role);
     std::fs::create_dir_all(&home).map_err(|e| format!("{}: {e}", home.display()))?;
     let out = File::create(inp.dir.join(format!("{role}.stdout"))).map_err(|e| e.to_string())?;
@@ -188,12 +195,16 @@ fn run_arm(role: &str, arm: &Arm, inp: &SessionInput, pad_len: usize, deadline: 
         .arg("--")
         .arg(&arm.bin)
         .args(CRITERION_ARGS)
+        .args(inp.case_filter)
         .env("CRITERION_HOME", &home)
         .env("R3_PAD", "x".repeat(pad_len))
         .stdin(Stdio::null())
         .stdout(out)
         .stderr(err)
         .process_group(0); // so an abort or timeout can kill perf and the bench together
+    if let Some(d) = inp.bench_cwd {
+        cmd.current_dir(d);
+    }
     cmd.env_remove("CQLITE_DATASETS_ROOT").env_remove(PROBE_OUT_VAR);
     cmd.envs(inp.bench_env);
     if inp.probe_out {

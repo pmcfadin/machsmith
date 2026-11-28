@@ -44,13 +44,35 @@ that a checkout's own `rust-toolchain.toml` does not choose the compiler (arrow-
 1.96.1; without the override rustup downloads it); the manifest records `rustc -V`. arrow-rs
 (Task 5): features `arrow,test_common,experimental`; `env` points `PARQUET_TEST_DATA` and
 `ARROW_TEST_DATA` at the clone's two submodules, because worktrees have none; `test.command` is its
-CI's two `cargo test -p parquet` runs and sets `RUSTUP_TOOLCHAIN` itself. The `metadata` bench opens
-`../parquet-testing/data/alltypes_tiny_pages.parquet` relative to its working directory, so it runs
-only from `work/arrow-rs-r3/parquet` (or a directory placed likewise).
+CI's two `cargo test -p parquet` runs and sets `RUSTUP_TOOLCHAIN` itself.
+
+Two more keys describe what a workload is and where its bench runs:
+
+- `filters`: per workload, a Criterion regex (D3-17). A workload is the bench target restricted to
+  its filter. arrow-rs: `arrow_reader` 47 of 299 cases, `arrow_writer` (`/default$`) 29 of 174,
+  `metadata` all 16, no filter; CQLite's workloads have none. The referee passes the filter as
+  Criterion's positional filter to every bench process (all kinds, both arms) and records it as
+  `case_filter`; a null whose `case_filter` differs from the run's is refused. No flag and no
+  environment variable sets, changes or drops it; only `codebases.json` does. `profile.sh` lists
+  and profiles only those cases; `attribute.py`, `callers.py` and `profile_record.py` refuse a
+  profile whose `host.json` filter is not the configured one, or that holds a case outside it, and
+  copy the filter into what they write.
+- `bench_cwd`: the working directory of every bench process, relative to the clone (never `..`).
+  arrow-rs: `parquet`, so all three benches run in `work/arrow-rs-r3/parquet` (the clone, where the
+  submodules are populated; `metadata` opens `../parquet-testing/data/...` relative to it). The
+  referee and `profile.sh` apply it and record it as `bench_cwd`; a directory that does not exist
+  refuses the run.
+
+CQLite's dataset root (D3-14) is `work/cqlite-datasets-r3`, round 3's own copy, fetched once at the
+base. The path is written in `codebases.json` and pinned in the referee (`run.rs`,
+`DATASETS_ROOT`); `env.sh` exports it from `codebases.json` whatever the caller had, and
+`preflight.sh` and `test.sh` (both modes) take it from the same place. Until the directory exists
+and is not empty, `preflight.sh cqlite` fails.
 
 ```
 round3/build.sh <codebase> <rev> <bench>         # -> work/r3-bins/<codebase>/<sha12>/<bench> + .meta.json
 round3/test.sh <codebase> <rev>                  # appends a kind "tests" record
+round3/prune-targets.sh <codebase> <sha12> <bench|test>   # deletes one per-commit cargo target dir
 round3/preflight.sh <codebase>
 round3/profile.sh <codebase> <bin> <workload> <tag>   # -> work/r3-profile/<codebase>/<tag>/<workload>/
 python3 round3/attribute.py <dir> <bin> <out.json>    # codebase and commit come from <bin>.meta.json
@@ -58,6 +80,27 @@ python3 round3/callers.py <dir> <bin> <out.json>
 python3 round3/profile_record.py <codebase> <tag> <out.json> [workload ...]
 python3 round3/check_citations.py [--ledger L] [--ledger-r2 L2] [--writeup W] [--rules DIR]
 ```
+
+Cargo target dirs are one per codebase and commit: `build.sh` builds in
+`work/target/r3-bench-<codebase>/<sha12>` and `test.sh` in
+`/home/dev/.cache-dev/targets/machsmith-r3/r3-test-<codebase>/<sha12>` (both print the dir and check
+free space first). The reason: cargo names a workspace member's artifacts the same in every
+checkout and trusts file times, so in one shared dir a revision whose files are older than another
+revision's last build is handed that other revision's binary. `prune-targets.sh` removes exactly
+one such dir and refuses anything else; pinned binaries in `work/r3-bins` stay. The arrow-rs
+binaries in `work/r3-bins/arrow-rs/f90e061326bd/` were built in the earlier shared dir
+(`work/target/r3-bench-arrow-rs/`, no `<sha12>` level) before any arrow-rs branch existed, so no
+other revision's artifact could have been handed to them; they are not rebuilt.
+
+`preflight.sh <codebase>` checks, for that codebase: the perf shim, the lock, `base_commit`
+recorded, the dataset root (cqlite), `bench_cwd` (where configured), its `binaries.json`, and the
+pinned referee, whose sha256 must be the one in `results/referee.sha256` once that file exists
+(written when the referee is built, plan Task 9; first field of its first line).
+
+`profile.sh` builds one exact regex per case from `--bench --list`. Criterion truncates listed ids
+over 100 characters to end in `...`; such an id cannot be selected, so `profile.sh` stops on one
+(three unfiltered `arrow_reader` ids are like that; D3-17's filter leaves them out), and on any id
+whose exact regex does not select exactly that case.
 
 `build.sh` refuses to reuse a worktree with uncommitted changes. `test.sh` keeps each run's logs as
 `work/r3-gate/<codebase>/<sha12>.<UTC time>-<pid>.*`. `check_citations.py` fails a verdict table
@@ -81,7 +124,11 @@ r3 report R3-NNNNNN | r3 quiet-wait | r3 choose-core | r3 ledger-append --kind <
 
 - `--workload` must be one of the codebase's. A run is refused when an arm's manifest names another
   codebase than `--codebase`. The datasets-root refusal applies to `cqlite` only; a bench process
-  gets the inherited environment minus `CQLITE_DATASETS_ROOT`, plus exactly the codebase's `env`.
+  gets the inherited environment minus `CQLITE_DATASETS_ROOT`, plus exactly the codebase's `env`,
+  the workload's case filter as its last argument, and the codebase's `bench_cwd` as its directory.
+  Records carry `case_filter` and `bench_cwd` (null when there is none).
+- A null record's `null_band_over_max` is decided by `b_workload`, its whole-workload band over
+  all its valid sessions (D3-18); `b_workload_first20` is recorded beside it and does not count.
 - Outside test mode each arm's manifest `bench` must be `--workload`, and the base arm's manifest
   `commit` must be the codebase's `base_commit`; a codebase whose `base_commit` is null cannot be
   measured. A null with `protocol_deviation: true` backs nothing. A `--targets` file is a non-empty

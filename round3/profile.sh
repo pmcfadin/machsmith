@@ -3,6 +3,11 @@
 #   <codebase>  a key of round3/codebases.json; <workload> must be one of its workloads, and the bench
 #               runs with exactly the codebase's configured environment on top of the inherited one
 #   <bin>       the cargo-bench-profile binary the referee measures (build.sh output, spec D5)
+# The workload is the bench target restricted to its case filter in codebases.json (D3-17): only
+# those cases are listed and profiled, and host.json records the filter. Every bench process runs
+# in the codebase's bench_cwd when it has one. Cases are run one at a time by an exact regex built
+# from `--bench --list`; an id that --list truncated (over 100 characters, ending "...") cannot be
+# selected exactly and stops the run, as does any id whose exact regex does not select exactly it.
 # Output: $MSX_WORK/r3-profile/<codebase>/<tag>/<workload>/<case-slug>.{data,script,mmap}, cases.json, host.json
 # Uses the pinned referee work/target/r3-tool/debug/r3 (or $R3_BIN) for the quiet wait and the core
 # choice; never builds it (preflight.sh fails when it is missing).
@@ -14,11 +19,39 @@
 set -euo pipefail
 . /home/dev/projects/machsmith/round3/env.sh
 
+escape_regex() { sed -e 's/[][\\.^$*+?(){}|]/\\&/g' <<<"$1"; }
+slugify() { sed -e 's/[^A-Za-z0-9._-]/_/g' <<<"$1"; }
+# list_cases <bin> <filter or "">: the case ids of the (filtered) bench, one per line, from
+# Criterion's `--bench --list`, run in the current directory with ${benv[@]} when it is set.
+# Returns 1 with a message when there is no case, when an id is truncated, or when the exact regex
+# built for an id does not select that one id.
+list_cases() {
+    local bin=$1 filter=$2 ids id n
+    local -a pre=(${benv[@]+"${benv[@]}"}) fargs=()
+    [ -z "$filter" ] || fargs=("$filter")
+    ids=$("${pre[@]}" "$bin" --bench --list ${fargs[@]+"${fargs[@]}"} 2>/dev/null | sed -n 's/: benchmark$//p') || true
+    [ -n "$ids" ] || { echo "profile.sh: $bin lists no benchmark cases${filter:+ for filter $filter}" >&2; return 1; }
+    while IFS= read -r id; do
+        case "$id" in
+            *...) echo "profile.sh: case id '$id' is truncated by --list (ids over 100 characters end in ...); it cannot be selected exactly. The workload's filter must leave such cases out" >&2
+                  return 1 ;;
+        esac
+        n=$("${pre[@]}" "$bin" --bench --list "^$(escape_regex "$id")\$" 2>/dev/null | command grep -c ': benchmark$') || true
+        [ "$n" = 1 ] || { echo "profile.sh: the exact regex for case '$id' selects $n cases, not 1" >&2; return 1; }
+    done <<<"$ids"
+    printf '%s\n' "$ids"
+}
+[ "${PROFILESH_SOURCE_ONLY:-}" = 1 ] && return 0 2>/dev/null
+
 [ $# -eq 4 ] || { echo "usage: profile.sh <codebase> <bin> <workload> <tag>" >&2; exit 2; }
 cb=$1 bin=$2 workload=$3 tag=$4
 command -v jq >/dev/null || { echo "profile.sh: jq is required" >&2; exit 1; }
 r3_require_workload "$cb" "$workload" || exit 2
 [ -x "$bin" ] || { echo "profile.sh: $bin is not an executable" >&2; exit 1; }
+bin=$(realpath -e -- "$bin")   # the bench may run in another directory
+filter=$(r3_cb_filter "$cb" "$workload")
+cwd=$(r3_cb_cwd "$cb")
+[ -z "$cwd" ] || [ -d "$cwd" ] || { echo "profile.sh: bench working directory $cwd of codebase $cb does not exist" >&2; exit 1; }
 # The bench's environment: CQLITE_DATASETS_ROOT only if the codebase configures it, plus its `env`.
 mapfile -t cbenv < <(r3_cb_env "$cb")
 benv=(env -u CQLITE_DATASETS_ROOT ${cbenv[@]+"${cbenv[@]}"})
@@ -71,16 +104,18 @@ jq --arg cb "$cb" --arg tag "$tagdir" --arg workload "$workload" --arg bin "$bin
     --argjson core "$core" --arg csrc "$core_source" --argjson freq "$freq" --argjson ptime "$ptime" --argjson cg "$([ "$callgraph" = 1 ] && echo true || echo false)" \
     --argjson br "$([ "$branch" = 1 ] && echo true || echo false)" \
     --arg perf "$(perf --version)" --arg kernel "$(uname -r)" \
-    '. + {codebase:$cb, tag:$tag, workload:$workload, bin:$bin, test_mode:$test, core:$core, core_source:$csrc, freq:$freq, profile_time:$ptime, callgraph:$cg, branch:$br, perf:$perf, kernel:$kernel}' \
+    --arg filter "$filter" --arg cwd "$cwd" \
+    '. + {case_filter:(if $filter == "" then null else $filter end), bench_cwd:(if $cwd == "" then null else $cwd end)}
+     + {codebase:$cb, tag:$tag, workload:$workload, bin:$bin, test_mode:$test, core:$core, core_source:$csrc, freq:$freq, profile_time:$ptime, callgraph:$cg, branch:$br, perf:$perf, kernel:$kernel}' \
     <<<"$snap" > "$out/host.json"
 
-# Case ids: lines ending ": benchmark" (Criterion's --list), without the suffix.
-mapfile -t ids < <("${benv[@]}" "$bin" --list 2>/dev/null | sed -n 's/: benchmark$//p')
-[ "${#ids[@]}" -gt 0 ] || { echo "profile.sh: $bin lists no benchmark cases" >&2; exit 1; }
+# Every bench process runs in the codebase's bench directory ($out and $bin are absolute).
+[ -z "$cwd" ] || cd "$cwd"
+# Case ids of the workload: the bench target restricted to its filter.
+list_cases "$bin" "$filter" > "$out/ids.txt" || exit 1
+mapfile -t ids < "$out/ids.txt"
+echo "profile.sh: ${#ids[@]} cases${filter:+ under filter $filter}" >&2
 [ "$short" = 1 ] && ids=("${ids[0]}")
-
-escape_regex() { sed -e 's/[][\\.^$*+?(){}|]/\\&/g' <<<"$1"; }
-slugify() { sed -e 's/[^A-Za-z0-9._-]/_/g' <<<"$1"; }
 
 declare -A seen
 cases='{}'

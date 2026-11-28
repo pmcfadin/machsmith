@@ -73,6 +73,12 @@ def workload_entry(root, codebase, tag, workload, binaries):
         )
     if host.get("test_mode"):
         raise SystemExit(f"profile_record: {wdir}/host.json has test_mode true: a test-mode profile is never recorded")
+    want = attribute.config_filter(codebase, workload)
+    if (host.get("case_filter") or None) != want:
+        raise SystemExit(
+            f"profile_record: {wdir}/host.json has case filter {host.get('case_filter')!r}, "
+            f"but {codebase} {workload} has {want!r} in codebases.json"
+        )
     bin_path = rel(root, host["bin"])
     actual = sha256(os.path.join(root, bin_path))
     expected = binaries[workload]["sha256"]
@@ -89,6 +95,7 @@ def workload_entry(root, codebase, tag, workload, binaries):
         "sha256": actual,
         "host": host,
         "results": rel(root, results),
+        "case_filter": want,
         "samples": attr["samples"],
     }
     if host.get("branch"):

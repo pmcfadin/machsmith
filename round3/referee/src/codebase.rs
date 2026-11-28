@@ -29,6 +29,14 @@ pub struct Codebase {
     /// the round 3 base commit (40 hex), or null until it is recorded
     #[serde(default)]
     pub base_commit: Option<String>,
+    /// per workload, the Criterion regex that restricts it (D3-17). A workload is the bench
+    /// target restricted to its filter; one without an entry is the whole bench target.
+    #[serde(default)]
+    pub filters: BTreeMap<String, String>,
+    /// the working directory of every bench process, relative to the clone (arrow-rs's
+    /// `metadata` opens data relative to `<clone>/parquet`); null = the referee's own
+    #[serde(default)]
+    pub bench_cwd: Option<String>,
 }
 
 /// Variables the referee itself sets on a bench process; a codebase's `env` may not name them.
@@ -60,6 +68,18 @@ pub fn load(path: &Path) -> Result<BTreeMap<String, Codebase>, String> {
         if c.env.keys().any(|k| k.is_empty() || k.contains('=')) {
             return bad("bad env variable name");
         }
+        if let Some(w) = c.filters.keys().find(|w| !c.workloads.contains(w)) {
+            return bad(&format!("filters names {w}, which is not one of its workloads"));
+        }
+        if c.filters.values().any(|f| f.is_empty()) {
+            return bad("a filter is empty (leave the workload out of filters for no filter)");
+        }
+        if let Some(d) = &c.bench_cwd {
+            let p = Path::new(d);
+            if d.is_empty() || p.is_absolute() || p.components().any(|x| !matches!(x, std::path::Component::Normal(_))) {
+                return bad("bench_cwd must be a relative path inside the clone, without `..`");
+            }
+        }
         if let Some(k) = c.env.keys().find(|k| REFEREE_ENV.contains(&k.as_str())) {
             return bad(&format!("env sets {k}, which the referee sets on every bench process"));
         }
@@ -75,6 +95,16 @@ pub fn get(path: &Path, name: &str) -> Result<Codebase, String> {
 }
 
 impl Codebase {
+    /// The case filter of `workload`, if it has one.
+    pub fn filter(&self, workload: &str) -> Option<&str> {
+        self.filters.get(workload).map(|s| s.as_str())
+    }
+
+    /// `bench_cwd` as an absolute path: `<machsmith root>/<clone>/<bench_cwd>`.
+    pub fn bench_cwd_abs(&self) -> Option<PathBuf> {
+        self.bench_cwd.as_ref().map(|d| Path::new(MACHSMITH_DIR).join(&self.clone).join(d))
+    }
+
     /// Err unless `workload` is one of this codebase's bench targets.
     pub fn require_workload(&self, name: &str, workload: &str) -> Result<(), String> {
         if self.workloads.iter().any(|w| w == workload) {
@@ -111,6 +141,36 @@ mod tests {
         assert_eq!(a.package, "parquet");
         assert_eq!(a.workloads, ["arrow_reader", "arrow_writer", "metadata"]);
         assert_eq!(a.base_commit.as_deref(), Some("f90e061326bd821a7af09281d9e92de6f3b603d9"));
+    }
+
+    /// D3-17's filters and the arrow-rs bench directory, as approved.
+    #[test]
+    fn real_file_has_the_approved_filters_and_cwd() {
+        let all = load(&real_path()).unwrap();
+        let a = &all["arrow-rs"];
+        assert_eq!(a.filter("arrow_reader"), Some(r"^arrow_array_reader/(Int32Array|BooleanArray|StringArray|FixedLenByteArray\(2\)|struct/Int32Array|ListArray/StringList)/"));
+        assert_eq!(a.filter("arrow_writer"), Some("/default$"));
+        assert_eq!(a.filter("metadata"), None);
+        assert_eq!(a.bench_cwd_abs(), Some(PathBuf::from("/home/dev/projects/machsmith/work/arrow-rs-r3/parquet")));
+        let c = &all["cqlite"];
+        assert!(c.filters.is_empty() && c.bench_cwd_abs().is_none());
+        // D3-14: the round 3 dataset root, the same in the referee and the configuration
+        assert_eq!(crate::run::DATASETS_ROOT, "/home/dev/projects/machsmith/work/cqlite-datasets-r3");
+        assert_eq!(c.env["CQLITE_DATASETS_ROOT"], crate::run::DATASETS_ROOT);
+    }
+
+    #[test]
+    fn filters_and_cwd_are_validated() {
+        let base = |extra: &str| format!(r#"{{"x": {{"clone": "work/c", "worktrees": "w", "package": "p", "workloads": ["a", "b"], {extra}}}}}"#);
+        let ok = get(&tmp("f-ok", &base(r#""filters": {"a": "^g/"}, "bench_cwd": "sub/dir""#)), "x").unwrap();
+        assert_eq!((ok.filter("a"), ok.filter("b")), (Some("^g/"), None));
+        assert_eq!(ok.bench_cwd_abs(), Some(Path::new(MACHSMITH_DIR).join("work/c/sub/dir")));
+        assert!(load(&tmp("f-unknown", &base(r#""filters": {"zzz": "^g/"}"#))).unwrap_err().contains("zzz"));
+        assert!(load(&tmp("f-empty", &base(r#""filters": {"a": ""}"#))).unwrap_err().contains("empty"));
+        for bad in ["/abs", "../up", "a/../../b", ""] {
+            let e = load(&tmp("cwd-bad", &base(&format!(r#""bench_cwd": "{bad}""#)))).unwrap_err();
+            assert!(e.contains("bench_cwd"), "{bad}: {e}");
+        }
     }
 
     #[test]

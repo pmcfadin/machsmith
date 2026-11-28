@@ -51,9 +51,9 @@ class BuildIdentity(unittest.TestCase):
     def test_reads_codebase_and_commit_from_the_manifest(self):
         with tempfile.TemporaryDirectory() as d:
             b = fake_binary(d)
-            self.assertEqual(attribute.build_identity(b), {"codebase": "arrow-rs", "commit": ARROW})
+            self.assertEqual(attribute.build_identity(b), {"codebase": "arrow-rs", "commit": ARROW, "bench": "metadata"})
             b = fake_binary(d, "cqlite", R2_COMMIT)
-            self.assertEqual(attribute.build_identity(b), {"codebase": "cqlite", "commit": R2_COMMIT})
+            self.assertEqual(attribute.build_identity(b), {"codebase": "cqlite", "commit": R2_COMMIT, "bench": "metadata"})
 
     def test_refuses_a_missing_or_incomplete_manifest(self):
         with tempfile.TemporaryDirectory() as d:
@@ -115,6 +115,80 @@ class AttributeMain(unittest.TestCase):
             rc, out = self.run_main(d, fake_binary(d, manifest=False))
             self.assertEqual(rc, 2)
             self.assertFalse(os.path.exists(out))
+
+
+class CaseFilter(unittest.TestCase):
+    """D3-17: a profile is of the workload's filtered cases, and says so."""
+    WRITER = "/default$"
+
+    def prof(self, d, host=None, cases=None):
+        prof = os.path.join(d, "prof")
+        write(os.path.join(prof, "c1.script"), "")
+        if host is not None:
+            write(os.path.join(prof, "host.json"), host)
+        if cases is not None:
+            write(os.path.join(prof, "cases.json"), cases)
+        return prof
+
+    def test_real_filters(self):
+        self.assertEqual(attribute.config_filter("arrow-rs", "arrow_writer"), self.WRITER)
+        self.assertTrue(attribute.config_filter("arrow-rs", "arrow_reader").startswith("^arrow_array_reader/("))
+        self.assertIsNone(attribute.config_filter("arrow-rs", "metadata"))
+        self.assertIsNone(attribute.config_filter("cqlite", "read"))
+
+    def test_profile_filter_must_be_the_configured_one(self):
+        ident = {"codebase": "arrow-rs", "commit": ARROW, "bench": "arrow_writer"}
+        with tempfile.TemporaryDirectory() as d:
+            good = self.prof(d, {"case_filter": self.WRITER}, {"c1": "bool/default"})
+            self.assertEqual(attribute.profile_filter(good, ident), self.WRITER)
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaisesRegex(attribute.ManifestError, "case filter"):
+                attribute.profile_filter(self.prof(d, {"case_filter": None}, {"c1": "bool/default"}), ident)
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaisesRegex(attribute.ManifestError, "case filter"):
+                attribute.profile_filter(self.prof(d, {"case_filter": "/zstd$"}, {"c1": "bool/zstd"}), ident)
+        with tempfile.TemporaryDirectory() as d:  # no host.json: nothing says what was profiled
+            with self.assertRaisesRegex(attribute.ManifestError, "case filter"):
+                attribute.profile_filter(self.prof(d), ident)
+        with tempfile.TemporaryDirectory() as d:  # a profiled case outside the filter
+            with self.assertRaisesRegex(attribute.ManifestError, "bool/zstd"):
+                attribute.profile_filter(self.prof(d, {"case_filter": self.WRITER}, {"c1": "bool/default", "c2": "bool/zstd"}), ident)
+        # an unfiltered workload: a profile taken under some filter is not that workload's
+        meta = {"codebase": "arrow-rs", "commit": ARROW, "bench": "metadata"}
+        with tempfile.TemporaryDirectory() as d:
+            self.assertIsNone(attribute.profile_filter(self.prof(d, {"case_filter": None}), meta))
+            self.assertIsNone(attribute.profile_filter(os.path.join(d, "no-host"), meta))
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaisesRegex(attribute.ManifestError, "case filter"):
+                attribute.profile_filter(self.prof(d, {"case_filter": "^x"}), meta)
+
+    def test_parenthesised_ids_match_the_reader_filter(self):
+        ident = {"codebase": "arrow-rs", "commit": ARROW, "bench": "arrow_reader"}
+        f = attribute.config_filter("arrow-rs", "arrow_reader")
+        with tempfile.TemporaryDirectory() as d:
+            p = self.prof(d, {"case_filter": f}, {"c1": "arrow_array_reader/FixedLenByteArray(2)/plain encoded, mandatory, no NULLs"})
+            self.assertEqual(attribute.profile_filter(p, ident), f)
+        with tempfile.TemporaryDirectory() as d:
+            p = self.prof(d, {"case_filter": f}, {"c1": "arrow_array_reader/FixedLenByteArray(16)/plain encoded, mandatory, no NULLs"})
+            with self.assertRaisesRegex(attribute.ManifestError, "FixedLenByteArray"):
+                attribute.profile_filter(p, ident)
+
+    def test_attribute_main_records_the_filter(self):
+        with tempfile.TemporaryDirectory() as d:
+            b = write(os.path.join(d, "bins", "bench"), "x")
+            write(b + ".meta.json", {"codebase": "arrow-rs", "commit": ARROW, "bench": "arrow_writer"})
+            prof = self.prof(d, {"case_filter": self.WRITER}, {"c1": "bool/default"})
+            out = os.path.join(d, "out.json")
+            counts = {k: 0 for k in attribute.BUCKETS}
+            with mock.patch.dict(os.environ, ENV), mock.patch.object(attribute, "Context", lambda b: None), \
+                    mock.patch.object(attribute, "process_script", lambda ctx, s, cg: (4, counts, {}, [], [])):
+                self.assertEqual(attribute.main(["attribute.py", prof, b, out]), 0)
+                with open(out) as fh:
+                    self.assertEqual(json.load(fh)["case_filter"], self.WRITER)
+                os.unlink(out)
+                write(os.path.join(prof, "host.json"), {"case_filter": None})
+                self.assertEqual(attribute.main(["attribute.py", prof, b, out]), 2)
+                self.assertFalse(os.path.exists(out))
 
 
 class CallersPerCodebase(unittest.TestCase):
@@ -234,6 +308,20 @@ class ProfileRecord(unittest.TestCase):
             h["test_mode"] = False
             write(host, h)
             self.assertEqual(profile_record.build_body(root, "arrow-rs", "A", ["metadata"])["codebase"], "arrow-rs")
+
+    def test_records_and_checks_the_case_filter(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = self.tree(d)
+            body = profile_record.build_body(root, "arrow-rs", "A", ["metadata"])
+            self.assertIn("case_filter", body["workloads"]["metadata"])
+            self.assertIsNone(body["workloads"]["metadata"]["case_filter"])
+            host = os.path.join(root, "work", "r3-profile", "arrow-rs", "A", "metadata", "host.json")
+            with open(host) as fh:
+                h = json.load(fh)
+            h["case_filter"] = "^something"
+            write(host, h)
+            with self.assertRaisesRegex(SystemExit, "case filter"):
+                profile_record.build_body(root, "arrow-rs", "A", ["metadata"])
 
     def test_refuses_changed_binary(self):
         with tempfile.TemporaryDirectory() as d:

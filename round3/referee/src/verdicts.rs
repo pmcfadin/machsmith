@@ -6,6 +6,10 @@ use crate::stats::{band_of, bootstrap_ci, set_interval, threshold, verdict, Inte
 use serde_json::{json, Map, Value};
 use std::collections::BTreeMap;
 
+/// A completed null whose whole-workload band over all its valid sessions is above this counts as
+/// a failed try (R20). D3-18: the band over all 40 sessions, not the first-20 band.
+pub const NULL_BAND_MAX: f64 = 0.05;
+
 /// perf-gate.json's per-case regression wall, reported as an extra column only.
 pub const PERF_GATE: f64 = 1.10;
 
@@ -130,7 +134,8 @@ pub fn case_intervals(sessions: &[BTreeMap<String, f64>], cases: &[String]) -> R
 
 /// Fields for a null record: per-case and workload intervals, its workload band and T over all
 /// its valid sessions (as round 2), and `b_workload_first20`, the whole-workload band of its
-/// first 20 valid sessions (null when it has fewer). A verdict never reads these: `null_band`
+/// first 20 valid sessions (null when it has fewer), recorded only: `null_band_over_max` is
+/// decided by `b_workload` (D3-18). A verdict never reads these: `null_band`
 /// recomputes the band for the verdict's own target set.
 pub fn null_fields(sessions: &[BTreeMap<String, f64>], cases: &[String]) -> Result<Map<String, Value>, String> {
     let w = set_interval(sessions, cases)?;
@@ -141,6 +146,7 @@ pub fn null_fields(sessions: &[BTreeMap<String, f64>], cases: &[String]) -> Resu
     m.insert("intervals".into(), json!({"cases": case_intervals(sessions, cases)?, "workload": w}));
     m.insert("b_workload".into(), json!(bw));
     m.insert("b_workload_first20".into(), json!(b20));
+    m.insert("null_band_over_max".into(), json!(bw > NULL_BAND_MAX));
     m.insert("T_workload".into(), json!(threshold(bw)));
     Ok(m)
 }
@@ -325,6 +331,26 @@ mod tests {
         let (b20, b40) = (m["b_workload_first20"].as_f64().unwrap(), m["b_workload"].as_f64().unwrap());
         assert!(b20 < 0.01 && b40 > 0.05, "{b20} {b40}");
         assert_eq!(null_fields(&s[..19], &cases).unwrap()["b_workload_first20"], Value::Null);
+    }
+
+    /// D3-18: a null counts against the cap when its whole-workload band over ALL its valid
+    /// sessions is above 0.05; the first-20 band is recorded and does not count.
+    #[test]
+    fn null_cap_uses_the_band_over_all_sessions() {
+        let cases = vec!["a".to_string(), "b".to_string()];
+        // first 20 sessions far from 1 (band 0.08), all 40 centred near 1 (band under 0.05)
+        let mut s = sessions(20, 1.08, 1.08);
+        s.extend(sessions(20, 0.93, 0.93));
+        let m = null_fields(&s, &cases).unwrap();
+        let (b20, b40) = (m["b_workload_first20"].as_f64().unwrap(), m["b_workload"].as_f64().unwrap());
+        assert!(b20 > NULL_BAND_MAX && b40 < NULL_BAND_MAX, "{b20} {b40}");
+        assert_eq!(m["null_band_over_max"], false, "a wide first-20 band does not count");
+        // the other way round: quiet first 20, wide over all 40
+        let mut s = sessions(20, 1.0, 1.0);
+        s.extend(sessions(20, 1.2, 1.2));
+        let m = null_fields(&s, &cases).unwrap();
+        assert!(m["b_workload_first20"].as_f64().unwrap() < NULL_BAND_MAX && m["b_workload"].as_f64().unwrap() > NULL_BAND_MAX);
+        assert_eq!(m["null_band_over_max"], true);
     }
 
     #[test]

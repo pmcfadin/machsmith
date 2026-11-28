@@ -42,7 +42,7 @@ Output (percentages; "with records" = the bucket's samples that carry at least o
   per_case_sites          {case: {bucket: top 10 [{site, share_of_bucket, share_of_case}]}}
                             share_of_bucket = over the case's bucket samples with records
                             share_of_case   = site samples / the case's samples
-  case_samples, workload_dir, codebase, commit, branch: true
+  case_samples, workload_dir, codebase, commit, case_filter, branch: true
 The output is structural evidence only (DECISIONS R23).
 """
 import bisect
@@ -395,6 +395,7 @@ def main(argv):
     try:
         ident = attribute.build_identity(binary)
         SOURCE_MARKER = attribute.codebase_config(ident["codebase"])["source_marker"]
+        case_filter = attribute.profile_filter(dirpath, ident)
     except (attribute.ManifestError, KeyError) as e:
         print("callers: %s" % e, file=sys.stderr)
         return 2
@@ -418,6 +419,7 @@ def main(argv):
         "workload_dir": os.path.abspath(dirpath),
         "codebase": ident["codebase"],
         "commit": ident["commit"],
+        "case_filter": case_filter,
         "branch": True,
         "case_samples": case_samples,
     })
