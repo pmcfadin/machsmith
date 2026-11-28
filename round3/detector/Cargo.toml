@@ -8,7 +8,21 @@ description = "Static half of the default-siphash-on-hot-map detector: default-h
 # Its own workspace: round3/Cargo.toml must not pick this package up.
 [workspace]
 
+[[bin]]
+name = "machsmith-detector"
+path = "src/main.rs"
+
+# Symboliser for the hot join: inline frame chains and demangling. binutils addr2line loses
+# frames on LTO binaries; this uses the DWARF reader the Rust backtrace machinery uses.
+[[bin]]
+name = "machsmith-hotsym"
+path = "src/bin/hotsym.rs"
+
 [dependencies]
+addr2line = { version = "0.25.1", default-features = false, features = ["std", "fallible-iterator", "smallvec"] }
+gimli = { version = "0.32.3", default-features = false, features = ["read", "std", "endian-reader"] }
+object = { version = "0.37.3", default-features = false, features = ["read_core", "elf", "std"] }
+rustc-demangle = "0.1.28"
 proc-macro2 = { version = "1.0.107", features = ["span-locations"] }
 serde_json = "1.0.154"
 syn = { version = "2.0.119", features = ["full", "visit"] }

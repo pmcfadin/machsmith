@@ -1,0 +1,2535 @@
+{
+  "cases": [
+    "decode/text_heavy",
+    "decode/type_ascii",
+    "decode/type_bigint",
+    "decode/type_blob",
+    "decode/type_boolean",
+    "decode/type_counter",
+    "decode/type_date",
+    "decode/type_decimal",
+    "decode/type_double",
+    "decode/type_duration",
+    "decode/type_float",
+    "decode/type_frozen",
+    "decode/type_inet",
+    "decode/type_int",
+    "decode/type_json",
+    "decode/type_list",
+    "decode/type_map",
+    "decode/type_set",
+    "decode/type_smallint",
+    "decode/type_text",
+    "decode/type_time",
+    "decode/type_timestamp",
+    "decode/type_timeuuid",
+    "decode/type_tinyint",
+    "decode/type_tuple",
+    "decode/type_udt",
+    "decode/type_uuid",
+    "decode/type_varchar",
+    "decode/type_varint",
+    "decode/vint_decode",
+    "decode/wide_row_primitives"
+  ],
+  "counts": {
+    "bucket_totals": {
+      "attributed_to_sites": 1,
+      "group_samples": 562,
+      "hash_samples_no_caller": 73,
+      "hash_samples_no_line": 0,
+      "hash_samples_no_site": 1,
+      "hash_samples_outside_tree": 413,
+      "hash_samples_shared_callee": 74,
+      "hash_samples_unattributed": 0,
+      "hash_samples_unresolved": 0
+    },
+    "findings_with_samples": 1,
+    "hot_findings": 0,
+    "samples": 6311086,
+    "static_findings": 1152,
+    "static_sites": 1163
+  },
+  "findings": [
+    {
+      "cfg_test": false,
+      "expr_line": 406,
+      "file": "cqlite-core/src/storage/sstable/reader/component_loading.rs",
+      "function": "cqlite_core::storage::sstable::reader::component_loading::SSTableReader::detect_component_files",
+      "hot": false,
+      "hot_cases": [],
+      "id": "cqlite-core/src/storage/sstable/reader/component_loading.rs:406",
+      "line": 406,
+      "package": "cqlite-core",
+      "per_case": {
+        "decode/text_heavy": {
+          "hot": false,
+          "min_share": 0.0,
+          "profiles": [
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            },
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            }
+          ]
+        },
+        "decode/type_ascii": {
+          "hot": false,
+          "min_share": 0.0,
+          "profiles": [
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            },
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            }
+          ]
+        },
+        "decode/type_bigint": {
+          "hot": false,
+          "min_share": 0.0,
+          "profiles": [
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            },
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            }
+          ]
+        },
+        "decode/type_blob": {
+          "hot": false,
+          "min_share": 0.0,
+          "profiles": [
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            },
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            }
+          ]
+        },
+        "decode/type_boolean": {
+          "hot": false,
+          "min_share": 0.0,
+          "profiles": [
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            },
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            }
+          ]
+        },
+        "decode/type_counter": {
+          "hot": false,
+          "min_share": 0.0,
+          "profiles": [
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            },
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            }
+          ]
+        },
+        "decode/type_date": {
+          "hot": false,
+          "min_share": 0.0,
+          "profiles": [
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            },
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            }
+          ]
+        },
+        "decode/type_decimal": {
+          "hot": false,
+          "min_share": 0.0,
+          "profiles": [
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            },
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            }
+          ]
+        },
+        "decode/type_double": {
+          "hot": false,
+          "min_share": 0.0,
+          "profiles": [
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            },
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            }
+          ]
+        },
+        "decode/type_duration": {
+          "hot": false,
+          "min_share": 0.0,
+          "profiles": [
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            },
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            }
+          ]
+        },
+        "decode/type_float": {
+          "hot": false,
+          "min_share": 0.0,
+          "profiles": [
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            },
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            }
+          ]
+        },
+        "decode/type_frozen": {
+          "hot": false,
+          "min_share": 0.0,
+          "profiles": [
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            },
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            }
+          ]
+        },
+        "decode/type_inet": {
+          "hot": false,
+          "min_share": 0.0,
+          "profiles": [
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            },
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            }
+          ]
+        },
+        "decode/type_int": {
+          "hot": false,
+          "min_share": 0.0,
+          "profiles": [
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            },
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            }
+          ]
+        },
+        "decode/type_json": {
+          "hot": false,
+          "min_share": 0.0,
+          "profiles": [
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            },
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            }
+          ]
+        },
+        "decode/type_list": {
+          "hot": false,
+          "min_share": 0.0,
+          "profiles": [
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            },
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            }
+          ]
+        },
+        "decode/type_map": {
+          "hot": false,
+          "min_share": 0.0,
+          "profiles": [
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            },
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            }
+          ]
+        },
+        "decode/type_set": {
+          "hot": false,
+          "min_share": 0.0,
+          "profiles": [
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            },
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            }
+          ]
+        },
+        "decode/type_smallint": {
+          "hot": false,
+          "min_share": 0.0,
+          "profiles": [
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            },
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            }
+          ]
+        },
+        "decode/type_text": {
+          "hot": false,
+          "min_share": 0.0,
+          "profiles": [
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            },
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            }
+          ]
+        },
+        "decode/type_time": {
+          "hot": false,
+          "min_share": 0.0,
+          "profiles": [
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            },
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            }
+          ]
+        },
+        "decode/type_timestamp": {
+          "hot": false,
+          "min_share": 0.0,
+          "profiles": [
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            },
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            }
+          ]
+        },
+        "decode/type_timeuuid": {
+          "hot": false,
+          "min_share": 0.0,
+          "profiles": [
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            },
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            }
+          ]
+        },
+        "decode/type_tinyint": {
+          "hot": false,
+          "min_share": 0.0,
+          "profiles": [
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            },
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            }
+          ]
+        },
+        "decode/type_tuple": {
+          "hot": false,
+          "min_share": 0.0,
+          "profiles": [
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            },
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            }
+          ]
+        },
+        "decode/type_udt": {
+          "hot": false,
+          "min_share": 0.0,
+          "profiles": [
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            },
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            }
+          ]
+        },
+        "decode/type_uuid": {
+          "hot": false,
+          "min_share": 0.0,
+          "profiles": [
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            },
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            }
+          ]
+        },
+        "decode/type_varchar": {
+          "hot": false,
+          "min_share": 0.0,
+          "profiles": [
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 1,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.001,
+              "upper_bound_share": 0.001
+            },
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            }
+          ]
+        },
+        "decode/type_varint": {
+          "hot": false,
+          "min_share": 0.0,
+          "profiles": [
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            },
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            }
+          ]
+        },
+        "decode/vint_decode": {
+          "hot": false,
+          "min_share": 0.0,
+          "profiles": [
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            },
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            }
+          ]
+        },
+        "decode/wide_row_primitives": {
+          "hot": false,
+          "min_share": 0.0,
+          "profiles": [
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            },
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 0,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 0,
+              "share": 0.0,
+              "upper_bound_share": 0.0
+            }
+          ]
+        }
+      },
+      "rank": 1,
+      "score": 0.0,
+      "sites": [
+        {
+          "collection": "HashMap",
+          "column": 36,
+          "function": "cqlite_core::storage::sstable::reader::component_loading::SSTableReader::detect_component_files",
+          "function_name": "detect_component_files",
+          "hasher": "default",
+          "in_closure": false,
+          "in_macro": null,
+          "key_type": "unknown",
+          "map": {
+            "file": "cqlite-core/src/storage/sstable/reader/component_loading.rs",
+            "id": "cqlite-core/src/storage/sstable/reader/component_loading.rs:360:30",
+            "kind": "local",
+            "line": 360,
+            "name": "components",
+            "path": "cqlite_core::storage::sstable::reader::component_loading::SSTableReader::detect_component_files::components"
+          },
+          "method": "insert",
+          "receiver": "components",
+          "self_type": "cqlite_core::storage::sstable::reader::types::SSTableReader"
+        }
+      ],
+      "target": "src"
+    }
+  ],
+  "inputs": {
+    "binary": {
+      "path": "work/r2-bins/7f9abe366325/decode",
+      "sha256": "c617b96ad11897fc1dda725f17c5cd585214b4b9c458524a309a3cd0f1288d07"
+    },
+    "profiles": [
+      "work/r2-profile/A/decode",
+      "work/r2-profile/B/decode"
+    ],
+    "static": {
+      "path": "round3/results/detector/cqlite-7f9abe36/static.json",
+      "sha256": "8821886cd1b6fc7fc4ec646d52eded3b555b5ce4abcf1607fdcfbf10016acdb4"
+    }
+  },
+  "name": "decode",
+  "profiles": [
+    {
+      "cases": {
+        "decode/text_heavy": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 11,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 4,
+            "hash_samples_shared_callee": 7,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 2
+            },
+            {
+              "function": "pprof::report::ReportBuilder::build",
+              "samples": 2
+            }
+          ],
+          "samples": 100360,
+          "shared_callees": [
+            {
+              "candidates": [
+                "no_site",
+                "outside_tree"
+              ],
+              "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
+              "samples": 7
+            }
+          ],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_ascii": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 7,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 6,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::report::ReportBuilder::build",
+              "samples": 5
+            },
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 1
+            }
+          ],
+          "samples": 101081,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_bigint": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 11,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 11,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 11
+            }
+          ],
+          "samples": 100833,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_blob": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 7,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 6,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 6
+            }
+          ],
+          "samples": 100140,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_boolean": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 7,
+            "hash_samples_no_caller": 2,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 5,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 5
+            }
+          ],
+          "samples": 99577,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_counter": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 9,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 8,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 8
+            }
+          ],
+          "samples": 99474,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_date": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 6,
+            "hash_samples_no_caller": 3,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 3,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 3
+            }
+          ],
+          "samples": 98720,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_decimal": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 6,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 6,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 6
+            }
+          ],
+          "samples": 99749,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_double": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 3,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 0,
+            "hash_samples_shared_callee": 3,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [],
+          "samples": 99574,
+          "shared_callees": [
+            {
+              "candidates": [
+                "no_site",
+                "outside_tree"
+              ],
+              "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
+              "samples": 3
+            }
+          ],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_duration": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 8,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 8,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 8
+            }
+          ],
+          "samples": 99096,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_float": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 6,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 4,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 2
+            }
+          ],
+          "samples": 98647,
+          "shared_callees": [
+            {
+              "candidates": [
+                "no_site",
+                "outside_tree"
+              ],
+              "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
+              "samples": 4
+            }
+          ],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_frozen": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 14,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 14,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::report::ReportBuilder::build",
+              "samples": 12
+            },
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 2
+            }
+          ],
+          "samples": 99165,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_inet": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 10,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 10,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 10
+            }
+          ],
+          "samples": 100257,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_int": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 5,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 5,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 5
+            }
+          ],
+          "samples": 100110,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_json": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 15,
+            "hash_samples_no_caller": 5,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 10,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 10
+            }
+          ],
+          "samples": 100587,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_list": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 10,
+            "hash_samples_no_caller": 2,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 8,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 8
+            }
+          ],
+          "samples": 99079,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_map": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 12,
+            "hash_samples_no_caller": 8,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 3,
+            "hash_samples_shared_callee": 1,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 3
+            }
+          ],
+          "samples": 100867,
+          "shared_callees": [
+            {
+              "candidates": [
+                "no_site",
+                "outside_tree"
+              ],
+              "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
+              "samples": 1
+            }
+          ],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_set": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 6,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 5,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 5
+            }
+          ],
+          "samples": 100644,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_smallint": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 4,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 4,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 4
+            }
+          ],
+          "samples": 100340,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_text": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 6,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 6,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 6
+            }
+          ],
+          "samples": 99934,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_time": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 10,
+            "hash_samples_no_caller": 2,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 7,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 1
+            }
+          ],
+          "samples": 100133,
+          "shared_callees": [
+            {
+              "candidates": [
+                "no_site",
+                "outside_tree"
+              ],
+              "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
+              "samples": 7
+            }
+          ],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_timestamp": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 14,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 13,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 13
+            }
+          ],
+          "samples": 99509,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_timeuuid": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 6,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 5,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 5
+            }
+          ],
+          "samples": 99075,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_tinyint": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 5,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 5,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 5
+            }
+          ],
+          "samples": 100199,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_tuple": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 18,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 5,
+            "hash_samples_shared_callee": 13,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::report::ReportBuilder::build",
+              "samples": 3
+            },
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 2
+            }
+          ],
+          "samples": 118811,
+          "shared_callees": [
+            {
+              "candidates": [
+                "no_site",
+                "outside_tree"
+              ],
+              "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
+              "samples": 13
+            }
+          ],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_udt": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 12,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 12,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::report::ReportBuilder::build",
+              "samples": 8
+            },
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 4
+            }
+          ],
+          "samples": 101583,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_uuid": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 6,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 5,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 5
+            }
+          ],
+          "samples": 99093,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_varchar": {
+          "buckets": {
+            "attributed_to_sites": 1,
+            "group_samples": 12,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 3,
+            "hash_samples_shared_callee": 8,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 2
+            },
+            {
+              "function": "pprof::report::ReportBuilder::build",
+              "samples": 1
+            }
+          ],
+          "samples": 98555,
+          "shared_callees": [
+            {
+              "candidates": [
+                "no_site",
+                "outside_tree"
+              ],
+              "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
+              "samples": 8
+            }
+          ],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_varint": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 11,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 10,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::report::ReportBuilder::build",
+              "samples": 6
+            },
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 2
+            },
+            {
+              "function": "regex_automata::dfa::determinize::Runner::maybe_add_state",
+              "samples": 1
+            },
+            {
+              "function": "tokio::runtime::blocking::pool::Inner::run",
+              "samples": 1
+            }
+          ],
+          "samples": 100050,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/vint_decode": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 7,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 7,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 7
+            }
+          ],
+          "samples": 98790,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/wide_row_primitives": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 10,
+            "hash_samples_no_caller": 2,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 8,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 8
+            }
+          ],
+          "samples": 101024,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        }
+      },
+      "dir": "work/r2-profile/A/decode",
+      "kernel_samples_dropped": 3470,
+      "libc_compare_available": true,
+      "samples": 3115056
+    },
+    {
+      "cases": {
+        "decode/text_heavy": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 7,
+            "hash_samples_no_caller": 3,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 4,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 4
+            }
+          ],
+          "samples": 100109,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_ascii": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 22,
+            "hash_samples_no_caller": 4,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 5,
+            "hash_samples_shared_callee": 13,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 5
+            }
+          ],
+          "samples": 136362,
+          "shared_callees": [
+            {
+              "candidates": [
+                "no_site",
+                "outside_tree"
+              ],
+              "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
+              "samples": 13
+            }
+          ],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_bigint": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 7,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 7,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 7
+            }
+          ],
+          "samples": 99128,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_blob": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 10,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 10,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 10
+            }
+          ],
+          "samples": 125950,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_boolean": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 8,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 7,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 7
+            }
+          ],
+          "samples": 99950,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_counter": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 5,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 4,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 4
+            }
+          ],
+          "samples": 102262,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_date": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 17,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 16,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 16
+            }
+          ],
+          "samples": 145786,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_decimal": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 10,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 1,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 6,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [
+            {
+              "file": "cqlite-core/src/storage/sstable/reader/component_loading.rs",
+              "line": 463,
+              "samples": 1
+            }
+          ],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 1
+            },
+            {
+              "function": "tokio::runtime::blocking::pool::Spawner::spawn_task",
+              "samples": 1
+            }
+          ],
+          "samples": 99892,
+          "shared_callees": [
+            {
+              "candidates": [
+                "no_site",
+                "outside_tree"
+              ],
+              "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
+              "samples": 6
+            }
+          ],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_double": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 11,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 11,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 11
+            }
+          ],
+          "samples": 89939,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_duration": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 6,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 5,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 5
+            }
+          ],
+          "samples": 100802,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_float": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 9,
+            "hash_samples_no_caller": 2,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 7,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 7
+            }
+          ],
+          "samples": 99865,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_frozen": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 11,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 11,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::report::ReportBuilder::build",
+              "samples": 10
+            },
+            {
+              "function": "regex_automata::dfa::determinize::Runner::maybe_add_state",
+              "samples": 1
+            }
+          ],
+          "samples": 100219,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_inet": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 8,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 7,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 7
+            }
+          ],
+          "samples": 100632,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_int": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 2,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 2
+            }
+          ],
+          "samples": 98369,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_json": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 10,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 9,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::report::ReportBuilder::build",
+              "samples": 8
+            },
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 1
+            }
+          ],
+          "samples": 98882,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_list": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 9,
+            "hash_samples_no_caller": 4,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 5,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 5
+            }
+          ],
+          "samples": 98256,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_map": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 12,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 11,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::report::ReportBuilder::build",
+              "samples": 7
+            },
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 4
+            }
+          ],
+          "samples": 100835,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_set": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 11,
+            "hash_samples_no_caller": 3,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 8,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 8
+            }
+          ],
+          "samples": 91981,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_smallint": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 3,
+            "hash_samples_no_caller": 2,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 1
+            }
+          ],
+          "samples": 100255,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_text": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 16,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 15,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::report::ReportBuilder::build",
+              "samples": 13
+            },
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 2
+            }
+          ],
+          "samples": 83116,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_time": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 5,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 5,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 4
+            },
+            {
+              "function": "regex_automata::dfa::determinize::Runner::maybe_add_state",
+              "samples": 1
+            }
+          ],
+          "samples": 84874,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_timestamp": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 8,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 8,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::report::ReportBuilder::build",
+              "samples": 8
+            }
+          ],
+          "samples": 116405,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_timeuuid": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 7,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 7,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 7
+            }
+          ],
+          "samples": 91692,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_tinyint": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 7,
+            "hash_samples_no_caller": 2,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 5,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 5
+            }
+          ],
+          "samples": 98747,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_tuple": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 14,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 9,
+            "hash_samples_shared_callee": 5,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::report::ReportBuilder::build",
+              "samples": 6
+            },
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 3
+            }
+          ],
+          "samples": 99895,
+          "shared_callees": [
+            {
+              "candidates": [
+                "no_site",
+                "outside_tree"
+              ],
+              "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
+              "samples": 5
+            }
+          ],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_udt": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 9,
+            "hash_samples_no_caller": 4,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 3,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 2
+            }
+          ],
+          "samples": 99156,
+          "shared_callees": [
+            {
+              "candidates": [
+                "no_site",
+                "outside_tree"
+              ],
+              "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
+              "samples": 3
+            }
+          ],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_uuid": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 6,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 4,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 1
+            }
+          ],
+          "samples": 104133,
+          "shared_callees": [
+            {
+              "candidates": [
+                "no_site",
+                "outside_tree"
+              ],
+              "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
+              "samples": 4
+            }
+          ],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_varchar": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 20,
+            "hash_samples_no_caller": 4,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 16,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 16
+            }
+          ],
+          "samples": 129530,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/type_varint": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 8,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 7,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 7
+            }
+          ],
+          "samples": 100315,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/vint_decode": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 4,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 3,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 3
+            }
+          ],
+          "samples": 99727,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        },
+        "decode/wide_row_primitives": {
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 6,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 5,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 5
+            }
+          ],
+          "samples": 98966,
+          "shared_callees": [],
+          "unsymbolised_bench_samples": 0
+        }
+      },
+      "dir": "work/r2-profile/B/decode",
+      "kernel_samples_dropped": 3418,
+      "libc_compare_available": true,
+      "samples": 3196030
+    }
+  ],
+  "static_tool_version": "machsmith-detector 0.1.0",
+  "threshold_percent": 3.0,
+  "tool_version": "machsmith-hotjoin 1"
+}

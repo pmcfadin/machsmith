@@ -1,0 +1,645 @@
+{
+  "cases": [
+    "cache_operations/borrow_trait_lookup",
+    "index_lookup_cold/position_0",
+    "index_lookup_warm/hot_keys",
+    "lookup_distribution/random_access",
+    "lookup_distribution/sequential_access",
+    "lookup_throughput/1000_lookups"
+  ],
+  "counts": {
+    "bucket_totals": {
+      "attributed_to_sites": 762553,
+      "group_samples": 948164,
+      "hash_samples_no_caller": 3,
+      "hash_samples_no_line": 0,
+      "hash_samples_no_site": 0,
+      "hash_samples_outside_tree": 24,
+      "hash_samples_shared_callee": 185584,
+      "hash_samples_unattributed": 0,
+      "hash_samples_unresolved": 0
+    },
+    "findings_with_samples": 1,
+    "hot_findings": 1,
+    "samples": 1151389,
+    "static_findings": 1152,
+    "static_sites": 1163
+  },
+  "findings": [
+    {
+      "cfg_test": false,
+      "expr_line": 285,
+      "file": "cqlite-core/src/storage/sstable/index_reader/mod.rs",
+      "function": "cqlite_core::storage::sstable::index_reader::IndexReader::lookup_partition",
+      "hot": true,
+      "hot_cases": [
+        "cache_operations/borrow_trait_lookup",
+        "index_lookup_cold/position_0",
+        "index_lookup_warm/hot_keys",
+        "lookup_distribution/random_access",
+        "lookup_distribution/sequential_access",
+        "lookup_throughput/1000_lookups"
+      ],
+      "id": "cqlite-core/src/storage/sstable/index_reader/mod.rs:287",
+      "line": 287,
+      "package": "cqlite-core",
+      "per_case": {
+        "cache_operations/borrow_trait_lookup": {
+          "hot": true,
+          "min_share": 61.1164,
+          "profiles": [
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 40392,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 10021,
+              "share": 65.5374,
+              "upper_bound_share": 81.7968
+            },
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 61304,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 13304,
+              "share": 61.1164,
+              "upper_bound_share": 74.3797
+            }
+          ]
+        },
+        "index_lookup_cold/position_0": {
+          "hot": true,
+          "min_share": 59.8986,
+          "profiles": [
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 66522,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 15385,
+              "share": 68.4277,
+              "upper_bound_share": 84.2535
+            },
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 58615,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 14664,
+              "share": 59.8986,
+              "upper_bound_share": 74.8838
+            }
+          ]
+        },
+        "index_lookup_warm/hot_keys": {
+          "hot": true,
+          "min_share": 64.9285,
+          "profiles": [
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 64761,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 20495,
+              "share": 64.9285,
+              "upper_bound_share": 85.4765
+            },
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 70029,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 14864,
+              "share": 70.8129,
+              "upper_bound_share": 85.8433
+            }
+          ]
+        },
+        "lookup_distribution/random_access": {
+          "hot": true,
+          "min_share": 66.855,
+          "profiles": [
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 69820,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 17747,
+              "share": 66.855,
+              "upper_bound_share": 83.8483
+            },
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 68399,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 15342,
+              "share": 69.1437,
+              "upper_bound_share": 84.6527
+            }
+          ]
+        },
+        "lookup_distribution/sequential_access": {
+          "hot": true,
+          "min_share": 62.2621,
+          "profiles": [
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 56039,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 19141,
+              "share": 62.2621,
+              "upper_bound_share": 83.5287
+            },
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 68219,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 14705,
+              "share": 67.3748,
+              "upper_bound_share": 81.8978
+            }
+          ]
+        },
+        "lookup_throughput/1000_lookups": {
+          "hot": true,
+          "min_share": 67.4627,
+          "profiles": [
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 68507,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 16854,
+              "share": 67.4627,
+              "upper_bound_share": 84.0598
+            },
+            {
+              "in_profile": true,
+              "samples_function": 0,
+              "samples_line": 69946,
+              "samples_out_of_line": 0,
+              "samples_shared_candidate": 13062,
+              "share": 70.2417,
+              "upper_bound_share": 83.3589
+            }
+          ]
+        }
+      },
+      "rank": 1,
+      "score": 67.4627,
+      "sites": [
+        {
+          "collection": "HashMap",
+          "column": 14,
+          "function": "cqlite_core::storage::sstable::index_reader::IndexReader::lookup_partition",
+          "function_name": "lookup_partition",
+          "hasher": "default",
+          "in_closure": false,
+          "in_macro": null,
+          "key_type": "Arc<[u8]>",
+          "map": {
+            "file": "cqlite-core/src/storage/sstable/index_reader/mod.rs",
+            "id": "cqlite-core/src/storage/sstable/index_reader/mod.rs:134:21",
+            "kind": "field",
+            "line": 134,
+            "name": "IndexData::key_lookup",
+            "path": "cqlite_core::storage::sstable::index_reader::IndexData::key_lookup"
+          },
+          "method": "get",
+          "receiver": "m.index_data.key_lookup",
+          "self_type": "cqlite_core::storage::sstable::index_reader::IndexReader"
+        }
+      ],
+      "target": "src"
+    }
+  ],
+  "inputs": {
+    "binary": {
+      "path": "work/r2-bins/7f9abe366325/partition_lookup",
+      "sha256": "49e87a24603f36adb7bb1464ced722dafeb9aefb429b4e4fd2a87f892aeecbd0"
+    },
+    "profiles": [
+      "work/r2-profile/A/partition_lookup",
+      "work/r2-profile/B/partition_lookup"
+    ],
+    "static": {
+      "path": "round3/results/detector/cqlite-7f9abe36/static.json",
+      "sha256": "8821886cd1b6fc7fc4ec646d52eded3b555b5ce4abcf1607fdcfbf10016acdb4"
+    }
+  },
+  "name": "partition_lookup",
+  "profiles": [
+    {
+      "cases": {
+        "cache_operations/borrow_trait_lookup": {
+          "buckets": {
+            "attributed_to_sites": 40392,
+            "group_samples": 50414,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 10021,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 6494,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 1
+            }
+          ],
+          "samples": 61632,
+          "shared_callees": [
+            {
+              "candidates": [
+                "finding:cqlite-core/src/storage/sstable/index_reader/mod.rs:287",
+                "outside_tree"
+              ],
+              "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
+              "samples": 10021
+            }
+          ],
+          "unsymbolised_bench_samples": 0
+        },
+        "index_lookup_cold/position_0": {
+          "buckets": {
+            "attributed_to_sites": 66522,
+            "group_samples": 81913,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 6,
+            "hash_samples_shared_callee": 15385,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 10100,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 5
+            },
+            {
+              "function": "pprof::report::ReportBuilder::build",
+              "samples": 1
+            }
+          ],
+          "samples": 97215,
+          "shared_callees": [
+            {
+              "candidates": [
+                "finding:cqlite-core/src/storage/sstable/index_reader/mod.rs:287",
+                "outside_tree"
+              ],
+              "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
+              "samples": 15385
+            }
+          ],
+          "unsymbolised_bench_samples": 0
+        },
+        "index_lookup_warm/hot_keys": {
+          "buckets": {
+            "attributed_to_sites": 64761,
+            "group_samples": 85257,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 20495,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 8726,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 1
+            }
+          ],
+          "samples": 99742,
+          "shared_callees": [
+            {
+              "candidates": [
+                "finding:cqlite-core/src/storage/sstable/index_reader/mod.rs:287",
+                "outside_tree"
+              ],
+              "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
+              "samples": 20495
+            }
+          ],
+          "unsymbolised_bench_samples": 0
+        },
+        "lookup_distribution/random_access": {
+          "buckets": {
+            "attributed_to_sites": 69820,
+            "group_samples": 87570,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 3,
+            "hash_samples_shared_callee": 17747,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 8734,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 3
+            }
+          ],
+          "samples": 104435,
+          "shared_callees": [
+            {
+              "candidates": [
+                "finding:cqlite-core/src/storage/sstable/index_reader/mod.rs:287",
+                "outside_tree"
+              ],
+              "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
+              "samples": 17747
+            }
+          ],
+          "unsymbolised_bench_samples": 0
+        },
+        "lookup_distribution/sequential_access": {
+          "buckets": {
+            "attributed_to_sites": 56039,
+            "group_samples": 75187,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 7,
+            "hash_samples_shared_callee": 19141,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 7549,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 7
+            }
+          ],
+          "samples": 90005,
+          "shared_callees": [
+            {
+              "candidates": [
+                "finding:cqlite-core/src/storage/sstable/index_reader/mod.rs:287",
+                "outside_tree"
+              ],
+              "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
+              "samples": 19141
+            }
+          ],
+          "unsymbolised_bench_samples": 0
+        },
+        "lookup_throughput/1000_lookups": {
+          "buckets": {
+            "attributed_to_sites": 68507,
+            "group_samples": 85361,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 0,
+            "hash_samples_shared_callee": 16854,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 8339,
+          "no_site_locations": [],
+          "outside_tree_callers": [],
+          "samples": 101548,
+          "shared_callees": [
+            {
+              "candidates": [
+                "finding:cqlite-core/src/storage/sstable/index_reader/mod.rs:287",
+                "outside_tree"
+              ],
+              "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
+              "samples": 16854
+            }
+          ],
+          "unsymbolised_bench_samples": 0
+        }
+      },
+      "dir": "work/r2-profile/A/partition_lookup",
+      "kernel_samples_dropped": 670,
+      "libc_compare_available": true,
+      "samples": 554577
+    },
+    {
+      "cases": {
+        "cache_operations/borrow_trait_lookup": {
+          "buckets": {
+            "attributed_to_sites": 61304,
+            "group_samples": 74609,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 13304,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 17851,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 1
+            }
+          ],
+          "samples": 100307,
+          "shared_callees": [
+            {
+              "candidates": [
+                "finding:cqlite-core/src/storage/sstable/index_reader/mod.rs:287",
+                "outside_tree"
+              ],
+              "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
+              "samples": 13304
+            }
+          ],
+          "unsymbolised_bench_samples": 0
+        },
+        "index_lookup_cold/position_0": {
+          "buckets": {
+            "attributed_to_sites": 58615,
+            "group_samples": 73283,
+            "hash_samples_no_caller": 3,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 14664,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 17081,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 1
+            }
+          ],
+          "samples": 97857,
+          "shared_callees": [
+            {
+              "candidates": [
+                "finding:cqlite-core/src/storage/sstable/index_reader/mod.rs:287",
+                "outside_tree"
+              ],
+              "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
+              "samples": 14664
+            }
+          ],
+          "unsymbolised_bench_samples": 0
+        },
+        "index_lookup_warm/hot_keys": {
+          "buckets": {
+            "attributed_to_sites": 70029,
+            "group_samples": 84895,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 14864,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 9312,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 1
+            },
+            {
+              "function": "pprof::report::ReportBuilder::build",
+              "samples": 1
+            }
+          ],
+          "samples": 98893,
+          "shared_callees": [
+            {
+              "candidates": [
+                "finding:cqlite-core/src/storage/sstable/index_reader/mod.rs:287",
+                "outside_tree"
+              ],
+              "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
+              "samples": 14864
+            }
+          ],
+          "unsymbolised_bench_samples": 0
+        },
+        "lookup_distribution/random_access": {
+          "buckets": {
+            "attributed_to_sites": 68399,
+            "group_samples": 83743,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 15342,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 10597,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 2
+            }
+          ],
+          "samples": 98923,
+          "shared_callees": [
+            {
+              "candidates": [
+                "finding:cqlite-core/src/storage/sstable/index_reader/mod.rs:287",
+                "outside_tree"
+              ],
+              "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
+              "samples": 15342
+            }
+          ],
+          "unsymbolised_bench_samples": 0
+        },
+        "lookup_distribution/sequential_access": {
+          "buckets": {
+            "attributed_to_sites": 68219,
+            "group_samples": 82924,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 0,
+            "hash_samples_shared_callee": 14705,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 10956,
+          "no_site_locations": [],
+          "outside_tree_callers": [],
+          "samples": 101253,
+          "shared_callees": [
+            {
+              "candidates": [
+                "finding:cqlite-core/src/storage/sstable/index_reader/mod.rs:287",
+                "outside_tree"
+              ],
+              "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
+              "samples": 14705
+            }
+          ],
+          "unsymbolised_bench_samples": 0
+        },
+        "lookup_throughput/1000_lookups": {
+          "buckets": {
+            "attributed_to_sites": 69946,
+            "group_samples": 83008,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 0,
+            "hash_samples_shared_callee": 13062,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "libc_compare_samples": 11378,
+          "no_site_locations": [],
+          "outside_tree_callers": [],
+          "samples": 99579,
+          "shared_callees": [
+            {
+              "candidates": [
+                "finding:cqlite-core/src/storage/sstable/index_reader/mod.rs:287",
+                "outside_tree"
+              ],
+              "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
+              "samples": 13062
+            }
+          ],
+          "unsymbolised_bench_samples": 0
+        }
+      },
+      "dir": "work/r2-profile/B/partition_lookup",
+      "kernel_samples_dropped": 570,
+      "libc_compare_available": true,
+      "samples": 596812
+    }
+  ],
+  "static_tool_version": "machsmith-detector 0.1.0",
+  "threshold_percent": 3.0,
+  "tool_version": "machsmith-hotjoin 1"
+}
