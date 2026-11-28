@@ -461,6 +461,50 @@ fn idioms_generic_alias_renamed_lock_let_match_and_path_modules() {
     assert_eq!(local[0]["cfg_test"], true);
 }
 
+#[test]
+fn every_access_call_is_counted_in_its_enclosing_function() {
+    for (root, packages) in [(BASIC, vec![]), (WS, vec![]), (WS, vec!["ws-a"]), (WS, vec!["ws-b", "ws-d"])] {
+        let doc = scan(root, &packages);
+        let fns = doc["functions"].as_array().unwrap();
+        let sum = |k: &str| fns.iter().map(|f| f[k].as_u64().unwrap()).sum::<u64>();
+        let c = &doc["counts"];
+        assert_eq!(sum("access_calls"), c["access_calls"], "{root} {packages:?}");
+        assert_eq!(sum("sites"), c["sites"]);
+        assert_eq!(sum("unattributed"), c["unattributed"]);
+        assert_eq!(sum("unresolved"), c["unresolved"]);
+        assert_eq!(sum("resolved_to_other_types"), c["access_calls_resolved_to_other_types"]);
+        let keys: Vec<(&str, &str)> = fns
+            .iter()
+            .map(|f| (f["function"].as_str().unwrap(), f["self_type"].as_str().unwrap_or("")))
+            .collect();
+        let mut sorted = keys.clone();
+        sorted.sort();
+        assert_eq!(keys, sorted, "functions sorted");
+    }
+    let doc = scan(BASIC, &[]);
+    let of = |name: &str| -> &Value {
+        let hits: Vec<&Value> =
+            doc["functions"].as_array().unwrap().iter().filter(|f| f["function"] == name).collect();
+        assert_eq!(hits.len(), 1, "{name}");
+        hits[0]
+    };
+    // `self.cell.get()?` is a OnceLock access (another type); `.get(key)` is the site.
+    let lazy = of("basic_fixture::fields::Reader::lookup_lazy");
+    assert_eq!(lazy["access_calls"], 2);
+    assert_eq!(lazy["sites"], 1);
+    assert_eq!(lazy["resolved_to_other_types"], 1);
+    assert_eq!(lazy["self_type"], "basic_fixture::fields::Reader");
+    assert_eq!(lazy["function_name"], "lookup_lazy");
+    // A function whose only access call is on a Vec is listed too.
+    let name = of("basic_fixture::fields::Reader::name");
+    assert_eq!(name["access_calls"], 1);
+    assert_eq!(name["sites"], 0);
+    assert_eq!(name["resolved_to_other_types"], 1);
+    let generic = of("basic_fixture::unresolved::generic");
+    assert_eq!(generic["unattributed"], 2);
+    assert_eq!(of("basic_fixture::unresolved::not_listed")["unresolved"], 1);
+}
+
 fn sorted_keys(v: &Value) {
     match v {
         Value::Object(m) => {
@@ -495,7 +539,7 @@ fn output_is_deterministic_sorted_and_free_of_absolute_paths() {
     assert!(!text.contains("/home/"), "no absolute paths");
     let doc: Value = serde_json::from_str(&text).unwrap();
     let top: Vec<&String> = doc.as_object().unwrap().keys().collect();
-    assert_eq!(top, ["counts", "maps", "root", "sites", "tool_version", "unattributed", "unresolved"]);
+    assert_eq!(top, ["counts", "functions", "maps", "root", "sites", "tool_version", "unattributed", "unresolved"]);
     assert_eq!(doc["root"], WS);
     assert!(doc["tool_version"].as_str().unwrap().starts_with("machsmith-detector "));
     sorted_keys(&doc);

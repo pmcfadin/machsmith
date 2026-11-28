@@ -268,6 +268,7 @@ paths. `maps`, `sites`, `unattributed` and `unresolved` are sorted by (`file`, `
 | `sites` | attributed access calls |
 | `unattributed` | access calls matching the rule above |
 | `unresolved` | access calls with an unresolved receiver that do not match it |
+| `functions` | every function with at least one access call, with its counts |
 | `counts` | totals |
 
 `maps[]`: `id` (`file:line:column`), `file` (relative to the root), `line`, `column` (1-based,
@@ -288,6 +289,11 @@ null), `in_closure`, `in_macro` (macro name or null), `package`, `target`, `cfg_
 `unattributed[]`: the same call fields (through `cfg_test`), plus `matched_name` and `candidates`.
 
 `unresolved[]`: the same call fields (through `cfg_test`), nothing else.
+
+`functions[]`, sorted by (`function`, `self_type`): `function`, `self_type`, `function_name`,
+`package`, and the number of access calls written in it: `access_calls` (all of them), `sites`,
+`unattributed`, `unresolved`, `resolved_to_other_types`. The counts sum to the totals in `counts`
+(tested). The hot join uses it to know that a function has no access call besides a given site.
 
 `counts`: `packages`, `files_scanned`, `files_unparsed`, `maps`, `maps_by_kind`,
 `maps_by_collection`, `maps_by_hasher`, `maps_production`, `maps_with_sites`, `sites`,
@@ -329,15 +335,18 @@ with a synthetic profile (one sample per instruction); no profile is recorded.
 
 ### The attribution rule (frozen)
 
-**Samples.** Every line of a case's `.script` is one sample. Samples at a kernel address are
-dropped (`kernel_samples_dropped`). The case's sample count, the denominator of every share, is all
-remaining samples, in every DSO. A sample in the bench binary is turned into a file address by its
-symbol (`llvm-nm`, symbols with one address) plus offset; one whose symbol is unknown is counted in
-`unsymbolised_bench_samples` and takes no further part.
+**Samples.** Every non-blank line of a case's `.script` is one sample. A line that is not a sample
+is counted in `lines_unparsed`; if more than 1% of a profile's lines are, the run is refused.
+Samples at a kernel address are dropped (`kernel_samples_dropped`). The case's sample count, the
+denominator of every share, is all remaining samples, in every DSO. Each is in exactly one of:
+`samples_other_dso`; `unsymbolised_bench_samples` (in the bench binary, symbol unknown to
+`llvm-nm` or not unique); `samples_no_debug` (the address has no frame in the debug info);
+`bench_samples_with_frames` (tested).
 
 **Chain.** `machsmith-hotsym` gives, for the address, the inlined frames innermost first, ending
 with the physical function; each frame has a function name, and the file and line of the code in
-that function (for an outer frame, the line the inner one was called from).
+that function (for an outer frame, the line the inner one was called from). Debug info it cannot
+read (none in the binary, split DWARF) is an error, not an empty chain.
 
 **Group frames.** A frame is a group frame when the path of its function, with generic arguments
 removed, starts with one of
@@ -351,10 +360,27 @@ For a method written `<Type as Trait>::m` the test is applied to `Type` and to `
 are group frames. A map type or hasher that appears only as a generic argument does not make a
 frame a group frame.
 
-**The group of a site.** A sample is a group sample when its chain has a group frame. Take the
-outermost one. Everything from the sample up to it is inside one map operation: hashing, probe, and
-the key comparison inlined into the probe. The frame just outside it is the **caller**: the code
-that performed the map operation, with the line it did so on.
+**Group samples and the caller (D3-19).** A sample is a group sample only when its **innermost**
+frame is a group frame. Walk outward over the unbroken run of group frames: the first frame that
+is not a group frame is the **caller**, the code that performed the map operation, with the line
+it did so on. The walk stops there, whatever lies further out.
+
+- A closure body that runs inside a map call is therefore not hashing:
+  in `cache.entry(k).or_insert_with(|| heavy(k))` the instructions of `heavy` have a non-group
+  innermost frame, written on one line or on two.
+- A lookup made by a closure that itself runs under a map-typed frame belongs to the closure's
+  line: `keys.iter().map(|k| ix.get(k)).collect::<HashMap<_, _>>()`,
+  `m.values().filter(|v| set.contains(v)).count()`.
+- What the rule does not count, and so what makes every share a lower bound:
+  - **library helpers inlined into hashing.** An instruction whose innermost frame is
+    `core::intrinsics::rotate_left`, `u64::wrapping_add`, a pointer read or a slice comparison
+    is not a group sample although it sits inside a SipHash round or the probe. These are counted
+    per case in `std_leaf_samples` and per finding in `samples_std_leaf` (leading frames whose
+    source is `/rustc/<hash>/library/{core,alloc,std}/`, directly inside a group frame, then the
+    same walk), and shown as `share_with_std_leaf`. They are **not** in the share and decide
+    nothing. On CQLite's `partition_lookup` they are 24 to 27% of all samples, against 44 to
+    48% attributed;
+  - a user `impl Hash` or `impl PartialEq` body, or a third-party one, inlined into the probe.
 
 **Matching the caller to the static half.** With the caller's file under the scanned tree (the
 tree's real path, or a `--source-prefix`), relative path `f`, and line `L`:
@@ -362,29 +388,40 @@ tree's real path, or a `--source-prefix`), relative path `f`, and line `L`:
 1. sites are grouped into **findings**, one per `file:line` (the line of the method name; several
    sites on one line are one finding, because a profile cannot tell them apart). A finding's lines
    are `expr_line..line`, the smallest `expr_line` of its sites;
-2. the finding whose `line` is `L`; else the finding whose lines contain `L`, the innermost one
-   (greatest first line, then smallest last line): `attributed_to_sites`, counted in the finding's
-   `samples_line`;
-3. else, by the same line test, an `unattributed` call: bucket `hash_samples_unattributed`; else
-   an `unresolved` call: `hash_samples_unresolved`;
+2. **exact line first, for every kind of call:** the finding whose `line` is `L`
+   (`samples_line_exact`); else an `unattributed` call whose `line` is `L`
+   (`hash_samples_unattributed`); else an `unresolved` call whose `line` is `L`
+   (`hash_samples_unresolved`);
+3. **then expression ranges:** the finding whose lines contain `L`, the innermost one (greatest
+   first line, then smallest last line): `samples_line_range`; else an `unattributed` call whose
+   lines contain `L`; else an `unresolved` one;
 4. else `hash_samples_no_site` (hashing in the tree at a line with no detector call: a map with
    another hasher, a map operation outside the rule's method set, or a miss of the static half;
    the 20 heaviest lines per case are listed);
 5. caller's file not under the tree: `hash_samples_outside_tree` (the 20 heaviest caller functions
-   per case are listed);
-6. the caller has no file or no line in the debug info: if exactly one finding, and no
-   `unattributed` or `unresolved` call, lies in the function of that name (compared without
-   generic arguments, trait and closure segments), the sample goes to that finding
-   (`samples_function`); otherwise `hash_samples_no_line`.
+   per case are listed). The walk does not continue outward to look for tree code;
+6. the caller has no file or no line in the debug info: the sample goes to a finding
+   (`samples_function`) only when that finding is the one finding in the function of that name
+   (compared without generic arguments, trait and closure segments) **and** its sites are the only
+   access calls of any kind the static half saw in that function (`functions[].access_calls`,
+   which includes calls resolved to other types); otherwise `hash_samples_no_line`.
 
-**Out-of-line group functions.** When the outermost group frame is the physical function itself
-(a `Hasher::write`, a `HashMap::insert` or a `reserve_rehash` that was not inlined), a flat profile
-does not say who called it. The rule: take every direct `call` or `jmp` instruction in the binary
-whose target is that function's first address; keep those that lie in a physical function with at
-least one sample in the same case ("live"); give each the caller its own chain yields (the same
-rule as for a sample; a call made from code with no group frame has that code's own line as the
-caller; a call made from inside another out-of-line group function takes that function's callers,
-recursively). If all live call sites lead to one finding, the function's samples go to it
+The unit of a range match is the expression's lines. A map of another hasher accessed inside a
+finding's receiver chain on those lines (`outer_fx.get(a).unwrap().get(&b)` spread over lines, the
+default-hasher `.get(&b)` being the site) is credited to the finding: the static half lists no
+call for the `outer_fx.get`, so nothing claims its line. `samples_line_exact` and
+`samples_line_range` are reported apart so this can be seen.
+
+**Out-of-line group functions.** When every frame of a group sample up to the physical function is
+a group frame (a `Hasher::write`, a `HashMap::insert` or a `reserve_rehash` that was not inlined),
+a flat profile does not say who called it. The rule: take every direct `call` or `jmp` (tail call)
+instruction in the binary whose target is that function's first address; keep those that lie in a
+physical function with at least one sample in the same case ("live"); give each a caller by the
+rule above applied to the call instruction's own chain (a call made from code whose innermost
+frame is not a group frame has that code's own line as the caller; a call made from inside another
+out-of-line group function takes that function's callers, recursively). A live call site with no
+frames or no line is a caller too (`no_line`), and the function-level match of step 6 is never
+used for a call site. If all live call sites lead to one finding, the function's samples go to it
 (`samples_out_of_line`); if they lead to one bucket, to that bucket; if they lead to more than one
 finding or bucket, to `hash_samples_shared_callee` (each candidate finding also gets them in
 `samples_shared_candidate`); if there is no live direct call site, to `hash_samples_no_caller`.
@@ -399,19 +436,35 @@ Every group sample is in exactly one of `attributed_to_sites`, `hash_samples_una
 `hash_samples_no_line`, `hash_samples_shared_callee`, `hash_samples_no_caller`; they sum to
 `group_samples` (tested). Nothing is filtered by hand, and no codebase is named in the code.
 
+**Inputs that are refused** (exit status 1, no output file): `cases.json` missing, unreadable or
+without an entry for a script; a `.mmap` missing, or recording for the bench binary a build id
+other than `--binary`'s; a binary with no build id; a profile with bench samples none of which has
+debug info; a profile in which no sample has a source path under the tree (wrong tree, or the
+binary was built from another checkout: `--source-prefix`); more than 1% of script lines not
+samples; a static JSON without `functions`; debug info `machsmith-hotsym` cannot read.
+
 ### Hot, and the ranking (frozen)
 
-- A finding's **share** in a case of a profile is
-  `100 × (samples_line + samples_function + samples_out_of_line) / samples of the case`, rounded
-  to 4 decimals. Shared-callee samples are not in it; `upper_bound_share` adds them and is
-  reported for information only.
-- Its **lowest share** in a case is the minimum of its share over all profiles given. A case
-  missing from a profile counts as 0 there.
-- A finding is **hot in a case** when its lowest share is at least 3.0. It is **hot** when it is
-  hot in at least one case.
-- Its **score** is the maximum over cases of its lowest share. Findings are ranked by score,
-  highest first; equal scores in order of the finding id (`file:line`, as a string). Rank 1 is the
-  first. Only findings with at least one attributed or candidate sample are listed.
+- A finding's attributed samples in a case of a profile are
+  `samples_line_exact + samples_line_range + samples_function + samples_out_of_line`. Its
+  **share** is `100 × attributed / samples of the case`; it is a **lower bound** (see above and
+  "Limits"). The shares in the output are rounded to 4 decimals; nothing is decided on them.
+- A finding is **shown hot in a case** when, in every profile given,
+  `100 × attributed >= 3 × samples of the case`, in integers. A case missing from a profile is
+  not hot. A finding is **shown hot** when it is shown hot in at least one case. A finding that is
+  not shown hot is not shown to be cold.
+- Its **lowest share** in a case is the minimum over the profiles of `attributed / samples`
+  (0 where the case is missing). Its **score** is the maximum over cases of its lowest share.
+  Findings are ranked by score, highest first, compared as exact fractions; equal scores in order
+  of the finding id (`file:line`, as a string). Rank 1 is the first. Only findings with at least
+  one attributed, shared-candidate or library-leaf sample are listed.
+- `hot_depends_on_inference` is true for a finding that is shown hot but would not be on
+  `samples_line_exact + samples_line_range` alone, that is, whose status rests on the out-of-line
+  rule or the function-level match.
+- `share_with_shared_callee` (attributed plus `samples_shared_candidate`) and
+  `share_with_std_leaf` (attributed plus `samples_std_leaf`) are for information. Neither is a
+  bound: libc compare, `no_caller` and `no_line` samples are in neither, and a shared callee's
+  samples are added to every candidate.
 
 One `scan.sh` call is one workload; ranks are per workload.
 
@@ -420,45 +473,61 @@ One `scan.sh` call is one workload; ranks are per workload.
 Keys sorted, no timestamps. `tool_version`, `static_tool_version`, `name`, `threshold_percent`,
 `inputs` (`static` and `binary` with path and sha256, `profiles`), `cases`, `counts`
 (`static_sites`, `static_findings`, `findings_with_samples`, `hot_findings`, `samples`,
-`bucket_totals`), and
+`bucket_totals`, `other_totals`), and
 
-- `findings[]`, in rank order: `id`, `rank`, `score`, `hot`, `hot_cases`, `file`, `line`,
-  `expr_line`, `function`, `package`, `target`, `cfg_test`, `sites[]` (the static half's fields),
-  and `per_case.<case>`: `min_share`, `hot`, `profiles[]` in the order given, each with `share`,
-  `upper_bound_share`, `samples_line`, `samples_function`, `samples_out_of_line`,
-  `samples_shared_candidate`, `in_profile`;
-- `profiles[]`: `dir`, `samples`, `kernel_samples_dropped`, `libc_compare_available`, and
-  `cases.<case>`: `samples`, `buckets`, `libc_compare_samples`, `unsymbolised_bench_samples`,
-  `no_site_locations[]`, `outside_tree_callers[]`, `shared_callees[]` (function, samples,
-  candidates; the 20 heaviest of each).
+- `findings[]`, in rank order: `id`, `rank`, `score`, `hot`, `hot_cases`,
+  `hot_depends_on_inference`, `file`, `line`, `expr_line`, `function`, `package`, `target`,
+  `cfg_test`, `sites[]` (the static half's fields), and `per_case.<case>`: `min_share`, `hot`,
+  `profiles[]` in the order given, each with `share`, `share_with_shared_callee`,
+  `share_with_std_leaf`, `samples_line_exact`, `samples_line_range`, `samples_line` (their sum),
+  `samples_function`, `samples_out_of_line`, `samples_shared_candidate`, `samples_std_leaf`,
+  `in_profile`;
+- `profiles[]`: `dir`, `samples`, `kernel_samples_dropped`, `lines_unparsed`,
+  `libc_compare_available`, and `cases.<case>`: `samples`, `samples_other_dso`,
+  `unsymbolised_bench_samples`, `samples_no_debug`, `bench_samples_with_frames`,
+  `bench_samples_with_tree_frames`, `std_leaf_samples`, `kernel_samples_dropped`,
+  `lines_unparsed`, `buckets`, `libc_compare_samples`, `no_site_locations[]`,
+  `outside_tree_callers[]`, `shared_callees[]` (function, samples, candidates; the 20 heaviest of
+  each).
+
+The output is byte-identical for the same inputs **on the same host**: `libc_compare_samples`
+depends on which `memcmp` this host's libc and CPU select.
 
 ### Limits of the hot half
 
-- **It is a lower bound.** Samples in a shared out-of-line function and in libc's `memcmp` are not
-  in any finding's share. On CQLite's `partition_lookup` that leaves 14 to 18% of the samples in
-  `shared_callee` (`Hasher::write`, also called by the in-process profiler) and 9 to 13% in libc.
-  A site whose hashing is mostly out of line, in functions that several live callers share, can
-  fall under 3% and be missed. Code built with less inlining (no LTO, `opt-level` below 3) is hit
-  harder.
-- **The liveness test can misattribute.** If the true caller of an out-of-line function has no
-  sample of its own in the case and exactly one other caller has, the samples go to the wrong one.
-  For a function hot enough to matter this needs a caller that runs often and is never sampled.
+- **Every share is a lower bound, by a wide margin.** Not in any finding's share: library helpers
+  inlined into hashing (`std_leaf_samples`), samples in an out-of-line function that several live
+  callers share, libc's `memcmp`, user `Hash` / `PartialEq` bodies inlined into the probe. On
+  CQLite's `partition_lookup` the known site's lowest share per case is 37.9 to 47.6%, against
+  59.9 to 67.5% with the library helpers; round 2's hand-defined group (all of
+  `lookup_partition`, `Hasher::write` and `bcmp`) was 96 to 97% of the workload. A
+  site with a true share a little above 3% can therefore go unshown. Code built with less
+  inlining (no LTO, `opt-level` below 3) is hit harder.
+- **The liveness test can misattribute.** An out-of-line function's samples go to the one live
+  caller. A caller is not live when it has no sample of its own in the case, which happens to a
+  caller that never got sampled and equally to one that runs rarely but whose callee is heavy
+  (one call that rehashes a large table). If such a caller is the true one and exactly one other
+  caller is live, the samples go to the wrong finding. `hot_depends_on_inference` marks the
+  findings whose status rests on this rule.
 - **Indirect calls are invisible.** A group function reached only through a function pointer or a
   vtable (`dyn Hasher`, `dyn Fn`) lands in `no_caller`.
-- **A line is the unit.** Two map operations on one line are one finding. A line with a detector
-  site and a map of another hasher gets both maps' samples. A caller line that is inside two
-  expressions goes to the inner one.
-- **The group is "inside the map operation", not only hashing.** Everything inlined below the
-  outermost group frame counts: value moves in `insert`, in-place growth. Allocation and `memcpy`
-  done by out-of-line callees are not counted.
+- **A line, or an expression's lines, is the unit.** Two map operations on one line are one
+  finding. A line with a detector site and a map of another hasher gets both maps' samples, and so
+  does a finding's line range (see "Matching"). A caller line inside two expressions goes to the
+  inner one.
+- **Iteration, clone and drop are group frames too.** Any frame under `hashbrown::` or
+  `std::collections::hash::` is a group frame: `iter`, `values`, `clone`, `drop`, `extend`,
+  `reserve`. On a line that also has a detector site their samples are credited to it; elsewhere
+  they are in `no_site`. Value moves in `insert` and in-place growth count the same way.
+  Allocation and `memcpy` done by out-of-line callees are not counted.
 - **Any `core::hash` frame is a group frame.** Hashing done for another purpose (a sharding hash,
-  a bloom filter) on a line that also has a detector site is attributed to that site; on any other
-  line it is in `no_site`.
+  a bloom filter) on a line that also has a detector site is attributed to that site.
 - **It needs line tables for the scanned crates** and inline information in the binary. Without
-  them samples fall to the function-level match (unique finding in the function) or to `no_line`.
+  a line a sample falls to the function-level match or to `no_line`.
 - **The 3% is of the whole case**, harness samples included; in-process profiler work (pprof) is
   in the denominator.
 - libc compare counting assumes the profile was taken on this host with this libc and CPU.
 - Legacy symbol mangling is covered by name tests only; the pinned toolchain emits v0.
-- The source tree must be the one the binary was built from: lines are compared as numbers.
+- The source tree must be the one the binary was built from: lines are compared as numbers. The
+  build id ties the profile to the binary; nothing ties the binary to the tree but the paths.
 

@@ -32,6 +32,10 @@ fn frames(binary: &str) -> Result<(), String> {
         };
         Ok(gimli::EndianRcSlice::new(Rc::from(&*bytes), endian))
     };
+    let has_info = file.section_by_name(".debug_info").is_some_and(|s| s.size() > 0);
+    if !has_info {
+        return Err(format!("{binary} has no .debug_info section: no debug info to read"));
+    }
     let dwarf = gimli::Dwarf::load(load)?;
     let ctx = addr2line::Context::from_dwarf(dwarf).map_err(|e| format!("debug info of {binary}: {e}"))?;
 
@@ -46,13 +50,22 @@ fn frames(binary: &str) -> Result<(), String> {
         }
         let addr = u64::from_str_radix(text, 16).map_err(|_| format!("not a hex address: {line}"))?;
         writeln!(out, "A {addr:x}").map_err(|e| e.to_string())?;
-        let Ok(mut iter) = ctx.find_frames(addr).skip_all_loads() else { continue };
-        while let Ok(Some(frame)) = iter.next() {
+        // Debug info kept outside the binary (split DWARF) is an error, not an empty answer.
+        let mut iter = match ctx.find_frames(addr) {
+            addr2line::LookupResult::Output(r) => r.map_err(|e| format!("debug info at {addr:x}: {e}"))?,
+            addr2line::LookupResult::Load { .. } => {
+                return Err(format!(
+                    "{binary} keeps debug info in separate .dwo/.dwp files (split DWARF) at {addr:x}: not supported"
+                ));
+            }
+        };
+        loop {
+            let frame = match iter.next().map_err(|e| format!("debug info at {addr:x}: {e}"))? {
+                Some(f) => f,
+                None => break,
+            };
             let name = match &frame.function {
-                Some(f) => match f.raw_name() {
-                    Ok(raw) => demangle(&raw),
-                    Err(_) => String::new(),
-                },
+                Some(f) => demangle(&f.raw_name().map_err(|e| format!("function name at {addr:x}: {e}"))?),
                 None => String::new(),
             };
             let (file, line) = match &frame.location {

@@ -177,6 +177,52 @@ pub fn render(ix: &Index, c: &Collected, root_label: &str, packages: &[String]) 
         }));
     }
 
+    // Every access call, by enclosing function. The hot join needs to know that a function has
+    // no access call other than the one it is about to credit.
+    #[derive(Default)]
+    struct PerFn {
+        sites: u64,
+        unattributed: u64,
+        unresolved: u64,
+        other: u64,
+    }
+    let mut per_fn: BTreeMap<(String, Option<String>, Option<String>, String), PerFn> = BTreeMap::new();
+    let mut tally = |c: &Call, pick: fn(&mut PerFn) -> &mut u64| {
+        let package = ix.packages[ix.files[c.file].entry.package].name.clone();
+        let key = (c.function.clone(), c.self_type.clone(), c.function_name.clone(), package);
+        *pick(per_fn.entry(key).or_default()) += 1;
+    };
+    for s in &sites {
+        tally(&s.call, |f| &mut f.sites);
+    }
+    for p in &pending {
+        let package = ix.files[p.call.file].entry.package;
+        if p.name.as_deref().is_some_and(|n| by_name.contains_key(&(package, n))) {
+            tally(&p.call, |f| &mut f.unattributed);
+        } else {
+            tally(&p.call, |f| &mut f.unresolved);
+        }
+    }
+    for c in c.other.iter().filter(|c| file_selected(c.file)) {
+        tally(c, |f| &mut f.other);
+    }
+    let functions_json: Vec<Value> = per_fn
+        .iter()
+        .map(|((function, self_type, function_name, package), n)| {
+            json!({
+                "function": function,
+                "self_type": self_type,
+                "function_name": function_name,
+                "package": package,
+                "access_calls": n.sites + n.unattributed + n.unresolved + n.other,
+                "sites": n.sites,
+                "unattributed": n.unattributed,
+                "unresolved": n.unresolved,
+                "resolved_to_other_types": n.other,
+            })
+        })
+        .collect();
+
     // per-file tallies
     let mut files_scanned = 0u64;
     let mut unparsed = Vec::new();
@@ -235,6 +281,7 @@ pub fn render(ix: &Index, c: &Collected, root_label: &str, packages: &[String]) 
         "sites": sites_json,
         "unattributed": unattributed_json,
         "unresolved": unresolved_json,
+        "functions": functions_json,
         "counts": counts,
     });
     let mut text = serde_json::to_string_pretty(&doc).expect("serializable");

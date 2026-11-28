@@ -9,18 +9,24 @@
   ],
   "counts": {
     "bucket_totals": {
-      "attributed_to_sites": 762553,
-      "group_samples": 948164,
-      "hash_samples_no_caller": 3,
+      "attributed_to_sites": 527798,
+      "group_samples": 651296,
+      "hash_samples_no_caller": 2,
       "hash_samples_no_line": 0,
       "hash_samples_no_site": 0,
-      "hash_samples_outside_tree": 24,
-      "hash_samples_shared_callee": 185584,
+      "hash_samples_outside_tree": 12,
+      "hash_samples_shared_callee": 123484,
       "hash_samples_unattributed": 0,
       "hash_samples_unresolved": 0
     },
     "findings_with_samples": 1,
     "hot_findings": 1,
+    "other_totals": {
+      "lines_unparsed": 0,
+      "samples_no_debug": 0,
+      "std_leaf_samples": 296862,
+      "unsymbolised_bench_samples": 0
+    },
     "samples": 1151389,
     "static_findings": 1152,
     "static_sites": 1163
@@ -40,157 +46,206 @@
         "lookup_distribution/sequential_access",
         "lookup_throughput/1000_lookups"
       ],
+      "hot_depends_on_inference": false,
       "id": "cqlite-core/src/storage/sstable/index_reader/mod.rs:287",
       "line": 287,
       "package": "cqlite-core",
       "per_case": {
         "cache_operations/borrow_trait_lookup": {
           "hot": true,
-          "min_share": 61.1164,
+          "min_share": 37.8767,
           "profiles": [
             {
               "in_profile": true,
               "samples_function": 0,
-              "samples_line": 40392,
+              "samples_line": 31682,
+              "samples_line_exact": 31682,
+              "samples_line_range": 0,
               "samples_out_of_line": 0,
-              "samples_shared_candidate": 10021,
-              "share": 65.5374,
-              "upper_bound_share": 81.7968
+              "samples_shared_candidate": 7311,
+              "samples_std_leaf": 8710,
+              "share": 51.4051,
+              "share_with_shared_callee": 63.2675,
+              "share_with_std_leaf": 65.5374
             },
             {
               "in_profile": true,
               "samples_function": 0,
-              "samples_line": 61304,
+              "samples_line": 37993,
+              "samples_line_exact": 37993,
+              "samples_line_range": 0,
               "samples_out_of_line": 0,
-              "samples_shared_candidate": 13304,
-              "share": 61.1164,
-              "upper_bound_share": 74.3797
+              "samples_shared_candidate": 9331,
+              "samples_std_leaf": 23311,
+              "share": 37.8767,
+              "share_with_shared_callee": 47.1792,
+              "share_with_std_leaf": 61.1164
             }
           ]
         },
         "index_lookup_cold/position_0": {
           "hot": true,
-          "min_share": 59.8986,
+          "min_share": 39.5577,
           "profiles": [
             {
               "in_profile": true,
               "samples_function": 0,
-              "samples_line": 66522,
+              "samples_line": 48903,
+              "samples_line_exact": 48903,
+              "samples_line_range": 0,
               "samples_out_of_line": 0,
-              "samples_shared_candidate": 15385,
-              "share": 68.4277,
-              "upper_bound_share": 84.2535
+              "samples_shared_candidate": 10857,
+              "samples_std_leaf": 17619,
+              "share": 50.304,
+              "share_with_shared_callee": 61.472,
+              "share_with_std_leaf": 68.4277
             },
             {
               "in_profile": true,
               "samples_function": 0,
-              "samples_line": 58615,
+              "samples_line": 38710,
+              "samples_line_exact": 38710,
+              "samples_line_range": 0,
               "samples_out_of_line": 0,
-              "samples_shared_candidate": 14664,
-              "share": 59.8986,
-              "upper_bound_share": 74.8838
+              "samples_shared_candidate": 10448,
+              "samples_std_leaf": 19905,
+              "share": 39.5577,
+              "share_with_shared_callee": 50.2345,
+              "share_with_std_leaf": 59.8986
             }
           ]
         },
         "index_lookup_warm/hot_keys": {
           "hot": true,
-          "min_share": 64.9285,
+          "min_share": 47.6293,
           "profiles": [
             {
               "in_profile": true,
               "samples_function": 0,
-              "samples_line": 64761,
+              "samples_line": 52650,
+              "samples_line_exact": 52650,
+              "samples_line_range": 0,
               "samples_out_of_line": 0,
-              "samples_shared_candidate": 20495,
-              "share": 64.9285,
-              "upper_bound_share": 85.4765
+              "samples_shared_candidate": 12738,
+              "samples_std_leaf": 12111,
+              "share": 52.7862,
+              "share_with_shared_callee": 65.5571,
+              "share_with_std_leaf": 64.9285
             },
             {
               "in_profile": true,
               "samples_function": 0,
-              "samples_line": 70029,
+              "samples_line": 47102,
+              "samples_line_exact": 47102,
+              "samples_line_range": 0,
               "samples_out_of_line": 0,
-              "samples_shared_candidate": 14864,
-              "share": 70.8129,
-              "upper_bound_share": 85.8433
+              "samples_shared_candidate": 9974,
+              "samples_std_leaf": 22927,
+              "share": 47.6293,
+              "share_with_shared_callee": 57.7149,
+              "share_with_std_leaf": 70.8129
             }
           ]
         },
         "lookup_distribution/random_access": {
           "hot": true,
-          "min_share": 66.855,
+          "min_share": 42.0166,
           "profiles": [
             {
               "in_profile": true,
               "samples_function": 0,
-              "samples_line": 69820,
+              "samples_line": 43880,
+              "samples_line_exact": 43880,
+              "samples_line_range": 0,
               "samples_out_of_line": 0,
-              "samples_shared_candidate": 17747,
-              "share": 66.855,
-              "upper_bound_share": 83.8483
+              "samples_shared_candidate": 11703,
+              "samples_std_leaf": 25940,
+              "share": 42.0166,
+              "share_with_shared_callee": 53.2226,
+              "share_with_std_leaf": 66.855
             },
             {
               "in_profile": true,
               "samples_function": 0,
-              "samples_line": 68399,
+              "samples_line": 45743,
+              "samples_line_exact": 45743,
+              "samples_line_range": 0,
               "samples_out_of_line": 0,
-              "samples_shared_candidate": 15342,
-              "share": 69.1437,
-              "upper_bound_share": 84.6527
+              "samples_shared_candidate": 10139,
+              "samples_std_leaf": 22656,
+              "share": 46.241,
+              "share_with_shared_callee": 56.4904,
+              "share_with_std_leaf": 69.1437
             }
           ]
         },
         "lookup_distribution/sequential_access": {
           "hot": true,
-          "min_share": 62.2621,
+          "min_share": 44.5364,
           "profiles": [
             {
               "in_profile": true,
               "samples_function": 0,
-              "samples_line": 56039,
+              "samples_line": 40085,
+              "samples_line_exact": 40085,
+              "samples_line_range": 0,
               "samples_out_of_line": 0,
-              "samples_shared_candidate": 19141,
-              "share": 62.2621,
-              "upper_bound_share": 83.5287
+              "samples_shared_candidate": 11610,
+              "samples_std_leaf": 15954,
+              "share": 44.5364,
+              "share_with_shared_callee": 57.4357,
+              "share_with_std_leaf": 62.2621
             },
             {
               "in_profile": true,
               "samples_function": 0,
-              "samples_line": 68219,
+              "samples_line": 46233,
+              "samples_line_exact": 46233,
+              "samples_line_range": 0,
               "samples_out_of_line": 0,
-              "samples_shared_candidate": 14705,
-              "share": 67.3748,
-              "upper_bound_share": 81.8978
+              "samples_shared_candidate": 9695,
+              "samples_std_leaf": 21986,
+              "share": 45.6609,
+              "share_with_shared_callee": 55.2359,
+              "share_with_std_leaf": 67.3748
             }
           ]
         },
         "lookup_throughput/1000_lookups": {
           "hot": true,
-          "min_share": 67.4627,
+          "min_share": 46.7709,
           "profiles": [
             {
               "in_profile": true,
               "samples_function": 0,
-              "samples_line": 68507,
+              "samples_line": 48243,
+              "samples_line_exact": 48243,
+              "samples_line_range": 0,
               "samples_out_of_line": 0,
-              "samples_shared_candidate": 16854,
-              "share": 67.4627,
-              "upper_bound_share": 84.0598
+              "samples_shared_candidate": 10755,
+              "samples_std_leaf": 20264,
+              "share": 47.5076,
+              "share_with_shared_callee": 58.0986,
+              "share_with_std_leaf": 67.4627
             },
             {
               "in_profile": true,
               "samples_function": 0,
-              "samples_line": 69946,
+              "samples_line": 46574,
+              "samples_line_exact": 46574,
+              "samples_line_range": 0,
               "samples_out_of_line": 0,
-              "samples_shared_candidate": 13062,
-              "share": 70.2417,
-              "upper_bound_share": 83.3589
+              "samples_shared_candidate": 8923,
+              "samples_std_leaf": 23372,
+              "share": 46.7709,
+              "share_with_shared_callee": 55.7316,
+              "share_with_std_leaf": 70.2417
             }
           ]
         }
       },
       "rank": 1,
-      "score": 67.4627,
+      "score": 47.6293,
       "sites": [
         {
           "collection": "HashMap",
@@ -228,7 +283,7 @@
     ],
     "static": {
       "path": "round3/results/detector/cqlite-7f9abe36/static.json",
-      "sha256": "8821886cd1b6fc7fc4ec646d52eded3b555b5ce4abcf1607fdcfbf10016acdb4"
+      "sha256": "3add3acf0908a84b444b9947a6f7460048098c30dcf7fdce1349551938590b1c"
     }
   },
   "name": "partition_lookup",
@@ -236,26 +291,27 @@
     {
       "cases": {
         "cache_operations/borrow_trait_lookup": {
+          "bench_samples_with_frames": 54890,
+          "bench_samples_with_tree_frames": 41736,
           "buckets": {
-            "attributed_to_sites": 40392,
-            "group_samples": 50414,
+            "attributed_to_sites": 31682,
+            "group_samples": 38993,
             "hash_samples_no_caller": 0,
             "hash_samples_no_line": 0,
             "hash_samples_no_site": 0,
-            "hash_samples_outside_tree": 1,
-            "hash_samples_shared_callee": 10021,
+            "hash_samples_outside_tree": 0,
+            "hash_samples_shared_callee": 7311,
             "hash_samples_unattributed": 0,
             "hash_samples_unresolved": 0
           },
+          "kernel_samples_dropped": 98,
           "libc_compare_samples": 6494,
+          "lines_unparsed": 0,
           "no_site_locations": [],
-          "outside_tree_callers": [
-            {
-              "function": "pprof::collector::HashCounter::hash",
-              "samples": 1
-            }
-          ],
+          "outside_tree_callers": [],
           "samples": 61632,
+          "samples_no_debug": 0,
+          "samples_other_dso": 6742,
           "shared_callees": [
             {
               "candidates": [
@@ -263,29 +319,34 @@
                 "outside_tree"
               ],
               "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
-              "samples": 10021
+              "samples": 7311
             }
           ],
+          "std_leaf_samples": 11420,
           "unsymbolised_bench_samples": 0
         },
         "index_lookup_cold/position_0": {
+          "bench_samples_with_frames": 86775,
+          "bench_samples_with_tree_frames": 68277,
           "buckets": {
-            "attributed_to_sites": 66522,
-            "group_samples": 81913,
+            "attributed_to_sites": 48903,
+            "group_samples": 59763,
             "hash_samples_no_caller": 0,
             "hash_samples_no_line": 0,
             "hash_samples_no_site": 0,
-            "hash_samples_outside_tree": 6,
-            "hash_samples_shared_callee": 15385,
+            "hash_samples_outside_tree": 3,
+            "hash_samples_shared_callee": 10857,
             "hash_samples_unattributed": 0,
             "hash_samples_unresolved": 0
           },
+          "kernel_samples_dropped": 140,
           "libc_compare_samples": 10100,
+          "lines_unparsed": 0,
           "no_site_locations": [],
           "outside_tree_callers": [
             {
-              "function": "pprof::collector::HashCounter::hash",
-              "samples": 5
+              "function": "core::slice::iter::Iter::for_each",
+              "samples": 2
             },
             {
               "function": "pprof::report::ReportBuilder::build",
@@ -293,6 +354,8 @@
             }
           ],
           "samples": 97215,
+          "samples_no_debug": 0,
+          "samples_other_dso": 10440,
           "shared_callees": [
             {
               "candidates": [
@@ -300,24 +363,64 @@
                 "outside_tree"
               ],
               "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
-              "samples": 15385
+              "samples": 10857
             }
           ],
+          "std_leaf_samples": 22149,
           "unsymbolised_bench_samples": 0
         },
         "index_lookup_warm/hot_keys": {
+          "bench_samples_with_frames": 90775,
+          "bench_samples_with_tree_frames": 68053,
           "buckets": {
-            "attributed_to_sites": 64761,
-            "group_samples": 85257,
+            "attributed_to_sites": 52650,
+            "group_samples": 65388,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 0,
+            "hash_samples_shared_callee": 12738,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "kernel_samples_dropped": 108,
+          "libc_compare_samples": 8726,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [],
+          "samples": 99742,
+          "samples_no_debug": 0,
+          "samples_other_dso": 8967,
+          "shared_callees": [
+            {
+              "candidates": [
+                "finding:cqlite-core/src/storage/sstable/index_reader/mod.rs:287",
+                "outside_tree"
+              ],
+              "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
+              "samples": 12738
+            }
+          ],
+          "std_leaf_samples": 19868,
+          "unsymbolised_bench_samples": 0
+        },
+        "lookup_distribution/random_access": {
+          "bench_samples_with_frames": 95221,
+          "bench_samples_with_tree_frames": 74169,
+          "buckets": {
+            "attributed_to_sites": 43880,
+            "group_samples": 55584,
             "hash_samples_no_caller": 0,
             "hash_samples_no_line": 0,
             "hash_samples_no_site": 0,
             "hash_samples_outside_tree": 1,
-            "hash_samples_shared_callee": 20495,
+            "hash_samples_shared_callee": 11703,
             "hash_samples_unattributed": 0,
             "hash_samples_unresolved": 0
           },
-          "libc_compare_samples": 8726,
+          "kernel_samples_dropped": 114,
+          "libc_compare_samples": 8734,
+          "lines_unparsed": 0,
           "no_site_locations": [],
           "outside_tree_callers": [
             {
@@ -325,40 +428,9 @@
               "samples": 1
             }
           ],
-          "samples": 99742,
-          "shared_callees": [
-            {
-              "candidates": [
-                "finding:cqlite-core/src/storage/sstable/index_reader/mod.rs:287",
-                "outside_tree"
-              ],
-              "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
-              "samples": 20495
-            }
-          ],
-          "unsymbolised_bench_samples": 0
-        },
-        "lookup_distribution/random_access": {
-          "buckets": {
-            "attributed_to_sites": 69820,
-            "group_samples": 87570,
-            "hash_samples_no_caller": 0,
-            "hash_samples_no_line": 0,
-            "hash_samples_no_site": 0,
-            "hash_samples_outside_tree": 3,
-            "hash_samples_shared_callee": 17747,
-            "hash_samples_unattributed": 0,
-            "hash_samples_unresolved": 0
-          },
-          "libc_compare_samples": 8734,
-          "no_site_locations": [],
-          "outside_tree_callers": [
-            {
-              "function": "pprof::collector::HashCounter::hash",
-              "samples": 3
-            }
-          ],
           "samples": 104435,
+          "samples_no_debug": 0,
+          "samples_other_dso": 9214,
           "shared_callees": [
             {
               "candidates": [
@@ -366,32 +438,43 @@
                 "outside_tree"
               ],
               "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
-              "samples": 17747
+              "samples": 11703
             }
           ],
+          "std_leaf_samples": 31985,
           "unsymbolised_bench_samples": 0
         },
         "lookup_distribution/sequential_access": {
+          "bench_samples_with_frames": 82170,
+          "bench_samples_with_tree_frames": 60177,
           "buckets": {
-            "attributed_to_sites": 56039,
-            "group_samples": 75187,
+            "attributed_to_sites": 40085,
+            "group_samples": 51700,
             "hash_samples_no_caller": 0,
             "hash_samples_no_line": 0,
             "hash_samples_no_site": 0,
-            "hash_samples_outside_tree": 7,
-            "hash_samples_shared_callee": 19141,
+            "hash_samples_outside_tree": 5,
+            "hash_samples_shared_callee": 11610,
             "hash_samples_unattributed": 0,
             "hash_samples_unresolved": 0
           },
+          "kernel_samples_dropped": 94,
           "libc_compare_samples": 7549,
+          "lines_unparsed": 0,
           "no_site_locations": [],
           "outside_tree_callers": [
             {
               "function": "pprof::collector::HashCounter::hash",
-              "samples": 7
+              "samples": 4
+            },
+            {
+              "function": "core::slice::iter::Iter::for_each",
+              "samples": 1
             }
           ],
           "samples": 90005,
+          "samples_no_debug": 0,
+          "samples_other_dso": 7835,
           "shared_callees": [
             {
               "candidates": [
@@ -399,27 +482,34 @@
                 "outside_tree"
               ],
               "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
-              "samples": 19141
+              "samples": 11610
             }
           ],
+          "std_leaf_samples": 23486,
           "unsymbolised_bench_samples": 0
         },
         "lookup_throughput/1000_lookups": {
+          "bench_samples_with_frames": 92881,
+          "bench_samples_with_tree_frames": 74125,
           "buckets": {
-            "attributed_to_sites": 68507,
-            "group_samples": 85361,
+            "attributed_to_sites": 48243,
+            "group_samples": 58998,
             "hash_samples_no_caller": 0,
             "hash_samples_no_line": 0,
             "hash_samples_no_site": 0,
             "hash_samples_outside_tree": 0,
-            "hash_samples_shared_callee": 16854,
+            "hash_samples_shared_callee": 10755,
             "hash_samples_unattributed": 0,
             "hash_samples_unresolved": 0
           },
+          "kernel_samples_dropped": 116,
           "libc_compare_samples": 8339,
+          "lines_unparsed": 0,
           "no_site_locations": [],
           "outside_tree_callers": [],
           "samples": 101548,
+          "samples_no_debug": 0,
+          "samples_other_dso": 8667,
           "shared_callees": [
             {
               "candidates": [
@@ -427,40 +517,43 @@
                 "outside_tree"
               ],
               "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
-              "samples": 16854
+              "samples": 10755
             }
           ],
+          "std_leaf_samples": 26363,
           "unsymbolised_bench_samples": 0
         }
       },
       "dir": "work/r2-profile/A/partition_lookup",
       "kernel_samples_dropped": 670,
       "libc_compare_available": true,
+      "lines_unparsed": 0,
       "samples": 554577
     },
     {
       "cases": {
         "cache_operations/borrow_trait_lookup": {
+          "bench_samples_with_frames": 82190,
+          "bench_samples_with_tree_frames": 64210,
           "buckets": {
-            "attributed_to_sites": 61304,
-            "group_samples": 74609,
+            "attributed_to_sites": 37993,
+            "group_samples": 47324,
             "hash_samples_no_caller": 0,
             "hash_samples_no_line": 0,
             "hash_samples_no_site": 0,
-            "hash_samples_outside_tree": 1,
-            "hash_samples_shared_callee": 13304,
+            "hash_samples_outside_tree": 0,
+            "hash_samples_shared_callee": 9331,
             "hash_samples_unattributed": 0,
             "hash_samples_unresolved": 0
           },
+          "kernel_samples_dropped": 79,
           "libc_compare_samples": 17851,
+          "lines_unparsed": 0,
           "no_site_locations": [],
-          "outside_tree_callers": [
-            {
-              "function": "pprof::collector::HashCounter::hash",
-              "samples": 1
-            }
-          ],
+          "outside_tree_callers": [],
           "samples": 100307,
+          "samples_no_debug": 0,
+          "samples_other_dso": 18117,
           "shared_callees": [
             {
               "candidates": [
@@ -468,24 +561,29 @@
                 "outside_tree"
               ],
               "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
-              "samples": 13304
+              "samples": 9331
             }
           ],
+          "std_leaf_samples": 27285,
           "unsymbolised_bench_samples": 0
         },
         "index_lookup_cold/position_0": {
+          "bench_samples_with_frames": 80607,
+          "bench_samples_with_tree_frames": 61162,
           "buckets": {
-            "attributed_to_sites": 58615,
-            "group_samples": 73283,
-            "hash_samples_no_caller": 3,
+            "attributed_to_sites": 38710,
+            "group_samples": 49161,
+            "hash_samples_no_caller": 2,
             "hash_samples_no_line": 0,
             "hash_samples_no_site": 0,
             "hash_samples_outside_tree": 1,
-            "hash_samples_shared_callee": 14664,
+            "hash_samples_shared_callee": 10448,
             "hash_samples_unattributed": 0,
             "hash_samples_unresolved": 0
           },
+          "kernel_samples_dropped": 127,
           "libc_compare_samples": 17081,
+          "lines_unparsed": 0,
           "no_site_locations": [],
           "outside_tree_callers": [
             {
@@ -494,6 +592,8 @@
             }
           ],
           "samples": 97857,
+          "samples_no_debug": 0,
+          "samples_other_dso": 17250,
           "shared_callees": [
             {
               "candidates": [
@@ -501,36 +601,39 @@
                 "outside_tree"
               ],
               "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
-              "samples": 14664
+              "samples": 10448
             }
           ],
+          "std_leaf_samples": 24122,
           "unsymbolised_bench_samples": 0
         },
         "index_lookup_warm/hot_keys": {
+          "bench_samples_with_frames": 89358,
+          "bench_samples_with_tree_frames": 72664,
           "buckets": {
-            "attributed_to_sites": 70029,
-            "group_samples": 84895,
+            "attributed_to_sites": 47102,
+            "group_samples": 57077,
             "hash_samples_no_caller": 0,
             "hash_samples_no_line": 0,
             "hash_samples_no_site": 0,
-            "hash_samples_outside_tree": 2,
-            "hash_samples_shared_callee": 14864,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 9974,
             "hash_samples_unattributed": 0,
             "hash_samples_unresolved": 0
           },
+          "kernel_samples_dropped": 92,
           "libc_compare_samples": 9312,
+          "lines_unparsed": 0,
           "no_site_locations": [],
           "outside_tree_callers": [
             {
-              "function": "pprof::collector::HashCounter::hash",
-              "samples": 1
-            },
-            {
-              "function": "pprof::report::ReportBuilder::build",
+              "function": "core::slice::iter::Iter::for_each",
               "samples": 1
             }
           ],
           "samples": 98893,
+          "samples_no_debug": 0,
+          "samples_other_dso": 9535,
           "shared_callees": [
             {
               "candidates": [
@@ -538,32 +641,39 @@
                 "outside_tree"
               ],
               "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
-              "samples": 14864
+              "samples": 9974
             }
           ],
+          "std_leaf_samples": 27818,
           "unsymbolised_bench_samples": 0
         },
         "lookup_distribution/random_access": {
+          "bench_samples_with_frames": 88113,
+          "bench_samples_with_tree_frames": 70937,
           "buckets": {
-            "attributed_to_sites": 68399,
-            "group_samples": 83743,
+            "attributed_to_sites": 45743,
+            "group_samples": 55883,
             "hash_samples_no_caller": 0,
             "hash_samples_no_line": 0,
             "hash_samples_no_site": 0,
-            "hash_samples_outside_tree": 2,
-            "hash_samples_shared_callee": 15342,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 10139,
             "hash_samples_unattributed": 0,
             "hash_samples_unresolved": 0
           },
+          "kernel_samples_dropped": 85,
           "libc_compare_samples": 10597,
+          "lines_unparsed": 0,
           "no_site_locations": [],
           "outside_tree_callers": [
             {
               "function": "pprof::collector::HashCounter::hash",
-              "samples": 2
+              "samples": 1
             }
           ],
           "samples": 98923,
+          "samples_no_debug": 0,
+          "samples_other_dso": 10810,
           "shared_callees": [
             {
               "candidates": [
@@ -571,27 +681,34 @@
                 "outside_tree"
               ],
               "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
-              "samples": 15342
+              "samples": 10139
             }
           ],
+          "std_leaf_samples": 27859,
           "unsymbolised_bench_samples": 0
         },
         "lookup_distribution/sequential_access": {
+          "bench_samples_with_frames": 90034,
+          "bench_samples_with_tree_frames": 73188,
           "buckets": {
-            "attributed_to_sites": 68219,
-            "group_samples": 82924,
+            "attributed_to_sites": 46233,
+            "group_samples": 55928,
             "hash_samples_no_caller": 0,
             "hash_samples_no_line": 0,
             "hash_samples_no_site": 0,
             "hash_samples_outside_tree": 0,
-            "hash_samples_shared_callee": 14705,
+            "hash_samples_shared_callee": 9695,
             "hash_samples_unattributed": 0,
             "hash_samples_unresolved": 0
           },
+          "kernel_samples_dropped": 97,
           "libc_compare_samples": 10956,
+          "lines_unparsed": 0,
           "no_site_locations": [],
           "outside_tree_callers": [],
           "samples": 101253,
+          "samples_no_debug": 0,
+          "samples_other_dso": 11219,
           "shared_callees": [
             {
               "candidates": [
@@ -599,27 +716,34 @@
                 "outside_tree"
               ],
               "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
-              "samples": 14705
+              "samples": 9695
             }
           ],
+          "std_leaf_samples": 26996,
           "unsymbolised_bench_samples": 0
         },
         "lookup_throughput/1000_lookups": {
+          "bench_samples_with_frames": 87968,
+          "bench_samples_with_tree_frames": 73471,
           "buckets": {
-            "attributed_to_sites": 69946,
-            "group_samples": 83008,
+            "attributed_to_sites": 46574,
+            "group_samples": 55497,
             "hash_samples_no_caller": 0,
             "hash_samples_no_line": 0,
             "hash_samples_no_site": 0,
             "hash_samples_outside_tree": 0,
-            "hash_samples_shared_callee": 13062,
+            "hash_samples_shared_callee": 8923,
             "hash_samples_unattributed": 0,
             "hash_samples_unresolved": 0
           },
+          "kernel_samples_dropped": 90,
           "libc_compare_samples": 11378,
+          "lines_unparsed": 0,
           "no_site_locations": [],
           "outside_tree_callers": [],
           "samples": 99579,
+          "samples_no_debug": 0,
+          "samples_other_dso": 11611,
           "shared_callees": [
             {
               "candidates": [
@@ -627,19 +751,21 @@
                 "outside_tree"
               ],
               "function": "<core::hash::sip::Hasher<core::hash::sip::Sip13Rounds> as core::hash::Hasher>::write",
-              "samples": 13062
+              "samples": 8923
             }
           ],
+          "std_leaf_samples": 27511,
           "unsymbolised_bench_samples": 0
         }
       },
       "dir": "work/r2-profile/B/partition_lookup",
       "kernel_samples_dropped": 570,
       "libc_compare_available": true,
+      "lines_unparsed": 0,
       "samples": 596812
     }
   ],
   "static_tool_version": "machsmith-detector 0.1.0",
   "threshold_percent": 3.0,
-  "tool_version": "machsmith-hotjoin 1"
+  "tool_version": "machsmith-hotjoin 2"
 }

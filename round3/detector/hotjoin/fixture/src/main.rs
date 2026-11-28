@@ -25,6 +25,53 @@ pub fn no_map_here(v: &[u64], x: u64) -> bool {
     v.contains(&x)
 }
 
+// A value computed by a closure that runs inside a map call. Its instructions are not hashing.
+#[inline(always)]
+fn heavy(k: u64) -> u64 {
+    let mut x = k;
+    for i in 0..64u64 {
+        x = x.rotate_left(5) ^ x.wrapping_mul(0x9E37_79B9).wrapping_add(i);
+    }
+    x
+}
+
+#[inline(never)]
+pub fn cached_one(c: &mut HashMap<u64, u64>, k: u64) -> u64 {
+    *c.entry(k).or_insert_with(|| heavy(k)) // CACHED-ONE
+}
+
+#[inline(never)]
+pub fn cached_two(c: &mut HashMap<u64, u64>, k: u64) -> u64 {
+    *c.entry(k ^ 1) // CACHED-TWO
+        .or_insert_with(|| heavy(k))
+}
+
+// A lookup made by a closure that runs under `HashMap: FromIterator`.
+#[inline(never)]
+pub fn rebuild_one(ix: &HashMap<u64, u64>, keys: &[u64]) -> HashMap<u64, u64> {
+    keys.iter().map(|k| (*k, *ix.get(k).unwrap_or(&0))).collect::<HashMap<_, _>>() // REBUILD-ONE
+}
+
+#[inline(never)]
+pub fn rebuild_two(ix: &HashMap<u64, u64>, keys: &[u64]) -> HashMap<u64, u64> {
+    keys.iter()
+        .map(|k| (*k ^ 1, *ix.get(k).unwrap_or(&0))) // REBUILD-TWO
+        .collect::<HashMap<_, _>>()
+}
+
+// A lookup made by a closure that runs under a map's own iterator.
+#[inline(never)]
+pub fn count_one(m: &HashMap<u64, u64>, set: &HashSet<u64>) -> usize {
+    m.values().filter(|v| set.contains(v)).count() // COUNT-ONE
+}
+
+#[inline(never)]
+pub fn count_two(m: &HashMap<u64, u64>, set: &HashSet<u64>) -> usize {
+    m.values()
+        .filter(|v| set.contains(&(**v ^ 1))) // COUNT-TWO
+        .count()
+}
+
 fn main() {
     let mut ix = Index { by_key: HashMap::new(), seen: HashSet::new() };
     for i in 0..1000u64 {
@@ -43,5 +90,15 @@ fn main() {
     if no_map_here(black_box(&v), 63) {
         hits += 1;
     }
+    let mut cache: HashMap<u64, u64> = HashMap::new();
+    let keys: Vec<u64> = (0..64).collect();
+    for k in &keys {
+        hits += cached_one(black_box(&mut cache), *k) as usize & 1;
+        hits += cached_two(black_box(&mut cache), *k) as usize & 1;
+    }
+    hits += rebuild_one(black_box(&cache), black_box(&keys)).len();
+    hits += rebuild_two(black_box(&cache), black_box(&keys)).len();
+    hits += count_one(black_box(&cache), black_box(&ix.seen));
+    hits += count_two(black_box(&cache), black_box(&ix.seen));
     println!("{hits}");
 }

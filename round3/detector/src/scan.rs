@@ -115,6 +115,8 @@ pub struct Collected {
     pub decls: BTreeMap<DeclKey, Decl>,
     pub sites: Vec<Site>,
     pub pending: Vec<Pending>,
+    /// Access calls whose receiver resolved to something that is not a reported map.
+    pub other: Vec<Call>,
     pub counts: Vec<FileCounts>,
 }
 
@@ -760,13 +762,13 @@ impl Scanner<'_> {
                     let call = self.call_info(mc);
                     self.out.sites.push(Site { call, decl });
                 } else {
-                    self.counts().resolved_other += 1;
+                    self.push_other(mc);
                 }
             }
             Ty::Unknown => self.push_pending(mc),
             Ty::Named(p, _) => {
                 if self.ix.methods.get(&p).is_some_and(|ms| ms.contains_key(&method)) {
-                    self.counts().resolved_other += 1;
+                    self.push_other(mc);
                 } else if let (Some(d), true) = (self.ix.derefs.get(&p), depth < 4) {
                     let target = self.ix.ty_of(&d.cx, &d.ty, 0, None);
                     self.record_access(mc, target, depth + 1);
@@ -774,8 +776,14 @@ impl Scanner<'_> {
                     self.push_pending(mc);
                 }
             }
-            _ => self.counts().resolved_other += 1,
+            _ => self.push_other(mc),
         }
+    }
+
+    fn push_other(&mut self, mc: &syn::ExprMethodCall) {
+        self.counts().resolved_other += 1;
+        let call = self.call_info(mc);
+        self.out.other.push(call);
     }
 
     fn push_pending(&mut self, mc: &syn::ExprMethodCall) {

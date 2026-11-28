@@ -14,6 +14,7 @@ import argparse
 import bisect
 import collections
 import ctypes
+import fractions
 import hashlib
 import json
 import os
@@ -21,7 +22,7 @@ import re
 import subprocess
 import sys
 
-VERSION = "machsmith-hotjoin 1"
+VERSION = "machsmith-hotjoin 2"
 THRESHOLD = 3.0
 
 # A frame is a group frame ("anchor") when the path of the function it belongs to, or of the type
@@ -33,6 +34,20 @@ BUCKETS = ("attributed_to_sites", "hash_samples_unattributed", "hash_samples_unr
            "hash_samples_no_caller")
 KERNEL = 0xFFFF800000000000
 TOP = 20
+COUNTERS = ("samples_line_exact", "samples_line_range", "samples_function", "samples_out_of_line",
+            "samples_shared_candidate", "samples_std_leaf")
+ATTRIBUTED = ("samples_line_exact", "samples_line_range", "samples_function", "samples_out_of_line")
+# Share of a profile's non-blank script lines that may fail to parse before the run is refused.
+MAX_UNPARSED = fractions.Fraction(1, 100)
+STD_FILE = re.compile(r"^/rustc/[0-9a-f]+/library/(core|alloc|std)/")
+
+
+class JoinError(Exception):
+    """An input the join refuses: reported on stderr, exit status 1."""
+
+
+def new_counters():
+    return dict.fromkeys(COUNTERS, 0)
 
 
 # ---- function names ------------------------------------------------------------------------------
@@ -135,20 +150,31 @@ def function_id(name):
 
 def classify_chain(chain):
     """chain: frames (function, file, line), innermost first, the last being the physical function.
-    -> ("loc", frame): the first frame outside the outermost group frame (the caller of the map
-       operation, with the line it was called from);
-       ("callee", None): the outermost group frame is the physical function itself, so the caller
+    A sample is a group sample only when its innermost frame is a group frame. Walking outward
+    over the unbroken run of group frames:
+    -> ("loc", frame): the first frame that is not a group frame, the caller of the map operation,
+       with the line it was called from;
+       ("callee", None): every frame up to the physical function is a group frame, so the caller
        is not in the chain;
-       ("none", None): no group frame."""
-    outer = -1
-    for i, f in enumerate(chain):
-        if is_anchor(f[0]):
-            outer = i
-    if outer < 0:
+       ("none", None): the innermost frame is not a group frame (or there is no frame)."""
+    if not chain or not is_anchor(chain[0][0]):
         return ("none", None)
-    if outer == len(chain) - 1:
-        return ("callee", None)
-    return ("loc", chain[outer + 1])
+    for f in chain[1:]:
+        if not is_anchor(f[0]):
+            return ("loc", f)
+    return ("callee", None)
+
+
+def std_leaf_skip(chain):
+    """Number of leading frames that are standard-library code (by source path) directly inside a
+    group frame: `rotate_left` inside a SipHash round, a slice comparison inside the probe. Such a
+    sample is not a group sample under the rule; it is counted separately, for information."""
+    n = 0
+    while n < len(chain) and not is_anchor(chain[n][0]) and STD_FILE.match(chain[n][1] or ""):
+        n += 1
+    if n == 0 or n == len(chain) or not is_anchor(chain[n][0]):
+        return 0
+    return n
 
 
 # ---- matching a caller location to the static half ----------------------------------------------
@@ -157,10 +183,12 @@ class Matcher:
     """Index of the static half's access calls by file and line, and by enclosing function."""
 
     def __init__(self, static, source_prefixes):
+        if "functions" not in static:
+            raise JoinError("the static JSON has no `functions` list: rerun the static half (it is too old)")
         self.prefixes = [os.path.normpath(p).rstrip("/") + "/" for p in source_prefixes]
         self.findings = {}           # id -> {file, line, expr_line, sites: [...]}
         self.by_file = collections.defaultdict(lambda: {"finding": [], "unattributed": [], "unresolved": []})
-        by_function = collections.defaultdict(lambda: {"findings": set(), "others": 0})
+        by_function = collections.defaultdict(lambda: {"findings": set(), "sites": 0, "calls": 0})
         for s in static["sites"]:
             fid = "%s:%d" % (s["file"], s["line"])
             f = self.findings.setdefault(fid, {"id": fid, "file": s["file"], "line": s["line"],
@@ -169,6 +197,7 @@ class Matcher:
             f["sites"].append(s)
             for ident in self._function_ids(s):
                 by_function[ident]["findings"].add(fid)
+                by_function[ident]["sites"] += 1
         for f in self.findings.values():
             f["sites"].sort(key=lambda s: (s["column"], s["method"]))
             self.by_file[f["file"]]["finding"].append((f["expr_line"], f["line"], f["id"]))
@@ -179,8 +208,10 @@ class Matcher:
                 if key not in seen:
                     seen.add(key)
                     self.by_file[c["file"]][kind].append((c["expr_line"], c["line"], None))
-                for ident in self._function_ids(c):
-                    by_function[ident]["others"] += 1
+        # Every access call the static half saw, of any kind, by function.
+        for fn in static["functions"]:
+            for ident in self._function_ids(fn):
+                by_function[ident]["calls"] += fn["access_calls"]
         self.by_function = dict(by_function)
 
     @staticmethod
@@ -200,37 +231,49 @@ class Matcher:
         return None
 
     @staticmethod
-    def _pick(entries, line):
-        """entries: (expr_line, line, id). The entry whose line is `line`; else the innermost entry
-        whose expression lines contain it (greatest first line, then smallest last line)."""
-        best = None
+    def _exact(entries, line):
         for first, last, ident in entries:
             if last == line:
                 return (first, last, ident)
+        return None
+
+    @staticmethod
+    def _range(entries, line):
+        """The innermost entry whose expression lines contain `line`: greatest first line, then
+        smallest last line."""
+        best = None
+        for first, last, ident in entries:
             if first <= line <= last and (best is None or (first, -last) > (best[0], -best[1])):
                 best = (first, last, ident)
         return best
 
-    def match(self, frame):
-        """-> (label, finding id or None, "line" | "function" | None)."""
+    def match(self, frame, by_function=True):
+        """-> (label, finding id or None, "line_exact" | "line_range" | "function" | None)."""
         function, path, line = frame
         if not path or not line:
-            entry = self.by_function.get(function_id(function))
-            if entry and len(entry["findings"]) == 1 and entry["others"] == 0:
-                fid = next(iter(entry["findings"]))
-                if len(self.findings[fid]["sites"]) >= 1:
-                    return ("finding", fid, "function")
+            if by_function:
+                # Only when the function holds one finding and no other access call of any kind.
+                entry = self.by_function.get(function_id(function))
+                if entry and len(entry["findings"]) == 1 and entry["calls"] == entry["sites"]:
+                    return ("finding", next(iter(entry["findings"])), "function")
             return ("no_line", None, None)
         rel = self.relative(path)
         if rel is None:
             return ("outside_tree", None, None)
         lists = self.by_file.get(rel)
         if lists:
-            hit = self._pick(lists["finding"], line)
+            # The line of the method name of any detector call beats an expression range.
+            hit = self._exact(lists["finding"], line)
             if hit:
-                return ("finding", hit[2], "line")
+                return ("finding", hit[2], "line_exact")
             for kind in ("unattributed", "unresolved"):
-                if self._pick(lists[kind], line):
+                if self._exact(lists[kind], line):
+                    return (kind, None, None)
+            hit = self._range(lists["finding"], line)
+            if hit:
+                return ("finding", hit[2], "line_range")
+            for kind in ("unattributed", "unresolved"):
+                if self._range(lists[kind], line):
                     return (kind, None, None)
         return ("no_site", None, None)
 
@@ -248,11 +291,13 @@ def join_case(binary, samples, matcher, bench_dso, libc):
     by_addr = collections.Counter()
     live = set()
     unsymbolised = 0
+    other_dso = 0
     libc_compare = 0 if libc is not None else None
     for key, n in samples.items():
         sym, off, dso = key[0], key[1], key[2]
         same = dso == bench_dso or os.path.realpath(dso) == bench or os.path.basename(dso) == os.path.basename(bench)
         if not same:
+            other_dso += n
             if libc is not None and len(key) > 3 and libc.is_compare(dso, key[3]):
                 libc_compare += n
             continue
@@ -271,15 +316,14 @@ def join_case(binary, samples, matcher, bench_dso, libc):
     outside = collections.Counter()
     callee_samples = collections.Counter()   # physical start -> samples in an out-of-line group function
     callee_name = {}
+    no_debug = with_frames = tree_samples = std_leaf = 0
 
     def counters(fid):
-        return findings.setdefault(fid, {"samples_line": 0, "samples_function": 0, "samples_out_of_line": 0,
-                                         "samples_shared_candidate": 0})
+        return findings.setdefault(fid, new_counters())
 
     def bucket(label, frame, n, out_of_line):
         if label[0] == "finding":
-            c = counters(label[1])
-            c["samples_out_of_line" if out_of_line else "samples_" + label[2]] += n
+            counters(label[1])["samples_out_of_line" if out_of_line else "samples_" + label[2]] += n
             buckets["attributed_to_sites"] += n
         else:
             buckets["hash_samples_" + label[0]] += n
@@ -291,8 +335,23 @@ def join_case(binary, samples, matcher, bench_dso, libc):
     for addr in sorted(by_addr):
         n = by_addr[addr]
         chain = chains.get(addr) or []
+        if not chain:
+            no_debug += n
+            continue
+        with_frames += n
+        if any(matcher.relative(f[1]) is not None for f in chain):
+            tree_samples += n
         kind, frame = classify_chain(chain)
         if kind == "none":
+            skip = std_leaf_skip(chain)
+            if skip:
+                # Not a group sample under the rule. Counted, and credited for information only.
+                std_leaf += n
+                kind, frame = classify_chain(chain[skip:])
+                if kind == "loc":
+                    label = matcher.match(frame)
+                    if label[0] == "finding":
+                        counters(label[1])["samples_std_leaf"] += n
             continue
         buckets["group_samples"] += n
         if kind == "loc":
@@ -321,14 +380,17 @@ def join_case(binary, samples, matcher, bench_dso, libc):
             if kind == "callee":
                 out.update(targets(binary.function_start(a), seen))
                 continue
-            if kind == "none":
+            if kind == "none" and chain:
                 # Called straight from code outside the group: that code's own line is the caller.
-                if not chain:
-                    continue
                 frame = chain[0]
-            label = matcher.match(frame)
+            if frame is None or not frame[1] or not frame[2]:
+                # A caller the debug info does not place is still a caller: it is a candidate,
+                # and never resolved by the function-level match.
+                label = ("no_line", None, None)
+            else:
+                label = matcher.match(frame, by_function=False)
             out.setdefault(_label_key(label), (label, frame))
-        if not seen - {start}:
+        if len(seen) == 1:
             cache[start] = out
         return out
 
@@ -349,13 +411,20 @@ def join_case(binary, samples, matcher, bench_dso, libc):
             shared.append({"function": callee_name[start], "samples": n, "candidates": sorted(found)})
     shared.sort(key=lambda r: (-r["samples"], r["function"]))
 
-    top = lambda counter, make: [make(k, v) for k, v in sorted(counter.items(), key=lambda kv: (-kv[1], str(kv[0])))[:TOP]]
+    def top(counter, make):
+        return [make(k, v) for k, v in sorted(counter.items(), key=lambda kv: (-kv[1], str(kv[0])))[:TOP]]
+
     return {
         "samples": total,
+        "samples_other_dso": other_dso,
+        "unsymbolised_bench_samples": unsymbolised,
+        "samples_no_debug": no_debug,
+        "bench_samples_with_frames": with_frames,
+        "bench_samples_with_tree_frames": tree_samples,
+        "std_leaf_samples": std_leaf,
         "findings": findings,
         "buckets": buckets,
         "libc_compare_samples": libc_compare,
-        "unsymbolised_bench_samples": unsymbolised,
         "no_site_locations": top(no_site, lambda k, v: {"file": k[0], "line": k[1], "samples": v}),
         "outside_tree_callers": top(outside, lambda k, v: {"function": k, "samples": v}),
         "shared_callees": shared[:TOP],
@@ -368,36 +437,50 @@ def _share(n, total):
     return round(100.0 * n / total, 4) if total else 0.0
 
 
+def _fraction(n, total):
+    return fractions.Fraction(n, total) if total else fractions.Fraction(0)
+
+
 def rank(profiles, threshold):
-    """profiles: one {case: join_case result} per profile. -> ranked rows (see README)."""
+    """profiles: one {case: join_case result} per profile. -> ranked rows (see README).
+    Hot and the order are decided on exact fractions; the shares printed are rounded."""
+    limit = fractions.Fraction(str(threshold)) / 100
     cases = sorted({c for p in profiles for c in p})
     ids = sorted({f for p in profiles for c in p.values() for f in c["findings"]})
     rows = []
     for fid in ids:
-        per_case, hot_cases, score = {}, [], 0.0
+        per_case, hot_cases, line_hot = {}, [], False
+        best = fractions.Fraction(0)
         for case in cases:
-            entries = []
+            entries, exact, line_only = [], [], []
             for p in profiles:
                 res = p.get(case)
-                c = (res["findings"].get(fid) if res else None) or {
-                    "samples_line": 0, "samples_function": 0, "samples_out_of_line": 0, "samples_shared_candidate": 0}
+                c = dict((res["findings"].get(fid) if res else None) or new_counters())
                 total = res["samples"] if res else 0
-                attributed = c["samples_line"] + c["samples_function"] + c["samples_out_of_line"]
-                entry = dict(c)
-                entry["share"] = _share(attributed, total)
-                entry["upper_bound_share"] = _share(attributed + c["samples_shared_candidate"], total)
-                entry["in_profile"] = res is not None
-                entries.append(entry)
-            low = min(e["share"] for e in entries)
-            hot = low >= threshold
+                attributed = sum(c[k] for k in ATTRIBUTED)
+                by_line = c["samples_line_exact"] + c["samples_line_range"]
+                exact.append(_fraction(attributed, total))
+                line_only.append(_fraction(by_line, total))
+                c["samples_line"] = by_line
+                c["share"] = _share(attributed, total)
+                c["share_with_shared_callee"] = _share(attributed + c["samples_shared_candidate"], total)
+                c["share_with_std_leaf"] = _share(attributed + c["samples_std_leaf"], total)
+                c["in_profile"] = res is not None
+                entries.append(c)
+            low = min(exact)
+            hot = low >= limit
             if hot:
                 hot_cases.append(case)
-            score = max(score, low)
-            per_case[case] = {"min_share": low, "hot": hot, "profiles": entries}
-        rows.append({"id": fid, "score": score, "hot": bool(hot_cases), "hot_cases": hot_cases, "per_case": per_case})
-    rows.sort(key=lambda r: (-r["score"], r["id"]))
+            line_hot = line_hot or min(line_only) >= limit
+            best = max(best, low)
+            per_case[case] = {"min_share": min(e["share"] for e in entries), "hot": hot, "profiles": entries}
+        rows.append({"id": fid, "score": round(float(best * 100), 4), "_exact": best, "hot": bool(hot_cases),
+                     "hot_cases": hot_cases, "hot_depends_on_inference": bool(hot_cases) and not line_hot,
+                     "per_case": per_case})
+    rows.sort(key=lambda r: (-r["_exact"], r["id"]))
     for i, r in enumerate(rows):
         r["rank"] = i + 1
+        del r["_exact"]
     return rows
 
 
@@ -408,17 +491,20 @@ SYM_RE = re.compile(r"^(.*)\+0x([0-9a-fA-F]+)$")
 
 
 def parse_script(path):
-    """-> (Counter keyed (sym, symoff, dso, ip), number of kernel-address samples dropped).
-    One sample per line; a line that is not a sample is ignored."""
+    """-> (Counter keyed (sym, symoff, dso, ip), kernel-address samples dropped, lines not parsed).
+    One sample per line. Blank lines are skipped; any other line that is not a sample is counted."""
     lines = collections.Counter()
     with open(path, errors="replace") as fh:
         for line in fh:
             lines[line] += 1
     counts = collections.Counter()
-    kernel = 0
+    kernel = unparsed = 0
     for line, n in lines.items():
+        if not line.strip():
+            continue
         m = LINE_RE.match(line)
         if not m:
+            unparsed += n
             continue
         ip, symoff, dso = int(m.group(1), 16), m.group(2), m.group(3)
         if ip >= KERNEL:
@@ -429,7 +515,32 @@ def parse_script(path):
         if sm:
             sym, off = sm.group(1), int(sm.group(2), 16)
         counts[(sym, off, dso, ip)] += n
-    return counts, kernel
+    return counts, kernel, unparsed
+
+
+def read_build_id(path):
+    """The GNU build id of an ELF file (hex), or None."""
+    out = subprocess.run(["readelf", "-n", path], capture_output=True, text=True).stdout
+    m = re.search(r"Build ID:\s*([0-9a-f]+)", out)
+    return m.group(1) if m else None
+
+
+MMAP_RE = re.compile(r"\[0x([0-9a-f]+)\(0x[0-9a-f]+\) @ (?:0x)?([0-9a-f]+) (?:<([0-9a-f]*)>|[^\]]*)\]: r-xp (\S+)$")
+
+
+def profile_build_ids(mmap_file, bench_path):
+    """Build ids the profile recorded for mappings of the bench binary (by path or file name)."""
+    ids = set()
+    bench = os.path.realpath(bench_path)
+    with open(mmap_file) as fh:
+        for line in fh:
+            m = MMAP_RE.search(line.rstrip("\n"))
+            if not m:
+                continue
+            dso = m.group(4)
+            if os.path.realpath(dso) == bench or os.path.basename(dso) == os.path.basename(bench):
+                ids.add(m.group(3) or "")
+    return ids
 
 
 def _tool(name):
@@ -460,6 +571,9 @@ class ElfBinary:
         self.cache = {}
         self.calls = None
 
+    def build_id(self):
+        return read_build_id(self.path)
+
     def symbol_addr(self, name):
         return self.table.get(name)
 
@@ -470,8 +584,11 @@ class ElfBinary:
     def frames(self, addrs):
         need = [a for a in addrs if a not in self.cache]
         if need:
-            out = subprocess.run([self.hotsym, "frames", self.path], input="".join("%x\n" % a for a in need),
-                                 capture_output=True, text=True, check=True).stdout
+            proc = subprocess.run([self.hotsym, "frames", self.path], input="".join("%x\n" % a for a in need),
+                                  capture_output=True, text=True)
+            if proc.returncode != 0:
+                raise JoinError(proc.stderr.strip() or "machsmith-hotsym failed on " + self.path)
+            out = proc.stdout
             cur = None
             for line in out.splitlines():
                 if line.startswith("A "):
@@ -483,6 +600,8 @@ class ElfBinary:
                 self.cache.setdefault(a, [])
         return {a: self.cache[a] for a in addrs}
 
+    # A direct call, or a direct jump (a tail call), to the first address of a symbol. A jump
+    # into the middle of a function (`<sym+0x1c1>`) and an indirect call are not matched.
     CALL_RE = re.compile(r"^\s*([0-9a-f]+):\s+(?:callq?|jmpq?)\s+0x([0-9a-f]+)\s+<[^+>]*>\s*$")
 
     def call_sites(self, target):
@@ -492,12 +611,13 @@ class ElfBinary:
             proc = subprocess.Popen([_tool("llvm-objdump"), "-d", "--no-show-raw-insn", self.path],
                                     stdout=subprocess.PIPE, text=True)
             starts = set(self.starts)
-            for line in proc.stdout:
-                if "call" not in line and "jmp" not in line:
-                    continue
-                m = self.CALL_RE.match(line)
-                if m and int(m.group(2), 16) in starts:
-                    self.calls[int(m.group(2), 16)].append(int(m.group(1), 16))
+            with proc.stdout:
+                for line in proc.stdout:
+                    if "call" not in line and "jmp" not in line:
+                        continue
+                    m = self.CALL_RE.match(line)
+                    if m and int(m.group(2), 16) in starts:
+                        self.calls[int(m.group(2), 16)].append(int(m.group(1), 16))
             if proc.wait() != 0:
                 raise RuntimeError("llvm-objdump failed on " + self.path)
         return self.calls.get(target, [])
@@ -515,10 +635,10 @@ class LibcCompare:
         except OSError:
             maps = []
         for line in maps:
-            m = re.search(r"\[0x([0-9a-f]+)\(0x[0-9a-f]+\) @ (?:0x)?([0-9a-f]+) .*\]: r-xp (\S+)$", line)
-            if not m or not os.path.basename(m.group(3)).startswith("libc.so"):
+            m = MMAP_RE.search(line)
+            if not m or not os.path.basename(m.group(4)).startswith("libc.so"):
                 continue
-            dso = m.group(3)
+            dso = m.group(4)
             ranges = self._compare_ranges(dso)
             if ranges:
                 self.ranges[dso] = (int(m.group(1), 16) - int(m.group(2), 16), ranges)
@@ -581,25 +701,60 @@ def sha256(path):
 
 
 def read_profile(directory, binary, matcher, bench_path):
+    """-> ({case: join_case result}, profile-level counts). Raises JoinError on an input that
+    cannot be the profile of this binary and tree."""
     try:
         with open(os.path.join(directory, "cases.json")) as fh:
             names = json.load(fh)
-    except (OSError, ValueError):
-        names = {}
+    except (OSError, ValueError) as e:
+        raise JoinError("%s: cases.json is missing or unreadable (%s)" % (directory, e))
+    if not isinstance(names, dict):
+        raise JoinError("%s: cases.json is not an object of slug -> case id" % directory)
     slugs = sorted(f[:-len(".script")] for f in os.listdir(directory) if f.endswith(".script"))
     if not slugs:
-        raise SystemExit("hotjoin: no .script files in " + directory)
-    cases, kernel_total, libc_ok = {}, 0, True
+        raise JoinError("%s: no .script files" % directory)
+    want = binary.build_id()
+    if not want:
+        raise JoinError("%s has no build id: the profile cannot be tied to it" % bench_path)
+    cases = {}
+    kernel_total = unparsed_total = lines_total = 0
+    libc_ok = True
     for slug in slugs:
-        counts, kernel = parse_script(os.path.join(directory, slug + ".script"))
-        kernel_total += kernel
-        libc = LibcCompare(os.path.join(directory, slug + ".mmap"))
+        if slug not in names:
+            raise JoinError("%s: %s.script has no entry in cases.json" % (directory, slug))
+        mmap = os.path.join(directory, slug + ".mmap")
+        try:
+            recorded = profile_build_ids(mmap, bench_path)
+        except OSError as e:
+            raise JoinError("%s: %s.mmap is missing or unreadable (%s)" % (directory, slug, e))
+        if recorded != {want}:
+            raise JoinError("%s: %s.mmap records build id %s for the bench binary, but %s has %s"
+                            % (directory, slug, ", ".join(sorted(recorded)) or "none", bench_path, want))
+        counts, kernel, unparsed = parse_script(os.path.join(directory, slug + ".script"))
+        libc = LibcCompare(mmap)
         libc_ok = libc_ok and libc.available()
-        case = names.get(slug, slug)
+        case = names[slug]
         if case in cases:
-            raise SystemExit("hotjoin: two scripts map to case %r in %s" % (case, directory))
-        cases[case] = join_case(binary, counts, matcher, bench_path, libc if libc.available() else None)
-    return cases, kernel_total, libc_ok
+            raise JoinError("%s: two scripts map to case %r" % (directory, case))
+        res = join_case(binary, counts, matcher, bench_path, libc if libc.available() else None)
+        res["kernel_samples_dropped"] = kernel
+        res["lines_unparsed"] = unparsed
+        cases[case] = res
+        kernel_total += kernel
+        unparsed_total += unparsed
+        lines_total += res["samples"] + kernel + unparsed
+    if lines_total and fractions.Fraction(unparsed_total, lines_total) > MAX_UNPARSED:
+        raise JoinError("%s: %d of %d script lines are not samples (more than 1%%): not the expected "
+                        "`perf script -F ip,sym,symoff,dso` output" % (directory, unparsed_total, lines_total))
+    bench_samples = sum(c["samples"] - c["samples_other_dso"] for c in cases.values())
+    if bench_samples and not sum(c["bench_samples_with_frames"] for c in cases.values()):
+        raise JoinError("%s: none of the %d samples in the bench binary has debug info"
+                        % (directory, bench_samples))
+    if not sum(c["bench_samples_with_tree_frames"] for c in cases.values()):
+        raise JoinError("%s: no sample has a source path under the tree (%s): wrong tree, or the binary was "
+                        "built from another checkout (--source-prefix)" % (directory, ", ".join(matcher.prefixes)))
+    return cases, {"kernel_samples_dropped": kernel_total, "lines_unparsed": unparsed_total,
+                   "libc_compare_available": libc_ok}
 
 
 def build(args):
@@ -610,13 +765,14 @@ def build(args):
     binary = ElfBinary(args.binary, args.hotsym)
     profiles, meta = [], []
     for d in args.profile:
-        cases, kernel, libc_ok = read_profile(d, binary, matcher, args.binary)
+        cases, info = read_profile(d, binary, matcher, args.binary)
         profiles.append(cases)
         meta.append({
             "dir": d,
             "samples": sum(c["samples"] for c in cases.values()),
-            "kernel_samples_dropped": kernel,
-            "libc_compare_available": libc_ok,
+            "kernel_samples_dropped": info["kernel_samples_dropped"],
+            "lines_unparsed": info["lines_unparsed"],
+            "libc_compare_available": info["libc_compare_available"],
             "cases": {name: {k: v for k, v in c.items() if k != "findings"} for name, c in sorted(cases.items())},
         })
     rows = rank(profiles, args.threshold)
@@ -625,6 +781,7 @@ def build(args):
         f = matcher.findings[r["id"]]
         first = f["sites"][0]
         row = {"id": r["id"], "rank": r["rank"], "score": r["score"], "hot": r["hot"], "hot_cases": r["hot_cases"],
+               "hot_depends_on_inference": r["hot_depends_on_inference"],
                "file": f["file"], "line": f["line"], "expr_line": f["expr_line"],
                "function": first["function"], "package": first["package"], "target": first["target"],
                "cfg_test": first["cfg_test"],
@@ -634,10 +791,13 @@ def build(args):
                "per_case": r["per_case"]}
         findings.append(row)
     totals = dict.fromkeys(BUCKETS + ("group_samples",), 0)
+    extra = dict.fromkeys(("std_leaf_samples", "samples_no_debug", "unsymbolised_bench_samples", "lines_unparsed"), 0)
     for m in meta:
         for c in m["cases"].values():
             for k in totals:
                 totals[k] += c["buckets"][k]
+            for k in extra:
+                extra[k] += c[k]
     return {
         "tool_version": VERSION,
         "static_tool_version": static.get("tool_version"),
@@ -656,6 +816,7 @@ def build(args):
             "hot_findings": sum(1 for f in findings if f["hot"]),
             "samples": sum(m["samples"] for m in meta),
             "bucket_totals": totals,
+            "other_totals": extra,
         },
     }
 
@@ -675,7 +836,11 @@ def main(argv=None):
     args = ap.parse_args(argv)
     if args.name is None:
         args.name = os.path.basename(args.binary)
-    doc = build(args)
+    try:
+        doc = build(args)
+    except JoinError as e:
+        print("hotjoin: " + str(e), file=sys.stderr)
+        return 1
     with open(args.out, "w") as fh:
         json.dump(doc, fh, indent=2, sort_keys=True)
         fh.write("\n")
