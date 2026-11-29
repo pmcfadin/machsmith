@@ -22,7 +22,7 @@ printf '{"read":{"path":"bins/gone","sha256":"%s"}}\n' "$sha" > "$T/missing.json
 # directory are about what codebases.json says, and the real file's CQLite entries are not
 # filled in before the round 3 base exists.
 C=0123456789abcdef0123456789abcdef01234567
-mkdir -p "$T/ds" "$T/ds-empty" "$T/aclone/parquet"; echo x > "$T/ds/bundle"
+mkdir -p "$T/ds" "$T/ds-empty" "$T/aclone/parquet" "$T/cclone"; echo x > "$T/ds/bundle"
 cb_json() { # <datasets root> <cqlite base_commit json> <arrow bench_cwd>
     cat <<JSON
 {"cqlite":   {"clone": "$T/cclone", "worktrees": "$T/w", "package": "p", "workloads": ["read"],
@@ -43,7 +43,7 @@ cb_json "$T/ds" "\"$C\"" nowhere > "$T/nocwd.json"
 run() {
     local args=("${CB:-cqlite}")
     [ -z "${ARGS+x}" ] || args=($ARGS)
-    env -u CQLITE_DATASETS_ROOT "R3_PREFLIGHT_CODEBASES=$T/codebases.json" \
+    env -u CQLITE_DATASETS_ROOT "R3_SCRIPT_TEST_DIR=$T" "R3_PREFLIGHT_CODEBASES=$T/codebases.json" \
         "R3_PREFLIGHT_BINARIES=$T/good.json" "R3_PREFLIGHT_ROOT=$T/root" "R3_PREFLIGHT_LOCK=$T/lock" \
         "R3_PREFLIGHT_REFEREE_SHA=$T/no-referee.sha256" \
         "R3_BIN=$good_r3" "R3_PERF=$good_perf" "$@" bash "$PRE" ${args[@]+"${args[@]}"} >"$T/out" 2>"$T/err"
@@ -63,6 +63,7 @@ expect_fail() {
 run
 if [ "$rc" -eq 0 ] && [[ $out == *"perf: perf version 9.9.9"* ]] && [[ $out == *"kernel: $(uname -r)"* ]] \
    && [ "$(tail -n1 <<<"$out")" = "preflight: ok" ] && [ -z "$err" ]; then ok "all good"; else bad "all good" "rc=$rc out=$out err=$err"; fi
+[[ "$(head -n1 <<<"$out")" == "preflight: *** SCRIPT TEST"*"R3_PREFLIGHT_BINARIES=$T/good.json"*"R3_BIN=$good_r3"* ]] && ok "script-test overrides are announced" || bad "script-test overrides are announced" "$(head -n1 <<<"$out")"
 
 run "R3_PREFLIGHT_BINARIES=$T/badsha.json";  expect_fail "sha mismatch" "sha256"
 run "R3_PREFLIGHT_BINARIES=$T/missing.json"; expect_fail "missing binary" "bins/gone"
@@ -91,7 +92,8 @@ run "R3_PREFLIGHT_CODEBASES=$T/nods.json";    expect_fail "dataset root missing"
 run "R3_PREFLIGHT_CODEBASES=$T/emptyds.json"; expect_fail "dataset root empty" "ds-empty is empty"
 CB=arrow-rs run; [ "$rc" -eq 0 ] && [[ $out == *"bench_cwd: $T/aclone/parquet"* ]] && [[ $out != *"datasets:"* ]] && ok "arrow-rs checks its bench directory, no dataset root" || bad "arrow-rs bench directory" "rc=$rc out=$out err=$err"
 CB=arrow-rs run "R3_PREFLIGHT_CODEBASES=$T/nocwd.json"; expect_fail "bench directory missing" "aclone/nowhere of codebase arrow-rs does not exist"
-CB=plain run; [ "$rc" -eq 0 ] && [[ $out != *"bench_cwd:"* ]] && ok "a codebase without bench_cwd or dataset root" || bad "plain codebase" "rc=$rc err=$err"
+CB=plain run; [ "$rc" -eq 0 ] && [[ $out == *"bench_cwd: $T/aclone"$'\n'* ]] && ok "no bench_cwd: the benches run in the clone" || bad "plain codebase" "rc=$rc out=$out err=$err"
+rmdir "$T/cclone"; run; expect_fail "clone directory missing" "cclone of codebase cqlite does not exist"; mkdir "$T/cclone"
 # the pinned referee's recorded sha256, once the file exists
 sha256sum "$good_r3" | cut -d' ' -f1 > "$T/referee.sha256"
 run "R3_PREFLIGHT_REFEREE_SHA=$T/referee.sha256"
@@ -100,11 +102,23 @@ printf '%064d  r3\n' 7 > "$T/other.sha256"
 run "R3_PREFLIGHT_REFEREE_SHA=$T/other.sha256"; expect_fail "referee is not the recorded build" "records 0000"
 echo "not a hash" > "$T/junk.sha256"
 run "R3_PREFLIGHT_REFEREE_SHA=$T/junk.sha256"; expect_fail "referee record unreadable" "holds no sha256"
-# the real configuration: CQLite cannot be measured before its base commit is recorded, and its
-# dataset root is the one the referee pins
-run "R3_PREFLIGHT_CODEBASES="
-if [ -z "$(jq -r '.cqlite.base_commit // empty' "$HERE/codebases.json")" ]; then expect_fail "real cqlite: no base commit yet" "no base_commit"
-else [[ $err == *"cqlite-datasets-r3"* ]] || [ "$rc" -eq 0 ] && ok "real cqlite: base commit recorded" || bad "real cqlite" "$err"; fi
+# In script-test mode the defaults are under the test directory, never the round's real files
+# (so no test here depends on what later tasks write: base commits, binaries.json, referee.sha256).
+mkdir -p "$T/results/profile/plain"; cp "$T/good.json" "$T/results/profile/plain/binaries.json"
+CB=plain run "R3_PREFLIGHT_BINARIES=" "R3_PREFLIGHT_REFEREE_SHA="
+[ "$rc" -eq 0 ] && ok "script-test defaults are under R3_SCRIPT_TEST_DIR" || bad "script-test defaults" "rc=$rc err=$err"
+cp "$T/other.sha256" "$T/results/referee.sha256"
+CB=plain run "R3_PREFLIGHT_BINARIES=" "R3_PREFLIGHT_REFEREE_SHA="; expect_fail "script-test default referee.sha256" "$T/results/referee.sha256 records"
+rm "$T/results/referee.sha256"
+# Outside script-test mode an override is a failure, whatever the round's state is
+for v in R3_PREFLIGHT_CODEBASES R3_PREFLIGHT_BINARIES R3_PREFLIGHT_ROOT R3_PREFLIGHT_LOCK R3_PREFLIGHT_REFEREE_SHA; do
+    env "$v=$T/x" bash "$PRE" cqlite >"$T/out" 2>"$T/err"; rc=$?; out=$(cat "$T/out"); err=$(cat "$T/err")
+    expect_fail "$v outside script-test mode" "$v is honoured in script-test mode only"
+done
+env "R3_BIN=$good_r3" bash "$PRE" cqlite >"$T/out" 2>"$T/err"; rc=$?; out=$(cat "$T/out"); err=$(cat "$T/err")
+expect_fail "another referee outside script-test mode" "is not the pinned referee"
+env "R3_SCRIPT_TEST_DIR=$HERE/results" bash "$PRE" cqlite >"$T/out" 2>"$T/err"; rc=$?; out=$(cat "$T/out"); err=$(cat "$T/err")
+expect_fail "a script-test directory inside the repository" "inside"
 
 ( exec 8>"$T/lock"; flock -n 8 && sleep 30 ) &
 sleep 0.3

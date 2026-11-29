@@ -9,8 +9,9 @@
 #                  integrity, refusal).
 #   "command"      `test.command` run with bash in the worktree, with the codebase's `env` exported;
 #                  recorded as mode "command". A null command is refused (arrow-rs until Task 5).
-# The record is appended with the pinned referee work/target/r3-tool/debug/r3, or $R3_BIN. This
-# script never builds the referee: it fails at once when the binary is missing.
+# The record is appended with the pinned referee work/target/r3-tool/debug/r3. This script never
+# builds the referee: it fails at once when the binary is missing. $R3_BIN may name another
+# referee in script-test mode only (and says so loudly); anywhere else it is refused.
 # Exit status: 0 only if the suite passed.
 set -uo pipefail
 . /home/dev/projects/machsmith/round3/env.sh
@@ -88,9 +89,9 @@ r3_require_codebase "$cb" || exit 2
 
 # The referee is never built here (plan Task 9 builds the pinned one once). Prove it exists and
 # has ledger-append before a multi-hour suite, with a kind that no round will ever accept.
-r3bin=${R3_BIN:-$MSX_WORK/target/r3-tool/debug/r3}
+r3bin=$(r3_referee_bin test.sh) || exit 1
 [ -f "$r3bin" ] && [ -x "$r3bin" ] || {
-    echo "test.sh: r3 binary $r3bin is missing or not executable; test.sh never builds the referee (the pinned one is built once, plan Task 9; or set R3_BIN)" >&2
+    echo "test.sh: r3 binary $r3bin is missing or not executable; test.sh never builds the referee (the pinned one is built once, plan Task 9)" >&2
     exit 1
 }
 probe=$("$r3bin" ledger-append --kind not-a-kind --body-file /dev/null 2>&1 >/dev/null)
@@ -123,7 +124,16 @@ if [ "$script_test" = false ]; then
 fi
 
 wt=$wtroot/$sha12-test   # test.sh has its own worktree so build.sh can never dirty the gate's tree
-if [ ! -e "$wt" ]; then
+if [ -e "$wt" ]; then
+    # reused only with its tracked files as committed: a suite never runs on edited sources.
+    # (Untracked and ignored files are left alone: a suite may leave some behind.)
+    dirty=$(git -C "$wt" status --porcelain --untracked-files=no) || { echo "test.sh: git status failed in $wt" >&2; exit 1; }
+    if [ -n "$dirty" ]; then
+        echo "test.sh: worktree $wt has modified tracked files; refusing to test it:" >&2
+        printf '%s\n' "$dirty" | head -n 20 >&2
+        exit 1
+    fi
+else
     mkdir -p "$wtroot"
     git -C "$clone" worktree add --detach "$wt" "$sha" >&2 || exit 1
 fi

@@ -323,6 +323,17 @@ class ProfileRecord(unittest.TestCase):
             with self.assertRaisesRegex(SystemExit, "case filter"):
                 profile_record.build_body(root, "arrow-rs", "A", ["metadata"])
 
+    def test_refuses_a_short_profile(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = self.tree(d)
+            host = os.path.join(root, "work", "r3-profile", "arrow-rs", "A", "metadata", "host.json")
+            with open(host) as fh:
+                h = json.load(fh)
+            h["short"] = True
+            write(host, h)
+            with self.assertRaisesRegex(SystemExit, "R3_PROFILE_SHORT"):
+                profile_record.build_body(root, "arrow-rs", "A", ["metadata"])
+
     def test_refuses_changed_binary(self):
         with tempfile.TemporaryDirectory() as d:
             root = self.tree(d)

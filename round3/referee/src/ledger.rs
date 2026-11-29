@@ -11,21 +11,69 @@ pub const MACHSMITH_DIR: &str = "/home/dev/projects/machsmith";
 /// The real round 3 ledger, relative to `MACHSMITH_DIR`.
 pub const REAL_LEDGER_REL: &str = "round3/results/ledger.jsonl";
 
-/// Canonical form of a path whose file may not exist yet (its parent canonicalized).
-fn canonical(p: &Path) -> PathBuf {
+/// The real measurement lock, relative to `MACHSMITH_DIR`.
+pub const REAL_LOCK_REL: &str = "work/r3.lock";
+
+/// Canonical form of a path whose file may not exist yet: symbolic links at the path itself are
+/// followed even when they dangle (a link to a ledger that has not been created yet must still
+/// resolve to that ledger), then the parent is canonicalized.
+pub fn canonical(p: &Path) -> PathBuf {
     if let Ok(c) = std::fs::canonicalize(p) {
         return c;
+    }
+    let mut p = p.to_path_buf();
+    for _ in 0..40 {
+        match std::fs::read_link(&p) {
+            Ok(target) => {
+                let dir = p.parent().map(Path::to_path_buf).unwrap_or_default();
+                p = if target.is_absolute() { target } else { dir.join(target) };
+                if let Ok(c) = std::fs::canonicalize(&p) {
+                    return c;
+                }
+            }
+            Err(_) => break,
+        }
     }
     let parent = p.parent().map(|d| if d.as_os_str().is_empty() { Path::new(".") } else { d });
     match (parent.and_then(|d| std::fs::canonicalize(d).ok()), p.file_name()) {
         (Some(d), Some(f)) => d.join(f),
-        _ => p.to_path_buf(),
+        _ => p,
     }
 }
 
 /// True when `p` resolves to the real round 3 ledger (test mode must never write there).
 pub fn is_real_ledger(p: &Path) -> bool {
     canonical(p) == canonical(&Path::new(MACHSMITH_DIR).join(REAL_LEDGER_REL))
+}
+
+/// True when `p` resolves to the real measurement lock, `<machsmith>/work/r3.lock`.
+pub fn is_real_lock(p: &Path) -> bool {
+    canonical(p) == canonical(&Path::new(MACHSMITH_DIR).join(REAL_LOCK_REL))
+}
+
+/// Outside test mode a run uses the real ledger and the real lock and nothing else: a result in
+/// another ledger is not a round 3 result, and another lock does not keep builds away.
+pub fn require_real_paths(ledger: &Path, lock: &Path) -> Result<(), String> {
+    if !is_real_ledger(ledger) {
+        return Err(format!("the ledger {} is not {MACHSMITH_DIR}/{REAL_LEDGER_REL}; only test mode (R3_TEST_MODE=1) writes elsewhere", ledger.display()));
+    }
+    if !is_real_lock(lock) {
+        return Err(format!("the lock {} is not {MACHSMITH_DIR}/{REAL_LOCK_REL}; only test mode (R3_TEST_MODE=1) locks elsewhere", lock.display()));
+    }
+    Ok(())
+}
+
+/// `{"exe", "sha256"}` of the running binary (`/proc/self/exe`, canonical), computed once: every
+/// record names the referee build that wrote it. On failure `{"exe": null, "sha256": null, "error"}`.
+pub fn referee_identity() -> Value {
+    static ID: std::sync::OnceLock<Value> = std::sync::OnceLock::new();
+    ID.get_or_init(|| {
+        let r = std::fs::canonicalize("/proc/self/exe")
+            .map_err(|e| format!("/proc/self/exe: {e}"))
+            .and_then(|exe| crate::session::sha256_file(&exe).map(|sha| json!({"exe": exe, "sha256": sha})));
+        r.unwrap_or_else(|e| json!({"exe": null, "sha256": null, "error": e}))
+    })
+    .clone()
 }
 
 /// All records in order. A missing ledger is empty; blank lines are skipped; a bad line is an error.
@@ -127,7 +175,7 @@ fn id_number(v: &Value) -> Option<u64> {
 }
 
 /// Appends one record under an exclusive flock on `<path>.lock`; returns its id ("R3-000001").
-/// `body` must be a JSON object; its fields follow `id`, `kind`, `at`, `machsmith`.
+/// `body` must be a JSON object; its fields follow `id`, `kind`, `at`, `machsmith`, `referee`.
 pub fn append(path: &Path, kind: &str, body: Value) -> Result<String, String> {
     let Value::Object(body) = body else { return Err("ledger: body must be a JSON object".into()) };
     if let Some(dir) = path.parent() {
@@ -150,6 +198,7 @@ pub fn append(path: &Path, kind: &str, body: Value) -> Result<String, String> {
     rec.insert("kind".into(), json!(kind));
     rec.insert("at".into(), json!(iso_utc(at)));
     rec.insert("machsmith".into(), machsmith_state());
+    rec.insert("referee".into(), referee_identity());
     for (k, v) in body {
         if !rec.contains_key(&k) {
             rec.insert(k, v);
@@ -194,6 +243,51 @@ mod tests {
     fn real_ledger_detected() {
         assert!(is_real_ledger(Path::new("/home/dev/projects/machsmith/round3/results/../results/ledger.jsonl")));
         assert!(!is_real_ledger(&tmp("real")));
+    }
+
+    /// A link to the real ledger is the real ledger even while that file does not exist yet
+    /// (the link dangles): test mode must not create the real ledger through it.
+    #[test]
+    fn dangling_link_to_the_real_ledger_is_the_real_ledger() {
+        let d = tmp("dangle").parent().unwrap().to_path_buf();
+        let link = d.join("looks-harmless.jsonl");
+        std::os::unix::fs::symlink(Path::new(MACHSMITH_DIR).join(REAL_LEDGER_REL), &link).unwrap();
+        assert!(is_real_ledger(&link));
+        let chain = d.join("second.jsonl");
+        std::os::unix::fs::symlink("looks-harmless.jsonl", &chain).unwrap();
+        assert!(is_real_ledger(&chain), "a relative link to a link");
+        // the same link pointed at a path that is not there and is not the ledger
+        let other = d.join("other.jsonl");
+        std::os::unix::fs::symlink(d.join("nowhere/x.jsonl"), &other).unwrap();
+        assert!(!is_real_ledger(&other));
+    }
+
+    #[test]
+    fn only_the_real_ledger_and_lock_pass_outside_test_mode() {
+        let real_ledger = Path::new(MACHSMITH_DIR).join(REAL_LEDGER_REL);
+        let real_lock = Path::new(MACHSMITH_DIR).join(REAL_LOCK_REL);
+        assert!(require_real_paths(&real_ledger, &real_lock).is_ok());
+        assert!(require_real_paths(&real_ledger, Path::new("/home/dev/projects/machsmith/work/../work/r3.lock")).is_ok());
+        let t = tmp("paths");
+        let e = require_real_paths(&t, &real_lock).unwrap_err();
+        assert!(e.contains("ledger") && e.contains(REAL_LEDGER_REL), "{e}");
+        let e = require_real_paths(&real_ledger, &t.with_file_name("r3.lock")).unwrap_err();
+        assert!(e.contains("lock") && e.contains(REAL_LOCK_REL), "{e}");
+        assert!(require_real_paths(&real_ledger, Path::new("/home/dev/projects/machsmith/work/r2.lock")).is_err());
+    }
+
+    #[test]
+    fn every_record_names_the_binary_that_wrote_it() {
+        let p = tmp("referee");
+        append(&p, "tests", json!({})).unwrap();
+        let r = &read_all(&p).unwrap()[0]["referee"];
+        let exe = std::fs::canonicalize(std::env::current_exe().unwrap()).unwrap();
+        assert_eq!(r["exe"], json!(exe));
+        assert_eq!(r["sha256"].as_str().unwrap(), crate::session::sha256_file(&exe).unwrap());
+        assert_eq!(r["sha256"].as_str().unwrap().len(), 64);
+        // a body cannot overwrite it
+        append(&p, "tests", json!({"referee": {"sha256": "forged"}})).unwrap();
+        assert_eq!(read_all(&p).unwrap()[1]["referee"], *r);
     }
 
     #[test]

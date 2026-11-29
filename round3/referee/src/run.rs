@@ -135,7 +135,8 @@ pub struct RunEnv {
     /// the workload's `filter` from codebases.json (D3-17): Criterion's positional filter, given
     /// to every bench process of the run. No flag or environment variable sets it.
     pub case_filter: Option<String>,
-    /// the codebase's `bench_cwd`, resolved: the working directory of every bench process
+    /// the working directory of every bench process: the codebase's `bench_cwd`, or its clone
+    /// when it has none (the CLI never passes None; None inherits the caller's directory)
     pub bench_cwd: Option<PathBuf>,
     /// the codebase's `base_commit` from codebases.json. Outside test mode the base arm's manifest
     /// must name exactly this commit, and a codebase without one cannot be measured.
@@ -164,7 +165,7 @@ fn now_unix() -> u64 {
 }
 
 /// Why the null record cannot serve this run, if it cannot.
-fn null_problem(spec: &RunSpec, env: &RunEnv, null: &Value) -> Option<String> {
+fn null_problem(spec: &RunSpec, env: &RunEnv, null: &Value, base_rustc: &Value) -> Option<String> {
     let id = null["id"].as_str().unwrap_or("?");
     if null["kind"] != "null" {
         return Some(format!("{id} is a {} record, not a null", null["kind"]));
@@ -189,6 +190,9 @@ fn null_problem(spec: &RunSpec, env: &RunEnv, null: &Value) -> Option<String> {
     if null["test_mode"] == true && !env.test_mode {
         return Some(format!("null {id} is a test-mode record"));
     }
+    if !env.test_mode && null["base"]["rev"]["rustc"] != *base_rustc {
+        return Some(format!("null {id} was taken on a base built by {}, this run's base by {base_rustc}", null["base"]["rev"]["rustc"]));
+    }
     let Some(at) = null["at"].as_str().and_then(ledger::parse_iso_utc) else {
         return Some(format!("null {id} has no readable `at`"));
     };
@@ -200,6 +204,15 @@ fn null_problem(spec: &RunSpec, env: &RunEnv, null: &Value) -> Option<String> {
         return Some(format!("null {id} was taken on base sha256 {}, not {}", null["base"]["sha256"], spec.base.sha256));
     }
     None
+}
+
+/// Why `root` cannot serve as CQLite's dataset root, if it cannot: it must be a directory with
+/// something in it (D3-14: round 3's own copy, fetched once at the base).
+pub fn datasets_dir_problem(root: &std::path::Path) -> Option<String> {
+    match std::fs::read_dir(root) {
+        Err(e) => Some(format!("the dataset root {} is not a readable directory: {e}", root.display())),
+        Ok(mut entries) => entries.next().is_none().then(|| format!("the dataset root {} is empty", root.display())),
+    }
 }
 
 /// `<bin>.meta.json`, written by round3/build.sh (ruling R6).
@@ -308,8 +321,22 @@ fn preflight(spec: &RunSpec, env: &RunEnv, rec: &mut Map<String, Value>) -> Resu
         return Ok(Err(format!("bench_cwd {} does not exist", d.display())));
     }
     let root = env.bench_env.get(DATASETS_ROOT_VAR).map(|s| s.as_str());
-    if !env.test_mode && spec.codebase == CQLITE && root != Some(DATASETS_ROOT) {
-        return Ok(Err(format!("{DATASETS_ROOT_VAR} is {root:?}; a {CQLITE} run needs {DATASETS_ROOT}")));
+    if !env.test_mode && spec.codebase == CQLITE {
+        if root != Some(DATASETS_ROOT) {
+            return Ok(Err(format!("{DATASETS_ROOT_VAR} is {root:?}; a {CQLITE} run needs {DATASETS_ROOT}")));
+        }
+        if let Some(p) = datasets_dir_problem(std::path::Path::new(DATASETS_ROOT)) {
+            return Ok(Err(p));
+        }
+    }
+    if !env.test_mode {
+        // both arms are built the same way, by the same compiler
+        for k in ["features", "rustc"] {
+            let (b, c) = (&rec["base"]["rev"][k], &rec["cand"]["rev"][k]);
+            if b != c {
+                return Ok(Err(format!("the arms' build manifests differ in {k}: base {b}, cand {c}")));
+            }
+        }
     }
     if spec.kind == RunKind::Null {
         if spec.base.sha256 != spec.cand.sha256 {
@@ -337,7 +364,8 @@ fn preflight(spec: &RunSpec, env: &RunEnv, rec: &mut Map<String, Value>) -> Resu
     let Some(null) = ledger::read_all(&env.ledger)?.into_iter().find(|r| r["id"].as_str() == Some(nid.as_str())) else {
         return Ok(Err(format!("null {nid} is not in the ledger")));
     };
-    if let Some(p) = null_problem(spec, env, &null) {
+    let base_rustc = rec["base"]["rev"]["rustc"].clone();
+    if let Some(p) = null_problem(spec, env, &null, &base_rustc) {
         return Ok(Err(p));
     }
     let workload_cases = null["cases"].as_array().map_or(0, |a| a.len());
@@ -381,6 +409,8 @@ fn header(spec: &RunSpec, env: &RunEnv) -> Map<String, Value> {
     m.insert("workload".into(), json!(spec.workload));
     m.insert("case_filter".into(), json!(env.case_filter));
     m.insert("bench_cwd".into(), json!(env.bench_cwd));
+    m.insert("invoked_cwd".into(), json!(std::env::current_dir().ok()));
+    m.insert("lock".into(), json!(env.lock));
     m.insert("base".into(), json!(spec.base));
     m.insert("cand".into(), json!(spec.cand));
     m.insert("rule".into(), json!(spec.rule));
@@ -558,9 +588,10 @@ fn measure(spec: &RunSpec, env: &RunEnv, plan: &Plan, st: &mut State) -> Result<
         (_, Some(band)) => {
             let mut f = verdict_fields(&maps, &cases, &spec.targets, band.b_targets, band.b_workload)?;
             // spec 6.2: a cross-check can flag REGRESSION but never issues a verdict. D3-13: nor
-            // does a confirmation or calibration at an off-protocol session count; it keeps its
-            // intervals.
-            let off_protocol = matches!(spec.kind, RunKind::Confirm | RunKind::Calibration) && st.rec.get("protocol_deviation") != Some(&json!(false));
+            // does a confirmation, calibration or proposal sizing run at an off-protocol session
+            // count; it keeps its intervals.
+            let off_protocol = matches!(spec.kind, RunKind::Confirm | RunKind::Calibration | RunKind::Proposal)
+                && st.rec.get("protocol_deviation") != Some(&json!(false));
             if spec.kind == RunKind::Crosscheck || off_protocol {
                 let w = f["verdicts"]["workload"]["interval"].clone();
                 let t = f["verdicts"]["targets"]["interval"].clone();

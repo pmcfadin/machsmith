@@ -8,16 +8,20 @@
 #   4. the codebase's base_commit is recorded (40 hex)
 #   5. cqlite only: CQLITE_DATASETS_ROOT, if the caller set it, is the root codebases.json pins
 #      (D3-14), and that directory exists and is not empty
-#   6. the codebase's bench working directory (bench_cwd), if it has one, exists
+#   6. the directory the codebase's bench processes run in exists (bench_cwd, else the clone)
 #   7. the codebase's binaries.json (round3/results/profile/<codebase>/binaries.json): every file
 #      is there with the recorded sha256
 #   8. the pinned referee work/target/r3-tool/debug/r3 (or $R3_BIN) is there and executable, and,
 #      once round3/results/referee.sha256 exists (plan Task 9), has the sha256 recorded in it
 # Success: last stdout line is `preflight: ok`, exit 0. This script never builds anything.
 #
-# Test-only overrides (applied after env.sh is sourced): R3_PREFLIGHT_CODEBASES (codebases.json),
-# R3_PREFLIGHT_BINARIES (binaries.json path), R3_PREFLIGHT_ROOT (base dir for its relative paths),
-# R3_PREFLIGHT_LOCK (lock path), R3_PREFLIGHT_REFEREE_SHA (referee.sha256 path), R3_BIN, R3_PERF.
+# Overrides, honoured in script-test mode only (R3_SCRIPT_TEST_DIR set to a directory outside the
+# repository, see env.sh) and announced on stdout when used: R3_PREFLIGHT_CODEBASES
+# (codebases.json), R3_PREFLIGHT_BINARIES (binaries.json path), R3_PREFLIGHT_ROOT (base dir for its
+# relative paths), R3_PREFLIGHT_LOCK (lock path), R3_PREFLIGHT_REFEREE_SHA (referee.sha256 path) and
+# a non-pinned R3_BIN. In script-test mode the defaults for codebases.json, binaries.json and
+# referee.sha256 are under R3_SCRIPT_TEST_DIR, so a self-test never reads the round's real state.
+# Outside script-test mode any of them is a failure, not a silent override.
 caller_datasets=${CQLITE_DATASETS_ROOT-}   # env.sh overwrites it; capture first
 caller_datasets_set=${CQLITE_DATASETS_ROOT+1}
 
@@ -28,13 +32,33 @@ fail() { echo "preflight: $*" >&2; exit 1; }
 [ $# -eq 1 ] || fail "usage: preflight.sh <codebase>"
 cb=$1
 command -v jq >/dev/null || fail "jq is required"
-[ -z "${R3_PREFLIGHT_CODEBASES:-}" ] || R3_CODEBASES=$R3_PREFLIGHT_CODEBASES
+st_msg=$(r3_script_test 2>&1); st_rc=$?
+resroot=$R3_ROOT/results broot=$MSX_ROOT r3bin=$R3_PINNED_BIN
+case $st_rc in
+    0)  r3_script_test   # again, in this shell: it points R3_CODEBASES, R3_BINS and R3_LEDGER at the test dir
+        resroot=$R3_SCRIPT_TEST_DIR/results broot=$R3_SCRIPT_TEST_DIR
+        used="R3_SCRIPT_TEST_DIR=$R3_SCRIPT_TEST_DIR"
+        for v in R3_PREFLIGHT_CODEBASES R3_PREFLIGHT_BINARIES R3_PREFLIGHT_ROOT R3_PREFLIGHT_LOCK R3_PREFLIGHT_REFEREE_SHA R3_BIN; do
+            [ -z "${!v:-}" ] || used="$used $v=${!v}"
+        done
+        echo "preflight: *** SCRIPT TEST, not a check of the round's state *** overrides: $used"
+        [ -z "${R3_PREFLIGHT_CODEBASES:-}" ] || R3_CODEBASES=$R3_PREFLIGHT_CODEBASES
+        [ -z "${R3_PREFLIGHT_ROOT:-}" ] || broot=$R3_PREFLIGHT_ROOT
+        [ -z "${R3_PREFLIGHT_LOCK:-}" ] || R3_LOCK=$R3_PREFLIGHT_LOCK
+        [ -z "${R3_BIN:-}" ] || r3bin=$R3_BIN ;;
+    1)  for v in R3_PREFLIGHT_CODEBASES R3_PREFLIGHT_BINARIES R3_PREFLIGHT_ROOT R3_PREFLIGHT_LOCK R3_PREFLIGHT_REFEREE_SHA; do
+            [ -z "${!v:-}" ] || fail "$v is honoured in script-test mode only (R3_SCRIPT_TEST_DIR)"
+        done
+        [ -z "${R3_BIN:-}" ] || [ "$R3_BIN" = "$R3_PINNED_BIN" ] || fail "R3_BIN=$R3_BIN is not the pinned referee $R3_PINNED_BIN; another referee is used in script-test mode only" ;;
+    *)  fail "${st_msg#r3: }" ;;
+esac
 r3_require_codebase "$cb" 2>/dev/null || fail "unknown codebase '$cb' (not in $R3_CODEBASES)"
-binaries=${R3_PREFLIGHT_BINARIES:-$R3_ROOT/results/profile/$cb/binaries.json}
-broot=${R3_PREFLIGHT_ROOT:-$MSX_ROOT}
-[ -z "${R3_PREFLIGHT_LOCK:-}" ] || R3_LOCK=$R3_PREFLIGHT_LOCK
-r3bin=${R3_BIN:-$MSX_WORK/target/r3-tool/debug/r3}
-referee_sha=${R3_PREFLIGHT_REFEREE_SHA:-$R3_ROOT/results/referee.sha256}
+binaries=$resroot/profile/$cb/binaries.json
+referee_sha=$resroot/referee.sha256
+if [ "$st_rc" -eq 0 ]; then
+    binaries=${R3_PREFLIGHT_BINARIES:-$binaries}
+    referee_sha=${R3_PREFLIGHT_REFEREE_SHA:-$referee_sha}
+fi
 
 # 1. perf through the shim
 perf_path=$(command -v perf) || fail "perf not found on PATH"
@@ -65,12 +89,10 @@ if [ "$cb" = cqlite ]; then
     echo "datasets: $pinned_datasets"
 fi
 
-# 6. bench working directory
+# 6. bench working directory: bench_cwd, or the clone when the codebase has none
 cwd=$(r3_cb_cwd "$cb")
-if [ -n "$cwd" ]; then
-    [ -d "$cwd" ] || fail "bench working directory $cwd of codebase $cb does not exist"
-    echo "bench_cwd: $cwd"
-fi
+[ -d "$cwd" ] || fail "bench working directory $cwd of codebase $cb does not exist"
+echo "bench_cwd: $cwd"
 
 # 7. pinned binaries
 [ -f "$binaries" ] || fail "$binaries not found"

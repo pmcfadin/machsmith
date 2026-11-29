@@ -164,10 +164,16 @@ fn cmd_run(flags: &BTreeMap<String, String>) -> Result<i32, String> {
         rule: flags.get("rule").cloned(),
         null_ref: flags.get("null").cloned(),
     };
-    // The bench directory is under machsmith's work/ (the clone); only test mode may point elsewhere.
-    let bench_cwd = cb.bench_cwd_abs();
-    if let Some(d) = bench_cwd.as_deref().filter(|d| !test_mode && !d.starts_with(Path::new(ledger::MACHSMITH_DIR).join("work"))) {
-        return Err(format!("bench_cwd {} is not under {}/work", d.display(), ledger::MACHSMITH_DIR));
+    // Every bench process runs in the codebase's bench directory, or in its clone when it has
+    // none: never in whatever directory r3 was started from. Both are under machsmith's work/;
+    // only test mode may point elsewhere.
+    let bench_cwd = cb.effective_bench_cwd();
+    if !test_mode && !bench_cwd.starts_with(Path::new(ledger::MACHSMITH_DIR).join("work")) {
+        return Err(format!("the bench directory {} is not under {}/work", bench_cwd.display(), ledger::MACHSMITH_DIR));
+    }
+    let bench_cwd = Some(bench_cwd);
+    if !test_mode {
+        ledger::require_real_paths(&ledger_p, Path::new(&lock))?;
     }
     let probe: Arc<dyn Probe + Send + Sync> = if test_mode { Arc::new(QuietProbe) } else { Arc::new(ProcProbe) };
     let env = RunEnv { ledger: ledger_p.clone(), lock: PathBuf::from(lock), scratch, probe, quiet: !test_mode,

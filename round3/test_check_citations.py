@@ -18,6 +18,8 @@ LEDGER = [
     {"id": "R3-000006", "kind": "confirm", "status": "OK", "test_mode": True, "T": 0.05},
     {"id": "R3-000007", "kind": "confirm", "status": "OK", "protocol_deviation": True, "T": 0.05},
     {"id": "R3-000008", "kind": "confirm", "status": "OK", "protocol_deviation": False, "T": 0.0612},
+    {"id": "R3-000009", "kind": "null", "status": "OK", "referee": {"exe": "/w/r3", "sha256": "a" * 64}},
+    {"id": "R3-000010", "kind": "tests", "referee": {"exe": "/w/other", "sha256": "b" * 64}},
 ]
 
 # The round 2 ledger (frozen). Its last line carries a round 3 id, which must not make that id citable.
@@ -39,7 +41,7 @@ Cites R3-000002 in prose.
 
 
 class CheckCitations(unittest.TestCase):
-    def run_tool(self, writeup, rule="See R3-000002.\n"):
+    def run_tool(self, writeup, rule="See R3-000002.\n", referee=None):
         with tempfile.TemporaryDirectory() as d:
             ledger = os.path.join(d, "ledger.jsonl")
             ledger_r2 = os.path.join(d, "ledger-r2.jsonl")
@@ -54,8 +56,12 @@ class CheckCitations(unittest.TestCase):
             os.makedirs(rules)
             with open(os.path.join(rules, "r.md"), "w") as f:
                 f.write(rule)
+            sha_file = os.path.join(d, "referee.sha256")   # absent unless a test asks for one
+            if referee is not None:
+                with open(sha_file, "w") as f:
+                    f.write(referee)
             p = subprocess.run([sys.executable, TOOL, "--ledger", ledger, "--ledger-r2", ledger_r2, "--writeup", w,
-                                "--rules", os.path.join(d, "rules")],
+                                "--rules", os.path.join(d, "rules"), "--referee-sha", sha_file],
                                capture_output=True, text=True)
             return p.returncode, p.stdout
 
@@ -157,9 +163,36 @@ class CheckCitations(unittest.TestCase):
             empty = os.path.join(d, "empty.jsonl")
             open(empty, "w").close()
             os.makedirs(os.path.join(d, "rules"))
-            p = subprocess.run([sys.executable, TOOL, "--ledger", empty, "--writeup", doc, "--rules", os.path.join(d, "rules")],
+            p = subprocess.run([sys.executable, TOOL, "--ledger", empty, "--writeup", doc, "--rules", os.path.join(d, "rules"),
+                                "--referee-sha", os.path.join(d, "no-referee.sha256")],
                                capture_output=True, text=True)
         self.assertEqual((p.returncode, p.stdout), (0, "OK\n"))
+
+    # ---- Task 2c: a measurement record must come from the one pinned referee build ----
+
+    def test_measurement_record_from_another_referee_build_fails(self):
+        pinned = "a" * 64 + "  work/target/r3-tool/debug/r3\n"
+        text = TABLE % "0.4419" + "\nThe null was R3-000009; the suite ran in R3-000010.\n"
+        # no referee.sha256 yet: nothing to compare with
+        self.assertEqual(self.run_tool(text), (0, "OK\n"))
+        # R3-000001 (a confirm with no `referee` at all) and nothing else fails against the pin
+        code, out = self.run_tool(text, referee=pinned)
+        self.assertEqual(code, 1)
+        self.assertIn("R3-000001 was not written by the pinned referee", out)
+        self.assertNotIn("R3-000009", out)
+        self.assertNotIn("R3-000010", out, "a tests record is not a measurement")
+        self.assertNotIn("R3-000002", out)
+        code, out = self.run_tool(text, referee="c" * 64 + "\n")
+        self.assertIn("R3-000009 was not written by the pinned referee", out)
+        self.assertIn("a" * 64, out)
+        # cited from a rule entry too
+        code, out = self.run_tool("# w\n\n<!-- verdict-table -->\n\n| a | b |\n|---|---|\n| x | R3-000002 |\n",
+                                  rule="R3-000009\n", referee="c" * 64 + "\n")
+        self.assertEqual(code, 1)
+        self.assertIn("R3-000009 was not written by the pinned referee", out)
+        code, out = self.run_tool(text, referee="not a hash\n")
+        self.assertEqual(code, 1)
+        self.assertIn("holds no sha256", out)
 
     def test_default_ledgers(self):
         sys.path.insert(0, os.path.dirname(TOOL))

@@ -30,8 +30,15 @@ build into the shared cargo target dir, and never build or test while `work/r3.l
 (`r3_require_unlocked`).
 
 Development uses `work/target/r3-dev`. The pinned referee, `work/target/r3-tool/debug/r3`, is built
-exactly once (plan Task 9). `test.sh`, `preflight.sh` and `profile.sh` use it, or `$R3_BIN`, and
-fail with a message when it is missing; none of them builds it.
+exactly once (plan Task 9). `test.sh`, `preflight.sh` and `profile.sh` use it and fail with a
+message when it is missing; no script under `round3/` builds it (`test_scripts.sh` scans them all).
+`$R3_BIN` may name another referee only in script-test mode (`R3_SCRIPT_TEST_DIR`, the self-tests'
+switch), where the scripts say so loudly; anywhere else a non-pinned `R3_BIN` is refused. The same
+goes for `preflight.sh`'s `R3_PREFLIGHT_*` overrides.
+
+Every ledger record names the binary that wrote it: `referee: {exe, sha256}`. Once
+`results/referee.sha256` exists, `preflight.sh` requires the pinned binary to have that sha256 and
+`check_citations.py` fails any cited round 3 measurement record written by another build.
 
 ### Codebases
 
@@ -59,9 +66,14 @@ Two more keys describe what a workload is and where its bench runs:
   copy the filter into what they write.
 - `bench_cwd`: the working directory of every bench process, relative to the clone (never `..`).
   arrow-rs: `parquet`, so all three benches run in `work/arrow-rs-r3/parquet` (the clone, where the
-  submodules are populated; `metadata` opens `../parquet-testing/data/...` relative to it). The
-  referee and `profile.sh` apply it and record it as `bench_cwd`; a directory that does not exist
-  refuses the run.
+  submodules are populated; `metadata` opens `../parquet-testing/data/...` relative to it). A
+  codebase without one (CQLite) runs its benches in its clone, `work/cqlite-r3`: never in whatever
+  directory `r3` or `profile.sh` was started from. The referee and `profile.sh` apply it and
+  record the directory as `bench_cwd` (and the referee its own starting directory as
+  `invoked_cwd`); a directory that does not exist refuses the run. CQLite's three benches were
+  read at `1c1462d3a` for this: they find datasets through `CQLITE_DATASETS_ROOT` and schemas
+  through the compile-time `CARGO_MANIFEST_DIR` (the worktree the binary was built from, which
+  therefore has to stay in place), and use no path relative to the working directory.
 
 CQLite's dataset root (D3-14) is `work/cqlite-datasets-r3`, round 3's own copy, fetched once at the
 base. The path is written in `codebases.json` and pinned in the referee (`run.rs`,
@@ -102,7 +114,13 @@ over 100 characters to end in `...`; such an id cannot be selected, so `profile.
 (three unfiltered `arrow_reader` ids are like that; D3-17's filter leaves them out), and on any id
 whose exact regex does not select exactly that case.
 
-`build.sh` refuses to reuse a worktree with uncommitted changes. `test.sh` keeps each run's logs as
+`build.sh` builds with `cargo bench --locked --no-run`. It refuses a worktree that is not exactly
+its commit, before and after the build (modified, untracked or ignored files: an ignored
+`.cargo/config.toml` counts), and it never replaces an existing pinned binary by one with another
+sha256 (it prints both and stops; remove the pinned file by hand if that is really meant).
+`test.sh` refuses a reused `-test` worktree whose tracked files were modified (untracked leftovers
+of a suite are tolerated). `profile.sh` lists its cases before the quiet wait and before it writes
+`host.json`; `profile_record.py` refuses `R3_PROFILE_SHORT` profiles. `test.sh` keeps each run's logs as
 `work/r3-gate/<codebase>/<sha12>.<UTC time>-<pid>.*`. `check_citations.py` fails a verdict table
 that cites both rounds, and a verdict-table row that cites a probe, a screen, a record whose status
 is not `OK`, or one with `test_mode` or `protocol_deviation` true. `profile_record.py` refuses a
@@ -155,11 +173,17 @@ r3 report R3-NNNNNN | r3 quiet-wait | r3 choose-core | r3 ledger-append --kind <
   The record has per-case `results`, `target_interval`, `workload_interval`, and no `verdict`,
   `verdicts`, `b_*` or `T`. A probe is never a result.
 - `R3_TEST_MODE=1` is refused on the real ledger; only in test mode may `R3_CODEBASES` name another
-  codebases file.
+  codebases file. Outside test mode `r3 run` refuses any ledger but `round3/results/ledger.jsonl`
+  and any lock but `work/r3.lock` (links are followed, dangling ones too); the record carries
+  `lock`.
+- Outside test mode also refused: arms whose manifests differ in `features` or `rustc`; a null
+  whose base manifest `rustc` is not the run's; a null recorded in test mode; for `cqlite`, a
+  dataset root that is not a non-empty directory.
+- A proposal at an off-protocol session count, like a confirm or calibration, records intervals
+  and no verdict.
 
-`R3_BASE` (the round 3 CQLite base commit) is unset until Task 6 records it in `DECISIONS.md`; a
-script that needs it calls `r3_require_base`, which fails with a message while it is unset.
-`codebases.json` has `base_commit` per codebase (`cqlite`: null until Task 6).
+A codebase's base commit is `base_commit` in `codebases.json` and nowhere else (`cqlite`: null
+until Task 6 records it; until then no CQLite run and no `preflight.sh cqlite` passes).
 
 perf is pinned to `/usr/lib/linux-tools/7.0.0-42-generic/perf` (perf 7.0.14) through `R3_PERF` and
 the `round3/bin/perf` shim that `env.sh` puts first on `PATH` (the pin of `round2/DECISIONS.md`

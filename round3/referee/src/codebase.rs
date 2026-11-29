@@ -100,9 +100,20 @@ impl Codebase {
         self.filters.get(workload).map(|s| s.as_str())
     }
 
+    /// The clone as an absolute path: `<machsmith root>/<clone>`.
+    pub fn clone_abs(&self) -> PathBuf {
+        Path::new(MACHSMITH_DIR).join(&self.clone)
+    }
+
     /// `bench_cwd` as an absolute path: `<machsmith root>/<clone>/<bench_cwd>`.
     pub fn bench_cwd_abs(&self) -> Option<PathBuf> {
-        self.bench_cwd.as_ref().map(|d| Path::new(MACHSMITH_DIR).join(&self.clone).join(d))
+        self.bench_cwd.as_ref().map(|d| self.clone_abs().join(d))
+    }
+
+    /// Where every bench process of this codebase runs: `bench_cwd` when it has one, else the
+    /// clone itself. Never the directory `r3` happened to be started in.
+    pub fn effective_bench_cwd(&self) -> PathBuf {
+        self.bench_cwd_abs().unwrap_or_else(|| self.clone_abs())
     }
 
     /// Err unless `workload` is one of this codebase's bench targets.
@@ -135,7 +146,10 @@ mod tests {
         assert_eq!((c.package.as_str(), c.features.as_str()), ("cqlite-core", "cli-helpers,bench-internals"));
         assert_eq!(c.workloads, ["read", "decode", "partition_lookup"]);
         assert_eq!(c.env, BTreeMap::from([("CQLITE_DATASETS_ROOT".to_string(), crate::run::DATASETS_ROOT.to_string())]));
-        assert_eq!(c.base_commit, None);
+        // Task 6 records it; until then it is null
+        assert!(c.base_commit.as_deref().map_or(true, is_commit));
+        assert_eq!(c.effective_bench_cwd(), Path::new("/home/dev/projects/machsmith/work/cqlite-r3"), "no bench_cwd: the clone");
+        assert_eq!(all["arrow-rs"].effective_bench_cwd(), Path::new("/home/dev/projects/machsmith/work/arrow-rs-r3/parquet"));
         let a = &all["arrow-rs"];
         assert_eq!((a.clone.as_str(), a.worktrees.as_str()), ("work/arrow-rs-r3", "work/arrow-rs-r3-wt"));
         assert_eq!(a.package, "parquet");

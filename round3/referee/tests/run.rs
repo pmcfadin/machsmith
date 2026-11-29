@@ -772,7 +772,17 @@ fn manifest_needs_codebase_and_40_hex_commit_outside_test_mode() {
     std::fs::write(manifest_path(&b.bin), json!({"codebase": "cqlite", "commit": COMMIT, "sha256": b.sha256, "script_test": true}).to_string()).unwrap();
     refused("script_test");
     write_manifest(&b, None);
-    refused("R3-000099"); // manifests accepted: the next refusal is the missing null
+    // manifests accepted: the next refusal is a later check
+    let r = record(&env, &run(&spec(RunKind::Screen, &b, &c, 2, &[], Some("R3-000099")), &env).unwrap());
+    assert!(past_manifest_checks(&r), "{r}");
+}
+
+/// True when a real (non-test-mode) CQLite run was refused by a check that comes after the
+/// manifest checks: the dataset directory (which exists only once the round 3 base is fetched;
+/// no test may depend on that) or, when it is there, the null lookup.
+fn past_manifest_checks(r: &Value) -> bool {
+    let reason = r["reason"].as_str().unwrap_or("");
+    r["status"] == "refused" && (reason.contains("R3-000099") || reason.contains("the dataset root"))
 }
 
 #[test]
@@ -849,7 +859,7 @@ fn cli_reads_another_codebases_file_only_in_test_mode() {
     let d = tmpdir("clicfg");
     let (b, c) = (arm(&d, "a.sh", "base", &[("FAKE_ENVDUMP", "1")]), arm(&d, "b.sh", "cand", &[("FAKE_ENVDUMP", "1")]));
     let cfg = d.join("codebases.json");
-    std::fs::write(&cfg, r#"{"fix": {"clone": "c", "worktrees": "w", "package": "p", "workloads": ["wl"], "env": {"FAKE_CFG": "cfg-value"}}}"#).unwrap();
+    std::fs::write(&cfg, json!({"fix": {"clone": &d, "worktrees": "w", "package": "p", "workloads": ["wl"], "env": {"FAKE_CFG": "cfg-value"}}}).to_string()).unwrap();
     let args = |kind: &'static str| vec!["run", "--kind", kind, "--codebase", "fix", "--workload", "wl", "--sessions", "1", "--base", b.bin.to_str().unwrap(), "--cand", c.bin.to_str().unwrap()];
     let mut cmd = Command::new(env!("CARGO_BIN_EXE_r3"));
     cmd.args(args("null")).env("R3_CODEBASES", &cfg);
@@ -1239,7 +1249,7 @@ fn base_arm_must_be_the_recorded_base_commit() {
     // the candidate is free to be any commit; with the base right the run gets past this check
     write_manifest_for(&c, None, json!("cqlite"), json!(OTHER));
     let r = record(&env, &run(&spec(RunKind::Screen, &b, &c, 2, &[], Some("R3-000099")), &env).unwrap());
-    assert!(r["reason"].as_str().unwrap().contains("R3-000099"), "{r}");
+    assert!(past_manifest_checks(&r), "{r}");
     // test mode: no base commit, any manifest commit
     let t = env_in(&d, 8);
     write_manifest_for(&b, None, json!("cqlite"), json!(OTHER));
@@ -1348,7 +1358,6 @@ fn null_with_another_case_filter_refused() {
     // the same filter: accepted
     let r = record(&env, &run(&spec(RunKind::Screen, &b, &c, 2, &[], Some(&null)), &env).unwrap());
     assert_eq!(r["status"], "OK", "{r}");
-    assert!(!env.scratch.join("s1").exists() || true);
 }
 
 /// Every bench process runs in the codebase's bench directory; a directory that is not there
@@ -1416,4 +1425,168 @@ fn cli_takes_filter_and_cwd_from_the_configuration_only() {
     let r = ledger::read_all(&d.join("ledger.jsonl")).unwrap().pop().unwrap();
     assert_eq!(r["case_filter"], "/default$", "{}", String::from_utf8_lossy(&o.stderr));
     assert_eq!(r["bench_cwd"], "/home/dev/projects/machsmith/work/arrow-rs-r3/parquet");
+}
+
+// ---- round 3: Task 2c (pre-build review) ----
+
+/// A real run on a codebase that is not CQLite, so no check depends on CQLite's dataset
+/// directory: manifests for codebase "other" at `COMMIT`, with `features` and `rustc`.
+fn other_manifest(a: &Arm, features: &str, rustc: &str) {
+    let m = json!({"codebase": "other", "commit": COMMIT, "bench": "read", "features": features, "rustc": rustc, "sha256": a.sha256});
+    std::fs::write(manifest_path(&a.bin), m.to_string()).unwrap();
+}
+
+fn other_spec(kind: RunKind, b: &Arm, c: &Arm, null: Option<&str>) -> RunSpec {
+    RunSpec { codebase: "other".into(), ..spec(kind, b, c, 2, &[], null) }
+}
+
+const RUSTC: &str = "rustc 1.97.1 (abc 2026-01-01)";
+
+/// M2: an off-protocol proposal sizing run has intervals and no verdict, like a confirmation.
+#[test]
+fn off_protocol_proposal_has_no_verdict() {
+    let d = tmpdir("devproposal");
+    let b = arm(&d, "a.sh", "base", &[FOUR_CASES, FAST[0]]);
+    let c = arm(&d, "b.sh", "cand", &[FOUR_CASES, FAST[0], ("FAKE_FACTOR", "0.8")]);
+    let env = env_in(&d, 6);
+    let null = append_null(&env, null_body(&b.sha256, 40, &FOUR, 0.0002, 0.004));
+    let r = record(&env, &run(&spec(RunKind::Proposal, &b, &c, 5, &FOUR[..2], Some(&null)), &env).unwrap());
+    assert_eq!((&r["status"], &r["protocol_deviation"], &r["sessions_protocol"]), (&json!("OK"), &json!(true), &json!(20)), "{r}");
+    assert!(r.get("verdict").is_none() && r.get("verdicts").is_none(), "{r}");
+    assert!(r["target_interval"]["point"].is_number() && r["workload_interval"]["point"].is_number() && r["T"].is_number());
+    let r = record(&env, &run(&spec(RunKind::Proposal, &b, &c, 20, &FOUR[..2], Some(&null)), &env).unwrap());
+    assert_eq!((&r["protocol_deviation"], &r["verdict"]), (&json!(false), &json!("WON")), "{r}");
+    // a screen is provisional at any count and keeps its (provisional) verdict fields
+    let r = record(&env, &run(&spec(RunKind::Screen, &b, &c, 2, &FOUR[..2], Some(&null)), &env).unwrap());
+    assert!(r["verdict"].is_string() && r["provisional"] == true, "{r}");
+}
+
+/// M3: outside test mode the CLI runs only on the real ledger (and the real lock: that half is
+/// unit-tested in ledger.rs, `only_the_real_ledger_and_lock_pass_outside_test_mode`, because a CLI
+/// test of it would have to name the real ledger). This test never names a real path, so it
+/// cannot write to one whatever the code under test does.
+#[test]
+fn cli_outside_test_mode_refuses_another_ledger() {
+    let d = tmpdir("realpaths");
+    let (b, c) = (arm(&d, "a.sh", "base", &[]), arm(&d, "b.sh", "cand", &[]));
+    let mut cmd = Command::new(env!("CARGO_BIN_EXE_r3"));
+    cmd.args(["run", "--kind", "null", "--codebase", "arrow-rs", "--workload", "metadata", "--sessions", "1", "--base", b.bin.to_str().unwrap(), "--cand", c.bin.to_str().unwrap()]);
+    cmd.env_remove("R3_TEST_MODE").env_remove("R3_CODEBASES").env("R3_LEDGER", d.join("ledger.jsonl")).env("R3_LOCK", d.join("r3.lock")).env("R3_SCRATCH", d.join("scratch"));
+    let o = cmd.output().unwrap();
+    let err = String::from_utf8_lossy(&o.stderr);
+    assert!(!o.status.success() && err.contains("is not /home/dev/projects/machsmith/round3/results/ledger.jsonl"), "{err}");
+    assert!(!d.join("ledger.jsonl").exists() && !d.join("r3.lock").exists() && !d.join("scratch").exists(), "nothing may be created");
+}
+
+/// M3, M5: the record says which lock was held, where r3 was started, and where the benches ran.
+#[test]
+fn record_names_lock_and_directories() {
+    let d = tmpdir("hdr");
+    let vars = [("FAKE_ENVDUMP", "1")];
+    let (b, c) = (arm(&d, "a.sh", "base", &vars), arm(&d, "b.sh", "cand", &vars));
+    // the CLI on the real configuration (test mode): CQLite has no bench_cwd, so its benches run
+    // in its clone, not in the directory r3 was started from
+    let mut cmd = Command::new(env!("CARGO_BIN_EXE_r3"));
+    cmd.args(["run", "--kind", "null", "--codebase", "cqlite", "--workload", "read", "--sessions", "1", "--base", b.bin.to_str().unwrap(), "--cand", c.bin.to_str().unwrap()]);
+    cli_env(&mut cmd, &d);
+    cmd.current_dir(&d);
+    let o = cmd.output().unwrap();
+    assert!(o.status.success(), "{}", String::from_utf8_lossy(&o.stderr));
+    let r = ledger::read_all(&d.join("ledger.jsonl")).unwrap().pop().unwrap();
+    let clone = "/home/dev/projects/machsmith/work/cqlite-r3";
+    assert_eq!(r["bench_cwd"], clone);
+    assert_eq!(r["invoked_cwd"], json!(std::fs::canonicalize(&d).unwrap()));
+    assert_eq!(r["lock"], json!(d.join("r3.lock")));
+    let text = std::fs::read_to_string(d.join("scratch/s0/base.envdump")).unwrap();
+    assert!(text.contains(&format!("CWD={clone}\n")), "{text}");
+    assert_eq!(r["referee"]["sha256"].as_str().unwrap(), sha256_file(Path::new(env!("CARGO_BIN_EXE_r3"))).unwrap(), "M1: the r3 binary that wrote the record");
+}
+
+/// M4: a real CQLite run needs the dataset root to be a directory with something in it. The
+/// run's outcome must agree with the rule whatever the state of the real directory is.
+#[test]
+fn cqlite_dataset_root_must_be_a_non_empty_directory() {
+    use r3_referee::run::datasets_dir_problem;
+    let d = tmpdir("dsdir");
+    assert!(datasets_dir_problem(&d.join("missing")).unwrap().contains("not a readable directory"));
+    std::fs::create_dir(d.join("empty")).unwrap();
+    assert!(datasets_dir_problem(&d.join("empty")).unwrap().contains("is empty"));
+    std::fs::write(d.join("file"), "x").unwrap();
+    assert!(datasets_dir_problem(&d.join("file")).is_some());
+    assert_eq!(datasets_dir_problem(&d), None, "a directory with an entry");
+
+    let (b, c) = (arm(&d, "a.sh", "base", &[]), arm(&d, "b.sh", "cand", &[("FAKE_FACTOR", "0.9")]));
+    write_manifest(&b, None);
+    write_manifest(&c, None);
+    let env = real_env_in(&d, 8);
+    let r = record(&env, &run(&spec(RunKind::Screen, &b, &c, 2, &[], Some("R3-000099")), &env).unwrap());
+    assert_eq!(r["status"], "refused");
+    match datasets_dir_problem(Path::new(DATASETS_ROOT)) {
+        Some(p) => assert_eq!(r["reason"], p.as_str(), "refused for the dataset root, before the null is looked up"),
+        None => assert!(r["reason"].as_str().unwrap().contains("R3-000099"), "{r}"),
+    }
+    // test mode and other codebases are not held to it
+    let t = env_in(&d, 8);
+    let r = record(&t, &run(&spec(RunKind::Screen, &b, &c, 2, &[], Some("R3-000099")), &t).unwrap());
+    assert!(r["reason"].as_str().unwrap().contains("R3-000099"), "{r}");
+}
+
+/// M6: both arms built with the same features by the same compiler, and the null's base too.
+#[test]
+fn arms_and_null_must_share_features_and_compiler() {
+    let d = tmpdir("samebuild");
+    let b = arm(&d, "a.sh", "base", &[]);
+    let c = arm(&d, "b.sh", "cand", &[("FAKE_FACTOR", "0.9")]);
+    let env = RunEnv { bench_env: BTreeMap::new(), ..real_env_in(&d, 8) };
+    let reason = |null: &str| record(&env, &run(&other_spec(RunKind::Screen, &b, &c, Some(null)), &env).unwrap())["reason"].as_str().unwrap().to_string();
+    other_manifest(&b, "x,y", RUSTC);
+    other_manifest(&c, "x", RUSTC);
+    assert!(reason("R3-000099").contains("differ in features"), "{}", reason("R3-000099"));
+    other_manifest(&c, "x,y", "rustc 1.96.1 (def 2025-12-01)");
+    let r = reason("R3-000099");
+    assert!(r.contains("differ in rustc") && r.contains("1.96.1") && r.contains("1.97.1"), "{r}");
+    other_manifest(&c, "x,y", RUSTC);
+    assert!(reason("R3-000099").contains("R3-000099"), "same build: on to the null");
+    // a real null whose base was built by another compiler
+    let mut body = null_body(&b.sha256, 40, &["g/a", "g/b"], 0.0002, 0.0002);
+    body["codebase"] = json!("other");
+    body.as_object_mut().unwrap().remove("test_mode");
+    body["base"]["rev"] = json!({"rustc": "rustc 1.96.1 (def 2025-12-01)"});
+    let old = append_null(&env, body.clone());
+    let r = reason(&old);
+    assert!(r.contains("built by") && r.contains("1.96.1"), "{r}");
+    body["base"]["rev"] = json!({"rustc": RUSTC});
+    let good = append_null(&env, body);
+    let rec = record(&env, &run(&other_spec(RunKind::Screen, &b, &c, Some(&good)), &env).unwrap());
+    assert_eq!(rec["status"], "OK", "{rec}");
+    // test mode is free of both rules
+    other_manifest(&c, "x", "rustc 0");
+    let t = RunEnv { scratch: d.join("t"), ..env_in(&d, 8) };
+    let rec = record(&t, &run(&other_spec(RunKind::Screen, &b, &c, Some("R3-000099")), &t).unwrap());
+    assert!(rec["reason"].as_str().unwrap().contains("R3-000099"), "{rec}");
+}
+
+/// A null recorded in test mode never backs a real run.
+#[test]
+fn test_mode_null_refused_by_a_real_run() {
+    let d = tmpdir("testnull");
+    let b = arm(&d, "a.sh", "base", &[]);
+    let c = arm(&d, "b.sh", "cand", &[("FAKE_FACTOR", "0.9")]);
+    other_manifest(&b, "", RUSTC);
+    other_manifest(&c, "", RUSTC);
+    let env = RunEnv { bench_env: BTreeMap::new(), ..real_env_in(&d, 8) };
+    let mut body = null_body(&b.sha256, 40, &["g/a", "g/b"], 0.0002, 0.0002); // test_mode: true
+    body["codebase"] = json!("other");
+    body["base"]["rev"] = json!({"rustc": RUSTC});
+    let null = append_null(&env, body);
+    for kind in [RunKind::Confirm, RunKind::Screen, RunKind::Probe] {
+        let r = record(&env, &run(&other_spec(kind, &b, &c, Some(&null)), &env).unwrap());
+        assert_eq!(r["status"], "refused", "{kind:?}: {r}");
+        assert!(r["reason"].as_str().unwrap().contains("is a test-mode record"), "{kind:?}: {r}");
+    }
+    assert!(!env.scratch.join("s0").exists());
+    // the same null does back a test-mode run
+    let t = RunEnv { bench_env: BTreeMap::new(), ..env_in(&d, 8) };
+    let r = record(&t, &run(&other_spec(RunKind::Screen, &b, &c, Some(&null)), &t).unwrap());
+    assert_eq!(r["status"], "OK", "{r}");
 }

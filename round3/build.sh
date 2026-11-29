@@ -6,6 +6,9 @@
 #   prints: <path> <sha256>
 # Binary:   $R3_BINS/<codebase>/<sha12>/<bench>   Manifest: the same path plus .meta.json, with
 #           {codebase, commit (40 hex), branch, bench, package, features, sha256, built_at, rustc}
+# Built with `cargo bench --locked --no-run`. Refused: a worktree that is not exactly its commit
+# before or after the build (modified, untracked or ignored files), and an existing pinned binary
+# whose sha256 differs from the one just built (both are printed; nothing is overwritten).
 # Cargo target: work/target/r3-bench-<codebase>/<sha12>, one per commit, so a build of one revision
 #           can never hand another revision its artifact (remove one with prune-targets.sh).
 set -euo pipefail
@@ -40,14 +43,20 @@ if [ -z "$have" ] || [ "$have" -lt "$min" ]; then
 fi
 echo "build.sh: cargo target dir $tdir" >&2
 
-if [ -e "$wt" ]; then
-    # an existing worktree is reused only as git left it: a binary is never built from edited sources
-    dirty=$(git -C "$wt" status --porcelain) || { echo "build.sh: git status failed in $wt" >&2; exit 1; }
+# require_clean <when>: the worktree is exactly its commit: nothing modified, nothing untracked and
+# nothing ignored either (an ignored .cargo/config.toml would change the build without a trace).
+require_clean() {
+    local dirty
+    dirty=$(git -C "$wt" status --porcelain --ignored) || { echo "build.sh: git status failed in $wt" >&2; exit 1; }
     if [ -n "$dirty" ]; then
-        echo "build.sh: worktree $wt has uncommitted changes; refusing to build from it:" >&2
+        echo "build.sh: worktree $wt has uncommitted changes $1; refusing to build from it or to pin its binary:" >&2
         printf '%s\n' "$dirty" | head -n 20 >&2
         exit 1
     fi
+}
+if [ -e "$wt" ]; then
+    # an existing worktree is reused only as git left it: a binary is never built from edited sources
+    require_clean "before the build"
 else
     mkdir -p "$wtroot"
     git -C "$clone" worktree add --detach "$wt" "$sha" >&2
@@ -70,18 +79,32 @@ toolchain=$(r3_cb "$cb" .toolchain)
 rustc_v=$(cd "$wt" && rustc -V) || { echo "build.sh: rustc -V failed in $wt" >&2; exit 1; }
 json=$(cd "$wt" && nice -n 10 bash -c '. /home/dev/projects/machsmith/round3/env.sh
     tdir=$1; shift
-    CARGO_TARGET_DIR=$tdir cargo bench "$@" --no-run --message-format=json-render-diagnostics' \
+    CARGO_TARGET_DIR=$tdir cargo bench "$@" --locked --no-run --message-format=json-render-diagnostics' \
     _ "$tdir" -p "$package" ${fargs[@]+"${fargs[@]}"} --bench "$bench") \
-    || { echo "build.sh: cargo bench --no-run failed" >&2; exit 1; }
+    || { echo "build.sh: cargo bench --locked --no-run failed (--locked: the commit's own Cargo.lock, never a re-resolved one)" >&2; exit 1; }
 exe=$(printf '%s\n' "$json" | jq -r --arg b "$bench" \
     'select(.reason=="compiler-artifact" and .executable!=null and .target.name==$b and (.target.kind|index("bench"))) | .executable' | tail -n 1)
 [ -n "$exe" ] && [ -x "$exe" ] || { echo "build.sh: cargo reported no executable for bench $bench" >&2; exit 1; }
 
+# The build must have left the worktree as it found it (no rewritten Cargo.lock, no generated file).
+require_clean "after the build"
+
 out=$R3_BINS/$cb/$sha12
-mkdir -p "$out"
-cp -f "$exe" "$out/$bench.tmp.$$"
-mv -f "$out/$bench.tmp.$$" "$out/$bench"
-bin_sha=$(sha256sum "$out/$bench" | cut -d' ' -f1)
+bin_sha=$(sha256sum "$exe" | cut -d' ' -f1)
+if [ -e "$out/$bench" ]; then
+    # A pinned binary is never replaced by a different one: nulls and verdicts name it by sha256.
+    old_sha=$(sha256sum "$out/$bench" | cut -d' ' -f1)
+    if [ "$old_sha" != "$bin_sha" ]; then
+        echo "build.sh: $out/$bench is already pinned with another sha256; refusing to overwrite it" >&2
+        echo "build.sh:   pinned: $old_sha" >&2
+        echo "build.sh:   built:  $bin_sha ($exe)" >&2
+        exit 1
+    fi
+else
+    mkdir -p "$out"
+    cp -f "$exe" "$out/$bench.tmp.$$"
+    mv -f "$out/$bench.tmp.$$" "$out/$bench"
+fi
 
 jq -n --arg cb "$cb" --arg c "$sha" --arg br "$branch" --arg b "$bench" --arg p "$package" --arg f "$features" --arg s "$bin_sha" \
     --arg t "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --argjson st "$script_test" --arg rv "$rustc_v" \

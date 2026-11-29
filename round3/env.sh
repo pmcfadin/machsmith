@@ -16,9 +16,7 @@ export R3_CODEBASES=$R3_ROOT/codebases.json
 # referee, run.rs DATASETS_ROOT); every script takes it from here, never from the caller.
 CQLITE_DATASETS_ROOT=$(jq -r '.cqlite.env.CQLITE_DATASETS_ROOT // empty' "$R3_CODEBASES" 2>/dev/null)
 export CQLITE_DATASETS_ROOT
-# R3_BASE: set in Task 6 (DECISIONS). Until then it is unset; a script that needs it calls
-# r3_require_base.
-unset R3_BASE
+# A codebase's base commit lives in codebases.json (`base_commit`) and nowhere else.
 # round2/DECISIONS.md R26: pin perf 7.0.14 (the kernel moved to 7.0.0-43 with no matching linux-tools).
 export R3_PERF=${R3_PERF:-/usr/lib/linux-tools/7.0.0-42-generic/perf}
 case ":$PATH:" in *":$R3_ROOT/bin:"*) ;; *) export PATH=$R3_ROOT/bin:$PATH ;; esac
@@ -33,12 +31,6 @@ r3_require_unlocked() {
     return 1
 }
 
-# Returns 1 with a message while R3_BASE is unset (the base commit is recorded in Task 6).
-r3_require_base() {
-    [ -n "${R3_BASE:-}" ] && return 0
-    echo "r3: R3_BASE is not set; the round 3 base commit is set in Task 6 (round3/DECISIONS.md)" >&2
-    return 1
-}
 
 # r3_require_codebase <codebase>: returns 1 with a message unless codebases.json has it.
 r3_require_codebase() {
@@ -76,12 +68,31 @@ r3_cb_env() { jq -r --arg c "$1" '.[$c].env // {} | to_entries[] | "\(.key)=\(.v
 # r3_cb_filter <codebase> <workload>: the workload's Criterion case filter (D3-17), or an empty line.
 r3_cb_filter() { jq -r --arg c "$1" --arg w "$2" '.[$c].filters[$w] // ""' "$R3_CODEBASES"; }
 
-# r3_cb_cwd <codebase>: the absolute working directory of the codebase's bench processes
-# (<clone>/<bench_cwd>), or an empty line when none is configured.
+# r3_cb_cwd <codebase>: the absolute working directory of the codebase's bench processes:
+# <clone>/<bench_cwd>, or the clone itself when no bench_cwd is configured (as the referee does;
+# never the directory a script happened to be started in).
 r3_cb_cwd() {
     local d
     d=$(r3_cb "$1" .bench_cwd)
-    [ -n "$d" ] && echo "$(r3_cb_path "$1" clone)/$d" || echo ""
+    echo "$(r3_cb_path "$1" clone)${d:+/$d}"
+}
+
+# The pinned referee: built exactly once (plan Task 9), never by a script.
+R3_PINNED_BIN=$MSX_WORK/target/r3-tool/debug/r3
+# r3_referee_bin <script name>: prints the referee binary the script uses. That is the pinned one.
+# $R3_BIN may name another only in script-test mode (R3_SCRIPT_TEST_DIR), and then says so loudly;
+# anywhere else a non-pinned R3_BIN returns 1 with a message. Existence is the caller's check.
+r3_referee_bin() {
+    if [ -z "${R3_BIN:-}" ] || [ "$R3_BIN" = "$R3_PINNED_BIN" ]; then
+        echo "$R3_PINNED_BIN"
+        return 0
+    fi
+    if [ -z "${R3_SCRIPT_TEST_DIR:-}" ]; then
+        echo "$1: R3_BIN=$R3_BIN is not the pinned referee $R3_PINNED_BIN; another referee is used in script-test mode only" >&2
+        return 1
+    fi
+    echo "$1: *** SCRIPT TEST: using the referee $R3_BIN, NOT the pinned $R3_PINNED_BIN ***" >&2
+    echo "$R3_BIN"
 }
 
 # r3_target_root <bench|test> <codebase>: the directory that holds one cargo target dir per commit

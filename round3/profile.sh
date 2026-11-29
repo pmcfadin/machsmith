@@ -14,7 +14,8 @@
 # Env:    R3_PROFILE_CALLGRAPH=1  dwarf call graphs at -F 999, written under <tag>-cg/
 #         R3_PROFILE_BRANCH=1     branch stacks (-j any_call,u, AMD LBRv2) at -F 999, written under <tag>-br/;
 #                                 the script gains a brstack field (callers.py). Not with R3_PROFILE_CALLGRAPH.
-#         R3_PROFILE_SHORT=1      first case only, --profile-time 2
+#         R3_PROFILE_SHORT=1      first case only, --profile-time 2; host.json says "short": true and
+#                                 profile_record.py refuses the profile
 #         R3_TEST_MODE=1          skip the quiet wait (host.json records test_mode true); short checks only
 set -euo pipefail
 . /home/dev/projects/machsmith/round3/env.sh
@@ -51,7 +52,7 @@ r3_require_workload "$cb" "$workload" || exit 2
 bin=$(realpath -e -- "$bin")   # the bench may run in another directory
 filter=$(r3_cb_filter "$cb" "$workload")
 cwd=$(r3_cb_cwd "$cb")
-[ -z "$cwd" ] || [ -d "$cwd" ] || { echo "profile.sh: bench working directory $cwd of codebase $cb does not exist" >&2; exit 1; }
+[ -d "$cwd" ] || { echo "profile.sh: bench working directory $cwd of codebase $cb does not exist" >&2; exit 1; }
 # The bench's environment: CQLITE_DATASETS_ROOT only if the codebase configures it, plus its `env`.
 mapfile -t cbenv < <(r3_cb_env "$cb")
 benv=(env -u CQLITE_DATASETS_ROOT ${cbenv[@]+"${cbenv[@]}"})
@@ -66,11 +67,31 @@ fi
 "$R3_ROOT/preflight.sh" "$cb" || exit 1
 r3_require_unlocked || exit 1
 short=${R3_PROFILE_SHORT:-0}
-r3bin=${R3_BIN:-$MSX_WORK/target/r3-tool/debug/r3}
+r3bin=$(r3_referee_bin profile.sh) || exit 1
+
+scriptfields=ip,sym,symoff,dso
+if [ "$callgraph" = 1 ]; then
+    tagdir="$tag-cg"; freq=999; cgargs=(--call-graph dwarf,16384)
+elif [ "$branch" = 1 ]; then
+    tagdir="$tag-br"; freq=999; cgargs=(-j any_call,u); scriptfields=ip,sym,symoff,dso,brstack
+else
+    tagdir="$tag"; freq=4999; cgargs=()
+fi
+out=$MSX_WORK/r3-profile/$cb/$tagdir/$workload
+mkdir -p "$out"
 
 # Profiling is a measurement: hold the lock for the whole run, then wait for a quiet host.
 exec 9>"$R3_LOCK"
 flock -n 9 || { echo "profile.sh: $R3_LOCK is held by a measurement run" >&2; exit 1; }
+
+# Every bench process runs in the codebase's bench directory ($out and $bin are absolute).
+cd "$cwd"
+# Case ids of the workload: the bench target restricted to its filter. Listed first: a truncated
+# or unselectable id stops the run before the quiet wait and before host.json is written.
+list_cases "$bin" "$filter" > "$out/ids.txt" || exit 1
+mapfile -t ids < "$out/ids.txt"
+echo "profile.sh: ${#ids[@]} cases${filter:+ under filter $filter}" >&2
+[ "$short" = 1 ] && ids=("${ids[0]}")
 
 if [ "$test_mode" = 1 ]; then
     read -r l1 l5 l15 _ < /proc/loadavg
@@ -88,16 +109,6 @@ fi
 [ -n "$core" ] || { [ -x "$r3bin" ] && core=$("$r3bin" choose-core); }
 [ -n "$core" ] || { echo "profile.sh: cannot choose a core (r3 binary missing)" >&2; exit 1; }
 
-scriptfields=ip,sym,symoff,dso
-if [ "$callgraph" = 1 ]; then
-    tagdir="$tag-cg"; freq=999; cgargs=(--call-graph dwarf,16384)
-elif [ "$branch" = 1 ]; then
-    tagdir="$tag-br"; freq=999; cgargs=(-j any_call,u); scriptfields=ip,sym,symoff,dso,brstack
-else
-    tagdir="$tag"; freq=4999; cgargs=()
-fi
-out=$MSX_WORK/r3-profile/$cb/$tagdir/$workload
-mkdir -p "$out"
 ptime=20; [ "$short" = 1 ] && ptime=2
 
 jq --arg cb "$cb" --arg tag "$tagdir" --arg workload "$workload" --arg bin "$bin" --argjson test "$([ "$test_mode" = 1 ] && echo true || echo false)" \
@@ -105,17 +116,11 @@ jq --arg cb "$cb" --arg tag "$tagdir" --arg workload "$workload" --arg bin "$bin
     --argjson br "$([ "$branch" = 1 ] && echo true || echo false)" \
     --arg perf "$(perf --version)" --arg kernel "$(uname -r)" \
     --arg filter "$filter" --arg cwd "$cwd" \
-    '. + {case_filter:(if $filter == "" then null else $filter end), bench_cwd:(if $cwd == "" then null else $cwd end)}
+    --argjson short "$([ "$short" = 1 ] && echo true || echo false)" \
+    '. + {case_filter:(if $filter == "" then null else $filter end), bench_cwd:$cwd, short:$short}
      + {codebase:$cb, tag:$tag, workload:$workload, bin:$bin, test_mode:$test, core:$core, core_source:$csrc, freq:$freq, profile_time:$ptime, callgraph:$cg, branch:$br, perf:$perf, kernel:$kernel}' \
     <<<"$snap" > "$out/host.json"
 
-# Every bench process runs in the codebase's bench directory ($out and $bin are absolute).
-[ -z "$cwd" ] || cd "$cwd"
-# Case ids of the workload: the bench target restricted to its filter.
-list_cases "$bin" "$filter" > "$out/ids.txt" || exit 1
-mapfile -t ids < "$out/ids.txt"
-echo "profile.sh: ${#ids[@]} cases${filter:+ under filter $filter}" >&2
-[ "$short" = 1 ] && ids=("${ids[0]}")
 
 declare -A seen
 cases='{}'

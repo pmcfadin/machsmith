@@ -41,7 +41,7 @@ ds_rust=$(sed -n 's/^pub const DATASETS_ROOT: &str = "\(.*\)";$/\1/p' "$HERE/ref
 ds_cfg=$(jq -r .cqlite.env.CQLITE_DATASETS_ROOT "$HERE/codebases.json")
 ds_env=$(CQLITE_DATASETS_ROOT=/somewhere/else bash -c ". '$HERE/env.sh'; echo \"\$CQLITE_DATASETS_ROOT\"")
 jq '.cqlite.base_commit = "0123456789abcdef0123456789abcdef01234567"' "$HERE/codebases.json" > "$T/real-with-base.json"
-ds_pre=$(CQLITE_DATASETS_ROOT=/somewhere/else R3_PREFLIGHT_CODEBASES="$T/real-with-base.json" R3_PREFLIGHT_LOCK="$T/pf-lock" bash "$HERE/preflight.sh" cqlite 2>&1 >/dev/null | sed -n "s/.*pinned value is '\(.*\)'$/\1/p")
+ds_pre=$(CQLITE_DATASETS_ROOT=/somewhere/else R3_SCRIPT_TEST_DIR="$T" R3_PREFLIGHT_CODEBASES="$T/real-with-base.json" R3_PREFLIGHT_LOCK="$T/pf-lock" bash "$HERE/preflight.sh" cqlite 2>&1 >/dev/null | sed -n "s/.*pinned value is '\(.*\)'$/\1/p")
 if [ "$ds_rust" = "$DS" ] && [ "$ds_cfg" = "$DS" ] && [ "$ds_env" = "$DS" ] && [ "$ds_pre" = "$DS" ]; then ok "one dataset root in the referee, codebases.json, env.sh and preflight.sh"
 else bad "one dataset root in four places" "referee=$ds_rust config=$ds_cfg env.sh=$ds_env preflight=$ds_pre"; fi
 if command grep -n 'projects/cqlite/test-data' "$HERE"/*.sh "$HERE"/*.py "$HERE"/codebases.json "$HERE"/referee/src/*.rs "$HERE"/referee/src/bin/*.rs "$HERE"/README.md | command grep -v 'test_scripts.sh\|test_preflight.sh' >"$T/hits"; then
@@ -54,7 +54,7 @@ mode_line=$(command grep -n '^if \[ "\$mode_cfg" = command \]; then' "$HERE/test
 # ---- case filters and bench directory (D3-17) ----
 [ "$(r3_cb_filter arrow-rs arrow_writer)" = '/default$' ] && [ -z "$(r3_cb_filter arrow-rs metadata)" ] && [ -z "$(r3_cb_filter cqlite read)" ] && ok "r3_cb_filter" || bad "r3_cb_filter" "$(r3_cb_filter arrow-rs arrow_writer)"
 [ "$(r3_cb_filter arrow-rs arrow_reader)" = '^arrow_array_reader/(Int32Array|BooleanArray|StringArray|FixedLenByteArray\(2\)|struct/Int32Array|ListArray/StringList)/' ] && ok "arrow_reader filter is D3-17's" || bad "arrow_reader filter" "$(r3_cb_filter arrow-rs arrow_reader)"
-[ "$(r3_cb_cwd arrow-rs)" = "$MSX_WORK/arrow-rs-r3/parquet" ] && [ -z "$(r3_cb_cwd cqlite)" ] && ok "r3_cb_cwd" || bad "r3_cb_cwd" "$(r3_cb_cwd arrow-rs)"
+[ "$(r3_cb_cwd arrow-rs)" = "$MSX_WORK/arrow-rs-r3/parquet" ] && [ "$(r3_cb_cwd cqlite)" = "$MSX_WORK/cqlite-r3" ] && ok "r3_cb_cwd (bench_cwd, else the clone)" || bad "r3_cb_cwd" "$(r3_cb_cwd arrow-rs)"
 [ "$(r3_target_root bench cqlite)" = "$MSX_WORK/target/r3-bench-cqlite" ] && [ "$(r3_target_root test arrow-rs)" = /home/dev/.cache-dev/targets/machsmith-r3/r3-test-arrow-rs ] && ok "r3_target_root" || bad "r3_target_root" "$(r3_target_root bench cqlite) $(r3_target_root test arrow-rs)"
 
 # profile.sh's case listing, on a stand-in for Criterion's `--bench --list [regex]` that truncates
@@ -111,7 +111,7 @@ if [ -x "$AB/arrow_reader" ] && [ -d "$(r3_cb_cwd arrow-rs)" ]; then
 else
     echo "SKIP: arrow-rs pinned binaries not present ($AB)"
 fi
-[ "$(r3_cb arrow-rs .base_commit)" = f90e061326bd821a7af09281d9e92de6f3b603d9 ] && [ -z "$(r3_cb cqlite .base_commit)" ] && ok "base commits" || bad "base commits" "$(r3_cb arrow-rs .base_commit)"
+[ "$(r3_cb arrow-rs .base_commit)" = f90e061326bd821a7af09281d9e92de6f3b603d9 ] && [[ "$(r3_cb cqlite .base_commit)" =~ ^([0-9a-f]{40})?$ ]] && ok "base commits (cqlite: null until Task 6, then 40 hex)" || bad "base commits" "$(r3_cb arrow-rs .base_commit)"
 
 # ---- argument checks (no side effects) ----
 run bash "$HERE/build.sh" cqlite HEAD;                 expect "build.sh arg count" 2 "usage: build.sh <codebase> <rev> <bench>"
@@ -123,17 +123,29 @@ run bash "$HERE/profile.sh" arrow-rs /bin/true read A; expect "profile.sh worklo
 run bash "$HERE/test.sh" HEAD;                         expect "test.sh arg count" 2 "usage: test.sh <codebase> <rev>"
 run bash "$HERE/test.sh" scylla HEAD;                  expect "test.sh unknown codebase" 2 "unknown codebase 'scylla'"
 
-# ---- test.sh never builds the referee ----
-if command grep -nE '^[^#]*(msx_cargo|cargo +build|cargo +b )' "$HERE/test.sh" "$HERE/preflight.sh" "$HERE/profile.sh" | command grep -E 'r3-tool|r3_referee|cargo +build' >"$T/hits"; then
-    bad "no script builds the referee" "$(cat "$T/hits")"; else ok "no script builds the referee"; fi
-tool_before=$(stat -c %Y "$MSX_WORK/target/r3-tool/debug/r3" 2>/dev/null || echo absent)
-run env R3_BIN="$T/no-such-r3" bash "$HERE/test.sh" cqlite HEAD
-expect "test.sh fails without the referee binary" 1 "$T/no-such-r3 is missing"
-[[ $err == *"never builds"* ]] && ok "test.sh says it never builds it" || bad "test.sh says it never builds it" "$err"
-[ "$(stat -c %Y "$MSX_WORK/target/r3-tool/debug/r3" 2>/dev/null || echo absent)" = "$tool_before" ] && ok "work/target/r3-tool untouched" || bad "work/target/r3-tool untouched" "changed"
-printf '#!/bin/sh\necho "some other tool" >&2; exit 1\n' > "$T/old-r3"; chmod +x "$T/old-r3"
-run env R3_BIN="$T/old-r3" bash "$HERE/test.sh" cqlite HEAD
-expect "test.sh checks ledger-append before anything long" 1 "lacks a working ledger-append"
+# ---- no script builds the referee, and only the pinned one is used ----
+# every script under round3/ except detector/ (frozen) and cargo's target dirs
+mapfile -t scripts < <(find "$HERE" \( -name detector -o -name target \) -prune -o -type f \( -name '*.sh' -o -name '*.py' \) -print | sort)
+tool='r3-''tool'   # split, so that this file does not match itself
+if command grep -nE "^[^#]*(msx_cargo +$tool|CARGO_TARGET_DIR=[^ ]*$tool|cargo +(build|b|install)\b.*r3_referee)" "${scripts[@]}" >"$T/hits"; then
+    bad "no script builds the referee" "$(cat "$T/hits")"; else ok "no script builds the referee (${#scripts[@]} scripts scanned)"; fi
+[ "${#scripts[@]}" -ge 15 ] && printf '%s\n' "${scripts[@]}" | command grep -q '/probe/test_probe.sh$' && ! printf '%s\n' "${scripts[@]}" | command grep -q '/detector/' \
+    && ok "the scan covers every script outside detector/" || bad "scan coverage" "${#scripts[@]}: ${scripts[*]}"
+echo 'msx_cargo r3-''tool build -p r3_referee' > "$T/would-build.sh"
+command grep -qE "^[^#]*(msx_cargo +$tool|CARGO_TARGET_DIR=[^ ]*$tool|cargo +(build|b|install)\b.*r3_referee)" "$T/would-build.sh" && ok "the scan would catch a referee build" || bad "the scan would catch a referee build" "no match"
+# Outside script-test mode another referee than the pinned one is refused, by every script, before
+# anything else happens (so these calls on a real codebase can never start a suite or a profile).
+run env R3_BIN="$T/some-r3" bash "$HERE/test.sh" cqlite HEAD
+expect "test.sh refuses a non-pinned referee outside script-test mode" 1 "is not the pinned referee"
+[ ! -e "$MSX_WORK/r3-gate/cqlite" ] || [ -z "$(find "$MSX_WORK/r3-gate/cqlite" -newer "$T/would-build.sh" 2>/dev/null | head -n 1)" ] && ok "the refused test.sh left nothing behind" || bad "the refused test.sh left nothing behind" "new files under work/r3-gate/cqlite"
+( unset R3_BIN R3_SCRIPT_TEST_DIR; [ "$(r3_referee_bin x)" = "$MSX_WORK/target/r3-tool/debug/r3" ] ) && ok "r3_referee_bin is the pinned path by default" || bad "r3_referee_bin default" "$(unset R3_BIN; r3_referee_bin x 2>&1)"
+base_var='R3_''BASE'
+! command grep -q "$base_var\|r3_require_""base" "$HERE"/*.sh "$HERE/README.md" && ok "$base_var is gone: the base commit is in codebases.json only" || bad "$base_var is gone" "$(command grep -n "$base_var" "$HERE"/*.sh "$HERE/README.md" | head -3)"
+# profile.sh lists its cases (and stops on a truncated id) before the quiet wait and before host.json
+l_list=$(command grep -n '^list_cases "\$bin" "\$filter" > ' "$HERE/profile.sh" | cut -d: -f1)
+l_quiet=$(command grep -n 'quiet-wait)' "$HERE/profile.sh" | cut -d: -f1)
+l_host=$(command grep -n '> "\$out/host.json"' "$HERE/profile.sh" | cut -d: -f1)
+[ -n "$l_list" ] && [ -n "$l_quiet" ] && [ -n "$l_host" ] && [ "$l_list" -lt "$l_quiet" ] && [ "$l_list" -lt "$l_host" ] && ok "profile.sh lists cases before the quiet wait and host.json" || bad "profile.sh order" "list=$l_list quiet=$l_quiet host=$l_host"
 
 # ---- fixture codebase: a crate with one bench target and one test ----
 [ -x "$R3DEV" ] || { bad "referee development binary" "$R3DEV missing: run msx_cargo r3-dev build -p r3_referee, or set R3_BIN"; echo "$fails failed"; exit 1; }
@@ -168,7 +180,8 @@ mod tests {
     fn one_is_one() { assert_eq!(super::one(), 1); }
 }
 RS
-printf 'target\nCargo.lock\n' > "$fx/.gitignore"
+printf 'target\n.cargo\n' > "$fx/.gitignore"
+(cd "$fx" && cargo generate-lockfile -q) || bad "fixture Cargo.lock" "cargo generate-lockfile failed"   # build.sh builds --locked
 git -C "$fx" init -q -b main && git -C "$fx" add -A && git -C "$fx" -c user.name=t -c user.email=t@example.invalid commit -q -m base
 git -C "$fx" checkout -q -b bad
 sed -i 's/assert_eq!(super::one(), 1)/assert_eq!(super::one(), 2)/' "$fx/src/lib.rs"
@@ -187,6 +200,16 @@ cat > "$T/codebases.json" <<JSON
 }
 JSON
 st() { env R3_SCRIPT_TEST_DIR="$T" R3_BIN="$R3DEV" R3_TEST_MIN_FREE_GIB=1 R3_TEST_MIN_PROJECTS_FREE_GIB=1 "$@"; }
+
+# test.sh never builds the referee: without one it stops at once (script-test mode, fixture codebase)
+run env R3_SCRIPT_TEST_DIR="$T" R3_BIN="$T/no-such-r3" bash "$HERE/test.sh" fix main
+expect "test.sh fails without the referee binary" 1 "$T/no-such-r3 is missing"
+[[ $err == *"never builds"* ]] && ok "test.sh says it never builds it" || bad "test.sh says it never builds it" "$err"
+[[ $err == *"SCRIPT TEST: using the referee $T/no-such-r3, NOT the pinned"* ]] && ok "test.sh says loudly when the referee is not the pinned one" || bad "loud non-pinned notice" "$err"
+printf '#!/bin/sh\necho "some other tool" >&2; exit 1\n' > "$T/old-r3"; chmod +x "$T/old-r3"
+run env R3_SCRIPT_TEST_DIR="$T" R3_BIN="$T/old-r3" bash "$HERE/test.sh" fix main
+expect "test.sh checks ledger-append before anything long" 1 "lacks a working ledger-append"
+[ ! -e "$T/wt" ] && [ ! -e "$T/target" ] && [ ! -e "$T/gate" ] && ok "a test.sh without a usable referee creates nothing" || bad "a test.sh without a usable referee creates nothing" "$(ls "$T")"
 
 # build.sh: bins under <codebase>/<sha12>/, manifest with codebase and commit
 run st bash "$HERE/build.sh" fix main wl
@@ -270,6 +293,54 @@ ln -s "$MSX_ROOT/round3" "$T/link"
 run env R3_SCRIPT_TEST_DIR="$T/link" R3_BIN="$R3DEV" bash "$HERE/test.sh" fix main
 expect "test.sh refuses a script-test dir that resolves inside machsmith" 1 "R3_SCRIPT_TEST_DIR"
 [ ! -e "$MSX_WORK/no-such-script-test" ] && [ ! -e "$MSX_ROOT/round3/ledger.jsonl" ] && [ ! -e "$MSX_ROOT/round3/gate" ] && ok "refused script-test dirs are left untouched" || bad "refused script-test dirs are left untouched" "something was created"
+
+# ---- Task 2c: build.sh pins only what the commit builds, once ----
+# an ignored file in the worktree (.cargo/config.toml changes a build without showing in plain status)
+mkdir -p "$wtfix/.cargo"; echo '[build]' > "$wtfix/.cargo/config.toml"
+run st bash "$HERE/build.sh" fix main wl
+expect "build.sh refuses an ignored .cargo/config.toml in the worktree" 1 ".cargo/"
+rm -rf "$wtfix/.cargo"
+# a build that writes into its own worktree: nothing is pinned
+git -C "$fx" checkout -q -b gen main
+cat > "$fx/build.rs" <<'RS'
+fn main() {
+    let d = std::env::var("CARGO_MANIFEST_DIR").unwrap();
+    std::fs::write(format!("{d}/generated.txt"), "x").unwrap();
+}
+RS
+git -C "$fx" add build.rs && git -C "$fx" -c user.name=t -c user.email=t@example.invalid commit -q -m "a build script that writes into the tree"
+git -C "$fx" checkout -q main
+gensha=$(git -C "$fx" rev-parse gen)
+run st bash "$HERE/build.sh" fix gen wl
+expect "build.sh refuses a build that dirtied its worktree" 1 "after the build"
+[ ! -e "$T/bins/fix/${gensha:0:12}/wl" ] && [ ! -e "$T/bins/fix/${gensha:0:12}/wl.meta.json" ] && ok "no binary and no manifest for a dirtied worktree" || bad "dirtied worktree was pinned" "$(ls "$T/bins/fix/${gensha:0:12}" 2>&1)"
+# --locked: a commit whose Cargo.lock does not match its Cargo.toml does not build
+git -C "$fx" checkout -q -b nolock main
+git -C "$fx" rm -q Cargo.lock && git -C "$fx" -c user.name=t -c user.email=t@example.invalid commit -q -m "no lock file"
+git -C "$fx" checkout -q main
+run st bash "$HERE/build.sh" fix nolock wl
+expect "build.sh builds --locked" 1 "--locked"
+# a pinned binary is never replaced by a different one
+pin=$T/bins/fix/${sha:0:12}/wl
+pin_sha=$(sha256sum "$pin" | cut -d' ' -f1)
+run st bash "$HERE/build.sh" fix main wl
+expect "build.sh accepts a rebuild with the same sha256" 0
+[ "$(sha256sum "$pin" | cut -d' ' -f1)" = "$pin_sha" ] && ok "an identical rebuild leaves the pinned binary as it is" || bad "identical rebuild" "sha changed"
+cp "$pin" "$T/pin.bak"; echo tampered >> "$pin"; tampered_sha=$(sha256sum "$pin" | cut -d' ' -f1)
+run st bash "$HERE/build.sh" fix main wl
+expect "build.sh refuses to overwrite a pinned binary with another sha256" 1 "refusing to overwrite"
+[[ $err == *"pinned: $tampered_sha"* ]] && [[ $err == *"built:  $pin_sha"* ]] && ok "both sha256s are printed" || bad "both sha256s are printed" "$err"
+[ "$(sha256sum "$pin" | cut -d' ' -f1)" = "$tampered_sha" ] && ok "the pinned file is left alone" || bad "the pinned file is left alone" "overwritten"
+cp "$T/pin.bak" "$pin"
+# test.sh never tests a worktree whose tracked files were edited
+twt=$T/wt/${sha:0:12}-test
+echo '// stray edit' >> "$twt/src/lib.rs"
+run st bash "$HERE/test.sh" fix main
+expect "test.sh refuses a reused worktree with modified tracked files" 1 "modified tracked files"
+git -C "$twt" checkout -q -- src/lib.rs
+touch "$twt/left-by-a-suite.log"
+run st bash "$HERE/test.sh" fix main
+expect "test.sh reuses a worktree with only untracked leftovers" 0
 
 # ---- Task 2b: one cargo target dir per codebase and commit ----
 git -C "$fx" checkout -q -b nb main
