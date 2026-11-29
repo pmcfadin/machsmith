@@ -13,3 +13,5 @@ Ledger: `round3/results/ledger.jsonl` (not created yet).
 Task 1 review (controller, 2026-11-27): `round2/` and `round3/` tracked tooling compared file by file after normalising the renames; 45 files each, the only differences are `R3_BASE` unset with `r3_require_base`, `check_citations.py` defaults, and comment wording. No behaviour change found.
 | 4 Detector hot join, recall check | done | `86fbef7`, fixes `445fb85`, `05af9e9` | — (reads R2-000011, R2-000012) | recall check PASS (three runs reported); detector frozen at `05af9e9` (D3-19, D3-20, D3-21) |
 | 0 H1 PR | waiting for the owner's merge | — | — | pmcfadin/cqlite#4660, gate PASS (D3-12) |
+| 2c Pre-build referee fixes | done | `8c376bc` | — | D3-22 |
+| 9 Build the referee once | done | this commit | — | `work/target/r3-tool/debug/r3` sha256 `d0fc0bde…2c02` (`results/referee.sha256`); frozen |
