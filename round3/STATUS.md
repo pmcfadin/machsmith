@@ -1,7 +1,7 @@
 # Round 3 status
 
 One row per task of `docs/plans/2026-11-27-round-3/README.md`. Updated in every task's commit.
-Ledger: `round3/results/ledger.jsonl` (not created yet).
+Ledger: `round3/results/ledger.jsonl` (append-only; first records R3-000001 to R3-000005, 2026-11-29).
 
 | task | state | commit | ledger ids | notes |
 |---|---|---|---|---|
@@ -15,3 +15,6 @@ Task 1 review (controller, 2026-11-27): `round2/` and `round3/` tracked tooling 
 | 0 H1 PR | waiting for the owner's merge | — | — | pmcfadin/cqlite#4660, gate PASS (D3-12) |
 | 2c Pre-build referee fixes | done | `8c376bc` | — | D3-22 |
 | 9 Build the referee once | done | this commit | — | `work/target/r3-tool/debug/r3` sha256 `d0fc0bde…2c02` (`results/referee.sha256`); frozen |
+| 6 Bases (arrow-rs part) | arrow-rs done; CQLite waits for the H1 merge (D3-6) | this row's commit (`round3: tasks 6-8 for arrow-rs (base record, five base suites, pinned binaries)`) | none | `results/clone.json`: clone `work/arrow-rs-r3`, base `f90e0613…603d9` (tag `59.3.0`), branch `r3/base`, submodules `parquet-testing` `09f3cdbd`, `testing` `735ae712`, rustc 1.97.1; `"cqlite": null` until the merge. The H6 rebase is CQLite's and not done |
+| 7 Base suites, five runs (arrow-rs part) | arrow-rs done; CQLite not started | same commit | R3-000001 to R3-000005 | five `test.sh arrow-rs r3/base` runs on 2026-11-29, 08:06 to 08:10 UTC, outside the window: each 3136 passed, 0 failed, 13 ignored. `results/base-tests-arrow-rs.md` and `results/intermittent-arrow-rs.md`: both lists empty, committed before any arrow-rs branch is tested |
+| 8 Pinned bench binaries (arrow-rs part) | arrow-rs done; CQLite not started | same commit | none | `arrow_reader` `943bcbae…dade`, `arrow_writer` `c6715bd1…a592`, `metadata` `d24117d3…fe88` in `work/r3-bins/arrow-rs/f90e061326bd/`, listed in `results/profile/arrow-rs/binaries.json`; rebuilt from scratch after pruning the per-commit target dir: same sha256; byte-identical to the earlier shared-dir build (kept in `f90e061326bd.shared-dir-build/`); filtered listings 47 / 29 / 16, none truncated; `preflight.sh arrow-rs` ok |

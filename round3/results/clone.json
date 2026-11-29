@@ -1,0 +1,32 @@
+{
+  "arrow-rs": {
+    "clone": "work/arrow-rs-r3",
+    "origin": "https://github.com/apache/arrow-rs.git",
+    "base_commit": "f90e061326bd821a7af09281d9e92de6f3b603d9",
+    "tag": "59.3.0",
+    "branch": "r3/base",
+    "package": "parquet",
+    "submodules": {
+      "parquet-testing": {
+        "origin": "https://github.com/apache/parquet-testing.git",
+        "commit": "09f3cdbde45302f0f0c689c950e465e98a9df960",
+        "used_through": "PARQUET_TEST_DATA=work/arrow-rs-r3/parquet-testing/data"
+      },
+      "testing": {
+        "origin": "https://github.com/apache/arrow-testing",
+        "commit": "735ae7128d571398dd798d7ff004adebeb342883",
+        "used_through": "ARROW_TEST_DATA=work/arrow-rs-r3/testing/data"
+      }
+    },
+    "toolchain": "1.97.1",
+    "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+    "toolchain_note": "arrow-rs's own rust-toolchain.toml names 1.96.1; round 3 overrides it (codebases.json `toolchain`, D3-16)",
+    "worktrees": "work/arrow-rs-r3-wt",
+    "bench_cwd": "work/arrow-rs-r3/parquet",
+    "decisions": ["D3-1", "D3-16", "D3-17"],
+    "recorded": "2026-11-29",
+    "recorded_from": "git -C work/arrow-rs-r3 rev-parse r3/base; git submodule status; RUSTUP_TOOLCHAIN=1.97.1 rustc -V"
+  },
+  "cqlite": null,
+  "cqlite_note": "waiting for the H1 merge (D3-6): the round 3 CQLite base is GitHub main right after the owner merges the H1 PR; nothing is recorded for CQLite until then"
+}
