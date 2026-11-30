@@ -1,0 +1,26 @@
+{
+  "decode": {
+    "branch": "r3/base",
+    "commit": "d2ae6d8d8f6dcfc93b2dad889e00f0b4fb8e38e1",
+    "features": "cli-helpers,bench-internals",
+    "path": "work/r3-bins/cqlite/d2ae6d8d8f6d/decode",
+    "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+    "sha256": "3e985c357bf80bd0eeda02f3ad24d272aefa74883cb1957daacd9186778757f7"
+  },
+  "partition_lookup": {
+    "branch": "r3/base",
+    "commit": "d2ae6d8d8f6dcfc93b2dad889e00f0b4fb8e38e1",
+    "features": "cli-helpers,bench-internals",
+    "path": "work/r3-bins/cqlite/d2ae6d8d8f6d/partition_lookup",
+    "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+    "sha256": "782eb9ba54b99982e5d57e0b6b34b316a5e84238863d24d9ff5efe457c339ad6"
+  },
+  "read": {
+    "branch": "r3/base",
+    "commit": "d2ae6d8d8f6dcfc93b2dad889e00f0b4fb8e38e1",
+    "features": "cli-helpers,bench-internals",
+    "path": "work/r3-bins/cqlite/d2ae6d8d8f6d/read",
+    "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+    "sha256": "fb6e0b121045919f3b265e0ced34de21054dcb28ee9a1bf43e81ec9fed8809eb"
+  }
+}
