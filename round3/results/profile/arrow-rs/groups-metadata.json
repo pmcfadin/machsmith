@@ -1,0 +1,45 @@
+{
+  "codebase": "arrow-rs",
+  "commit": "f90e061326bd821a7af09281d9e92de6f3b603d9",
+  "groups": [
+    {
+      "kind": "function",
+      "name": "parquet::file::metadata::thrift::read_row_group",
+      "share_A": 26.927632151323657
+    },
+    {
+      "kind": "bucket",
+      "name": "memcpy",
+      "share_A": 14.528310633641775
+    },
+    {
+      "kind": "bucket",
+      "name": "allocator",
+      "share_A": 8.214055963995476
+    },
+    {
+      "kind": "function",
+      "name": "parquet::parquet_thrift::read_thrift_vec::<parquet::file::metadata::PageEncodingStats, parquet::parquet_thrift::ThriftSliceInputProtocol>",
+      "share_A": 7.156070619569173
+    },
+    {
+      "kind": "function",
+      "name": "core::ptr::drop_glue::<parquet::file::metadata::ColumnChunkMetaData>",
+      "share_A": 5.794533657714434
+    },
+    {
+      "kind": "function",
+      "name": "<parquet::parquet_thrift::ThriftSliceInputProtocol as parquet::parquet_thrift::ThriftCompactInputProtocol>::skip_till_depth",
+      "share_A": 5.722583033750748
+    },
+    {
+      "kind": "function",
+      "name": "parquet::file::page_index::index_reader::decode_offset_index",
+      "share_A": 3.538662505850354
+    }
+  ],
+  "rule": "D3-27: every function in attribute.py top_self whose bucket is `other`, and every non-`other` bucket taken whole, with a workload share of at least 3% in profile A is one group. Group share in a profile = that function's top_self share (per case: per_case_top_self, absent = below the listing, counted as under 3%) or the bucket's share.",
+  "source": "round3/results/profile/arrow-rs/A/metadata.json",
+  "workload": "metadata",
+  "written_before": "profile B of this workload"
+}

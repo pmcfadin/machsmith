@@ -649,8 +649,11 @@ def main(argv):
             g = func_stats.setdefault(k, {"count": 0, "src": st["src"], "phys": collections.Counter()})
             g["count"] += st["count"]
             g["phys"].update(st["phys"])
-        per_case_top[case] = [entry(fn, b, st, n) for (fn, b), st in
-                              sorted(stats.items(), key=lambda kv: -kv[1]["count"])[:10]] if n else []
+        # The ten largest, and past them every function at 1% of the case or more: the target-set
+        # rule reads a group's per-case share at a 3% floor from this list (D3-27).
+        per_case_top[case] = [entry(fn, b, st, n) for i, ((fn, b), st) in
+                              enumerate(sorted(stats.items(), key=lambda kv: -kv[1]["count"]))
+                              if i < 10 or 100.0 * st["count"] >= n] if n else []
         meta[case] = {"samples": n, "no_samples": n == 0}
         if n == 0:
             print("attribute: WARNING: case %s (%s) has no samples" % (case, slug), file=sys.stderr)
