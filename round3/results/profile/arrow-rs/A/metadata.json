@@ -1,0 +1,2121 @@
+{
+  "samples": 1574691,
+  "per_case": {
+    "decode metadata (wide) with schema": {
+      "own_decoding": 0.0,
+      "allocator": 6.344754623576497,
+      "memcpy": 18.074116954278242,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 0.0,
+      "bench_harness": 0.0,
+      "other": 75.58112842214526
+    },
+    "decode metadata (wide) with skip PES": {
+      "own_decoding": 0.0,
+      "allocator": 2.040715534527208,
+      "memcpy": 23.417852803761395,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 0.0,
+      "bench_harness": 0.0,
+      "other": 74.5414316617114
+    },
+    "decode metadata (wide) with skip all stats": {
+      "own_decoding": 0.0,
+      "allocator": 1.924370745607092,
+      "memcpy": 18.74208485040367,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 0.0,
+      "bench_harness": 0.0,
+      "other": 79.33354440398924
+    },
+    "decode metadata (wide) with skip column stats": {
+      "own_decoding": 0.0,
+      "allocator": 9.237206957398538,
+      "memcpy": 16.430552054449205,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 0.0,
+      "bench_harness": 0.0,
+      "other": 74.33224098815225
+    },
+    "decode metadata (wide) with skip size stats": {
+      "own_decoding": 0.0,
+      "allocator": 1.7152936882869365,
+      "memcpy": 20.15774213823726,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 0.0,
+      "bench_harness": 0.0,
+      "other": 78.1269641734758
+    },
+    "decode metadata (wide) with stats mask": {
+      "own_decoding": 0.0,
+      "allocator": 2.1418195679273078,
+      "memcpy": 22.37423635221033,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 0.0,
+      "bench_harness": 0.0,
+      "other": 75.48394407986237
+    },
+    "decode metadata with schema": {
+      "own_decoding": 0.0,
+      "allocator": 11.357030188192578,
+      "memcpy": 13.287566591601275,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 0.0,
+      "bench_harness": 0.0,
+      "other": 75.35540322020614
+    },
+    "decode metadata with skip PES": {
+      "own_decoding": 0.0,
+      "allocator": 12.070733722979499,
+      "memcpy": 10.819153067218942,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 0.0,
+      "bench_harness": 0.0,
+      "other": 77.11011320980155
+    },
+    "decode metadata with skip column stats": {
+      "own_decoding": 0.0,
+      "allocator": 15.122482577642442,
+      "memcpy": 8.193149887977025,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 0.0,
+      "bench_harness": 0.0,
+      "other": 76.68436753438053
+    },
+    "decode metadata with stats mask": {
+      "own_decoding": 0.0,
+      "allocator": 13.168114309429935,
+      "memcpy": 10.326188993962392,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 0.0,
+      "bench_harness": 0.0,
+      "other": 76.50569669660767
+    },
+    "decode parquet metadata": {
+      "own_decoding": 0.0,
+      "allocator": 14.036786060019361,
+      "memcpy": 7.9390425245257035,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 0.0,
+      "bench_harness": 0.0,
+      "other": 78.02417141545493
+    },
+    "decode parquet metadata (wide)": {
+      "own_decoding": 0.0,
+      "allocator": 6.881999675377374,
+      "memcpy": 16.189121322932678,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 0.0,
+      "bench_harness": 0.0,
+      "other": 76.92887900168995
+    },
+    "decode parquet metadata no path_in_schema (wide)": {
+      "own_decoding": 0.0,
+      "allocator": 7.532191243981637,
+      "memcpy": 17.37319449109842,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 0.0,
+      "bench_harness": 0.0,
+      "other": 75.09461426491994
+    },
+    "decode parquet metadata w/ size stats (wide)": {
+      "own_decoding": 0.0,
+      "allocator": 11.609933568506849,
+      "memcpy": 15.77974090712656,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 0.0,
+      "bench_harness": 0.0,
+      "other": 72.61032552436659
+    },
+    "open(default)": {
+      "own_decoding": 0.0,
+      "allocator": 13.899709576060344,
+      "memcpy": 8.466898609335196,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 0.0,
+      "bench_harness": 0.0,
+      "other": 77.63339181460447
+    },
+    "open(page index)": {
+      "own_decoding": 0.0,
+      "allocator": 3.375667440948445,
+      "memcpy": 4.142910293925407,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 0.0,
+      "bench_harness": 0.0,
+      "other": 92.48142226512614
+    }
+  },
+  "workload": {
+    "own_decoding": 0.0,
+    "allocator": 8.214055963995476,
+    "memcpy": 14.528310633641775,
+    "decompression": 0.0,
+    "checksum": 0.0,
+    "sync": 0.0,
+    "other_cqlite": 0.0,
+    "bench_harness": 0.0,
+    "other": 77.25763340236274
+  },
+  "workload_dir": "/home/dev/projects/machsmith/work/r3-profile/arrow-rs/A/metadata",
+  "codebase": "arrow-rs",
+  "commit": "f90e061326bd821a7af09281d9e92de6f3b603d9",
+  "case_filter": null,
+  "callgraph": false,
+  "case_samples": {
+    "decode metadata (wide) with schema": 100193,
+    "decode metadata (wide) with skip PES": 101239,
+    "decode metadata (wide) with skip all stats": 101072,
+    "decode metadata (wide) with skip column stats": 99175,
+    "decode metadata (wide) with skip size stats": 98642,
+    "decode metadata (wide) with stats mask": 97067,
+    "decode metadata with schema": 100801,
+    "decode metadata with skip PES": 100433,
+    "decode metadata with skip column stats": 80787,
+    "decode metadata with stats mask": 101199,
+    "decode parquet metadata": 100201,
+    "decode parquet metadata (wide)": 104737,
+    "decode parquet metadata no path_in_schema (wide)": 89310,
+    "decode parquet metadata w/ size stats (wide)": 99501,
+    "open(default)": 100887,
+    "open(page index)": 99447
+  },
+  "top_self": [
+    {
+      "function": "parquet::file::metadata::thrift::read_row_group",
+      "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+      "bucket": "other",
+      "share": 26.927632151323657,
+      "physical_symbols": [
+        "_RNvNtNtNtCs4dYY7LrJgxc_7parquet4file8metadata6thrift14read_row_group"
+      ]
+    },
+    {
+      "function": "__memcpy_ifunc_target",
+      "source_file": "",
+      "bucket": "memcpy",
+      "share": 14.510846889961268,
+      "physical_symbols": [
+        "__memcpy_ifunc_target"
+      ]
+    },
+    {
+      "function": "parquet::parquet_thrift::read_thrift_vec::<parquet::file::metadata::PageEncodingStats, parquet::parquet_thrift::ThriftSliceInputProtocol>",
+      "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+      "bucket": "other",
+      "share": 7.156070619569173,
+      "physical_symbols": [
+        "_RINvNtCs4dYY7LrJgxc_7parquet14parquet_thrift15read_thrift_vecNtNtNtB4_4file8metadata17PageEncodingStatsNtB2_24ThriftSliceInputProtocolEB4_"
+      ]
+    },
+    {
+      "function": "core::ptr::drop_glue::<parquet::file::metadata::ColumnChunkMetaData>",
+      "source_file": "metadata.51c2dd6e8e228f34-cgu.01",
+      "bucket": "other",
+      "share": 5.794533657714434,
+      "physical_symbols": [
+        "_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCs4dYY7LrJgxc_7parquet4file8metadata19ColumnChunkMetaDataECs71dcoFlks0O_8metadata.llvm.14837539243718277370",
+        "_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCs4dYY7LrJgxc_7parquet4file8metadata19ColumnChunkMetaDataEBH_.llvm.3170678827625144935"
+      ]
+    },
+    {
+      "function": "<parquet::parquet_thrift::ThriftSliceInputProtocol as parquet::parquet_thrift::ThriftCompactInputProtocol>::skip_till_depth",
+      "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+      "bucket": "other",
+      "share": 5.722583033750748,
+      "physical_symbols": [
+        "_RNvYNtNtCs4dYY7LrJgxc_7parquet14parquet_thrift24ThriftSliceInputProtocolNtB4_26ThriftCompactInputProtocol15skip_till_depthB6_.llvm.8519638054112048313"
+      ]
+    },
+    {
+      "function": "parquet::file::page_index::index_reader::decode_offset_index",
+      "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+      "bucket": "other",
+      "share": 3.538662505850354,
+      "physical_symbols": [
+        "_RNvNtNtNtCs4dYY7LrJgxc_7parquet4file10page_index12index_reader19decode_offset_index"
+      ]
+    },
+    {
+      "function": "parquet::schema::types::build_tree",
+      "source_file": "parquet.3137ab70dfbc3374-cgu.05",
+      "bucket": "other",
+      "share": 2.694433384073447,
+      "physical_symbols": [
+        "_RNvNtNtCs4dYY7LrJgxc_7parquet6schema5types10build_tree"
+      ]
+    },
+    {
+      "function": "libc_malloc_internal_a9c90",
+      "source_file": "",
+      "bucket": "allocator",
+      "share": 2.565582707972548,
+      "physical_symbols": [
+        "libc_malloc_internal_a9c90"
+      ]
+    },
+    {
+      "function": "libc_malloc_internal_a9bb0",
+      "source_file": "",
+      "bucket": "allocator",
+      "share": 2.4530526941476136,
+      "physical_symbols": [
+        "libc_malloc_internal_a9bb0"
+      ]
+    },
+    {
+      "function": "libc_malloc_internal_ab650",
+      "source_file": "",
+      "bucket": "allocator",
+      "share": 2.333600687372951,
+      "physical_symbols": [
+        "libc_malloc_internal_ab650"
+      ]
+    },
+    {
+      "function": "<parquet::file::metadata::PageEncodingStats as parquet::parquet_thrift::ReadThrift<parquet::parquet_thrift::ThriftSliceInputProtocol>>::read_thrift",
+      "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+      "bucket": "other",
+      "share": 2.249266681526725,
+      "physical_symbols": [
+        "_RNvXsr_NtNtCs4dYY7LrJgxc_7parquet4file8metadataNtB5_17PageEncodingStatsINtNtB9_14parquet_thrift10ReadThriftNtB1a_24ThriftSliceInputProtocolE11read_thriftB9_"
+      ]
+    },
+    {
+      "function": "parquet::schema::types::schema_from_array_helper",
+      "source_file": "parquet.3137ab70dfbc3374-cgu.05",
+      "bucket": "other",
+      "share": 2.1637895942759564,
+      "physical_symbols": [
+        "_RNvNtNtCs4dYY7LrJgxc_7parquet6schema5types24schema_from_array_helper"
+      ]
+    },
+    {
+      "function": "<alloc::sync::Arc<parquet::schema::types::ColumnDescriptor>>::drop_slow",
+      "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+      "bucket": "other",
+      "share": 1.938793071148562,
+      "physical_symbols": [
+        "_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtNtNtCs4dYY7LrJgxc_7parquet6schema5types16ColumnDescriptorE9drop_slowBL_"
+      ]
+    },
+    {
+      "function": "<&str as parquet::parquet_thrift::ReadThrift<parquet::parquet_thrift::ThriftSliceInputProtocol>>::read_thrift",
+      "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+      "bucket": "other",
+      "share": 1.8737009356121297,
+      "physical_symbols": [
+        "_RNvXsl_NtCs4dYY7LrJgxc_7parquet14parquet_thriftReINtB5_10ReadThriftNtB5_24ThriftSliceInputProtocolE11read_thriftB7_"
+      ]
+    },
+    {
+      "function": "<parquet::schema::types::PrimitiveTypeBuilder>::build",
+      "source_file": "parquet.3137ab70dfbc3374-cgu.05",
+      "bucket": "other",
+      "share": 1.7328479047635377,
+      "physical_symbols": [
+        "_RNvMs0_NtNtCs4dYY7LrJgxc_7parquet6schema5typesNtB5_20PrimitiveTypeBuilder5build"
+      ]
+    },
+    {
+      "function": "<parquet::parquet_thrift::ThriftSliceInputProtocol as parquet::parquet_thrift::ThriftCompactInputProtocol>::read_list_begin",
+      "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+      "bucket": "other",
+      "share": 1.6034891924828427,
+      "physical_symbols": [
+        "_RNvYNtNtCs4dYY7LrJgxc_7parquet14parquet_thrift24ThriftSliceInputProtocolNtB4_26ThriftCompactInputProtocol15read_list_beginB6_"
+      ]
+    },
+    {
+      "function": "<alloc::sync::Arc<parquet::schema::types::Type>>::drop_slow",
+      "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+      "bucket": "other",
+      "share": 1.5695777774814232,
+      "physical_symbols": [
+        "_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtNtNtCs4dYY7LrJgxc_7parquet6schema5types4TypeE9drop_slowBL_"
+      ]
+    },
+    {
+      "function": "parquet::parquet_thrift::read_thrift_vec::<parquet::file::metadata::thrift::SchemaElement, parquet::parquet_thrift::ThriftSliceInputProtocol>",
+      "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+      "bucket": "other",
+      "share": 1.0822440720115882,
+      "physical_symbols": [
+        "_RINvNtCs4dYY7LrJgxc_7parquet14parquet_thrift15read_thrift_vecNtNtNtNtB4_4file8metadata6thrift13SchemaElementNtB2_24ThriftSliceInputProtocolEB4_"
+      ]
+    },
+    {
+      "function": "parquet::parquet_thrift::read_thrift_vec::<&[u8], parquet::parquet_thrift::ThriftSliceInputProtocol>",
+      "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+      "bucket": "other",
+      "share": 0.8977634342229682,
+      "physical_symbols": [
+        "_RINvNtCs4dYY7LrJgxc_7parquet14parquet_thrift15read_thrift_vecRShNtB2_24ThriftSliceInputProtocolEB4_"
+      ]
+    },
+    {
+      "function": "core::ptr::drop_glue::<parquet::schema::types::SchemaDescriptor>",
+      "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+      "bucket": "other",
+      "share": 0.8473408433781612,
+      "physical_symbols": [
+        "_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCs4dYY7LrJgxc_7parquet6schema5types16SchemaDescriptorEBH_"
+      ]
+    },
+    {
+      "function": "<parquet::basic::CompressionCodec as parquet::parquet_thrift::ReadThrift<parquet::parquet_thrift::ThriftSliceInputProtocol>>::read_thrift",
+      "source_file": "parquet.3137ab70dfbc3374-cgu.15",
+      "bucket": "other",
+      "share": 0.7793274998078988,
+      "physical_symbols": [
+        "_RNvXs2x_NtCs4dYY7LrJgxc_7parquet5basicNtB6_16CompressionCodecINtNtB8_14parquet_thrift10ReadThriftNtB10_24ThriftSliceInputProtocolE11read_thriftB8_"
+      ]
+    },
+    {
+      "function": "parquet::parquet_thrift::read_thrift_vec::<i64, parquet::parquet_thrift::ThriftSliceInputProtocol>",
+      "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+      "bucket": "other",
+      "share": 0.7243325833449229,
+      "physical_symbols": [
+        "_RINvNtCs4dYY7LrJgxc_7parquet14parquet_thrift15read_thrift_vecxNtB2_24ThriftSliceInputProtocolEB4_"
+      ]
+    },
+    {
+      "function": "<parquet::basic::Encoding as parquet::parquet_thrift::ReadThrift<parquet::parquet_thrift::ThriftSliceInputProtocol>>::read_thrift",
+      "source_file": "parquet.3137ab70dfbc3374-cgu.15",
+      "bucket": "other",
+      "share": 0.7220464205358385,
+      "physical_symbols": [
+        "_RNvXs2a_NtCs4dYY7LrJgxc_7parquet5basicNtB6_8EncodingINtNtB8_14parquet_thrift10ReadThriftNtBR_24ThriftSliceInputProtocolE11read_thriftB8_"
+      ]
+    },
+    {
+      "function": "malloc",
+      "source_file": "",
+      "bucket": "allocator",
+      "share": 0.6721953703933026,
+      "physical_symbols": [
+        "malloc"
+      ]
+    },
+    {
+      "function": "<parquet::data_type::ByteArray as core::convert::From<&[u8]>>::from",
+      "source_file": "parquet.3137ab70dfbc3374-cgu.14",
+      "bucket": "other",
+      "share": 0.5700165937317226,
+      "physical_symbols": [
+        "_RNvXs7_NtCs4dYY7LrJgxc_7parquet9data_typeNtB5_9ByteArrayINtNtCs4NRVxsYgnAr_4core7convert4FromRShE4from"
+      ]
+    },
+    {
+      "function": "<parquet::basic::PageType as parquet::parquet_thrift::ReadThrift<parquet::parquet_thrift::ThriftSliceInputProtocol>>::read_thrift",
+      "source_file": "parquet.3137ab70dfbc3374-cgu.15",
+      "bucket": "other",
+      "share": 0.4721561245984133,
+      "physical_symbols": [
+        "_RNvXs2T_NtCs4dYY7LrJgxc_7parquet5basicNtB6_8PageTypeINtNtB8_14parquet_thrift10ReadThriftNtBR_24ThriftSliceInputProtocolE11read_thriftB8_"
+      ]
+    },
+    {
+      "function": "parquet::file::metadata::thrift::parquet_metadata_from_bytes::{closure#3}",
+      "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+      "bucket": "other",
+      "share": 0.413541450354387,
+      "physical_symbols": [
+        "_RNCNvNtNtNtCs4dYY7LrJgxc_7parquet4file8metadata6thrift27parquet_metadata_from_bytess1_0B9_"
+      ]
+    },
+    {
+      "function": "<parquet::basic::ColumnOrder as parquet::parquet_thrift::ReadThrift<parquet::parquet_thrift::ThriftSliceInputProtocol>>::read_thrift",
+      "source_file": "parquet.3137ab70dfbc3374-cgu.15",
+      "bucket": "other",
+      "share": 0.40090405038194793,
+      "physical_symbols": [
+        "_RNvXsd_NtCs4dYY7LrJgxc_7parquet5basicNtB5_11ColumnOrderINtNtB7_14parquet_thrift10ReadThriftNtBU_24ThriftSliceInputProtocolE11read_thriftB7_"
+      ]
+    },
+    {
+      "function": "<alloc::string::String as parquet::parquet_thrift::ReadThrift<parquet::parquet_thrift::ThriftSliceInputProtocol>>::read_thrift",
+      "source_file": "parquet.3137ab70dfbc3374-cgu.13",
+      "bucket": "other",
+      "share": 0.367818194172698,
+      "physical_symbols": [
+        "_RNvXsm_NtCs4dYY7LrJgxc_7parquet14parquet_thriftNtNtCscdodAO9FK5_5alloc6string6StringINtB5_10ReadThriftNtB5_24ThriftSliceInputProtocolE11read_thriftB7_"
+      ]
+    },
+    {
+      "function": "parquet::file::metadata::thrift::parquet_metadata_from_bytes",
+      "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+      "bucket": "other",
+      "share": 0.34254339422781993,
+      "physical_symbols": [
+        "_RNvNtNtNtCs4dYY7LrJgxc_7parquet4file8metadata6thrift27parquet_metadata_from_bytes"
+      ]
+    },
+    {
+      "function": "_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCs4dYY7LrJgxc_7parquet4file8metadata15ParquetMetaDataECs71dcoFlks0O_8metadata",
+      "source_file": "",
+      "bucket": "other",
+      "share": 0.3313030937498214,
+      "physical_symbols": [
+        "_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCs4dYY7LrJgxc_7parquet4file8metadata15ParquetMetaDataECs71dcoFlks0O_8metadata"
+      ]
+    },
+    {
+      "function": "<parquet::basic::LogicalType as parquet::parquet_thrift::ReadThrift<parquet::parquet_thrift::ThriftSliceInputProtocol>>::read_thrift",
+      "source_file": "parquet.3137ab70dfbc3374-cgu.15",
+      "bucket": "other",
+      "share": 0.3202533068392466,
+      "physical_symbols": [
+        "_RNvXs1N_NtCs4dYY7LrJgxc_7parquet5basicNtB6_11LogicalTypeINtNtB8_14parquet_thrift10ReadThriftNtBV_24ThriftSliceInputProtocolE11read_thriftB8_"
+      ]
+    },
+    {
+      "function": "parquet::file::page_index::index_reader::decode_column_index",
+      "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+      "bucket": "other",
+      "share": 0.27002122956186325,
+      "physical_symbols": [
+        "_RNvNtNtNtCs4dYY7LrJgxc_7parquet4file10page_index12index_reader19decode_column_index"
+      ]
+    },
+    {
+      "function": "<alloc::vec::Vec<alloc::string::String>>::extend_trusted::<core::iter::adapters::map::Map<core::iter::adapters::copied::Copied<core::slice::iter::Iter<&str>>, <alloc::string::String as core::convert::From<&str>>::from>>",
+      "source_file": "parquet.3137ab70dfbc3374-cgu.10",
+      "bucket": "other",
+      "share": 0.2543991170331195,
+      "physical_symbols": [
+        "_RINvMsj_NtCscdodAO9FK5_5alloc3vecINtB6_3VecNtNtB8_6string6StringE14extend_trustedINtNtNtNtCs4NRVxsYgnAr_4core4iter8adapters3map3MapINtNtB1m_6copied6CopiedINtNtNtB1q_5slice4iter4IterReEENvYBF_INtNtB1q_7convert4FromB2T_E4fromEECs4dYY7LrJgxc_7parquet"
+      ]
+    },
+    {
+      "function": "bytes::bytes::shared_drop",
+      "source_file": "bytes.409d67ac12ba8f7-cgu.0",
+      "bucket": "other",
+      "share": 0.20410353523326163,
+      "physical_symbols": [
+        "_RNvNtCsluMoV6dGPr_5bytes5bytes11shared_drop.llvm.8730343653408106882"
+      ]
+    },
+    {
+      "function": "<parquet::file::page_index::column_index::PrimitiveColumnIndex<i32>>::try_new",
+      "source_file": "parquet.3137ab70dfbc3374-cgu.07",
+      "bucket": "other",
+      "share": 0.18975151315400926,
+      "physical_symbols": [
+        "_RNvMs_NtNtNtCs4dYY7LrJgxc_7parquet4file10page_index12column_indexINtB4_20PrimitiveColumnIndexlE7try_newBa_"
+      ]
+    },
+    {
+      "function": "<parquet::file::metadata::thrift::SchemaElement as parquet::parquet_thrift::ReadThrift<parquet::parquet_thrift::ThriftSliceInputProtocol>>::read_thrift",
+      "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+      "bucket": "other",
+      "share": 0.17031912927679144,
+      "physical_symbols": [
+        "_RNvXs7_NtNtNtCs4dYY7LrJgxc_7parquet4file8metadata6thriftNtB5_13SchemaElementINtNtBb_14parquet_thrift10ReadThriftNtB1f_24ThriftSliceInputProtocolE11read_thriftBb_"
+      ]
+    },
+    {
+      "function": "<alloc::raw_vec::RawVecInner>::finish_grow",
+      "source_file": "arrow_schema.f19205394a6d6886-cgu.09",
+      "bucket": "other",
+      "share": 0.1700651111868932,
+      "physical_symbols": [
+        "_RNvMs4_NtCscdodAO9FK5_5alloc7raw_vecNtB5_11RawVecInner11finish_growCs4dYY7LrJgxc_7parquet.llvm.3019901886583135583",
+        "_RNvMs4_NtCscdodAO9FK5_5alloc7raw_vecNtB5_11RawVecInner11finish_growCskJS9Qu5zLV2_12arrow_schema.llvm.7935262720943168993"
+      ]
+    },
+    {
+      "function": "<alloc::raw_vec::RawVecInner<_>>::reserve::do_reserve_and_handle::<alloc::alloc::Global>",
+      "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+      "bucket": "other",
+      "share": 0.1457428790791336,
+      "physical_symbols": [
+        "_RINvNvMs2_NtCscdodAO9FK5_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECs4dYY7LrJgxc_7parquet",
+        "_RINvNvMs2_NtCscdodAO9FK5_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalECskopfclTbzKN_12regex_syntax"
+      ]
+    },
+    {
+      "function": "parquet::parquet_thrift::read_thrift_vec::<parquet::file::metadata::KeyValue, parquet::parquet_thrift::ThriftSliceInputProtocol>",
+      "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+      "bucket": "other",
+      "share": 0.14244064391045608,
+      "physical_symbols": [
+        "_RINvNtCs4dYY7LrJgxc_7parquet14parquet_thrift15read_thrift_vecNtNtNtB4_4file8metadata8KeyValueNtB2_24ThriftSliceInputProtocolEB4_"
+      ]
+    }
+  ],
+  "own_decoding_top": [],
+  "per_case_top_self": {
+    "decode metadata (wide) with schema": [
+      {
+        "function": "parquet::file::metadata::thrift::read_row_group",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+        "bucket": "other",
+        "share": 38.49670136636292,
+        "physical_symbols": [
+          "_RNvNtNtNtCs4dYY7LrJgxc_7parquet4file8metadata6thrift14read_row_group"
+        ]
+      },
+      {
+        "function": "parquet::parquet_thrift::read_thrift_vec::<parquet::file::metadata::PageEncodingStats, parquet::parquet_thrift::ThriftSliceInputProtocol>",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+        "bucket": "other",
+        "share": 19.911570668609585,
+        "physical_symbols": [
+          "_RINvNtCs4dYY7LrJgxc_7parquet14parquet_thrift15read_thrift_vecNtNtNtB4_4file8metadata17PageEncodingStatsNtB2_24ThriftSliceInputProtocolEB4_"
+        ]
+      },
+      {
+        "function": "__memcpy_ifunc_target",
+        "source_file": "",
+        "bucket": "memcpy",
+        "share": 18.074116954278242,
+        "physical_symbols": [
+          "__memcpy_ifunc_target"
+        ]
+      },
+      {
+        "function": "core::ptr::drop_glue::<parquet::file::metadata::ColumnChunkMetaData>",
+        "source_file": "metadata.51c2dd6e8e228f34-cgu.01",
+        "bucket": "other",
+        "share": 10.41789346561137,
+        "physical_symbols": [
+          "_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCs4dYY7LrJgxc_7parquet4file8metadata19ColumnChunkMetaDataECs71dcoFlks0O_8metadata.llvm.14837539243718277370"
+        ]
+      },
+      {
+        "function": "<parquet::file::metadata::PageEncodingStats as parquet::parquet_thrift::ReadThrift<parquet::parquet_thrift::ThriftSliceInputProtocol>>::read_thrift",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+        "bucket": "other",
+        "share": 3.0071961115047956,
+        "physical_symbols": [
+          "_RNvXsr_NtNtCs4dYY7LrJgxc_7parquet4file8metadataNtB5_17PageEncodingStatsINtNtB9_14parquet_thrift10ReadThriftNtB1a_24ThriftSliceInputProtocolE11read_thriftB9_"
+        ]
+      },
+      {
+        "function": "libc_malloc_internal_a9bb0",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 2.2676234866707254,
+        "physical_symbols": [
+          "libc_malloc_internal_a9bb0"
+        ]
+      },
+      {
+        "function": "libc_malloc_internal_ab650",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 1.8574151886858363,
+        "physical_symbols": [
+          "libc_malloc_internal_ab650"
+        ]
+      },
+      {
+        "function": "libc_malloc_internal_a9c90",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 1.644825486810456,
+        "physical_symbols": [
+          "libc_malloc_internal_a9c90"
+        ]
+      },
+      {
+        "function": "<parquet::basic::CompressionCodec as parquet::parquet_thrift::ReadThrift<parquet::parquet_thrift::ThriftSliceInputProtocol>>::read_thrift",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.15",
+        "bucket": "other",
+        "share": 0.8254069645584022,
+        "physical_symbols": [
+          "_RNvXs2x_NtCs4dYY7LrJgxc_7parquet5basicNtB6_16CompressionCodecINtNtB8_14parquet_thrift10ReadThriftNtB10_24ThriftSliceInputProtocolE11read_thriftB8_"
+        ]
+      },
+      {
+        "function": "<parquet::parquet_thrift::ThriftSliceInputProtocol as parquet::parquet_thrift::ThriftCompactInputProtocol>::skip_till_depth",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+        "bucket": "other",
+        "share": 0.6966554549719042,
+        "physical_symbols": [
+          "_RNvYNtNtCs4dYY7LrJgxc_7parquet14parquet_thrift24ThriftSliceInputProtocolNtB4_26ThriftCompactInputProtocol15skip_till_depthB6_.llvm.8519638054112048313"
+        ]
+      }
+    ],
+    "decode metadata (wide) with skip PES": [
+      {
+        "function": "parquet::file::metadata::thrift::read_row_group",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+        "bucket": "other",
+        "share": 44.787087979928685,
+        "physical_symbols": [
+          "_RNvNtNtNtCs4dYY7LrJgxc_7parquet4file8metadata6thrift14read_row_group"
+        ]
+      },
+      {
+        "function": "__memcpy_ifunc_target",
+        "source_file": "",
+        "bucket": "memcpy",
+        "share": 23.417852803761395,
+        "physical_symbols": [
+          "__memcpy_ifunc_target"
+        ]
+      },
+      {
+        "function": "core::ptr::drop_glue::<parquet::file::metadata::ColumnChunkMetaData>",
+        "source_file": "metadata.51c2dd6e8e228f34-cgu.01",
+        "bucket": "other",
+        "share": 7.942591293868963,
+        "physical_symbols": [
+          "_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCs4dYY7LrJgxc_7parquet4file8metadata19ColumnChunkMetaDataECs71dcoFlks0O_8metadata.llvm.14837539243718277370"
+        ]
+      },
+      {
+        "function": "<parquet::parquet_thrift::ThriftSliceInputProtocol as parquet::parquet_thrift::ThriftCompactInputProtocol>::skip_till_depth",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+        "bucket": "other",
+        "share": 7.844802892166062,
+        "physical_symbols": [
+          "_RNvYNtNtCs4dYY7LrJgxc_7parquet14parquet_thrift24ThriftSliceInputProtocolNtB4_26ThriftCompactInputProtocol15skip_till_depthB6_.llvm.8519638054112048313"
+        ]
+      },
+      {
+        "function": "<parquet::basic::CompressionCodec as parquet::parquet_thrift::ReadThrift<parquet::parquet_thrift::ThriftSliceInputProtocol>>::read_thrift",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.15",
+        "bucket": "other",
+        "share": 3.980679382451427,
+        "physical_symbols": [
+          "_RNvXs2x_NtCs4dYY7LrJgxc_7parquet5basicNtB6_16CompressionCodecINtNtB8_14parquet_thrift10ReadThriftNtB10_24ThriftSliceInputProtocolE11read_thriftB8_"
+        ]
+      },
+      {
+        "function": "parquet::schema::types::build_tree",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.05",
+        "bucket": "other",
+        "share": 1.259396082537362,
+        "physical_symbols": [
+          "_RNvNtNtCs4dYY7LrJgxc_7parquet6schema5types10build_tree"
+        ]
+      },
+      {
+        "function": "libc_malloc_internal_a9bb0",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 1.167534250634637,
+        "physical_symbols": [
+          "libc_malloc_internal_a9bb0"
+        ]
+      },
+      {
+        "function": "<parquet::schema::types::PrimitiveTypeBuilder>::build",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.05",
+        "bucket": "other",
+        "share": 1.1418524481672083,
+        "physical_symbols": [
+          "_RNvMs0_NtNtCs4dYY7LrJgxc_7parquet6schema5typesNtB5_20PrimitiveTypeBuilder5build"
+        ]
+      },
+      {
+        "function": "<alloc::sync::Arc<parquet::schema::types::ColumnDescriptor>>::drop_slow",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+        "bucket": "other",
+        "share": 1.1053052677327908,
+        "physical_symbols": [
+          "_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtNtNtCs4dYY7LrJgxc_7parquet6schema5types16ColumnDescriptorE9drop_slowBL_"
+        ]
+      },
+      {
+        "function": "parquet::schema::types::schema_from_array_helper",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.05",
+        "bucket": "other",
+        "share": 1.0608559942314721,
+        "physical_symbols": [
+          "_RNvNtNtCs4dYY7LrJgxc_7parquet6schema5types24schema_from_array_helper"
+        ]
+      }
+    ],
+    "decode metadata (wide) with skip all stats": [
+      {
+        "function": "<parquet::parquet_thrift::ThriftSliceInputProtocol as parquet::parquet_thrift::ThriftCompactInputProtocol>::skip_till_depth",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+        "bucket": "other",
+        "share": 37.1517334177616,
+        "physical_symbols": [
+          "_RNvYNtNtCs4dYY7LrJgxc_7parquet14parquet_thrift24ThriftSliceInputProtocolNtB4_26ThriftCompactInputProtocol15skip_till_depthB6_.llvm.8519638054112048313"
+        ]
+      },
+      {
+        "function": "parquet::file::metadata::thrift::read_row_group",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+        "bucket": "other",
+        "share": 24.58247585879373,
+        "physical_symbols": [
+          "_RNvNtNtNtCs4dYY7LrJgxc_7parquet4file8metadata6thrift14read_row_group"
+        ]
+      },
+      {
+        "function": "__memcpy_ifunc_target",
+        "source_file": "",
+        "bucket": "memcpy",
+        "share": 18.74208485040367,
+        "physical_symbols": [
+          "__memcpy_ifunc_target"
+        ]
+      },
+      {
+        "function": "core::ptr::drop_glue::<parquet::file::metadata::ColumnChunkMetaData>",
+        "source_file": "metadata.51c2dd6e8e228f34-cgu.01",
+        "bucket": "other",
+        "share": 6.28264999208485,
+        "physical_symbols": [
+          "_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCs4dYY7LrJgxc_7parquet4file8metadata19ColumnChunkMetaDataECs71dcoFlks0O_8metadata.llvm.14837539243718277370"
+        ]
+      },
+      {
+        "function": "<parquet::parquet_thrift::ThriftSliceInputProtocol as parquet::parquet_thrift::ThriftCompactInputProtocol>::read_list_begin",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+        "bucket": "other",
+        "share": 2.839559917682444,
+        "physical_symbols": [
+          "_RNvYNtNtCs4dYY7LrJgxc_7parquet14parquet_thrift24ThriftSliceInputProtocolNtB4_26ThriftCompactInputProtocol15read_list_beginB6_"
+        ]
+      },
+      {
+        "function": "parquet::schema::types::build_tree",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.05",
+        "bucket": "other",
+        "share": 1.2238800063321196,
+        "physical_symbols": [
+          "_RNvNtNtCs4dYY7LrJgxc_7parquet6schema5types10build_tree"
+        ]
+      },
+      {
+        "function": "parquet::schema::types::schema_from_array_helper",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.05",
+        "bucket": "other",
+        "share": 1.0635982270064903,
+        "physical_symbols": [
+          "_RNvNtNtCs4dYY7LrJgxc_7parquet6schema5types24schema_from_array_helper"
+        ]
+      },
+      {
+        "function": "libc_malloc_internal_a9bb0",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 1.0111603609308215,
+        "physical_symbols": [
+          "libc_malloc_internal_a9bb0"
+        ]
+      },
+      {
+        "function": "<alloc::sync::Arc<parquet::schema::types::ColumnDescriptor>>::drop_slow",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+        "bucket": "other",
+        "share": 0.9201361405730568,
+        "physical_symbols": [
+          "_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtNtNtCs4dYY7LrJgxc_7parquet6schema5types16ColumnDescriptorE9drop_slowBL_"
+        ]
+      },
+      {
+        "function": "<alloc::sync::Arc<parquet::schema::types::Type>>::drop_slow",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+        "bucket": "other",
+        "share": 0.8053664714263099,
+        "physical_symbols": [
+          "_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtNtNtCs4dYY7LrJgxc_7parquet6schema5types4TypeE9drop_slowBL_"
+        ]
+      }
+    ],
+    "decode metadata (wide) with skip column stats": [
+      {
+        "function": "parquet::file::metadata::thrift::read_row_group",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+        "bucket": "other",
+        "share": 18.680110915049156,
+        "physical_symbols": [
+          "_RNvNtNtNtCs4dYY7LrJgxc_7parquet4file8metadata6thrift14read_row_group"
+        ]
+      },
+      {
+        "function": "parquet::parquet_thrift::read_thrift_vec::<parquet::file::metadata::PageEncodingStats, parquet::parquet_thrift::ThriftSliceInputProtocol>",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+        "bucket": "other",
+        "share": 17.610284850012604,
+        "physical_symbols": [
+          "_RINvNtCs4dYY7LrJgxc_7parquet14parquet_thrift15read_thrift_vecNtNtNtB4_4file8metadata17PageEncodingStatsNtB2_24ThriftSliceInputProtocolEB4_"
+        ]
+      },
+      {
+        "function": "__memcpy_ifunc_target",
+        "source_file": "",
+        "bucket": "memcpy",
+        "share": 16.430552054449205,
+        "physical_symbols": [
+          "__memcpy_ifunc_target"
+        ]
+      },
+      {
+        "function": "core::ptr::drop_glue::<parquet::file::metadata::ColumnChunkMetaData>",
+        "source_file": "metadata.51c2dd6e8e228f34-cgu.01",
+        "bucket": "other",
+        "share": 9.384421477186791,
+        "physical_symbols": [
+          "_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCs4dYY7LrJgxc_7parquet4file8metadata19ColumnChunkMetaDataECs71dcoFlks0O_8metadata.llvm.14837539243718277370"
+        ]
+      },
+      {
+        "function": "<parquet::parquet_thrift::ThriftSliceInputProtocol as parquet::parquet_thrift::ThriftCompactInputProtocol>::skip_till_depth",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+        "bucket": "other",
+        "share": 9.186791025964204,
+        "physical_symbols": [
+          "_RNvYNtNtCs4dYY7LrJgxc_7parquet14parquet_thrift24ThriftSliceInputProtocolNtB4_26ThriftCompactInputProtocol15skip_till_depthB6_.llvm.8519638054112048313"
+        ]
+      },
+      {
+        "function": "<parquet::file::metadata::PageEncodingStats as parquet::parquet_thrift::ReadThrift<parquet::parquet_thrift::ThriftSliceInputProtocol>>::read_thrift",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+        "bucket": "other",
+        "share": 6.727501890597429,
+        "physical_symbols": [
+          "_RNvXsr_NtNtCs4dYY7LrJgxc_7parquet4file8metadataNtB5_17PageEncodingStatsINtNtB9_14parquet_thrift10ReadThriftNtB1a_24ThriftSliceInputProtocolE11read_thriftB9_"
+        ]
+      },
+      {
+        "function": "libc_malloc_internal_a9bb0",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 3.1267960675573483,
+        "physical_symbols": [
+          "libc_malloc_internal_a9bb0"
+        ]
+      },
+      {
+        "function": "libc_malloc_internal_ab650",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 2.800100831862869,
+        "physical_symbols": [
+          "libc_malloc_internal_ab650"
+        ]
+      },
+      {
+        "function": "libc_malloc_internal_a9c90",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 2.1023443408116966,
+        "physical_symbols": [
+          "libc_malloc_internal_a9c90"
+        ]
+      },
+      {
+        "function": "<parquet::parquet_thrift::ThriftSliceInputProtocol as parquet::parquet_thrift::ThriftCompactInputProtocol>::read_list_begin",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+        "bucket": "other",
+        "share": 1.2997227123771111,
+        "physical_symbols": [
+          "_RNvYNtNtCs4dYY7LrJgxc_7parquet14parquet_thrift24ThriftSliceInputProtocolNtB4_26ThriftCompactInputProtocol15read_list_beginB6_"
+        ]
+      }
+    ],
+    "decode metadata (wide) with skip size stats": [
+      {
+        "function": "parquet::file::metadata::thrift::read_row_group",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+        "bucket": "other",
+        "share": 36.90213093813994,
+        "physical_symbols": [
+          "_RNvNtNtNtCs4dYY7LrJgxc_7parquet4file8metadata6thrift14read_row_group"
+        ]
+      },
+      {
+        "function": "__memcpy_ifunc_target",
+        "source_file": "",
+        "bucket": "memcpy",
+        "share": 20.15774213823726,
+        "physical_symbols": [
+          "__memcpy_ifunc_target"
+        ]
+      },
+      {
+        "function": "<parquet::parquet_thrift::ThriftSliceInputProtocol as parquet::parquet_thrift::ThriftCompactInputProtocol>::skip_till_depth",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+        "bucket": "other",
+        "share": 15.253137608726506,
+        "physical_symbols": [
+          "_RNvYNtNtCs4dYY7LrJgxc_7parquet14parquet_thrift24ThriftSliceInputProtocolNtB4_26ThriftCompactInputProtocol15skip_till_depthB6_.llvm.8519638054112048313"
+        ]
+      },
+      {
+        "function": "core::ptr::drop_glue::<parquet::file::metadata::ColumnChunkMetaData>",
+        "source_file": "metadata.51c2dd6e8e228f34-cgu.01",
+        "bucket": "other",
+        "share": 6.34415360596906,
+        "physical_symbols": [
+          "_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCs4dYY7LrJgxc_7parquet4file8metadata19ColumnChunkMetaDataECs71dcoFlks0O_8metadata.llvm.14837539243718277370"
+        ]
+      },
+      {
+        "function": "<parquet::file::metadata::PageEncodingStats as parquet::parquet_thrift::ReadThrift<parquet::parquet_thrift::ThriftSliceInputProtocol>>::read_thrift",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+        "bucket": "other",
+        "share": 3.6140791954745444,
+        "physical_symbols": [
+          "_RNvXsr_NtNtCs4dYY7LrJgxc_7parquet4file8metadataNtB5_17PageEncodingStatsINtNtB9_14parquet_thrift10ReadThriftNtB1a_24ThriftSliceInputProtocolE11read_thriftB9_"
+        ]
+      },
+      {
+        "function": "<parquet::basic::CompressionCodec as parquet::parquet_thrift::ReadThrift<parquet::parquet_thrift::ThriftSliceInputProtocol>>::read_thrift",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.15",
+        "bucket": "other",
+        "share": 3.526895237322844,
+        "physical_symbols": [
+          "_RNvXs2x_NtCs4dYY7LrJgxc_7parquet5basicNtB6_16CompressionCodecINtNtB8_14parquet_thrift10ReadThriftNtB10_24ThriftSliceInputProtocolE11read_thriftB8_"
+        ]
+      },
+      {
+        "function": "<parquet::parquet_thrift::ThriftSliceInputProtocol as parquet::parquet_thrift::ThriftCompactInputProtocol>::read_list_begin",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+        "bucket": "other",
+        "share": 2.3610632387826684,
+        "physical_symbols": [
+          "_RNvYNtNtCs4dYY7LrJgxc_7parquet14parquet_thrift24ThriftSliceInputProtocolNtB4_26ThriftCompactInputProtocol15read_list_beginB6_"
+        ]
+      },
+      {
+        "function": "<parquet::basic::Encoding as parquet::parquet_thrift::ReadThrift<parquet::parquet_thrift::ThriftSliceInputProtocol>>::read_thrift",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.15",
+        "bucket": "other",
+        "share": 1.4669207842501166,
+        "physical_symbols": [
+          "_RNvXs2a_NtCs4dYY7LrJgxc_7parquet5basicNtB6_8EncodingINtNtB8_14parquet_thrift10ReadThriftNtBR_24ThriftSliceInputProtocolE11read_thriftB8_"
+        ]
+      },
+      {
+        "function": "parquet::schema::types::build_tree",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.05",
+        "bucket": "other",
+        "share": 1.1546805620323999,
+        "physical_symbols": [
+          "_RNvNtNtCs4dYY7LrJgxc_7parquet6schema5types10build_tree"
+        ]
+      },
+      {
+        "function": "libc_malloc_internal_a9bb0",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 0.9782851118184952,
+        "physical_symbols": [
+          "libc_malloc_internal_a9bb0"
+        ]
+      }
+    ],
+    "decode metadata (wide) with stats mask": [
+      {
+        "function": "parquet::file::metadata::thrift::read_row_group",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+        "bucket": "other",
+        "share": 49.196946439057555,
+        "physical_symbols": [
+          "_RNvNtNtNtCs4dYY7LrJgxc_7parquet4file8metadata6thrift14read_row_group"
+        ]
+      },
+      {
+        "function": "__memcpy_ifunc_target",
+        "source_file": "",
+        "bucket": "memcpy",
+        "share": 22.37423635221033,
+        "physical_symbols": [
+          "__memcpy_ifunc_target"
+        ]
+      },
+      {
+        "function": "core::ptr::drop_glue::<parquet::file::metadata::ColumnChunkMetaData>",
+        "source_file": "metadata.51c2dd6e8e228f34-cgu.01",
+        "bucket": "other",
+        "share": 8.110892476330783,
+        "physical_symbols": [
+          "_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCs4dYY7LrJgxc_7parquet4file8metadata19ColumnChunkMetaDataECs71dcoFlks0O_8metadata.llvm.14837539243718277370"
+        ]
+      },
+      {
+        "function": "<parquet::file::metadata::PageEncodingStats as parquet::parquet_thrift::ReadThrift<parquet::parquet_thrift::ThriftSliceInputProtocol>>::read_thrift",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+        "bucket": "other",
+        "share": 4.4196276798500005,
+        "physical_symbols": [
+          "_RNvXsr_NtNtCs4dYY7LrJgxc_7parquet4file8metadataNtB5_17PageEncodingStatsINtNtB9_14parquet_thrift10ReadThriftNtB1a_24ThriftSliceInputProtocolE11read_thriftB9_"
+        ]
+      },
+      {
+        "function": "<parquet::basic::Encoding as parquet::parquet_thrift::ReadThrift<parquet::parquet_thrift::ThriftSliceInputProtocol>>::read_thrift",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.15",
+        "bucket": "other",
+        "share": 1.8090597216355713,
+        "physical_symbols": [
+          "_RNvXs2a_NtCs4dYY7LrJgxc_7parquet5basicNtB6_8EncodingINtNtB8_14parquet_thrift10ReadThriftNtBR_24ThriftSliceInputProtocolE11read_thriftB8_"
+        ]
+      },
+      {
+        "function": "parquet::schema::types::build_tree",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.05",
+        "bucket": "other",
+        "share": 1.3763688998320747,
+        "physical_symbols": [
+          "_RNvNtNtCs4dYY7LrJgxc_7parquet6schema5types10build_tree"
+        ]
+      },
+      {
+        "function": "libc_malloc_internal_a9bb0",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 1.196081057413951,
+        "physical_symbols": [
+          "libc_malloc_internal_a9bb0"
+        ]
+      },
+      {
+        "function": "<alloc::sync::Arc<parquet::schema::types::ColumnDescriptor>>::drop_slow",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+        "bucket": "other",
+        "share": 1.173416300081387,
+        "physical_symbols": [
+          "_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtNtNtCs4dYY7LrJgxc_7parquet6schema5types16ColumnDescriptorE9drop_slowBL_"
+        ]
+      },
+      {
+        "function": "<parquet::schema::types::PrimitiveTypeBuilder>::build",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.05",
+        "bucket": "other",
+        "share": 1.1589932726879373,
+        "physical_symbols": [
+          "_RNvMs0_NtNtCs4dYY7LrJgxc_7parquet6schema5typesNtB5_20PrimitiveTypeBuilder5build"
+        ]
+      },
+      {
+        "function": "parquet::schema::types::schema_from_array_helper",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.05",
+        "bucket": "other",
+        "share": 1.1043918118413054,
+        "physical_symbols": [
+          "_RNvNtNtCs4dYY7LrJgxc_7parquet6schema5types24schema_from_array_helper"
+        ]
+      }
+    ],
+    "decode metadata with schema": [
+      {
+        "function": "parquet::file::metadata::thrift::read_row_group",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+        "bucket": "other",
+        "share": 25.99081358319858,
+        "physical_symbols": [
+          "_RNvNtNtNtCs4dYY7LrJgxc_7parquet4file8metadata6thrift14read_row_group"
+        ]
+      },
+      {
+        "function": "parquet::parquet_thrift::read_thrift_vec::<parquet::file::metadata::PageEncodingStats, parquet::parquet_thrift::ThriftSliceInputProtocol>",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+        "bucket": "other",
+        "share": 15.107985039830954,
+        "physical_symbols": [
+          "_RINvNtCs4dYY7LrJgxc_7parquet14parquet_thrift15read_thrift_vecNtNtNtB4_4file8metadata17PageEncodingStatsNtB2_24ThriftSliceInputProtocolEB4_"
+        ]
+      },
+      {
+        "function": "__memcpy_ifunc_target",
+        "source_file": "",
+        "bucket": "memcpy",
+        "share": 13.287566591601275,
+        "physical_symbols": [
+          "__memcpy_ifunc_target"
+        ]
+      },
+      {
+        "function": "<parquet::parquet_thrift::ThriftSliceInputProtocol as parquet::parquet_thrift::ThriftCompactInputProtocol>::skip_till_depth",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+        "bucket": "other",
+        "share": 8.214204224164442,
+        "physical_symbols": [
+          "_RNvYNtNtCs4dYY7LrJgxc_7parquet14parquet_thrift24ThriftSliceInputProtocolNtB4_26ThriftCompactInputProtocol15skip_till_depthB6_.llvm.8519638054112048313"
+        ]
+      },
+      {
+        "function": "core::ptr::drop_glue::<parquet::file::metadata::ColumnChunkMetaData>",
+        "source_file": "metadata.51c2dd6e8e228f34-cgu.01",
+        "bucket": "other",
+        "share": 4.5376533962956715,
+        "physical_symbols": [
+          "_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCs4dYY7LrJgxc_7parquet4file8metadata19ColumnChunkMetaDataECs71dcoFlks0O_8metadata.llvm.14837539243718277370"
+        ]
+      },
+      {
+        "function": "libc_malloc_internal_a9c90",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 3.723177349431057,
+        "physical_symbols": [
+          "libc_malloc_internal_a9c90"
+        ]
+      },
+      {
+        "function": "libc_malloc_internal_ab650",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 3.6190117161536097,
+        "physical_symbols": [
+          "libc_malloc_internal_ab650"
+        ]
+      },
+      {
+        "function": "<parquet::parquet_thrift::ThriftSliceInputProtocol as parquet::parquet_thrift::ThriftCompactInputProtocol>::read_list_begin",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+        "bucket": "other",
+        "share": 3.4176248251505443,
+        "physical_symbols": [
+          "_RNvYNtNtCs4dYY7LrJgxc_7parquet14parquet_thrift24ThriftSliceInputProtocolNtB4_26ThriftCompactInputProtocol15read_list_beginB6_"
+        ]
+      },
+      {
+        "function": "libc_malloc_internal_a9bb0",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 2.6547355680995226,
+        "physical_symbols": [
+          "libc_malloc_internal_a9bb0"
+        ]
+      },
+      {
+        "function": "<parquet::data_type::ByteArray as core::convert::From<&[u8]>>::from",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.14",
+        "bucket": "other",
+        "share": 2.383904921578159,
+        "physical_symbols": [
+          "_RNvXs7_NtCs4dYY7LrJgxc_7parquet9data_typeNtB5_9ByteArrayINtNtCs4NRVxsYgnAr_4core7convert4FromRShE4from"
+        ]
+      }
+    ],
+    "decode metadata with skip PES": [
+      {
+        "function": "parquet::file::metadata::thrift::read_row_group",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+        "bucket": "other",
+        "share": 18.912110561269703,
+        "physical_symbols": [
+          "_RNvNtNtNtCs4dYY7LrJgxc_7parquet4file8metadata6thrift14read_row_group"
+        ]
+      },
+      {
+        "function": "__memcpy_ifunc_target",
+        "source_file": "",
+        "bucket": "memcpy",
+        "share": 10.819153067218942,
+        "physical_symbols": [
+          "__memcpy_ifunc_target"
+        ]
+      },
+      {
+        "function": "parquet::schema::types::build_tree",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.05",
+        "bucket": "other",
+        "share": 7.4377943504624975,
+        "physical_symbols": [
+          "_RNvNtNtCs4dYY7LrJgxc_7parquet6schema5types10build_tree"
+        ]
+      },
+      {
+        "function": "<&str as parquet::parquet_thrift::ReadThrift<parquet::parquet_thrift::ThriftSliceInputProtocol>>::read_thrift",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+        "bucket": "other",
+        "share": 5.9412742823573925,
+        "physical_symbols": [
+          "_RNvXsl_NtCs4dYY7LrJgxc_7parquet14parquet_thriftReINtB5_10ReadThriftNtB5_24ThriftSliceInputProtocolE11read_thriftB7_"
+        ]
+      },
+      {
+        "function": "libc_malloc_internal_a9c90",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 5.5927832485338485,
+        "physical_symbols": [
+          "libc_malloc_internal_a9c90"
+        ]
+      },
+      {
+        "function": "parquet::schema::types::schema_from_array_helper",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.05",
+        "bucket": "other",
+        "share": 5.332908506168291,
+        "physical_symbols": [
+          "_RNvNtNtCs4dYY7LrJgxc_7parquet6schema5types24schema_from_array_helper"
+        ]
+      },
+      {
+        "function": "<parquet::parquet_thrift::ThriftSliceInputProtocol as parquet::parquet_thrift::ThriftCompactInputProtocol>::skip_till_depth",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+        "bucket": "other",
+        "share": 4.941602859617855,
+        "physical_symbols": [
+          "_RNvYNtNtCs4dYY7LrJgxc_7parquet14parquet_thrift24ThriftSliceInputProtocolNtB4_26ThriftCompactInputProtocol15skip_till_depthB6_.llvm.8519638054112048313"
+        ]
+      },
+      {
+        "function": "<alloc::sync::Arc<parquet::schema::types::ColumnDescriptor>>::drop_slow",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+        "bucket": "other",
+        "share": 4.821124530781715,
+        "physical_symbols": [
+          "_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtNtNtCs4dYY7LrJgxc_7parquet6schema5types16ColumnDescriptorE9drop_slowBL_"
+        ]
+      },
+      {
+        "function": "<parquet::schema::types::PrimitiveTypeBuilder>::build",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.05",
+        "bucket": "other",
+        "share": 4.642896259197674,
+        "physical_symbols": [
+          "_RNvMs0_NtNtCs4dYY7LrJgxc_7parquet6schema5typesNtB5_20PrimitiveTypeBuilder5build"
+        ]
+      },
+      {
+        "function": "<alloc::sync::Arc<parquet::schema::types::Type>>::drop_slow",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+        "bucket": "other",
+        "share": 3.876215984785877,
+        "physical_symbols": [
+          "_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtNtNtCs4dYY7LrJgxc_7parquet6schema5types4TypeE9drop_slowBL_"
+        ]
+      }
+    ],
+    "decode metadata with skip column stats": [
+      {
+        "function": "parquet::file::metadata::thrift::read_row_group",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+        "bucket": "other",
+        "share": 9.320806565412752,
+        "physical_symbols": [
+          "_RNvNtNtNtCs4dYY7LrJgxc_7parquet4file8metadata6thrift14read_row_group"
+        ]
+      },
+      {
+        "function": "parquet::parquet_thrift::read_thrift_vec::<parquet::file::metadata::PageEncodingStats, parquet::parquet_thrift::ThriftSliceInputProtocol>",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+        "bucket": "other",
+        "share": 9.195786450790349,
+        "physical_symbols": [
+          "_RINvNtCs4dYY7LrJgxc_7parquet14parquet_thrift15read_thrift_vecNtNtNtB4_4file8metadata17PageEncodingStatsNtB2_24ThriftSliceInputProtocolEB4_"
+        ]
+      },
+      {
+        "function": "__memcpy_ifunc_target",
+        "source_file": "",
+        "bucket": "memcpy",
+        "share": 8.193149887977025,
+        "physical_symbols": [
+          "__memcpy_ifunc_target"
+        ]
+      },
+      {
+        "function": "parquet::schema::types::build_tree",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.05",
+        "bucket": "other",
+        "share": 6.260908314456534,
+        "physical_symbols": [
+          "_RNvNtNtCs4dYY7LrJgxc_7parquet6schema5types10build_tree"
+        ]
+      },
+      {
+        "function": "<parquet::parquet_thrift::ThriftSliceInputProtocol as parquet::parquet_thrift::ThriftCompactInputProtocol>::skip_till_depth",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+        "bucket": "other",
+        "share": 5.9118422518474505,
+        "physical_symbols": [
+          "_RNvYNtNtCs4dYY7LrJgxc_7parquet14parquet_thrift24ThriftSliceInputProtocolNtB4_26ThriftCompactInputProtocol15skip_till_depthB6_.llvm.8519638054112048313"
+        ]
+      },
+      {
+        "function": "libc_malloc_internal_a9c90",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 5.680369366358449,
+        "physical_symbols": [
+          "libc_malloc_internal_a9c90"
+        ]
+      },
+      {
+        "function": "parquet::schema::types::schema_from_array_helper",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.05",
+        "bucket": "other",
+        "share": 5.003280230730192,
+        "physical_symbols": [
+          "_RNvNtNtCs4dYY7LrJgxc_7parquet6schema5types24schema_from_array_helper"
+        ]
+      },
+      {
+        "function": "<&str as parquet::parquet_thrift::ReadThrift<parquet::parquet_thrift::ThriftSliceInputProtocol>>::read_thrift",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+        "bucket": "other",
+        "share": 4.700013616052088,
+        "physical_symbols": [
+          "_RNvXsl_NtCs4dYY7LrJgxc_7parquet14parquet_thriftReINtB5_10ReadThriftNtB5_24ThriftSliceInputProtocolE11read_thriftB7_"
+        ]
+      },
+      {
+        "function": "<alloc::sync::Arc<parquet::schema::types::ColumnDescriptor>>::drop_slow",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+        "bucket": "other",
+        "share": 4.614603834775397,
+        "physical_symbols": [
+          "_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtNtNtCs4dYY7LrJgxc_7parquet6schema5types16ColumnDescriptorE9drop_slowBL_"
+        ]
+      },
+      {
+        "function": "<parquet::schema::types::PrimitiveTypeBuilder>::build",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.05",
+        "bucket": "other",
+        "share": 4.373228365949967,
+        "physical_symbols": [
+          "_RNvMs0_NtNtCs4dYY7LrJgxc_7parquet6schema5typesNtB5_20PrimitiveTypeBuilder5build"
+        ]
+      }
+    ],
+    "decode metadata with stats mask": [
+      {
+        "function": "parquet::file::metadata::thrift::read_row_group",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+        "bucket": "other",
+        "share": 19.611853872073834,
+        "physical_symbols": [
+          "_RNvNtNtNtCs4dYY7LrJgxc_7parquet4file8metadata6thrift14read_row_group"
+        ]
+      },
+      {
+        "function": "__memcpy_ifunc_target",
+        "source_file": "",
+        "bucket": "memcpy",
+        "share": 10.326188993962392,
+        "physical_symbols": [
+          "__memcpy_ifunc_target"
+        ]
+      },
+      {
+        "function": "parquet::schema::types::build_tree",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.05",
+        "bucket": "other",
+        "share": 6.7974979989920845,
+        "physical_symbols": [
+          "_RNvNtNtCs4dYY7LrJgxc_7parquet6schema5types10build_tree"
+        ]
+      },
+      {
+        "function": "libc_malloc_internal_a9c90",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 5.421002183816046,
+        "physical_symbols": [
+          "libc_malloc_internal_a9c90"
+        ]
+      },
+      {
+        "function": "<&str as parquet::parquet_thrift::ReadThrift<parquet::parquet_thrift::ThriftSliceInputProtocol>>::read_thrift",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+        "bucket": "other",
+        "share": 5.240170357414599,
+        "physical_symbols": [
+          "_RNvXsl_NtCs4dYY7LrJgxc_7parquet14parquet_thriftReINtB5_10ReadThriftNtB5_24ThriftSliceInputProtocolE11read_thriftB7_"
+        ]
+      },
+      {
+        "function": "parquet::schema::types::schema_from_array_helper",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.05",
+        "bucket": "other",
+        "share": 5.110722437968755,
+        "physical_symbols": [
+          "_RNvNtNtCs4dYY7LrJgxc_7parquet6schema5types24schema_from_array_helper"
+        ]
+      },
+      {
+        "function": "<alloc::sync::Arc<parquet::schema::types::ColumnDescriptor>>::drop_slow",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+        "bucket": "other",
+        "share": 4.882459312839059,
+        "physical_symbols": [
+          "_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtNtNtCs4dYY7LrJgxc_7parquet6schema5types16ColumnDescriptorE9drop_slowBL_"
+        ]
+      },
+      {
+        "function": "<parquet::schema::types::PrimitiveTypeBuilder>::build",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.05",
+        "bucket": "other",
+        "share": 4.573167719048607,
+        "physical_symbols": [
+          "_RNvMs0_NtNtCs4dYY7LrJgxc_7parquet6schema5typesNtB5_20PrimitiveTypeBuilder5build"
+        ]
+      },
+      {
+        "function": "<alloc::sync::Arc<parquet::schema::types::Type>>::drop_slow",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+        "bucket": "other",
+        "share": 3.94272670678564,
+        "physical_symbols": [
+          "_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtNtNtCs4dYY7LrJgxc_7parquet6schema5types4TypeE9drop_slowBL_"
+        ]
+      },
+      {
+        "function": "libc_malloc_internal_ab650",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 3.3794800343876914,
+        "physical_symbols": [
+          "libc_malloc_internal_ab650"
+        ]
+      }
+    ],
+    "decode parquet metadata": [
+      {
+        "function": "parquet::file::metadata::thrift::read_row_group",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+        "bucket": "other",
+        "share": 14.466921487809502,
+        "physical_symbols": [
+          "_RNvNtNtNtCs4dYY7LrJgxc_7parquet4file8metadata6thrift14read_row_group"
+        ]
+      },
+      {
+        "function": "parquet::parquet_thrift::read_thrift_vec::<parquet::file::metadata::PageEncodingStats, parquet::parquet_thrift::ThriftSliceInputProtocol>",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+        "bucket": "other",
+        "share": 9.087733655352741,
+        "physical_symbols": [
+          "_RINvNtCs4dYY7LrJgxc_7parquet14parquet_thrift15read_thrift_vecNtNtNtB4_4file8metadata17PageEncodingStatsNtB2_24ThriftSliceInputProtocolEB4_"
+        ]
+      },
+      {
+        "function": "__memcpy_ifunc_target",
+        "source_file": "",
+        "bucket": "memcpy",
+        "share": 7.9390425245257035,
+        "physical_symbols": [
+          "__memcpy_ifunc_target"
+        ]
+      },
+      {
+        "function": "parquet::schema::types::build_tree",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.05",
+        "bucket": "other",
+        "share": 6.787357411602678,
+        "physical_symbols": [
+          "_RNvNtNtCs4dYY7LrJgxc_7parquet6schema5types10build_tree"
+        ]
+      },
+      {
+        "function": "parquet::schema::types::schema_from_array_helper",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.05",
+        "bucket": "other",
+        "share": 5.7145138272073135,
+        "physical_symbols": [
+          "_RNvNtNtCs4dYY7LrJgxc_7parquet6schema5types24schema_from_array_helper"
+        ]
+      },
+      {
+        "function": "libc_malloc_internal_ab650",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 4.814323210347202,
+        "physical_symbols": [
+          "libc_malloc_internal_ab650"
+        ]
+      },
+      {
+        "function": "<alloc::sync::Arc<parquet::schema::types::ColumnDescriptor>>::drop_slow",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+        "bucket": "other",
+        "share": 4.7045438668276764,
+        "physical_symbols": [
+          "_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtNtNtCs4dYY7LrJgxc_7parquet6schema5types16ColumnDescriptorE9drop_slowBL_"
+        ]
+      },
+      {
+        "function": "libc_malloc_internal_a9c90",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 4.467021287212702,
+        "physical_symbols": [
+          "libc_malloc_internal_a9c90"
+        ]
+      },
+      {
+        "function": "<&str as parquet::parquet_thrift::ReadThrift<parquet::parquet_thrift::ThriftSliceInputProtocol>>::read_thrift",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+        "bucket": "other",
+        "share": 4.254448558397621,
+        "physical_symbols": [
+          "_RNvXsl_NtCs4dYY7LrJgxc_7parquet14parquet_thriftReINtB5_10ReadThriftNtB5_24ThriftSliceInputProtocolE11read_thriftB7_"
+        ]
+      },
+      {
+        "function": "<alloc::sync::Arc<parquet::schema::types::Type>>::drop_slow",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+        "bucket": "other",
+        "share": 3.8332950768954404,
+        "physical_symbols": [
+          "_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtNtNtCs4dYY7LrJgxc_7parquet6schema5types4TypeE9drop_slowBL_"
+        ]
+      }
+    ],
+    "decode parquet metadata (wide)": [
+      {
+        "function": "parquet::file::metadata::thrift::read_row_group",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+        "bucket": "other",
+        "share": 37.4060742621996,
+        "physical_symbols": [
+          "_RNvNtNtNtCs4dYY7LrJgxc_7parquet4file8metadata6thrift14read_row_group"
+        ]
+      },
+      {
+        "function": "parquet::parquet_thrift::read_thrift_vec::<parquet::file::metadata::PageEncodingStats, parquet::parquet_thrift::ThriftSliceInputProtocol>",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+        "bucket": "other",
+        "share": 17.61841565062967,
+        "physical_symbols": [
+          "_RINvNtCs4dYY7LrJgxc_7parquet14parquet_thrift15read_thrift_vecNtNtNtB4_4file8metadata17PageEncodingStatsNtB2_24ThriftSliceInputProtocolEB4_"
+        ]
+      },
+      {
+        "function": "__memcpy_ifunc_target",
+        "source_file": "",
+        "bucket": "memcpy",
+        "share": 16.189121322932678,
+        "physical_symbols": [
+          "__memcpy_ifunc_target"
+        ]
+      },
+      {
+        "function": "core::ptr::drop_glue::<parquet::file::metadata::ColumnChunkMetaData>",
+        "source_file": "metadata.51c2dd6e8e228f34-cgu.01",
+        "bucket": "other",
+        "share": 9.129533975576921,
+        "physical_symbols": [
+          "_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCs4dYY7LrJgxc_7parquet4file8metadata19ColumnChunkMetaDataECs71dcoFlks0O_8metadata.llvm.14837539243718277370"
+        ]
+      },
+      {
+        "function": "libc_malloc_internal_a9bb0",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 2.8394932067941605,
+        "physical_symbols": [
+          "libc_malloc_internal_a9bb0"
+        ]
+      },
+      {
+        "function": "<parquet::file::metadata::PageEncodingStats as parquet::parquet_thrift::ReadThrift<parquet::parquet_thrift::ThriftSliceInputProtocol>>::read_thrift",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+        "bucket": "other",
+        "share": 2.5731116988265845,
+        "physical_symbols": [
+          "_RNvXsr_NtNtCs4dYY7LrJgxc_7parquet4file8metadataNtB5_17PageEncodingStatsINtNtB9_14parquet_thrift10ReadThriftNtB1a_24ThriftSliceInputProtocolE11read_thriftB9_"
+        ]
+      },
+      {
+        "function": "libc_malloc_internal_ab650",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 1.78351489922377,
+        "physical_symbols": [
+          "libc_malloc_internal_ab650"
+        ]
+      },
+      {
+        "function": "libc_malloc_internal_a9c90",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 1.7271833258542826,
+        "physical_symbols": [
+          "libc_malloc_internal_a9c90"
+        ]
+      },
+      {
+        "function": "parquet::schema::types::build_tree",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.05",
+        "bucket": "other",
+        "share": 1.2278373449688267,
+        "physical_symbols": [
+          "_RNvNtNtCs4dYY7LrJgxc_7parquet6schema5types10build_tree"
+        ]
+      },
+      {
+        "function": "parquet::schema::types::schema_from_array_helper",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.05",
+        "bucket": "other",
+        "share": 0.9853251477510335,
+        "physical_symbols": [
+          "_RNvNtNtCs4dYY7LrJgxc_7parquet6schema5types24schema_from_array_helper"
+        ]
+      }
+    ],
+    "decode parquet metadata no path_in_schema (wide)": [
+      {
+        "function": "parquet::file::metadata::thrift::read_row_group",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+        "bucket": "other",
+        "share": 33.18777292576419,
+        "physical_symbols": [
+          "_RNvNtNtNtCs4dYY7LrJgxc_7parquet4file8metadata6thrift14read_row_group"
+        ]
+      },
+      {
+        "function": "parquet::parquet_thrift::read_thrift_vec::<parquet::file::metadata::PageEncodingStats, parquet::parquet_thrift::ThriftSliceInputProtocol>",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+        "bucket": "other",
+        "share": 18.852312171089462,
+        "physical_symbols": [
+          "_RINvNtCs4dYY7LrJgxc_7parquet14parquet_thrift15read_thrift_vecNtNtNtB4_4file8metadata17PageEncodingStatsNtB2_24ThriftSliceInputProtocolEB4_"
+        ]
+      },
+      {
+        "function": "__memcpy_ifunc_target",
+        "source_file": "",
+        "bucket": "memcpy",
+        "share": 17.37319449109842,
+        "physical_symbols": [
+          "__memcpy_ifunc_target"
+        ]
+      },
+      {
+        "function": "core::ptr::drop_glue::<parquet::file::metadata::ColumnChunkMetaData>",
+        "source_file": "metadata.51c2dd6e8e228f34-cgu.01",
+        "bucket": "other",
+        "share": 10.281043556152726,
+        "physical_symbols": [
+          "_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCs4dYY7LrJgxc_7parquet4file8metadata19ColumnChunkMetaDataECs71dcoFlks0O_8metadata.llvm.14837539243718277370"
+        ]
+      },
+      {
+        "function": "libc_malloc_internal_a9bb0",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 3.0870003359086327,
+        "physical_symbols": [
+          "libc_malloc_internal_a9bb0"
+        ]
+      },
+      {
+        "function": "<parquet::file::metadata::PageEncodingStats as parquet::parquet_thrift::ReadThrift<parquet::parquet_thrift::ThriftSliceInputProtocol>>::read_thrift",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+        "bucket": "other",
+        "share": 3.0825215541372746,
+        "physical_symbols": [
+          "_RNvXsr_NtNtCs4dYY7LrJgxc_7parquet4file8metadataNtB5_17PageEncodingStatsINtNtB9_14parquet_thrift10ReadThriftNtB1a_24ThriftSliceInputProtocolE11read_thriftB9_"
+        ]
+      },
+      {
+        "function": "libc_malloc_internal_a9c90",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 1.9001231664987124,
+        "physical_symbols": [
+          "libc_malloc_internal_a9c90"
+        ]
+      },
+      {
+        "function": "libc_malloc_internal_ab650",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 1.876609562199082,
+        "physical_symbols": [
+          "libc_malloc_internal_ab650"
+        ]
+      },
+      {
+        "function": "parquet::schema::types::build_tree",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.05",
+        "bucket": "other",
+        "share": 1.2540588959802934,
+        "physical_symbols": [
+          "_RNvNtNtCs4dYY7LrJgxc_7parquet6schema5types10build_tree"
+        ]
+      },
+      {
+        "function": "<parquet::schema::types::PrimitiveTypeBuilder>::build",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.05",
+        "bucket": "other",
+        "share": 1.0771470160116448,
+        "physical_symbols": [
+          "_RNvMs0_NtNtCs4dYY7LrJgxc_7parquet6schema5typesNtB5_20PrimitiveTypeBuilder5build"
+        ]
+      }
+    ],
+    "decode parquet metadata w/ size stats (wide)": [
+      {
+        "function": "parquet::file::metadata::thrift::read_row_group",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+        "bucket": "other",
+        "share": 40.982502688415195,
+        "physical_symbols": [
+          "_RNvNtNtNtCs4dYY7LrJgxc_7parquet4file8metadata6thrift14read_row_group"
+        ]
+      },
+      {
+        "function": "__memcpy_ifunc_target",
+        "source_file": "",
+        "bucket": "memcpy",
+        "share": 15.77974090712656,
+        "physical_symbols": [
+          "__memcpy_ifunc_target"
+        ]
+      },
+      {
+        "function": "core::ptr::drop_glue::<parquet::file::metadata::ColumnChunkMetaData>",
+        "source_file": "metadata.51c2dd6e8e228f34-cgu.01",
+        "bucket": "other",
+        "share": 8.413985789087548,
+        "physical_symbols": [
+          "_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCs4dYY7LrJgxc_7parquet4file8metadata19ColumnChunkMetaDataECs71dcoFlks0O_8metadata.llvm.14837539243718277370"
+        ]
+      },
+      {
+        "function": "parquet::parquet_thrift::read_thrift_vec::<i64, parquet::parquet_thrift::ThriftSliceInputProtocol>",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+        "bucket": "other",
+        "share": 7.260228540416679,
+        "physical_symbols": [
+          "_RINvNtCs4dYY7LrJgxc_7parquet14parquet_thrift15read_thrift_vecxNtB2_24ThriftSliceInputProtocolEB4_"
+        ]
+      },
+      {
+        "function": "libc_malloc_internal_a9bb0",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 4.219053074843469,
+        "physical_symbols": [
+          "libc_malloc_internal_a9bb0"
+        ]
+      },
+      {
+        "function": "<parquet::file::metadata::PageEncodingStats as parquet::parquet_thrift::ReadThrift<parquet::parquet_thrift::ThriftSliceInputProtocol>>::read_thrift",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+        "bucket": "other",
+        "share": 3.0351453754233626,
+        "physical_symbols": [
+          "_RNvXsr_NtNtCs4dYY7LrJgxc_7parquet4file8metadataNtB5_17PageEncodingStatsINtNtB9_14parquet_thrift10ReadThriftNtB1a_24ThriftSliceInputProtocolE11read_thriftB9_"
+        ]
+      },
+      {
+        "function": "<parquet::parquet_thrift::ThriftSliceInputProtocol as parquet::parquet_thrift::ThriftCompactInputProtocol>::read_list_begin",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+        "bucket": "other",
+        "share": 3.021075165073718,
+        "physical_symbols": [
+          "_RNvYNtNtCs4dYY7LrJgxc_7parquet14parquet_thrift24ThriftSliceInputProtocolNtB4_26ThriftCompactInputProtocol15read_list_beginB6_"
+        ]
+      },
+      {
+        "function": "libc_malloc_internal_ab650",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 2.9517291283504687,
+        "physical_symbols": [
+          "libc_malloc_internal_ab650"
+        ]
+      },
+      {
+        "function": "libc_malloc_internal_a9c90",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 2.70851549230661,
+        "physical_symbols": [
+          "libc_malloc_internal_a9c90"
+        ]
+      },
+      {
+        "function": "malloc",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 1.6904352720073166,
+        "physical_symbols": [
+          "malloc"
+        ]
+      }
+    ],
+    "open(default)": [
+      {
+        "function": "parquet::file::metadata::thrift::read_row_group",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+        "bucket": "other",
+        "share": 14.847304409884327,
+        "physical_symbols": [
+          "_RNvNtNtNtCs4dYY7LrJgxc_7parquet4file8metadata6thrift14read_row_group"
+        ]
+      },
+      {
+        "function": "__memcpy_ifunc_target",
+        "source_file": "",
+        "bucket": "memcpy",
+        "share": 8.466898609335196,
+        "physical_symbols": [
+          "__memcpy_ifunc_target"
+        ]
+      },
+      {
+        "function": "parquet::parquet_thrift::read_thrift_vec::<parquet::file::metadata::PageEncodingStats, parquet::parquet_thrift::ThriftSliceInputProtocol>",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+        "bucket": "other",
+        "share": 7.790894763448215,
+        "physical_symbols": [
+          "_RINvNtCs4dYY7LrJgxc_7parquet14parquet_thrift15read_thrift_vecNtNtNtB4_4file8metadata17PageEncodingStatsNtB2_24ThriftSliceInputProtocolEB4_"
+        ]
+      },
+      {
+        "function": "parquet::schema::types::build_tree",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.05",
+        "bucket": "other",
+        "share": 6.240645474639944,
+        "physical_symbols": [
+          "_RNvNtNtCs4dYY7LrJgxc_7parquet6schema5types10build_tree"
+        ]
+      },
+      {
+        "function": "parquet::schema::types::schema_from_array_helper",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.05",
+        "bucket": "other",
+        "share": 5.442723046576863,
+        "physical_symbols": [
+          "_RNvNtNtCs4dYY7LrJgxc_7parquet6schema5types24schema_from_array_helper"
+        ]
+      },
+      {
+        "function": "libc_malloc_internal_ab650",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 5.0670552201968535,
+        "physical_symbols": [
+          "libc_malloc_internal_ab650"
+        ]
+      },
+      {
+        "function": "<alloc::sync::Arc<parquet::schema::types::ColumnDescriptor>>::drop_slow",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+        "bucket": "other",
+        "share": 4.181906489438679,
+        "physical_symbols": [
+          "_RNvMsn_NtCscdodAO9FK5_5alloc4syncINtB5_3ArcNtNtNtCs4dYY7LrJgxc_7parquet6schema5types16ColumnDescriptorE9drop_slowBL_"
+        ]
+      },
+      {
+        "function": "libc_malloc_internal_a9c90",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 3.983664892404373,
+        "physical_symbols": [
+          "libc_malloc_internal_a9c90"
+        ]
+      },
+      {
+        "function": "<&str as parquet::parquet_thrift::ReadThrift<parquet::parquet_thrift::ThriftSliceInputProtocol>>::read_thrift",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+        "bucket": "other",
+        "share": 3.9618583167305994,
+        "physical_symbols": [
+          "_RNvXsl_NtCs4dYY7LrJgxc_7parquet14parquet_thriftReINtB5_10ReadThriftNtB5_24ThriftSliceInputProtocolE11read_thriftB7_"
+        ]
+      },
+      {
+        "function": "libc_malloc_internal_a9bb0",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 3.420658756826945,
+        "physical_symbols": [
+          "libc_malloc_internal_a9bb0"
+        ]
+      }
+    ],
+    "open(page index)": [
+      {
+        "function": "parquet::file::page_index::index_reader::decode_offset_index",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+        "bucket": "other",
+        "share": 56.032861725341135,
+        "physical_symbols": [
+          "_RNvNtNtNtCs4dYY7LrJgxc_7parquet4file10page_index12index_reader19decode_offset_index"
+        ]
+      },
+      {
+        "function": "parquet::parquet_thrift::read_thrift_vec::<&[u8], parquet::parquet_thrift::ThriftSliceInputProtocol>",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+        "bucket": "other",
+        "share": 14.215612336219293,
+        "physical_symbols": [
+          "_RINvNtCs4dYY7LrJgxc_7parquet14parquet_thrift15read_thrift_vecRShNtB2_24ThriftSliceInputProtocolEB4_"
+        ]
+      },
+      {
+        "function": "parquet::file::page_index::index_reader::decode_column_index",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+        "bucket": "other",
+        "share": 4.275644313051173,
+        "physical_symbols": [
+          "_RNvNtNtNtCs4dYY7LrJgxc_7parquet4file10page_index12index_reader19decode_column_index"
+        ]
+      },
+      {
+        "function": "parquet::parquet_thrift::read_thrift_vec::<i64, parquet::parquet_thrift::ThriftSliceInputProtocol>",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.09",
+        "bucket": "other",
+        "share": 4.205255060484479,
+        "physical_symbols": [
+          "_RINvNtCs4dYY7LrJgxc_7parquet14parquet_thrift15read_thrift_vecxNtB2_24ThriftSliceInputProtocolEB4_"
+        ]
+      },
+      {
+        "function": "__memcpy_ifunc_target",
+        "source_file": "",
+        "bucket": "memcpy",
+        "share": 3.866381087413396,
+        "physical_symbols": [
+          "__memcpy_ifunc_target"
+        ]
+      },
+      {
+        "function": "<parquet::file::page_index::column_index::PrimitiveColumnIndex<i32>>::try_new",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.07",
+        "bucket": "other",
+        "share": 3.0046155238468732,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs4dYY7LrJgxc_7parquet4file10page_index12column_indexINtB4_20PrimitiveColumnIndexlE7try_newBa_"
+        ]
+      },
+      {
+        "function": "<parquet::file::page_index::column_index::ByteArrayColumnIndex>::try_new",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.07",
+        "bucket": "other",
+        "share": 2.0955886049855703,
+        "physical_symbols": [
+          "_RNvMs3_NtNtNtCs4dYY7LrJgxc_7parquet4file10page_index12column_indexNtB5_20ByteArrayColumnIndex7try_new"
+        ]
+      },
+      {
+        "function": "libc_malloc_internal_ab650",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 1.5545969209729806,
+        "physical_symbols": [
+          "libc_malloc_internal_ab650"
+        ]
+      },
+      {
+        "function": "<parquet::file::page_index::column_index::PrimitiveColumnIndex<f64>>::try_new",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.07",
+        "bucket": "other",
+        "share": 0.987460657435619,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs4dYY7LrJgxc_7parquet4file10page_index12column_indexINtB4_20PrimitiveColumnIndexdE7try_newBa_"
+        ]
+      },
+      {
+        "function": "parquet::file::metadata::thrift::read_row_group",
+        "source_file": "parquet.3137ab70dfbc3374-cgu.04",
+        "bucket": "other",
+        "share": 0.9512604704013193,
+        "physical_symbols": [
+          "_RNvNtNtNtCs4dYY7LrJgxc_7parquet4file8metadata6thrift14read_row_group"
+        ]
+      }
+    ]
+  },
+  "per_case_meta": {
+    "decode metadata (wide) with schema": {
+      "samples": 100193,
+      "no_samples": false
+    },
+    "decode metadata (wide) with skip PES": {
+      "samples": 101239,
+      "no_samples": false
+    },
+    "decode metadata (wide) with skip all stats": {
+      "samples": 101072,
+      "no_samples": false
+    },
+    "decode metadata (wide) with skip column stats": {
+      "samples": 99175,
+      "no_samples": false
+    },
+    "decode metadata (wide) with skip size stats": {
+      "samples": 98642,
+      "no_samples": false
+    },
+    "decode metadata (wide) with stats mask": {
+      "samples": 97067,
+      "no_samples": false
+    },
+    "decode metadata with schema": {
+      "samples": 100801,
+      "no_samples": false
+    },
+    "decode metadata with skip PES": {
+      "samples": 100433,
+      "no_samples": false
+    },
+    "decode metadata with skip column stats": {
+      "samples": 80787,
+      "no_samples": false
+    },
+    "decode metadata with stats mask": {
+      "samples": 101199,
+      "no_samples": false
+    },
+    "decode parquet metadata": {
+      "samples": 100201,
+      "no_samples": false
+    },
+    "decode parquet metadata (wide)": {
+      "samples": 104737,
+      "no_samples": false
+    },
+    "decode parquet metadata no path_in_schema (wide)": {
+      "samples": 89310,
+      "no_samples": false
+    },
+    "decode parquet metadata w/ size stats (wide)": {
+      "samples": 99501,
+      "no_samples": false
+    },
+    "open(default)": {
+      "samples": 100887,
+      "no_samples": false
+    },
+    "open(page index)": {
+      "samples": 99447,
+      "no_samples": false
+    }
+  }
+}
