@@ -23,10 +23,36 @@
     "toolchain_note": "arrow-rs's own rust-toolchain.toml names 1.96.1; round 3 overrides it (codebases.json `toolchain`, D3-16)",
     "worktrees": "work/arrow-rs-r3-wt",
     "bench_cwd": "work/arrow-rs-r3/parquet",
-    "decisions": ["D3-1", "D3-16", "D3-17"],
+    "decisions": [
+      "D3-1",
+      "D3-16",
+      "D3-17"
+    ],
     "recorded": "2026-11-29",
     "recorded_from": "git -C work/arrow-rs-r3 rev-parse r3/base; git submodule status; RUSTUP_TOOLCHAIN=1.97.1 rustc -V"
   },
-  "cqlite": null,
-  "cqlite_note": "waiting for the H1 merge (D3-6): the round 3 CQLite base is GitHub main right after the owner merges the H1 PR; nothing is recorded for CQLite until then"
+  "cqlite": {
+    "clone": "work/cqlite-r3",
+    "origin": "https://github.com/pmcfadin/cqlite.git",
+    "base_commit": "d2ae6d8d8f6dcfc93b2dad889e00f0b4fb8e38e1",
+    "base_is": "GitHub main right after the squash merge of PR #4660 (the H1 fix, issue #4651), merged 2026-11-30T15:44:12Z by the controller on the owner's instruction",
+    "branch": "r3/base",
+    "package": "cqlite-core",
+    "worktrees": "work/cqlite-r3-wt",
+    "datasets": {
+      "root": "work/cqlite-datasets-r3 (symlink to work/cqlite-datasets-r3.d/datasets: fetch-datasets.sh requires the final path component to be `datasets`)",
+      "tag": "datasets-v4",
+      "asset": "cassandra5-small-full-v4.0.tar.gz",
+      "sha256": "820a8031cfbd8badb690b22f5966123def6e2e84dada64131f63355deaffe714",
+      "data_db_files": 161,
+      "fetched_with": "test-data/scripts/fetch-datasets.sh at the base commit"
+    },
+    "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+    "decisions": [
+      "D3-6",
+      "D3-14",
+      "D3-28"
+    ],
+    "recorded": "2026-11-30"
+  }
 }

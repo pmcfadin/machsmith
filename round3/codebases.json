@@ -14,7 +14,7 @@
     "env": {
       "CQLITE_DATASETS_ROOT": "/home/dev/projects/machsmith/work/cqlite-datasets-r3"
     },
-    "base_commit": null,
+    "base_commit": "d2ae6d8d8f6dcfc93b2dad889e00f0b4fb8e38e1",
     "source_marker": "/cqlite-core/",
     "test": {
       "mode": "cqlite-gate",
