@@ -1,0 +1,1460 @@
+{
+  "samples": 598155,
+  "per_case": {
+    "cache_operations/borrow_trait_lookup": {
+      "own_decoding": 4.1712798108860225,
+      "allocator": 0.022941041523285157,
+      "memcpy": 0.0059846195278135195,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0009974365879689198,
+      "other_cqlite": 0.0,
+      "bench_harness": 0.27230018851551513,
+      "other": 95.5264969029594
+    },
+    "index_lookup_cold/position_0": {
+      "own_decoding": 5.129514243440932,
+      "allocator": 0.020838977222997896,
+      "memcpy": 0.004167795444599579,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 0.0,
+      "bench_harness": 0.20422197678537937,
+      "other": 94.64125700710609
+    },
+    "index_lookup_warm/hot_keys": {
+      "own_decoding": 2.493857371651397,
+      "allocator": 0.022879425427994468,
+      "memcpy": 0.01094233390034518,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0009947576273041073,
+      "other_cqlite": 0.0,
+      "bench_harness": 0.2427208610622022,
+      "other": 97.22860525033076
+    },
+    "lookup_distribution/random_access": {
+      "own_decoding": 5.220883534136546,
+      "allocator": 0.01998041918919459,
+      "memcpy": 0.005994125756758377,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 0.0,
+      "bench_harness": 0.23177286259465724,
+      "other": 94.52136905832285
+    },
+    "lookup_distribution/sequential_access": {
+      "own_decoding": 3.934861685151596,
+      "allocator": 0.030725620211511206,
+      "memcpy": 0.0039645961563240266,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 0.0,
+      "bench_harness": 0.2854509232553299,
+      "other": 95.74499717522524
+    },
+    "lookup_throughput/1000_lookups": {
+      "own_decoding": 0.0,
+      "allocator": 0.023902954006732667,
+      "memcpy": 0.00896360775252475,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0009959564169471943,
+      "other_cqlite": 0.0,
+      "bench_harness": 0.23902954006732666,
+      "other": 99.72710794175647
+    }
+  },
+  "workload": {
+    "own_decoding": 3.478696993254257,
+    "allocator": 0.02357248539258219,
+    "memcpy": 0.0066872298986048765,
+    "decompression": 0.0,
+    "checksum": 0.0,
+    "sync": 0.0005015422423953657,
+    "other_cqlite": 0.0,
+    "bench_harness": 0.2462572410161246,
+    "other": 96.24428450819603
+  },
+  "workload_dir": "/home/dev/projects/machsmith/work/r3-profile/cqlite/B/partition_lookup",
+  "codebase": "cqlite",
+  "commit": "d2ae6d8d8f6dcfc93b2dad889e00f0b4fb8e38e1",
+  "case_filter": null,
+  "callgraph": false,
+  "case_samples": {
+    "cache_operations/borrow_trait_lookup": 100257,
+    "index_lookup_cold/position_0": 95974,
+    "index_lookup_warm/hot_keys": 100527,
+    "lookup_distribution/random_access": 100098,
+    "lookup_distribution/sequential_access": 100893,
+    "lookup_throughput/1000_lookups": 100406
+  },
+  "top_self": [
+    {
+      "function": "__bcmp_ifunc_target",
+      "source_file": "",
+      "bucket": "other",
+      "share": 35.666842206451506,
+      "physical_symbols": [
+        "__bcmp_ifunc_target"
+      ]
+    },
+    {
+      "function": "<rustc_hash::FxHasher as core::hash::Hasher>::write",
+      "source_file": "/home/dev/.cache-dev/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/rustc-hash-1.1.0/src/lib.rs",
+      "bucket": "other",
+      "share": 7.676939923598399,
+      "physical_symbols": [
+        "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition",
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_"
+      ]
+    },
+    {
+      "function": "<[u8] as core::cmp::PartialEq>::eq",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+      "bucket": "other",
+      "share": 6.237513687923698,
+      "physical_symbols": [
+        "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition",
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_"
+      ]
+    },
+    {
+      "function": "<hashbrown::raw::RawTableInner>::probe_seq",
+      "source_file": "/rust/deps/hashbrown-0.17.1/src/raw.rs",
+      "bucket": "other",
+      "share": 5.443572318211834,
+      "physical_symbols": [
+        "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition",
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_"
+      ]
+    },
+    {
+      "function": "<hashbrown::raw::RawTableInner>::find_inner",
+      "source_file": "/rust/deps/hashbrown-0.17.1/src/raw.rs",
+      "bucket": "other",
+      "share": 4.885355802425793,
+      "physical_symbols": [
+        "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition",
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_"
+      ]
+    },
+    {
+      "function": "<hashbrown::control::bitmask::BitMask>::lowest_set_bit",
+      "source_file": "/rust/deps/hashbrown-0.17.1/src/control/bitmask.rs",
+      "bucket": "other",
+      "share": 3.639357691568239,
+      "physical_symbols": [
+        "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition",
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_"
+      ]
+    },
+    {
+      "function": "<cqlite_core::storage::sstable::index_reader::IndexReader>::lookup_partition",
+      "source_file": "/home/dev/.cache-dev/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/rustc-hash-1.1.0/src/lib.rs",
+      "bucket": "own_decoding",
+      "share": 3.478696993254257,
+      "physical_symbols": [
+        "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+      ]
+    },
+    {
+      "function": "<usize as core::slice::index::SliceIndex<[cqlite_core::storage::sstable::index_reader::PartitionIndexEntry]>>::get",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/index.rs",
+      "bucket": "other",
+      "share": 2.9472293970626344,
+      "physical_symbols": [
+        "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition",
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_"
+      ]
+    },
+    {
+      "function": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+      "bucket": "other",
+      "share": 2.891725388904214,
+      "physical_symbols": [
+        "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition",
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_"
+      ]
+    },
+    {
+      "function": "<alloc::sync::Arc<[u8]> as core::ops::deref::Deref>::deref",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/sync.rs",
+      "bucket": "other",
+      "share": 2.8857068819954694,
+      "physical_symbols": [
+        "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition",
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_"
+      ]
+    },
+    {
+      "function": "<hashbrown::map::HashMap<alloc::sync::Arc<[u8]>, usize, core::hash::BuildHasherDefault<rustc_hash::FxHasher>>>::get::<[u8]>",
+      "source_file": "/rust/deps/hashbrown-0.17.1/src/map.rs",
+      "bucket": "other",
+      "share": 2.690439768956207,
+      "physical_symbols": [
+        "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+      ]
+    },
+    {
+      "function": "core::core_arch::x86::sse2::_mm_movemask_epi8",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/../../stdarch/crates/core_arch/src/x86/sse2.rs",
+      "bucket": "other",
+      "share": 2.2285193637100753,
+      "physical_symbols": [
+        "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition",
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_"
+      ]
+    },
+    {
+      "function": "<usize as core::ops::bit::BitXor>::bitxor",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ops/bit.rs",
+      "bucket": "other",
+      "share": 1.9780826040073225,
+      "physical_symbols": [
+        "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition",
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_"
+      ]
+    },
+    {
+      "function": "<*mut (alloc::sync::Arc<[u8]>, usize)>::sub",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mut_ptr.rs",
+      "bucket": "other",
+      "share": 1.8062207956131773,
+      "physical_symbols": [
+        "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition",
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_"
+      ]
+    },
+    {
+      "function": "core::slice::index::get_offset_len_noubcheck::<u8>",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/index.rs",
+      "bucket": "other",
+      "share": 1.781143683493409,
+      "physical_symbols": [
+        "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition",
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_",
+        "_RNvMs4_NtNtCsjdQVitYQfOy_5gimli4read5dwarfINtB5_4UnitINtNtB7_12endian_slice11EndianSliceNtNtB9_9endianity12LittleEndianEjE3newCsbmQrzDkredu_9backtrace"
+      ]
+    },
+    {
+      "function": "<u64 as core::cmp::PartialOrd>::lt",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/cmp.rs",
+      "bucket": "other",
+      "share": 1.7149401074972206,
+      "physical_symbols": [
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterINtNtCs4NRVxsYgnAr_4core6option6OptionRNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_reader19PartitionIndexEntryENCNCNvCs7gjzJVhQwsy_16partition_lookup22bench_cache_operations00EB31_",
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterINtNtCs4NRVxsYgnAr_4core6option6OptionRNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_reader19PartitionIndexEntryENCNCNvCs7gjzJVhQwsy_16partition_lookup32bench_lookup_by_key_distribution00EB31_",
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterINtNtCs4NRVxsYgnAr_4core6option6OptionRNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_reader19PartitionIndexEntryENCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_index_lookup_warm00EB31_",
+        "_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort8unstable9quicksort9quicksortNtNtNtNtCsbmQrzDkredu_9backtrace9symbolize5gimli3elf9ParsedSymNCINvMB8_SB17_20sort_unstable_by_keyyNCNvMs_B19_NtB19_6Object5parses1_0E0EB1f_",
+        "_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6stable5drift4sortNtNtCsg1zDtaKmHFi_9addr2line4unit9UnitRangeNCINvMNtCscdodAO9FK5_5alloc5sliceSBW_11sort_by_keyyNCNvMs_BY_INtBY_8ResUnitsINtNtNtCsjdQVitYQfOy_5gimli4read12endian_slice11EndianSliceNtNtB2Y_9endianity12LittleEndianEE5parses2_0E0ECsbmQrzDkredu_9backtrace"
+      ]
+    },
+    {
+      "function": "partition_lookup::bench_lookup_by_key_distribution::{closure#0}::{closure#0}",
+      "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/benches/partition_lookup.rs",
+      "bucket": "other",
+      "share": 1.0644398191104312,
+      "physical_symbols": [
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterINtNtCs4NRVxsYgnAr_4core6option6OptionRNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_reader19PartitionIndexEntryENCNCNvCs7gjzJVhQwsy_16partition_lookup32bench_lookup_by_key_distribution00EB31_"
+      ]
+    },
+    {
+      "function": "<tokio::sync::once_cell::OnceCell<cqlite_core::storage::sstable::index_reader::lazy::MaterializedIndex>>::get",
+      "source_file": "/home/dev/.cache-dev/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.1/src/sync/once_cell.rs",
+      "bucket": "other",
+      "share": 1.0014126773160803,
+      "physical_symbols": [
+        "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition",
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_"
+      ]
+    },
+    {
+      "function": "core::sync::atomic::atomic_load::<u8>",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/sync/atomic.rs",
+      "bucket": "other",
+      "share": 0.9251782564719847,
+      "physical_symbols": [
+        "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+      ]
+    },
+    {
+      "function": "core::ptr::read_volatile::<core::option::Option<&cqlite_core::storage::sstable::index_reader::PartitionIndexEntry>>",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+      "bucket": "other",
+      "share": 0.8688383445762387,
+      "physical_symbols": [
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterINtNtCs4NRVxsYgnAr_4core6option6OptionRNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_reader19PartitionIndexEntryENCNCNvCs7gjzJVhQwsy_16partition_lookup32bench_lookup_by_key_distributions_00EB31_",
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterINtNtCs4NRVxsYgnAr_4core6option6OptionRNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_reader19PartitionIndexEntryENCNCNvCs7gjzJVhQwsy_16partition_lookup32bench_lookup_by_key_distribution00EB31_",
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterINtNtCs4NRVxsYgnAr_4core6option6OptionRNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_reader19PartitionIndexEntryENCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_index_lookup_warm00EB31_",
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterINtNtCs4NRVxsYgnAr_4core6option6OptionRNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_reader19PartitionIndexEntryENCNCNvCs7gjzJVhQwsy_16partition_lookup22bench_cache_operations00EB31_",
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_"
+      ]
+    },
+    {
+      "function": "core::ptr::read_volatile::<&[u8]>",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+      "bucket": "other",
+      "share": 0.8596434034656569,
+      "physical_symbols": [
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_",
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterINtNtCs4NRVxsYgnAr_4core6option6OptionRNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_reader19PartitionIndexEntryENCNCNvCs7gjzJVhQwsy_16partition_lookup32bench_lookup_by_key_distributions_00EB31_",
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterINtNtCs4NRVxsYgnAr_4core6option6OptionRNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_reader19PartitionIndexEntryENCNCNvCs7gjzJVhQwsy_16partition_lookup22bench_cache_operations00EB31_",
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterINtNtCs4NRVxsYgnAr_4core6option6OptionRNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_reader19PartitionIndexEntryENCNCNvCs7gjzJVhQwsy_16partition_lookup32bench_lookup_by_key_distribution00EB31_",
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterINtNtCs4NRVxsYgnAr_4core6option6OptionRNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_reader19PartitionIndexEntryENCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_index_lookup_warm00EB31_"
+      ]
+    },
+    {
+      "function": "<hashbrown::control::tag::Tag>::full",
+      "source_file": "/rust/deps/hashbrown-0.17.1/src/control/tag.rs",
+      "bucket": "other",
+      "share": 0.8104922637109111,
+      "physical_symbols": [
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_",
+        "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+      ]
+    },
+    {
+      "function": "partition_lookup::bench_lookup_by_key_distribution::{closure#1}::{closure#0}",
+      "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/benches/partition_lookup.rs",
+      "bucket": "other",
+      "share": 0.7024935008484423,
+      "physical_symbols": [
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterINtNtCs4NRVxsYgnAr_4core6option6OptionRNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_reader19PartitionIndexEntryENCNCNvCs7gjzJVhQwsy_16partition_lookup32bench_lookup_by_key_distributions_00EB31_"
+      ]
+    },
+    {
+      "function": "partition_lookup::bench_index_lookup_warm::{closure#0}::{closure#0}",
+      "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/benches/partition_lookup.rs",
+      "bucket": "other",
+      "share": 0.6232498265499745,
+      "physical_symbols": [
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterINtNtCs4NRVxsYgnAr_4core6option6OptionRNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_reader19PartitionIndexEntryENCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_index_lookup_warm00EB31_"
+      ]
+    },
+    {
+      "function": "<fastrand::Rng>::gen_u64",
+      "source_file": "/home/dev/.cache-dev/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/fastrand-2.5.0/src/lib.rs",
+      "bucket": "other",
+      "share": 0.5846310738855314,
+      "physical_symbols": [
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterINtNtCs4NRVxsYgnAr_4core6option6OptionRNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_reader19PartitionIndexEntryENCNCNvCs7gjzJVhQwsy_16partition_lookup32bench_lookup_by_key_distributions_00EB31_",
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_"
+      ]
+    },
+    {
+      "function": "<usize as core::slice::index::SliceIndex<[alloc::vec::Vec<u8>]>>::index",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/index.rs",
+      "bucket": "other",
+      "share": 0.5028796883750867,
+      "physical_symbols": [
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterINtNtCs4NRVxsYgnAr_4core6option6OptionRNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_reader19PartitionIndexEntryENCNCNvCs7gjzJVhQwsy_16partition_lookup32bench_lookup_by_key_distributions_00EB31_",
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterINtNtCs4NRVxsYgnAr_4core6option6OptionRNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_reader19PartitionIndexEntryENCNCNvCs7gjzJVhQwsy_16partition_lookup32bench_lookup_by_key_distribution00EB31_"
+      ]
+    },
+    {
+      "function": "partition_lookup::bench_lookup_throughput::{closure#0}::{closure#0}",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/index.rs",
+      "bucket": "other",
+      "share": 0.49836580819352844,
+      "physical_symbols": [
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_"
+      ]
+    },
+    {
+      "function": "<usize>::wrapping_mul",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/num/uint_macros.rs",
+      "bucket": "other",
+      "share": 0.493684747264505,
+      "physical_symbols": [
+        "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition",
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_"
+      ]
+    },
+    {
+      "function": "core::mem::replace::<fastrand::Rng>",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/mem/mod.rs",
+      "bucket": "other",
+      "share": 0.39120294906838526,
+      "physical_symbols": [
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_",
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterINtNtCs4NRVxsYgnAr_4core6option6OptionRNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_reader19PartitionIndexEntryENCNCNvCs7gjzJVhQwsy_16partition_lookup32bench_lookup_by_key_distributions_00EB31_"
+      ]
+    },
+    {
+      "function": "<u64>::wrapping_add",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/num/uint_macros.rs",
+      "bucket": "other",
+      "share": 0.33904255585926724,
+      "physical_symbols": [
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_",
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterINtNtCs4NRVxsYgnAr_4core6option6OptionRNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_reader19PartitionIndexEntryENCNCNvCs7gjzJVhQwsy_16partition_lookup32bench_lookup_by_key_distributions_00EB31_"
+      ]
+    },
+    {
+      "function": "core::intrinsics::rotate_left::<usize>",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/intrinsics/mod.rs",
+      "bucket": "other",
+      "share": 0.2800277520040792,
+      "physical_symbols": [
+        "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition",
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_"
+      ]
+    },
+    {
+      "function": "partition_lookup::bench_cache_operations::{closure#0}::{closure#0}",
+      "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/benches/partition_lookup.rs",
+      "bucket": "other",
+      "share": 0.27049844939856726,
+      "physical_symbols": [
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterINtNtCs4NRVxsYgnAr_4core6option6OptionRNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_reader19PartitionIndexEntryENCNCNvCs7gjzJVhQwsy_16partition_lookup22bench_cache_operations00EB31_"
+      ]
+    },
+    {
+      "function": "<core::num::nonzero::NonZero<u16>>::trailing_zeros",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/num/nonzero.rs",
+      "bucket": "other",
+      "share": 0.23672793841061263,
+      "physical_symbols": [
+        "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition",
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_"
+      ]
+    },
+    {
+      "function": "fastrand::mul_high_u64",
+      "source_file": "/home/dev/.cache-dev/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/fastrand-2.5.0/src/lib.rs",
+      "bucket": "other",
+      "share": 0.21031338031112337,
+      "physical_symbols": [
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_",
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterINtNtCs4NRVxsYgnAr_4core6option6OptionRNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_reader19PartitionIndexEntryENCNCNvCs7gjzJVhQwsy_16partition_lookup32bench_lookup_by_key_distributions_00EB31_"
+      ]
+    },
+    {
+      "function": "<alloc::raw_vec::RawVecInner>::non_null::<u8>",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/raw_vec/mod.rs",
+      "bucket": "other",
+      "share": 0.2044620541498441,
+      "physical_symbols": [
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterINtNtCs4NRVxsYgnAr_4core6option6OptionRNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_reader19PartitionIndexEntryENCNCNvCs7gjzJVhQwsy_16partition_lookup32bench_lookup_by_key_distribution00EB31_",
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterINtNtCs4NRVxsYgnAr_4core6option6OptionRNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_reader19PartitionIndexEntryENCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_index_lookup_warm00EB31_",
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterINtNtCs4NRVxsYgnAr_4core6option6OptionRNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_reader19PartitionIndexEntryENCNCNvCs7gjzJVhQwsy_16partition_lookup32bench_lookup_by_key_distributions_00EB31_",
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_"
+      ]
+    },
+    {
+      "function": "<hashbrown::raw::RawTable<(alloc::sync::Arc<[u8]>, usize)>>::find::<hashbrown::map::equivalent_key<[u8], alloc::sync::Arc<[u8]>, usize>::{closure#0}>::{closure#0}",
+      "source_file": "/rust/deps/hashbrown-0.17.1/src/raw.rs",
+      "bucket": "other",
+      "share": 0.1860721719286807,
+      "physical_symbols": [
+        "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition",
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_"
+      ]
+    },
+    {
+      "function": "<core::ops::range::Range<u64> as core::iter::range::RangeIteratorImpl>::spec_next",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/iter/range.rs",
+      "bucket": "other",
+      "share": 0.1502954919711446,
+      "physical_symbols": [
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterINtNtCs4NRVxsYgnAr_4core6option6OptionRNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_reader19PartitionIndexEntryENCNCNvCs7gjzJVhQwsy_16partition_lookup22bench_cache_operations00EB31_"
+      ]
+    },
+    {
+      "function": "[unknown]",
+      "source_file": "",
+      "bucket": "bench_harness",
+      "share": 0.14828932300156314,
+      "physical_symbols": [
+        "[unknown]"
+      ]
+    },
+    {
+      "function": "<std::sys::thread_local::native::lazy::Storage<core::cell::Cell<fastrand::Rng>, !>>::get_or_init::<fastrand::global_rng::RNG::__rust_std_internal_init_fn>",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/std/src/sys/thread_local/native/lazy.rs",
+      "bucket": "other",
+      "share": 0.14711905776930728,
+      "physical_symbols": [
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterINtNtCs4NRVxsYgnAr_4core6option6OptionRNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_reader19PartitionIndexEntryENCNCNvCs7gjzJVhQwsy_16partition_lookup32bench_lookup_by_key_distributions_00EB31_",
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_"
+      ]
+    },
+    {
+      "function": "core::intrinsics::likely",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/intrinsics/mod.rs",
+      "bucket": "other",
+      "share": 0.09061196512609608,
+      "physical_symbols": [
+        "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+      ]
+    }
+  ],
+  "own_decoding_top": [
+    {
+      "function": "<cqlite_core::storage::sstable::index_reader::IndexReader>::lookup_partition",
+      "source_file": "/home/dev/.cache-dev/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/rustc-hash-1.1.0/src/lib.rs",
+      "bucket": "own_decoding",
+      "share": 3.478696993254257,
+      "physical_symbols": [
+        "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+      ]
+    }
+  ],
+  "per_case_top_self": {
+    "cache_operations/borrow_trait_lookup": [
+      {
+        "function": "__bcmp_ifunc_target",
+        "source_file": "",
+        "bucket": "other",
+        "share": 31.48009615288708,
+        "physical_symbols": [
+          "__bcmp_ifunc_target"
+        ]
+      },
+      {
+        "function": "<rustc_hash::FxHasher as core::hash::Hasher>::write",
+        "source_file": "/home/dev/.cache-dev/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/rustc-hash-1.1.0/src/lib.rs",
+        "bucket": "other",
+        "share": 13.388591320306812,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<hashbrown::raw::RawTableInner>::find_inner",
+        "source_file": "/rust/deps/hashbrown-0.17.1/src/raw.rs",
+        "bucket": "other",
+        "share": 6.508273736497202,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<hashbrown::raw::RawTableInner>::probe_seq",
+        "source_file": "/rust/deps/hashbrown-0.17.1/src/raw.rs",
+        "bucket": "other",
+        "share": 6.026511864508214,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<alloc::sync::Arc<[u8]> as core::ops::deref::Deref>::deref",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/sync.rs",
+        "bucket": "other",
+        "share": 4.678975034162203,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "core::core_arch::x86::sse2::_mm_movemask_epi8",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/../../stdarch/crates/core_arch/src/x86/sse2.rs",
+        "bucket": "other",
+        "share": 4.3857286772993405,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<cqlite_core::storage::sstable::index_reader::IndexReader>::lookup_partition",
+        "source_file": "/home/dev/.cache-dev/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/rustc-hash-1.1.0/src/lib.rs",
+        "bucket": "own_decoding",
+        "share": 4.1712798108860225,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<hashbrown::map::HashMap<alloc::sync::Arc<[u8]>, usize, core::hash::BuildHasherDefault<rustc_hash::FxHasher>>>::get::<[u8]>",
+        "source_file": "/rust/deps/hashbrown-0.17.1/src/map.rs",
+        "bucket": "other",
+        "share": 3.9787745494080213,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<usize as core::ops::bit::BitXor>::bitxor",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ops/bit.rs",
+        "bucket": "other",
+        "share": 3.787266724517989,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<usize as core::slice::index::SliceIndex<[cqlite_core::storage::sstable::index_reader::PartitionIndexEntry]>>::get",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/index.rs",
+        "bucket": "other",
+        "share": 3.1568868009216313,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "core::sync::atomic::atomic_load::<u8>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/sync/atomic.rs",
+        "bucket": "other",
+        "share": 2.7379634339746852,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 2.7060454631596795,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<u64 as core::cmp::PartialOrd>::lt",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/cmp.rs",
+        "bucket": "other",
+        "share": 2.6242556629462284,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterINtNtCs4NRVxsYgnAr_4core6option6OptionRNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_reader19PartitionIndexEntryENCNCNvCs7gjzJVhQwsy_16partition_lookup22bench_cache_operations00EB31_"
+        ]
+      },
+      {
+        "function": "<hashbrown::control::bitmask::BitMask>::lowest_set_bit",
+        "source_file": "/rust/deps/hashbrown-0.17.1/src/control/bitmask.rs",
+        "bucket": "other",
+        "share": 2.330011869495397,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<[u8] as core::cmp::PartialEq>::eq",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 1.7235704240102936,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "core::slice::index::get_offset_len_noubcheck::<u8>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/index.rs",
+        "bucket": "other",
+        "share": 1.6278165115652772,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      }
+    ],
+    "index_lookup_cold/position_0": [
+      {
+        "function": "__bcmp_ifunc_target",
+        "source_file": "",
+        "bucket": "other",
+        "share": 31.60647675412091,
+        "physical_symbols": [
+          "__bcmp_ifunc_target"
+        ]
+      },
+      {
+        "function": "<rustc_hash::FxHasher as core::hash::Hasher>::write",
+        "source_file": "/home/dev/.cache-dev/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/rustc-hash-1.1.0/src/lib.rs",
+        "bucket": "other",
+        "share": 10.428866151249297,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<hashbrown::raw::RawTableInner>::probe_seq",
+        "source_file": "/rust/deps/hashbrown-0.17.1/src/raw.rs",
+        "bucket": "other",
+        "share": 7.556213141059037,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<hashbrown::raw::RawTableInner>::find_inner",
+        "source_file": "/rust/deps/hashbrown-0.17.1/src/raw.rs",
+        "bucket": "other",
+        "share": 5.9807864630003955,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<cqlite_core::storage::sstable::index_reader::IndexReader>::lookup_partition",
+        "source_file": "/home/dev/.cache-dev/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/rustc-hash-1.1.0/src/lib.rs",
+        "bucket": "own_decoding",
+        "share": 5.129514243440932,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<alloc::sync::Arc<[u8]> as core::ops::deref::Deref>::deref",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/sync.rs",
+        "bucket": "other",
+        "share": 4.939879550711651,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "core::core_arch::x86::sse2::_mm_movemask_epi8",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/../../stdarch/crates/core_arch/src/x86/sse2.rs",
+        "bucket": "other",
+        "share": 4.497051284722946,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<hashbrown::map::HashMap<alloc::sync::Arc<[u8]>, usize, core::hash::BuildHasherDefault<rustc_hash::FxHasher>>>::get::<[u8]>",
+        "source_file": "/rust/deps/hashbrown-0.17.1/src/map.rs",
+        "bucket": "other",
+        "share": 3.8051972409194157,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<usize as core::slice::index::SliceIndex<[cqlite_core::storage::sstable::index_reader::PartitionIndexEntry]>>::get",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/index.rs",
+        "bucket": "other",
+        "share": 3.5790943380498885,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 3.1966991060078773,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<u64 as core::cmp::PartialOrd>::lt",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/cmp.rs",
+        "bucket": "other",
+        "share": 3.0174839018900954,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterINtNtCs4NRVxsYgnAr_4core6option6OptionRNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_reader19PartitionIndexEntryENCNCNvCs7gjzJVhQwsy_16partition_lookup22bench_cache_operations00EB31_",
+          "_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort8unstable9quicksort9quicksortNtNtNtNtCsbmQrzDkredu_9backtrace9symbolize5gimli3elf9ParsedSymNCINvMB8_SB17_20sort_unstable_by_keyyNCNvMs_B19_NtB19_6Object5parses1_0E0EB1f_"
+        ]
+      },
+      {
+        "function": "core::sync::atomic::atomic_load::<u8>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/sync/atomic.rs",
+        "bucket": "other",
+        "share": 2.841394544355763,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<usize as core::ops::bit::BitXor>::bitxor",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ops/bit.rs",
+        "bucket": "other",
+        "share": 2.661137391376831,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<hashbrown::control::bitmask::BitMask>::lowest_set_bit",
+        "source_file": "/rust/deps/hashbrown-0.17.1/src/control/bitmask.rs",
+        "bucket": "other",
+        "share": 2.296455289974368,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "core::slice::index::get_offset_len_noubcheck::<u8>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/index.rs",
+        "bucket": "other",
+        "share": 1.831746097901515,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<[u8] as core::cmp::PartialEq>::eq",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 1.0544522474836935,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      }
+    ],
+    "index_lookup_warm/hot_keys": [
+      {
+        "function": "__bcmp_ifunc_target",
+        "source_file": "",
+        "bucket": "other",
+        "share": 33.81380126732122,
+        "physical_symbols": [
+          "__bcmp_ifunc_target"
+        ]
+      },
+      {
+        "function": "<[u8] as core::cmp::PartialEq>::eq",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 12.461328797238552,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<hashbrown::raw::RawTableInner>::probe_seq",
+        "source_file": "/rust/deps/hashbrown-0.17.1/src/raw.rs",
+        "bucket": "other",
+        "share": 8.6464332965273,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<hashbrown::control::bitmask::BitMask>::lowest_set_bit",
+        "source_file": "/rust/deps/hashbrown-0.17.1/src/control/bitmask.rs",
+        "bucket": "other",
+        "share": 6.939429208073453,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<hashbrown::raw::RawTableInner>::find_inner",
+        "source_file": "/rust/deps/hashbrown-0.17.1/src/raw.rs",
+        "bucket": "other",
+        "share": 4.988709500930098,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<*mut (alloc::sync::Arc<[u8]>, usize)>::sub",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mut_ptr.rs",
+        "bucket": "other",
+        "share": 4.753946700886329,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "partition_lookup::bench_index_lookup_warm::{closure#0}::{closure#0}",
+        "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/benches/partition_lookup.rs",
+        "bucket": "other",
+        "share": 3.708456434589712,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterINtNtCs4NRVxsYgnAr_4core6option6OptionRNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_reader19PartitionIndexEntryENCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_index_lookup_warm00EB31_"
+        ]
+      },
+      {
+        "function": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 3.2767316243397295,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "core::slice::index::get_offset_len_noubcheck::<u8>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/index.rs",
+        "bucket": "other",
+        "share": 2.679877047957265,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<usize as core::slice::index::SliceIndex<[cqlite_core::storage::sstable::index_reader::PartitionIndexEntry]>>::get",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/index.rs",
+        "bucket": "other",
+        "share": 2.6361077123558845,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<cqlite_core::storage::sstable::index_reader::IndexReader>::lookup_partition",
+        "source_file": "/home/dev/.cache-dev/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/rustc-hash-1.1.0/src/lib.rs",
+        "bucket": "own_decoding",
+        "share": 2.493857371651397,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<hashbrown::map::HashMap<alloc::sync::Arc<[u8]>, usize, core::hash::BuildHasherDefault<rustc_hash::FxHasher>>>::get::<[u8]>",
+        "source_file": "/rust/deps/hashbrown-0.17.1/src/map.rs",
+        "bucket": "other",
+        "share": 1.9298297969699683,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<u64 as core::cmp::PartialOrd>::lt",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/cmp.rs",
+        "bucket": "other",
+        "share": 1.9069503715419738,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterINtNtCs4NRVxsYgnAr_4core6option6OptionRNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_reader19PartitionIndexEntryENCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_index_lookup_warm00EB31_",
+          "_RINvNtNtNtNtCs4NRVxsYgnAr_4core5slice4sort6stable5drift4sortNtNtCsg1zDtaKmHFi_9addr2line4unit9UnitRangeNCINvMNtCscdodAO9FK5_5alloc5sliceSBW_11sort_by_keyyNCNvMs_BY_INtBY_8ResUnitsINtNtNtCsjdQVitYQfOy_5gimli4read12endian_slice11EndianSliceNtNtB2Y_9endianity12LittleEndianEE5parses2_0E0ECsbmQrzDkredu_9backtrace"
+        ]
+      },
+      {
+        "function": "<rustc_hash::FxHasher as core::hash::Hasher>::write",
+        "source_file": "/home/dev/.cache-dev/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/rustc-hash-1.1.0/src/lib.rs",
+        "bucket": "other",
+        "share": 1.8204064579665165,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<usize as core::ops::bit::BitXor>::bitxor",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ops/bit.rs",
+        "bucket": "other",
+        "share": 1.751768181682533,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<tokio::sync::once_cell::OnceCell<cqlite_core::storage::sstable::index_reader::lazy::MaterializedIndex>>::get",
+        "source_file": "/home/dev/.cache-dev/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.1/src/sync/once_cell.rs",
+        "bucket": "other",
+        "share": 1.7378415749002756,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "core::core_arch::x86::sse2::_mm_movemask_epi8",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/../../stdarch/crates/core_arch/src/x86/sse2.rs",
+        "bucket": "other",
+        "share": 1.5707222935131855,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<alloc::sync::Arc<[u8]> as core::ops::deref::Deref>::deref",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/sync.rs",
+        "bucket": "other",
+        "share": 1.1688402120823262,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      }
+    ],
+    "lookup_distribution/random_access": [
+      {
+        "function": "__bcmp_ifunc_target",
+        "source_file": "",
+        "bucket": "other",
+        "share": 32.80684928769806,
+        "physical_symbols": [
+          "__bcmp_ifunc_target"
+        ]
+      },
+      {
+        "function": "<rustc_hash::FxHasher as core::hash::Hasher>::write",
+        "source_file": "/home/dev/.cache-dev/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/rustc-hash-1.1.0/src/lib.rs",
+        "bucket": "other",
+        "share": 10.641571260165039,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<cqlite_core::storage::sstable::index_reader::IndexReader>::lookup_partition",
+        "source_file": "/home/dev/.cache-dev/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/rustc-hash-1.1.0/src/lib.rs",
+        "bucket": "own_decoding",
+        "share": 5.220883534136546,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<[u8] as core::cmp::PartialEq>::eq",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 5.212891366460869,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "partition_lookup::bench_lookup_by_key_distribution::{closure#1}::{closure#0}",
+        "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/benches/partition_lookup.rs",
+        "bucket": "other",
+        "share": 4.1978860716497834,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterINtNtCs4NRVxsYgnAr_4core6option6OptionRNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_reader19PartitionIndexEntryENCNCNvCs7gjzJVhQwsy_16partition_lookup32bench_lookup_by_key_distributions_00EB31_"
+        ]
+      },
+      {
+        "function": "<usize as core::slice::index::SliceIndex<[cqlite_core::storage::sstable::index_reader::PartitionIndexEntry]>>::get",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/index.rs",
+        "bucket": "other",
+        "share": 4.10098103858219,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<hashbrown::map::HashMap<alloc::sync::Arc<[u8]>, usize, core::hash::BuildHasherDefault<rustc_hash::FxHasher>>>::get::<[u8]>",
+        "source_file": "/rust/deps/hashbrown-0.17.1/src/map.rs",
+        "bucket": "other",
+        "share": 3.9381406221902537,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<hashbrown::raw::RawTableInner>::probe_seq",
+        "source_file": "/rust/deps/hashbrown-0.17.1/src/raw.rs",
+        "bucket": "other",
+        "share": 3.8492277567983377,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "core::ptr::read_volatile::<core::option::Option<&cqlite_core::storage::sstable::index_reader::PartitionIndexEntry>>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+        "bucket": "other",
+        "share": 3.5325381126496036,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterINtNtCs4NRVxsYgnAr_4core6option6OptionRNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_reader19PartitionIndexEntryENCNCNvCs7gjzJVhQwsy_16partition_lookup32bench_lookup_by_key_distributions_00EB31_"
+        ]
+      },
+      {
+        "function": "<fastrand::Rng>::gen_u64",
+        "source_file": "/home/dev/.cache-dev/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/fastrand-2.5.0/src/lib.rs",
+        "bucket": "other",
+        "share": 3.2997662290954866,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterINtNtCs4NRVxsYgnAr_4core6option6OptionRNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_reader19PartitionIndexEntryENCNCNvCs7gjzJVhQwsy_16partition_lookup32bench_lookup_by_key_distributions_00EB31_"
+        ]
+      },
+      {
+        "function": "<usize as core::slice::index::SliceIndex<[alloc::vec::Vec<u8>]>>::index",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/index.rs",
+        "bucket": "other",
+        "share": 3.0040560250954065,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterINtNtCs4NRVxsYgnAr_4core6option6OptionRNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_reader19PartitionIndexEntryENCNCNvCs7gjzJVhQwsy_16partition_lookup32bench_lookup_by_key_distributions_00EB31_"
+        ]
+      },
+      {
+        "function": "<alloc::sync::Arc<[u8]> as core::ops::deref::Deref>::deref",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/sync.rs",
+        "bucket": "other",
+        "share": 2.8861715518791584,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<hashbrown::raw::RawTableInner>::find_inner",
+        "source_file": "/rust/deps/hashbrown-0.17.1/src/raw.rs",
+        "bucket": "other",
+        "share": 2.477571979460129,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "core::core_arch::x86::sse2::_mm_movemask_epi8",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/../../stdarch/crates/core_arch/src/x86/sse2.rs",
+        "bucket": "other",
+        "share": 1.9910487722032408,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 1.7323023437031708,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<hashbrown::control::bitmask::BitMask>::lowest_set_bit",
+        "source_file": "/rust/deps/hashbrown-0.17.1/src/control/bitmask.rs",
+        "bucket": "other",
+        "share": 1.6194129752842215,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "core::ptr::read_volatile::<&[u8]>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+        "bucket": "other",
+        "share": 1.4485803912166078,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterINtNtCs4NRVxsYgnAr_4core6option6OptionRNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_reader19PartitionIndexEntryENCNCNvCs7gjzJVhQwsy_16partition_lookup32bench_lookup_by_key_distributions_00EB31_"
+        ]
+      },
+      {
+        "function": "<core::num::nonzero::NonZero<u16>>::trailing_zeros",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/num/nonzero.rs",
+        "bucket": "other",
+        "share": 1.3137125616895442,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<hashbrown::raw::RawTable<(alloc::sync::Arc<[u8]>, usize)>>::find::<hashbrown::map::equivalent_key<[u8], alloc::sync::Arc<[u8]>, usize>::{closure#0}>::{closure#0}",
+        "source_file": "/rust/deps/hashbrown-0.17.1/src/raw.rs",
+        "bucket": "other",
+        "share": 1.0110092109732463,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      }
+    ],
+    "lookup_distribution/sequential_access": [
+      {
+        "function": "__bcmp_ifunc_target",
+        "source_file": "",
+        "bucket": "other",
+        "share": 37.60716798985063,
+        "physical_symbols": [
+          "__bcmp_ifunc_target"
+        ]
+      },
+      {
+        "function": "<[u8] as core::cmp::PartialEq>::eq",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 7.366219658450041,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "partition_lookup::bench_lookup_by_key_distribution::{closure#0}::{closure#0}",
+        "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/benches/partition_lookup.rs",
+        "bucket": "other",
+        "share": 6.310645931828769,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterINtNtCs4NRVxsYgnAr_4core6option6OptionRNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_reader19PartitionIndexEntryENCNCNvCs7gjzJVhQwsy_16partition_lookup32bench_lookup_by_key_distribution00EB31_"
+        ]
+      },
+      {
+        "function": "<hashbrown::raw::RawTableInner>::probe_seq",
+        "source_file": "/rust/deps/hashbrown-0.17.1/src/raw.rs",
+        "bucket": "other",
+        "share": 5.048913205078648,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<hashbrown::control::bitmask::BitMask>::lowest_set_bit",
+        "source_file": "/rust/deps/hashbrown-0.17.1/src/control/bitmask.rs",
+        "bucket": "other",
+        "share": 4.380878752738049,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<cqlite_core::storage::sstable::index_reader::IndexReader>::lookup_partition",
+        "source_file": "/home/dev/.cache-dev/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/rustc-hash-1.1.0/src/lib.rs",
+        "bucket": "own_decoding",
+        "share": 3.934861685151596,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<usize as core::slice::index::SliceIndex<[cqlite_core::storage::sstable::index_reader::PartitionIndexEntry]>>::get",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/index.rs",
+        "bucket": "other",
+        "share": 3.7980831177584173,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<*mut (alloc::sync::Arc<[u8]>, usize)>::sub",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mut_ptr.rs",
+        "bucket": "other",
+        "share": 3.7891627764066884,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 3.118154876948847,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<tokio::sync::once_cell::OnceCell<cqlite_core::storage::sstable::index_reader::lazy::MaterializedIndex>>::get",
+        "source_file": "/home/dev/.cache-dev/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/tokio-1.53.1/src/sync/once_cell.rs",
+        "bucket": "other",
+        "share": 3.021022271118908,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<u64 as core::cmp::PartialOrd>::lt",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/cmp.rs",
+        "bucket": "other",
+        "share": 2.7890933959739526,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterINtNtCs4NRVxsYgnAr_4core6option6OptionRNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_reader19PartitionIndexEntryENCNCNvCs7gjzJVhQwsy_16partition_lookup32bench_lookup_by_key_distribution00EB31_"
+        ]
+      },
+      {
+        "function": "<alloc::sync::Arc<[u8]> as core::ops::deref::Deref>::deref",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/sync.rs",
+        "bucket": "other",
+        "share": 2.7058368766911483,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<rustc_hash::FxHasher as core::hash::Hasher>::write",
+        "source_file": "/home/dev/.cache-dev/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/rustc-hash-1.1.0/src/lib.rs",
+        "bucket": "other",
+        "share": 2.6681732132060696,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "core::slice::index::get_offset_len_noubcheck::<u8>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/index.rs",
+        "bucket": "other",
+        "share": 2.6324918477991535,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<hashbrown::map::HashMap<alloc::sync::Arc<[u8]>, usize, core::hash::BuildHasherDefault<rustc_hash::FxHasher>>>::get::<[u8]>",
+        "source_file": "/rust/deps/hashbrown-0.17.1/src/map.rs",
+        "bucket": "other",
+        "share": 2.547253030438187,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<hashbrown::raw::RawTableInner>::find_inner",
+        "source_file": "/rust/deps/hashbrown-0.17.1/src/raw.rs",
+        "bucket": "other",
+        "share": 2.4084921649668463,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      },
+      {
+        "function": "<usize as core::ops::bit::BitXor>::bitxor",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ops/bit.rs",
+        "bucket": "other",
+        "share": 1.7731656309159207,
+        "physical_symbols": [
+          "_RNvMs_NtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable12index_readerNtB4_11IndexReader16lookup_partition"
+        ]
+      }
+    ],
+    "lookup_throughput/1000_lookups": [
+      {
+        "function": "__bcmp_ifunc_target",
+        "source_file": "",
+        "bucket": "other",
+        "share": 46.48526980459335,
+        "physical_symbols": [
+          "__bcmp_ifunc_target"
+        ]
+      },
+      {
+        "function": "<[u8] as core::cmp::PartialEq>::eq",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 9.355018624384996,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_"
+        ]
+      },
+      {
+        "function": "<rustc_hash::FxHasher as core::hash::Hasher>::write",
+        "source_file": "/home/dev/.cache-dev/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/rustc-hash-1.1.0/src/lib.rs",
+        "bucket": "other",
+        "share": 7.284425233551779,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_"
+        ]
+      },
+      {
+        "function": "<hashbrown::raw::RawTableInner>::find_inner",
+        "source_file": "/rust/deps/hashbrown-0.17.1/src/raw.rs",
+        "bucket": "other",
+        "share": 7.003565523972671,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_"
+        ]
+      },
+      {
+        "function": "<hashbrown::control::bitmask::BitMask>::lowest_set_bit",
+        "source_file": "/rust/deps/hashbrown-0.17.1/src/control/bitmask.rs",
+        "bucket": "other",
+        "share": 4.194968428181583,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_"
+        ]
+      },
+      {
+        "function": "<hashbrown::control::tag::Tag>::full",
+        "source_file": "/rust/deps/hashbrown-0.17.1/src/control/tag.rs",
+        "bucket": "other",
+        "share": 3.5944067087624245,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_"
+        ]
+      },
+      {
+        "function": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 3.3284863454375238,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_"
+        ]
+      },
+      {
+        "function": "partition_lookup::bench_lookup_throughput::{closure#0}::{closure#0}",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/index.rs",
+        "bucket": "other",
+        "share": 2.9689460789195863,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_"
+        ]
+      },
+      {
+        "function": "core::mem::replace::<fastrand::Rng>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/mem/mod.rs",
+        "bucket": "other",
+        "share": 2.2010636814532996,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_"
+        ]
+      },
+      {
+        "function": "core::ptr::read_volatile::<&[u8]>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+        "bucket": "other",
+        "share": 2.1632173376093062,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_"
+        ]
+      },
+      {
+        "function": "<u64>::wrapping_add",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/num/uint_macros.rs",
+        "bucket": "other",
+        "share": 1.838535545684521,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_"
+        ]
+      },
+      {
+        "function": "<usize as core::ops::bit::BitXor>::bitxor",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ops/bit.rs",
+        "bucket": "other",
+        "share": 1.7379439475728542,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_"
+        ]
+      },
+      {
+        "function": "<hashbrown::raw::RawTableInner>::probe_seq",
+        "source_file": "/rust/deps/hashbrown-0.17.1/src/raw.rs",
+        "bucket": "other",
+        "share": 1.6214170467900324,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_"
+        ]
+      },
+      {
+        "function": "<alloc::sync::Arc<[u8]> as core::ops::deref::Deref>::deref",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/sync.rs",
+        "bucket": "other",
+        "share": 1.0308148915403461,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_"
+        ]
+      },
+      {
+        "function": "core::slice::index::get_offset_len_noubcheck::<u8>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/index.rs",
+        "bucket": "other",
+        "share": 1.0178674581200327,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCs7gjzJVhQwsy_16partition_lookup23bench_lookup_throughput00EB10_",
+          "_RNvMs4_NtNtCsjdQVitYQfOy_5gimli4read5dwarfINtB5_4UnitINtNtB7_12endian_slice11EndianSliceNtNtB9_9endianity12LittleEndianEjE3newCsbmQrzDkredu_9backtrace"
+        ]
+      }
+    ]
+  },
+  "per_case_meta": {
+    "cache_operations/borrow_trait_lookup": {
+      "samples": 100257,
+      "no_samples": false
+    },
+    "index_lookup_cold/position_0": {
+      "samples": 95974,
+      "no_samples": false
+    },
+    "index_lookup_warm/hot_keys": {
+      "samples": 100527,
+      "no_samples": false
+    },
+    "lookup_distribution/random_access": {
+      "samples": 100098,
+      "no_samples": false
+    },
+    "lookup_distribution/sequential_access": {
+      "samples": 100893,
+      "no_samples": false
+    },
+    "lookup_throughput/1000_lookups": {
+      "samples": 100406,
+      "no_samples": false
+    }
+  }
+}
