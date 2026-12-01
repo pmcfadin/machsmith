@@ -1,0 +1,67 @@
+{
+ "A": {
+  "samples": 3090758,
+  "h2_share": 66.9896834368786,
+  "members": {
+   "CqlType::parse_with_depth": 33.78569270062554,
+   "SSTableReader::decode_value_for_bench": 21.660155858206952,
+   "str::to_lowercase": 4.517111983532842,
+   "vector_type::split_leading_identifier": 3.2368758731676825,
+   "ComparatorType::from_cql_type": 2.4715296377134672,
+   "str::trim_matches": 1.3183173836321058
+  },
+  "matched_symbols": {
+   "CqlType::parse_with_depth": [
+    "<cqlite_core::schema::CqlType>::parse_with_depth"
+   ],
+   "SSTableReader::decode_value_for_bench": [
+    "<cqlite_core::storage::sstable::reader::types::SSTableReader>::decode_value_for_bench"
+   ],
+   "str::to_lowercase": [
+    "<str>::to_lowercase"
+   ],
+   "vector_type::split_leading_identifier": [
+    "cqlite_core::schema::vector_type::split_leading_identifier"
+   ],
+   "ComparatorType::from_cql_type": [
+    "<cqlite_core::types::comparator::ComparatorType>::from_cql_type"
+   ],
+   "str::trim_matches": [
+    "<str>::trim_matches::<<char>::is_whitespace>"
+   ]
+  },
+  "per_case": {
+   "decode/text_heavy": 73.64803071264183,
+   "decode/type_ascii": 67.59692713959909,
+   "decode/type_bigint": 78.15161316737635,
+   "decode/type_blob": 67.91525129805878,
+   "decode/type_boolean": 78.26147718538188,
+   "decode/type_counter": 78.42584870736123,
+   "decode/type_date": 80.47204044912196,
+   "decode/type_decimal": 68.9544758457469,
+   "decode/type_double": 80.58736333157576,
+   "decode/type_duration": 72.3229895104895,
+   "decode/type_float": 79.68536456410922,
+   "decode/type_frozen": 36.982168452494314,
+   "decode/type_inet": 60.42952431279101,
+   "decode/type_int": 71.24921114690936,
+   "decode/type_json": 37.31466309151398,
+   "decode/type_list": 54.84666686968968,
+   "decode/type_map": 46.93409393111988,
+   "decode/type_set": 56.29530123509287,
+   "decode/type_smallint": 75.1010448365853,
+   "decode/type_text": 65.56386738217734,
+   "decode/type_time": 76.98477869016624,
+   "decode/type_timestamp": 78.8357133538721,
+   "decode/type_timeuuid": 83.44073774340836,
+   "decode/type_tinyint": 75.59423004124245,
+   "decode/type_tuple": 60.150572699639675,
+   "decode/type_udt": 63.11175820865549,
+   "decode/type_uuid": 80.21939491083951,
+   "decode/type_varchar": 71.76397009917306,
+   "decode/type_varint": 67.82358290391028,
+   "decode/vint_decode": 0.0020054749466042296,
+   "decode/wide_row_primitives": 88.05927018355023
+  }
+ }
+}

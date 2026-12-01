@@ -1,0 +1,77 @@
+{
+ "codebase": "cqlite",
+ "commit": "d2ae6d8d8f6dcfc93b2dad889e00f0b4fb8e38e1",
+ "groups": [
+  {
+   "kind": "physical-functions",
+   "members": [
+    "ComparatorType::from_cql_type",
+    "CqlType::parse_with_depth",
+    "SSTableReader::decode_value_for_bench",
+    "str::to_lowercase",
+    "str::trim_matches",
+    "vector_type::split_leading_identifier"
+   ],
+   "name": "H2",
+   "share_A": 66.9896834368786,
+   "tool": "round3/h2_group.py"
+  },
+  {
+   "bucket": "other",
+   "kind": "function",
+   "name": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+   "share_A": 20.055015630469935
+  },
+  {
+   "bucket": "other",
+   "kind": "function",
+   "name": "<core::result::Result<cqlite_core::types::comparator::ComparatorType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+   "share_A": 18.591297021636763
+  },
+  {
+   "bucket": "other_cqlite",
+   "kind": "function",
+   "name": "<cqlite_core::schema::CqlType>::parse_with_depth",
+   "share_A": 11.279369009155683
+  },
+  {
+   "bucket": "other",
+   "kind": "function",
+   "name": "core::ptr::read_volatile::<cqlite_core::types::Value>",
+   "share_A": 7.616448780525683
+  },
+  {
+   "kind": "bucket",
+   "name": "allocator",
+   "share_A": 5.3956666940601625
+  },
+  {
+   "bucket": "own_decoding",
+   "kind": "function",
+   "name": "cqlite_core::storage::sstable::reader::parsing::comparator_value_parsing::parse_value_with_comparator_at_depth",
+   "share_A": 4.694932440521063
+  },
+  {
+   "bucket": "other",
+   "kind": "function",
+   "name": "<core::result::Result<cqlite_core::schema::CqlType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+   "share_A": 4.1847339714076615
+  },
+  {
+   "bucket": "other",
+   "kind": "function",
+   "name": "<core::result::Result<cqlite_core::types::Value, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+   "share_A": 3.0313922992353333
+  },
+  {
+   "bucket": "other",
+   "kind": "function",
+   "name": "<core::result::Result<cqlite_core::types::Value, cqlite_core::error::Error>>::expect",
+   "share_A": 3.0191946441617232
+  }
+ ],
+ "rule": "D3-27, D3-29 (round3/groups_from_a.py)",
+ "source": "round3/results/profile/cqlite/A/decode.json",
+ "workload": "decode",
+ "written_before": "profile B of this workload"
+}

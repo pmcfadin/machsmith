@@ -1,0 +1,44 @@
+{
+ "codebase": "cqlite",
+ "commit": "d2ae6d8d8f6dcfc93b2dad889e00f0b4fb8e38e1",
+ "groups": [
+  {
+   "kind": "bucket",
+   "name": "allocator",
+   "share_A": 29.95025365170996
+  },
+  {
+   "bucket": "other",
+   "kind": "function",
+   "name": "<alloc::sync::Arc<str> as core::clone::Clone>::clone",
+   "share_A": 6.227040146943059
+  },
+  {
+   "kind": "bucket",
+   "name": "memcpy",
+   "share_A": 4.642700953380565
+  },
+  {
+   "bucket": "other",
+   "kind": "function",
+   "name": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+   "share_A": 3.5851263885244467
+  },
+  {
+   "bucket": "other",
+   "kind": "function",
+   "name": "<core::result::Result<cqlite_core::types::Value, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+   "share_A": 3.4627831715210355
+  },
+  {
+   "bucket": "other",
+   "kind": "function",
+   "name": "<alloc::sync::Arc<str> as core::ops::drop::Drop>::drop",
+   "share_A": 3.2481632117554446
+  }
+ ],
+ "rule": "D3-27, D3-29 (round3/groups_from_a.py)",
+ "source": "round3/results/profile/cqlite/A/read.json",
+ "workload": "read",
+ "written_before": "profile B of this workload"
+}

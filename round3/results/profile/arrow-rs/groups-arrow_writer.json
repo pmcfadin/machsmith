@@ -1,0 +1,51 @@
+{
+ "codebase": "arrow-rs",
+ "commit": "f90e061326bd821a7af09281d9e92de6f3b603d9",
+ "groups": [
+  {
+   "bucket": "other",
+   "kind": "function",
+   "name": "<core::iter::adapters::map::Map<core::iter::adapters::map::Map<core::ops::range::Range<usize>, parquet::arrow::arrow_writer::levels::expand_typed_ree<arrow_array::types::Int32Type>::{closure#0}>, <arrow_array::array::primitive_array::PrimitiveArray<arrow_array::types::Int32Type> as core::iter::traits::collect::FromIterator<i32>>::from_iter<core::iter::adapters::map::Map<core::ops::range::Range<usize>, parquet::arrow::arrow_writer::levels::expand_typed_ree<arrow_array::types::Int32Type>::{closure#0}>>::{closure#0}> as core::iter::traits::iterator::Iterator>::fold::<(), core::iter::traits::iterator::Iterator::for_each::call<i32, <alloc::vec::Vec<i32>>::extend_trusted<core::iter::adapters::map::Map<core::iter::adapters::map::Map<core::ops::range::Range<usize>, parquet::arrow::arrow_writer::levels::expand_typed_ree<arrow_array::types::Int32Type>::{closure#0}>, <arrow_array::array::primitive_array::PrimitiveArray<arrow_array::types::Int32Type> as core::iter::traits::collect::FromIterator<i32>>::from_iter<core::iter::adapters::map::Map<core::ops::range::Range<usize>, parquet::arrow::arrow_writer::levels::expand_typed_ree<arrow_array::types::Int32Type>::{closure#0}>>::{closure#0}>>::{closure#0}>::{closure#0}>",
+   "share_A": 10.395117676388105
+  },
+  {
+   "bucket": "other",
+   "kind": "function",
+   "name": "rand_chacha::guts::refill_wide::impl_avx2",
+   "share_A": 8.99356319797368
+  },
+  {
+   "kind": "bucket",
+   "name": "memcpy",
+   "share_A": 8.199853961997517
+  },
+  {
+   "bucket": "other",
+   "kind": "function",
+   "name": "<alloc::vec::Vec<u8> as alloc::vec::spec_from_iter_nested::SpecFromIterNested<u8, core::iter::adapters::take::Take<rand::distr::distribution::Iter<&rand::distr::other::Alphanumeric, &mut rand::rngs::std::StdRng, u8>>>>::from_iter",
+   "share_A": 7.760025497628147
+  },
+  {
+   "bucket": "other",
+   "kind": "function",
+   "name": "__bcmp_ifunc_target",
+   "share_A": 6.2284533518757
+  },
+  {
+   "bucket": "other",
+   "kind": "function",
+   "name": "<parquet::column::writer::GenericColumnWriter<parquet::column::writer::encoder::ColumnValueEncoderImpl<parquet::data_type::Int32Type>>>::write_mini_batch",
+   "share_A": 3.3601388204199125
+  },
+  {
+   "bucket": "other",
+   "kind": "function",
+   "name": "<parquet::arrow::arrow_writer::byte_array::ByteArrayEncoder as parquet::column::writer::encoder::ColumnValueEncoder>::write_gather",
+   "share_A": 3.11159877885698
+  }
+ ],
+ "rule": "D3-27, D3-29 (round3/groups_from_a.py)",
+ "source": "round3/results/profile/arrow-rs/A/arrow_writer.json",
+ "workload": "arrow_writer",
+ "written_before": "profile B of this workload"
+}

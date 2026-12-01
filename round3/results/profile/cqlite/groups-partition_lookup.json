@@ -1,0 +1,58 @@
+{
+ "codebase": "cqlite",
+ "commit": "d2ae6d8d8f6dcfc93b2dad889e00f0b4fb8e38e1",
+ "groups": [
+  {
+   "bucket": "other",
+   "kind": "function",
+   "name": "__bcmp_ifunc_target",
+   "share_A": 36.38195724429041
+  },
+  {
+   "bucket": "other",
+   "kind": "function",
+   "name": "<rustc_hash::FxHasher as core::hash::Hasher>::write",
+   "share_A": 7.607996350407655
+  },
+  {
+   "bucket": "other",
+   "kind": "function",
+   "name": "<[u8] as core::cmp::PartialEq>::eq",
+   "share_A": 6.149663365211564
+  },
+  {
+   "bucket": "other",
+   "kind": "function",
+   "name": "<hashbrown::raw::RawTableInner>::probe_seq",
+   "share_A": 5.216711256084743
+  },
+  {
+   "bucket": "other",
+   "kind": "function",
+   "name": "<hashbrown::raw::RawTableInner>::find_inner",
+   "share_A": 4.583045771970663
+  },
+  {
+   "bucket": "own_decoding",
+   "kind": "function",
+   "name": "<cqlite_core::storage::sstable::index_reader::IndexReader>::lookup_partition",
+   "share_A": 3.531615596325676
+  },
+  {
+   "bucket": "other",
+   "kind": "function",
+   "name": "<hashbrown::control::bitmask::BitMask>::lowest_set_bit",
+   "share_A": 3.297333157315143
+  },
+  {
+   "bucket": "other",
+   "kind": "function",
+   "name": "<usize as core::slice::index::SliceIndex<[cqlite_core::storage::sstable::index_reader::PartitionIndexEntry]>>::get",
+   "share_A": 3.122206198625387
+  }
+ ],
+ "rule": "D3-27, D3-29 (round3/groups_from_a.py)",
+ "source": "round3/results/profile/cqlite/A/partition_lookup.json",
+ "workload": "partition_lookup",
+ "written_before": "profile B of this workload"
+}
