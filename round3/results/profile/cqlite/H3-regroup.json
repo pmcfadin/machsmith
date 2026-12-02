@@ -1,0 +1,1898 @@
+{
+ "task": "round 3 task 12, H3 regroup",
+ "method": "H3-regroup-method.md",
+ "bucket": "allocator",
+ "workload": "read",
+ "inputs": {
+  "A": {
+   "file": "A-br/read.json",
+   "ledger": "R3-000012",
+   "commit": "d2ae6d8d8f6dcfc93b2dad889e00f0b4fb8e38e1",
+   "samples": 182740,
+   "bucket_samples": 55588
+  },
+  "B": {
+   "file": "B-br/read.json",
+   "ledger": "R3-000013",
+   "commit": "d2ae6d8d8f6dcfc93b2dad889e00f0b4fb8e38e1",
+   "samples": 182630,
+   "bucket_samples": 54820
+  },
+  "C": {
+   "file": "C-br/read.json",
+   "ledger": "R3-000014",
+   "commit": "d2ae6d8d8f6dcfc93b2dad889e00f0b4fb8e38e1",
+   "samples": 182301,
+   "bucket_samples": 55067
+  }
+ },
+ "threshold_pct": 25.0,
+ "site_cutoff_pct": 0.5,
+ "counts": {
+  "A": {
+   "B": 55588,
+   "WR": 55584,
+   "listed": 27006,
+   "other": 7564,
+   "incons": 18502,
+   "nocaller": 2512,
+   "norec": 4
+  },
+  "B": {
+   "B": 54820,
+   "WR": 54813,
+   "listed": 27714,
+   "other": 7578,
+   "incons": 16981,
+   "nocaller": 2540,
+   "norec": 7
+  },
+  "C": {
+   "B": 55067,
+   "WR": 55063,
+   "listed": 29101,
+   "other": 7489,
+   "incons": 16019,
+   "nocaller": 2454,
+   "norec": 4
+  }
+ },
+ "sites": [
+  {
+   "site": "<cqlite_core::query::engine::QueryEngine>::execute::{closure#0}::{closure#0} (cqlite-core/src/query/engine/deadline.rs:304)",
+   "group": "Box<future of QueryEngine::execute_inner>",
+   "std_owner_view": "Box<future of QueryEngine::execute_inner>",
+   "rule": "1b",
+   "evidence": "`.bounded(\"query.execute\", Box::pin(self.execute_inner(cql)))`: boxes the async state machine of execute_inner. The future is a compiler-generated type, not a struct or enum defined in CQLite, so 1b. Callers.py credits to this line anything inlined into it, which can include the drop of the future and of what it holds.",
+   "samples": {
+    "A": 2947,
+    "B": 3799,
+    "C": 4968
+   },
+   "share_of_bucket": {
+    "A": 5.302,
+    "B": 6.93,
+    "C": 9.022
+   },
+   "missing_from_top25": []
+  },
+  {
+   "site": "alloc::str::convert_while_ascii (library/alloc/src/str.rs:822)",
+   "group": "String",
+   "std_owner_view": "String",
+   "rule": "2",
+   "evidence": "symbol only (std source not installed): body of str::to_ascii_lowercase/to_lowercase/to_uppercase, which return String. Which CQLite line called it is not in the JSON.",
+   "samples": {
+    "A": 4129,
+    "B": 4085,
+    "C": 4119
+   },
+   "share_of_bucket": {
+    "A": 7.428,
+    "B": 7.452,
+    "C": 7.48
+   },
+   "missing_from_top25": []
+  },
+  {
+   "site": "<u8 as <[_]>::to_vec_in::ConvertVec>::to_vec::<alloc::alloc::Global> (library/alloc/src/slice.rs:448)",
+   "group": "bytes, owner unknown",
+   "std_owner_view": "bytes, owner unknown",
+   "rule": "2",
+   "evidence": "symbol only: copy of a byte slice into a new buffer ([u8]::to_vec, str::to_owned/to_string, String::clone, Vec<u8>::clone). Owner not in the symbol.",
+   "samples": {
+    "A": 2776,
+    "B": 2802,
+    "C": 2840
+   },
+   "share_of_bucket": {
+    "A": 4.994,
+    "B": 5.111,
+    "C": 5.157
+   },
+   "missing_from_top25": []
+  },
+  {
+   "site": "core::ptr::drop_glue::<cqlite_core::schema::Column> (library/core/src/ptr/mod.rs:825)",
+   "group": "Column",
+   "std_owner_view": "unresolved: several fields",
+   "rule": "2",
+   "evidence": "symbol: drop of schema::Column (heap fields: name: String, data_type: String, default: Option<serde_json::Value>)",
+   "samples": {
+    "A": 2512,
+    "B": 2419,
+    "C": 2381
+   },
+   "share_of_bucket": {
+    "A": 4.519,
+    "B": 4.413,
+    "C": 4.324
+   },
+   "missing_from_top25": []
+  },
+  {
+   "site": "<cqlite_core::schema::Column as core::clone::Clone>::clone (cqlite-core/src/schema/mod.rs:239)",
+   "group": "Column",
+   "std_owner_view": "String",
+   "rule": "1a",
+   "evidence": "`pub name: String,` inside `#[derive(Debug, Clone, ...)] pub struct Column`: the field clone of Column::clone",
+   "samples": {
+    "A": 1919,
+    "B": 1836,
+    "C": 1865
+   },
+   "share_of_bucket": {
+    "A": 3.452,
+    "B": 3.349,
+    "C": 3.387
+   },
+   "missing_from_top25": []
+  },
+  {
+   "site": "cqlite_core::query::select_executor::row_build::build_row_from_scan_cached (cqlite-core/src/query/select_executor/row_build.rs:246)",
+   "group": "HashMap<Arc<str>, Value>",
+   "std_owner_view": "HashMap<Arc<str>, Value>",
+   "rule": "1b",
+   "evidence": "`let mut row_values: HashMap<Arc<str>, Value> = HashMap::with_capacity(cells.len() + pk_hint);` a local, not a field initialiser, so 1b",
+   "samples": {
+    "A": 1402,
+    "B": 1439,
+    "C": 1398
+   },
+   "share_of_bucket": {
+    "A": 2.522,
+    "B": 2.625,
+    "C": 2.539
+   },
+   "missing_from_top25": []
+  },
+  {
+   "site": "<hashbrown::raw::RawTableInner>::free_buckets::<alloc::alloc::Global> (/rust/deps/hashbrown-0.17.1/src/raw.rs:3114)",
+   "group": "hash table, types unknown",
+   "std_owner_view": "hash table, types unknown",
+   "rule": "2",
+   "evidence": "hashbrown-0.17.1 raw.rs:3114 `alloc.deallocate(ptr, layout);` in free_buckets: frees a table; key/value types not in the symbol",
+   "samples": {
+    "A": 1223,
+    "B": 1240,
+    "C": 1185
+   },
+   "share_of_bucket": {
+    "A": 2.2,
+    "B": 2.262,
+    "C": 2.152
+   },
+   "missing_from_top25": []
+  },
+  {
+   "site": "<cqlite_core::schema::Column as <[_]>::to_vec_in::ConvertVec>::to_vec::<alloc::alloc::Global> (library/alloc/src/slice.rs:425)",
+   "group": "Column",
+   "std_owner_view": "Vec<Column>",
+   "rule": "2",
+   "evidence": "symbol: [Column]::to_vec, i.e. a Vec<Column> clone",
+   "samples": {
+    "A": 1162,
+    "B": 1142,
+    "C": 1080
+   },
+   "share_of_bucket": {
+    "A": 2.09,
+    "B": 2.083,
+    "C": 1.961
+   },
+   "missing_from_top25": []
+  },
+  {
+   "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::V5CompressedLegacyParser>::parse_row_data_with_offset_impl (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/row_data.rs:75)",
+   "group": "Vec<(Arc<str>, Value)> (RowCells)",
+   "std_owner_view": "Vec<(Arc<str>, Value)> (RowCells)",
+   "rule": "1b",
+   "evidence": "`let mut cells: RowCells = Vec::with_capacity(resolution.columns_for(false).len() + resolution.clustering_len());` RowCells is a type alias (types.rs:205 `pub type RowCells = Vec<(Arc<str>, Value)>;`), not a struct or enum, so 1b",
+   "samples": {
+    "A": 1014,
+    "B": 1014,
+    "C": 1058
+   },
+   "share_of_bucket": {
+    "A": 1.824,
+    "B": 1.85,
+    "C": 1.921
+   },
+   "missing_from_top25": []
+  },
+  {
+   "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::RowColumnResolution>::build::{closure#0}::{closure#1} (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/mod.rs:218)",
+   "group": "Arc<str>",
+   "std_owner_view": "Arc<str>",
+   "rule": "1b",
+   "evidence": "`let name: Arc<str> = Arc::from(` (schema column name interned once per block in RowColumnResolution::build)",
+   "samples": {
+    "A": 1040,
+    "B": 1017,
+    "C": 1036
+   },
+   "share_of_bucket": {
+    "A": 1.871,
+    "B": 1.855,
+    "C": 1.881
+   },
+   "missing_from_top25": []
+  },
+  {
+   "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::V5CompressedLegacyParser>::is_complex_column (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/udt.rs:605)",
+   "group": "String",
+   "std_owner_view": "String",
+   "rule": "1b",
+   "evidence": "`}` closing is_complex_column; the only owning local of the function is `let dt = data_type.to_lowercase();` (udt.rs:567), dropped here. Mapped as the drop of that String; judgement call on a closing-brace line.",
+   "samples": {
+    "A": 703,
+    "B": 750,
+    "C": 684
+   },
+   "share_of_bucket": {
+    "A": 1.265,
+    "B": 1.368,
+    "C": 1.242
+   },
+   "missing_from_top25": []
+  },
+  {
+   "site": "<alloc::vec::Vec<u8>>::append_elements (library/alloc/src/vec/mod.rs:2932)",
+   "group": "Vec<u8>",
+   "std_owner_view": "Vec<u8>",
+   "rule": "2",
+   "evidence": "symbol: Vec<u8>::append_elements (extend_from_slice growth)",
+   "samples": {
+    "A": 652,
+    "B": 647,
+    "C": 683
+   },
+   "share_of_bucket": {
+    "A": 1.173,
+    "B": 1.18,
+    "C": 1.24
+   },
+   "missing_from_top25": []
+  },
+  {
+   "site": "<cqlite_core::schema::Column as core::clone::Clone>::clone (cqlite-core/src/schema/mod.rs:243)",
+   "group": "Column",
+   "std_owner_view": "String",
+   "rule": "1a",
+   "evidence": "`pub data_type: String,` inside `#[derive(Clone)] pub struct Column`: the field clone of Column::clone",
+   "samples": {
+    "A": 551,
+    "B": 560,
+    "C": 613
+   },
+   "share_of_bucket": {
+    "A": 0.991,
+    "B": 1.022,
+    "C": 1.113
+   },
+   "missing_from_top25": []
+  },
+  {
+   "site": "core::ptr::copy_nonoverlapping::<u8> (library/core/src/ptr/mod.rs:551)",
+   "group": "bytes, owner unknown",
+   "std_owner_view": "bytes, owner unknown",
+   "rule": "2",
+   "evidence": "symbol only: a byte copy; owner not in the symbol",
+   "samples": {
+    "A": 617,
+    "B": 593,
+    "C": 594
+   },
+   "share_of_bucket": {
+    "A": 1.11,
+    "B": 1.082,
+    "C": 1.079
+   },
+   "missing_from_top25": []
+  },
+  {
+   "site": "<cqlite_core::types::RowKey>::new (cqlite-core/src/types.rs:1707)",
+   "group": "RowKey",
+   "std_owner_view": "Arc<[u8]>",
+   "rule": "1a",
+   "evidence": "`Self(std::sync::Arc::from(bytes))` in RowKey::new (struct RowKey(pub Arc<[u8]>))",
+   "samples": {
+    "A": 528,
+    "B": 553,
+    "C": 592
+   },
+   "share_of_bucket": {
+    "A": 0.95,
+    "B": 1.009,
+    "C": 1.075
+   },
+   "missing_from_top25": []
+  },
+  {
+   "site": "<cqlite_core::query::select_optimizer::SSTablePredicate as core::clone::Clone>::clone (cqlite-core/src/query/select_optimizer.rs:93)",
+   "group": "SSTablePredicate",
+   "std_owner_view": "String",
+   "rule": "1a",
+   "evidence": "`pub column: String,` inside `#[derive(Debug, Clone)] pub struct SSTablePredicate`: field clone",
+   "samples": {
+    "A": 512,
+    "B": 495,
+    "C": 553
+   },
+   "share_of_bucket": {
+    "A": 0.921,
+    "B": 0.903,
+    "C": 1.004
+   },
+   "missing_from_top25": []
+  },
+  {
+   "site": "<cqlite_core::types::Value>::into_owned::compact (cqlite-core/src/types.rs:1330)",
+   "group": "Value",
+   "std_owner_view": "bytes::Bytes",
+   "rule": "1a",
+   "evidence": "`}` closing the `Ok(mutable) => { ... }` arm of `fn compact(b: Bytes) -> Bytes` inside Value::into_owned; the arm yields `Bytes::copy_from_slice(&mutable)` or `Bytes::from(mutable)`, used as `Value::Text(compact(b))` etc. (types.rs:1337-1339). Judgement call on a closing-brace line.",
+   "samples": {
+    "A": 542,
+    "B": 483,
+    "C": 537
+   },
+   "share_of_bucket": {
+    "A": 0.975,
+    "B": 0.881,
+    "C": 0.975
+   },
+   "missing_from_top25": []
+  },
+  {
+   "site": "<cqlite_core::query::select_executor::row_build::PartitionKeyCache>::columns_for::{closure#1} (cqlite-core/src/query/select_executor/row_build.rs:161)",
+   "group": "Arc<str>",
+   "std_owner_view": "Arc<str>",
+   "rule": "1b",
+   "evidence": "`.map(|(name, value)| (Arc::<str>::from(name), value))` in PartitionKeyCache::columns_for; element of a tuple, no CQLite struct at the line",
+   "samples": {
+    "A": 445,
+    "B": 483,
+    "C": 495
+   },
+   "share_of_bucket": {
+    "A": 0.801,
+    "B": 0.881,
+    "C": 0.899
+   },
+   "missing_from_top25": []
+  },
+  {
+   "site": "core::ptr::drop_glue::<cqlite_core::query::select_optimizer::SSTablePredicate> (library/core/src/ptr/mod.rs:825)",
+   "group": "SSTablePredicate",
+   "std_owner_view": "unresolved: several fields",
+   "rule": "2",
+   "evidence": "symbol: drop of SSTablePredicate (column: String, values: Vec<Value>, ...)",
+   "samples": {
+    "A": 337,
+    "B": 364,
+    "C": 380
+   },
+   "share_of_bucket": {
+    "A": 0.606,
+    "B": 0.664,
+    "C": 0.69
+   },
+   "missing_from_top25": []
+  },
+  {
+   "site": "<cqlite_core::types::TableId>::new::<alloc::string::String> (cqlite-core/src/types.rs:1786)",
+   "group": "TableId",
+   "std_owner_view": "Arc<str>",
+   "rule": "1a",
+   "evidence": "`Self(std::sync::Arc::from(name.into()))` in TableId::new (struct TableId(pub Arc<str>))",
+   "samples": {
+    "A": 345,
+    "B": 356,
+    "C": 378
+   },
+   "share_of_bucket": {
+    "A": 0.621,
+    "B": 0.649,
+    "C": 0.686
+   },
+   "missing_from_top25": []
+  },
+  {
+   "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::RowColumnResolution>::build::{closure#0}::{closure#1} (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/mod.rs:214)",
+   "group": "unmapped",
+   "std_owner_view": "unmapped",
+   "rule": "3",
+   "evidence": "`let schema = resolve_lookup.get(col_info.name.as_str()).copied();` a borrowed-key map lookup: no allocation, drop or growth visible on the line",
+   "samples": {
+    "A": 322,
+    "B": 353,
+    "C": 367
+   },
+   "share_of_bucket": {
+    "A": 0.579,
+    "B": 0.644,
+    "C": 0.666
+   },
+   "missing_from_top25": []
+  },
+  {
+   "site": "cqlite_core::parser::vint::decode_unsigned (cqlite-core/src/parser/vint.rs:57)",
+   "group": "unmapped",
+   "std_owner_view": "unmapped",
+   "rule": "3",
+   "evidence": "`be[8 - extra..].copy_from_slice(&rest[..extra]);` a copy into a stack array: no allocation visible on the line",
+   "samples": {
+    "A": 367,
+    "B": 345,
+    "C": 325
+   },
+   "share_of_bucket": {
+    "A": 0.66,
+    "B": 0.629,
+    "C": 0.59
+   },
+   "missing_from_top25": []
+  },
+  {
+   "site": "core::ptr::drop_glue::<(alloc::string::String, alloc::string::String)> (library/core/src/ptr/mod.rs:825)",
+   "group": "(String, String)",
+   "std_owner_view": "String",
+   "rule": "2",
+   "evidence": "symbol: drop of a (String, String) tuple",
+   "samples": {
+    "A": 342,
+    "B": 312,
+    "C": 334
+   },
+   "share_of_bucket": {
+    "A": 0.615,
+    "B": 0.569,
+    "C": 0.607
+   },
+   "missing_from_top25": []
+  },
+  {
+   "site": "core::ptr::drop_glue::<cqlite_core::schema::TableSchema> (library/core/src/ptr/mod.rs:825)",
+   "group": "TableSchema",
+   "std_owner_view": "unresolved: several fields",
+   "rule": "2",
+   "evidence": "symbol: drop of schema::TableSchema (keyspace: String, table: String, partition_keys: Vec<KeyColumn>, clustering_keys: Vec<ClusteringColumn>, ...)",
+   "samples": {
+    "A": 311,
+    "B": 315,
+    "C": 336
+   },
+   "share_of_bucket": {
+    "A": 0.559,
+    "B": 0.575,
+    "C": 0.61
+   },
+   "missing_from_top25": []
+  },
+  {
+   "site": "cqlite_core::query::select_executor::row_build::parse_table_id (cqlite-core/src/query/select_executor/row_build.rs:26)",
+   "group": "String",
+   "std_owner_view": "String",
+   "rule": "1b",
+   "evidence": "`Some(table_str[..dot].to_string()),` in parse_table_id, returning (Option<String>, String)",
+   "samples": {
+    "A": 308,
+    "B": 312,
+    "C": 300
+   },
+   "share_of_bucket": {
+    "A": 0.554,
+    "B": 0.569,
+    "C": 0.545
+   },
+   "missing_from_top25": []
+  }
+ ],
+ "groups": [
+  {
+   "group": "Column",
+   "is_type": true,
+   "samples": {
+    "A": 6144,
+    "B": 5957,
+    "C": 5939
+   },
+   "A": 11.05,
+   "B": 10.87,
+   "C": 10.79,
+   "lowest": 10.79
+  },
+  {
+   "group": "String",
+   "is_type": true,
+   "samples": {
+    "A": 5140,
+    "B": 5147,
+    "C": 5103
+   },
+   "A": 9.25,
+   "B": 9.39,
+   "C": 9.27,
+   "lowest": 9.25
+  },
+  {
+   "group": "Box<future of QueryEngine::execute_inner>",
+   "is_type": true,
+   "samples": {
+    "A": 2947,
+    "B": 3799,
+    "C": 4968
+   },
+   "A": 5.3,
+   "B": 6.93,
+   "C": 9.02,
+   "lowest": 5.3
+  },
+  {
+   "group": "Arc<str>",
+   "is_type": true,
+   "samples": {
+    "A": 1485,
+    "B": 1500,
+    "C": 1531
+   },
+   "A": 2.67,
+   "B": 2.74,
+   "C": 2.78,
+   "lowest": 2.67
+  },
+  {
+   "group": "HashMap<Arc<str>, Value>",
+   "is_type": true,
+   "samples": {
+    "A": 1402,
+    "B": 1439,
+    "C": 1398
+   },
+   "A": 2.52,
+   "B": 2.62,
+   "C": 2.54,
+   "lowest": 2.52
+  },
+  {
+   "group": "Vec<(Arc<str>, Value)> (RowCells)",
+   "is_type": true,
+   "samples": {
+    "A": 1014,
+    "B": 1014,
+    "C": 1058
+   },
+   "A": 1.82,
+   "B": 1.85,
+   "C": 1.92,
+   "lowest": 1.82
+  },
+  {
+   "group": "SSTablePredicate",
+   "is_type": true,
+   "samples": {
+    "A": 849,
+    "B": 859,
+    "C": 933
+   },
+   "A": 1.53,
+   "B": 1.57,
+   "C": 1.69,
+   "lowest": 1.53
+  },
+  {
+   "group": "Vec<u8>",
+   "is_type": true,
+   "samples": {
+    "A": 652,
+    "B": 647,
+    "C": 683
+   },
+   "A": 1.17,
+   "B": 1.18,
+   "C": 1.24,
+   "lowest": 1.17
+  },
+  {
+   "group": "RowKey",
+   "is_type": true,
+   "samples": {
+    "A": 528,
+    "B": 553,
+    "C": 592
+   },
+   "A": 0.95,
+   "B": 1.01,
+   "C": 1.08,
+   "lowest": 0.95
+  },
+  {
+   "group": "Value",
+   "is_type": true,
+   "samples": {
+    "A": 542,
+    "B": 483,
+    "C": 537
+   },
+   "A": 0.98,
+   "B": 0.88,
+   "C": 0.98,
+   "lowest": 0.88
+  },
+  {
+   "group": "TableId",
+   "is_type": true,
+   "samples": {
+    "A": 345,
+    "B": 356,
+    "C": 378
+   },
+   "A": 0.62,
+   "B": 0.65,
+   "C": 0.69,
+   "lowest": 0.62
+  },
+  {
+   "group": "(String, String)",
+   "is_type": true,
+   "samples": {
+    "A": 342,
+    "B": 312,
+    "C": 334
+   },
+   "A": 0.62,
+   "B": 0.57,
+   "C": 0.61,
+   "lowest": 0.57
+  },
+  {
+   "group": "TableSchema",
+   "is_type": true,
+   "samples": {
+    "A": 311,
+    "B": 315,
+    "C": 336
+   },
+   "A": 0.56,
+   "B": 0.57,
+   "C": 0.61,
+   "lowest": 0.56
+  },
+  {
+   "group": "bytes, owner unknown",
+   "is_type": false,
+   "samples": {
+    "A": 3393,
+    "B": 3395,
+    "C": 3434
+   },
+   "A": 6.1,
+   "B": 6.19,
+   "C": 6.24,
+   "lowest": 6.1
+  },
+  {
+   "group": "hash table, types unknown",
+   "is_type": false,
+   "samples": {
+    "A": 1223,
+    "B": 1240,
+    "C": 1185
+   },
+   "A": 2.2,
+   "B": 2.26,
+   "C": 2.15,
+   "lowest": 2.15
+  },
+  {
+   "group": "unmapped",
+   "is_type": false,
+   "samples": {
+    "A": 689,
+    "B": 698,
+    "C": 692
+   },
+   "A": 1.24,
+   "B": 1.27,
+   "C": 1.26,
+   "lowest": 1.24
+  }
+ ],
+ "other_rows": [
+  {
+   "group": "small sites",
+   "is_type": false,
+   "samples": {
+    "A": 0,
+    "B": 0,
+    "C": 0
+   },
+   "A": 0.0,
+   "B": 0.0,
+   "C": 0.0,
+   "lowest": 0.0
+  },
+  {
+   "group": "outside top 25",
+   "is_type": false,
+   "samples": {
+    "A": 7564,
+    "B": 7578,
+    "C": 7489
+   },
+   "A": 13.61,
+   "B": 13.82,
+   "C": 13.6,
+   "lowest": 13.6
+  },
+  {
+   "group": "inconsistent stacks",
+   "is_type": false,
+   "samples": {
+    "A": 18502,
+    "B": 16981,
+    "C": 16019
+   },
+   "A": 33.28,
+   "B": 30.98,
+   "C": 29.09,
+   "lowest": 29.09
+  },
+  {
+   "group": "no caller",
+   "is_type": false,
+   "samples": {
+    "A": 2512,
+    "B": 2540,
+    "C": 2454
+   },
+   "A": 4.52,
+   "B": 4.63,
+   "C": 4.46,
+   "lowest": 4.46
+  },
+  {
+   "group": "no branch records",
+   "is_type": false,
+   "samples": {
+    "A": 4,
+    "B": 7,
+    "C": 4
+   },
+   "A": 0.01,
+   "B": 0.01,
+   "C": 0.01,
+   "lowest": 0.01
+  }
+ ],
+ "typed_share": {
+  "A": 39.04,
+  "B": 40.83,
+  "C": 43.2
+ },
+ "not_typed_share": {
+  "A": 60.96,
+  "B": 59.17,
+  "C": 56.8
+ },
+ "verdict": "H3 closed: no rule",
+ "bounds": {
+  "group": "Column",
+  "bound1": {
+   "A": 34.2,
+   "B": 34.42,
+   "C": 34.03
+  },
+  "bound2": {
+   "A": 72.01,
+   "B": 70.04,
+   "C": 67.58
+  }
+ },
+ "typed_only": [
+  {
+   "group": "Column",
+   "A": 28.31,
+   "B": 26.62,
+   "C": 24.96,
+   "lowest": 24.96
+  },
+  {
+   "group": "String",
+   "A": 23.69,
+   "B": 23.0,
+   "C": 21.45,
+   "lowest": 21.45
+  },
+  {
+   "group": "Box<future of QueryEngine::execute_inner>",
+   "A": 13.58,
+   "B": 16.97,
+   "C": 20.88,
+   "lowest": 13.58
+  },
+  {
+   "group": "Arc<str>",
+   "A": 6.84,
+   "B": 6.7,
+   "C": 6.44,
+   "lowest": 6.44
+  },
+  {
+   "group": "HashMap<Arc<str>, Value>",
+   "A": 6.46,
+   "B": 6.43,
+   "C": 5.88,
+   "lowest": 5.88
+  },
+  {
+   "group": "Vec<(Arc<str>, Value)> (RowCells)",
+   "A": 4.67,
+   "B": 4.53,
+   "C": 4.45,
+   "lowest": 4.45
+  },
+  {
+   "group": "SSTablePredicate",
+   "A": 3.91,
+   "B": 3.84,
+   "C": 3.92,
+   "lowest": 3.84
+  },
+  {
+   "group": "Vec<u8>",
+   "A": 3.0,
+   "B": 2.89,
+   "C": 2.87,
+   "lowest": 2.87
+  },
+  {
+   "group": "RowKey",
+   "A": 2.43,
+   "B": 2.47,
+   "C": 2.49,
+   "lowest": 2.43
+  },
+  {
+   "group": "Value",
+   "A": 2.5,
+   "B": 2.16,
+   "C": 2.26,
+   "lowest": 2.16
+  },
+  {
+   "group": "TableId",
+   "A": 1.59,
+   "B": 1.59,
+   "C": 1.59,
+   "lowest": 1.59
+  },
+  {
+   "group": "(String, String)",
+   "A": 1.58,
+   "B": 1.39,
+   "C": 1.4,
+   "lowest": 1.39
+  },
+  {
+   "group": "TableSchema",
+   "A": 1.43,
+   "B": 1.41,
+   "C": 1.41,
+   "lowest": 1.41
+  }
+ ],
+ "std_owner_view": [
+  {
+   "group": "String",
+   "is_type": true,
+   "samples": {
+    "A": 8464,
+    "B": 8350,
+    "C": 8468
+   },
+   "A": 15.23,
+   "B": 15.23,
+   "C": 15.38,
+   "lowest": 15.23
+  },
+  {
+   "group": "Box<future of QueryEngine::execute_inner>",
+   "is_type": true,
+   "samples": {
+    "A": 2947,
+    "B": 3799,
+    "C": 4968
+   },
+   "A": 5.3,
+   "B": 6.93,
+   "C": 9.02,
+   "lowest": 5.3
+  },
+  {
+   "group": "Arc<str>",
+   "is_type": true,
+   "samples": {
+    "A": 1830,
+    "B": 1856,
+    "C": 1909
+   },
+   "A": 3.29,
+   "B": 3.39,
+   "C": 3.47,
+   "lowest": 3.29
+  },
+  {
+   "group": "HashMap<Arc<str>, Value>",
+   "is_type": true,
+   "samples": {
+    "A": 1402,
+    "B": 1439,
+    "C": 1398
+   },
+   "A": 2.52,
+   "B": 2.62,
+   "C": 2.54,
+   "lowest": 2.52
+  },
+  {
+   "group": "Vec<Column>",
+   "is_type": true,
+   "samples": {
+    "A": 1162,
+    "B": 1142,
+    "C": 1080
+   },
+   "A": 2.09,
+   "B": 2.08,
+   "C": 1.96,
+   "lowest": 1.96
+  },
+  {
+   "group": "Vec<(Arc<str>, Value)> (RowCells)",
+   "is_type": true,
+   "samples": {
+    "A": 1014,
+    "B": 1014,
+    "C": 1058
+   },
+   "A": 1.82,
+   "B": 1.85,
+   "C": 1.92,
+   "lowest": 1.82
+  },
+  {
+   "group": "Vec<u8>",
+   "is_type": true,
+   "samples": {
+    "A": 652,
+    "B": 647,
+    "C": 683
+   },
+   "A": 1.17,
+   "B": 1.18,
+   "C": 1.24,
+   "lowest": 1.17
+  },
+  {
+   "group": "Arc<[u8]>",
+   "is_type": true,
+   "samples": {
+    "A": 528,
+    "B": 553,
+    "C": 592
+   },
+   "A": 0.95,
+   "B": 1.01,
+   "C": 1.08,
+   "lowest": 0.95
+  },
+  {
+   "group": "bytes::Bytes",
+   "is_type": true,
+   "samples": {
+    "A": 542,
+    "B": 483,
+    "C": 537
+   },
+   "A": 0.98,
+   "B": 0.88,
+   "C": 0.98,
+   "lowest": 0.88
+  },
+  {
+   "group": "bytes, owner unknown",
+   "is_type": false,
+   "samples": {
+    "A": 3393,
+    "B": 3395,
+    "C": 3434
+   },
+   "A": 6.1,
+   "B": 6.19,
+   "C": 6.24,
+   "lowest": 6.1
+  },
+  {
+   "group": "unresolved: several fields",
+   "is_type": false,
+   "samples": {
+    "A": 3160,
+    "B": 3098,
+    "C": 3097
+   },
+   "A": 5.68,
+   "B": 5.65,
+   "C": 5.62,
+   "lowest": 5.62
+  },
+  {
+   "group": "hash table, types unknown",
+   "is_type": false,
+   "samples": {
+    "A": 1223,
+    "B": 1240,
+    "C": 1185
+   },
+   "A": 2.2,
+   "B": 2.26,
+   "C": 2.15,
+   "lowest": 2.15
+  },
+  {
+   "group": "unmapped",
+   "is_type": false,
+   "samples": {
+    "A": 689,
+    "B": 698,
+    "C": 692
+   },
+   "A": 1.24,
+   "B": 1.27,
+   "C": 1.26,
+   "lowest": 1.24
+  }
+ ],
+ "per_case": {
+  "read/clustering_point_bti": {
+   "top10_total": {
+    "A": 39.34,
+    "B": 39.07,
+    "C": 39.29
+   },
+   "groups": [
+    {
+     "group": "String",
+     "is_type": true,
+     "A": 6.07,
+     "B": 6.7,
+     "C": 5.78,
+     "lowest": 5.78
+    },
+    {
+     "group": "Box<future of QueryEngine::execute_inner>",
+     "is_type": true,
+     "A": 3.81,
+     "B": 3.94,
+     "C": 4.12,
+     "lowest": 3.81
+    },
+    {
+     "group": "SSTablePredicate",
+     "is_type": true,
+     "A": 2.4,
+     "B": 2.3,
+     "C": 2.32,
+     "lowest": 2.3
+    },
+    {
+     "group": "Value",
+     "is_type": true,
+     "A": 3.17,
+     "B": 2.3,
+     "C": 2.42,
+     "lowest": 2.3
+    },
+    {
+     "group": "Column",
+     "is_type": true,
+     "A": 2.6,
+     "B": 2.2,
+     "C": 4.92,
+     "lowest": 2.2
+    },
+    {
+     "group": "QueryRow",
+     "is_type": true,
+     "A": 2.56,
+     "B": 2.6,
+     "C": 2.03,
+     "lowest": 2.03
+    },
+    {
+     "group": "Vec<u8>",
+     "is_type": true,
+     "A": 1.69,
+     "B": 0.0,
+     "C": 0.0,
+     "lowest": 0.0
+    },
+    {
+     "group": "RowKey",
+     "is_type": true,
+     "A": 0.0,
+     "B": 2.07,
+     "C": 1.86,
+     "lowest": 0.0
+    },
+    {
+     "group": "bytes, owner unknown",
+     "is_type": false,
+     "A": 11.77,
+     "B": 9.96,
+     "C": 11.89,
+     "lowest": 9.96
+    },
+    {
+     "group": "unmapped",
+     "is_type": false,
+     "A": 5.26,
+     "B": 7.0,
+     "C": 3.95,
+     "lowest": 3.95
+    }
+   ]
+  },
+  "read/clustering_range_bti": {
+   "top10_total": {
+    "A": 36.87,
+    "B": 37.89,
+    "C": 38.88
+   },
+   "groups": [
+    {
+     "group": "String",
+     "is_type": true,
+     "A": 3.65,
+     "B": 3.87,
+     "C": 4.03,
+     "lowest": 3.65
+    },
+    {
+     "group": "Value",
+     "is_type": true,
+     "A": 3.05,
+     "B": 4.69,
+     "C": 2.86,
+     "lowest": 2.86
+    },
+    {
+     "group": "QueryResult",
+     "is_type": true,
+     "A": 2.93,
+     "B": 3.26,
+     "C": 2.65,
+     "lowest": 2.65
+    },
+    {
+     "group": "HashMap<Arc<str>, Value>",
+     "is_type": true,
+     "A": 1.43,
+     "B": 2.0,
+     "C": 2.01,
+     "lowest": 1.43
+    },
+    {
+     "group": "QueryRow",
+     "is_type": true,
+     "A": 1.72,
+     "B": 1.83,
+     "C": 0.0,
+     "lowest": 0.0
+    },
+    {
+     "group": "Column",
+     "is_type": true,
+     "A": 1.5,
+     "B": 0.0,
+     "C": 0.0,
+     "lowest": 0.0
+    },
+    {
+     "group": "SSTablePredicate",
+     "is_type": true,
+     "A": 1.45,
+     "B": 0.0,
+     "C": 1.58,
+     "lowest": 0.0
+    },
+    {
+     "group": "Vec<(Arc<str>, Value)> (RowCells)",
+     "is_type": true,
+     "A": 0.0,
+     "B": 1.62,
+     "C": 1.81,
+     "lowest": 0.0
+    },
+    {
+     "group": "ScanRow",
+     "is_type": true,
+     "A": 0.0,
+     "B": 0.0,
+     "C": 1.69,
+     "lowest": 0.0
+    },
+    {
+     "group": "bytes, owner unknown",
+     "is_type": false,
+     "A": 18.71,
+     "B": 18.33,
+     "C": 20.09,
+     "lowest": 18.33
+    },
+    {
+     "group": "unmapped",
+     "is_type": false,
+     "A": 2.43,
+     "B": 2.28,
+     "C": 2.15,
+     "lowest": 2.15
+    }
+   ]
+  },
+  "read/clustering_slice": {
+   "top10_total": {
+    "A": 41.01,
+    "B": 40.06,
+    "C": 40.73
+   },
+   "groups": [
+    {
+     "group": "String",
+     "is_type": true,
+     "A": 17.63,
+     "B": 16.9,
+     "C": 17.55,
+     "lowest": 16.9
+    },
+    {
+     "group": "Vec<(Arc<str>, Value)> (RowCells)",
+     "is_type": true,
+     "A": 13.82,
+     "B": 14.65,
+     "C": 13.96,
+     "lowest": 13.82
+    },
+    {
+     "group": "Vec<(TableId, RowKey, ScanRow, i64)>",
+     "is_type": true,
+     "A": 3.07,
+     "B": 2.49,
+     "C": 2.92,
+     "lowest": 2.49
+    },
+    {
+     "group": "Vec<u8>",
+     "is_type": true,
+     "A": 0.92,
+     "B": 0.9,
+     "C": 1.09,
+     "lowest": 0.9
+    },
+    {
+     "group": "ScanRow",
+     "is_type": true,
+     "A": 0.86,
+     "B": 0.75,
+     "C": 0.78,
+     "lowest": 0.75
+    },
+    {
+     "group": "HashMap<Arc<str>, Value>",
+     "is_type": true,
+     "A": 0.92,
+     "B": 0.82,
+     "C": 0.7,
+     "lowest": 0.7
+    },
+    {
+     "group": "bytes, owner unknown",
+     "is_type": false,
+     "A": 2.06,
+     "B": 2.29,
+     "C": 2.03,
+     "lowest": 2.03
+    },
+    {
+     "group": "hash table, types unknown",
+     "is_type": false,
+     "A": 1.07,
+     "B": 1.26,
+     "C": 1.02,
+     "lowest": 1.02
+    },
+    {
+     "group": "unmapped",
+     "is_type": false,
+     "A": 0.64,
+     "B": 0.0,
+     "C": 0.68,
+     "lowest": 0.0
+    }
+   ]
+  },
+  "read/full_scan": {
+   "top10_total": {
+    "A": 55.68,
+    "B": 57.59,
+    "C": 56.7
+   },
+   "groups": [
+    {
+     "group": "HashMap<Arc<str>, Value>",
+     "is_type": true,
+     "A": 8.56,
+     "B": 9.44,
+     "C": 9.21,
+     "lowest": 8.56
+    },
+    {
+     "group": "Vec<(Arc<str>, Value)> (RowCells)",
+     "is_type": true,
+     "A": 5.52,
+     "B": 5.65,
+     "C": 5.89,
+     "lowest": 5.52
+    },
+    {
+     "group": "String",
+     "is_type": true,
+     "A": 5.7,
+     "B": 5.5,
+     "C": 5.43,
+     "lowest": 5.43
+    },
+    {
+     "group": "Arc<str>",
+     "is_type": true,
+     "A": 3.33,
+     "B": 3.71,
+     "C": 3.83,
+     "lowest": 3.33
+    },
+    {
+     "group": "RowKey",
+     "is_type": true,
+     "A": 3.04,
+     "B": 3.02,
+     "C": 3.22,
+     "lowest": 3.02
+    },
+    {
+     "group": "Box<future of QueryEngine::execute_inner>",
+     "is_type": true,
+     "A": 2.11,
+     "B": 2.45,
+     "C": 2.43,
+     "lowest": 2.11
+    },
+    {
+     "group": "Vec<u8>",
+     "is_type": true,
+     "A": 2.24,
+     "B": 2.05,
+     "C": 2.43,
+     "lowest": 2.05
+    },
+    {
+     "group": "hash table, types unknown",
+     "is_type": false,
+     "A": 14.75,
+     "B": 15.18,
+     "C": 14.36,
+     "lowest": 14.36
+    },
+    {
+     "group": "bytes, owner unknown",
+     "is_type": false,
+     "A": 10.43,
+     "B": 10.6,
+     "C": 9.92,
+     "lowest": 9.92
+    }
+   ]
+  },
+  "read/get_partition_big": {
+   "top10_total": {
+    "A": 62.5,
+    "B": 61.8,
+    "C": 61.84
+   },
+   "groups": [
+    {
+     "group": "Column",
+     "is_type": true,
+     "A": 39.92,
+     "B": 39.36,
+     "C": 39.33,
+     "lowest": 39.33
+    },
+    {
+     "group": "Box<future of QueryEngine::execute_inner>",
+     "is_type": true,
+     "A": 7.95,
+     "B": 7.73,
+     "C": 8.03,
+     "lowest": 7.73
+    },
+    {
+     "group": "HashMap<Arc<str>, Value>",
+     "is_type": true,
+     "A": 5.91,
+     "B": 6.08,
+     "C": 5.7,
+     "lowest": 5.7
+    },
+    {
+     "group": "String",
+     "is_type": true,
+     "A": 2.6,
+     "B": 2.89,
+     "C": 2.82,
+     "lowest": 2.6
+    },
+    {
+     "group": "Arc<str>",
+     "is_type": true,
+     "A": 2.44,
+     "B": 2.15,
+     "C": 2.24,
+     "lowest": 2.15
+    },
+    {
+     "group": "Vec<u8>",
+     "is_type": true,
+     "A": 1.97,
+     "B": 1.97,
+     "C": 1.77,
+     "lowest": 1.77
+    },
+    {
+     "group": "SSTablePredicate",
+     "is_type": true,
+     "A": 1.71,
+     "B": 1.63,
+     "C": 1.94,
+     "lowest": 1.63
+    }
+   ]
+  },
+  "read/get_partition_bti": {
+   "top10_total": {
+    "A": 44.53,
+    "B": 58.23,
+    "C": 59.38
+   },
+   "groups": [
+    {
+     "group": "Column",
+     "is_type": true,
+     "A": 18.07,
+     "B": 17.51,
+     "C": 17.98,
+     "lowest": 17.51
+    },
+    {
+     "group": "Box<future of QueryEngine::execute_inner>",
+     "is_type": true,
+     "A": 12.34,
+     "B": 26.54,
+     "C": 27.4,
+     "lowest": 12.34
+    },
+    {
+     "group": "String",
+     "is_type": true,
+     "A": 6.36,
+     "B": 6.42,
+     "C": 6.13,
+     "lowest": 6.13
+    },
+    {
+     "group": "TableId",
+     "is_type": true,
+     "A": 2.06,
+     "B": 2.4,
+     "C": 2.2,
+     "lowest": 2.06
+    },
+    {
+     "group": "SSTablePredicate",
+     "is_type": true,
+     "A": 1.92,
+     "B": 1.9,
+     "C": 1.84,
+     "lowest": 1.84
+    },
+    {
+     "group": "TableSchema",
+     "is_type": true,
+     "A": 1.84,
+     "B": 1.63,
+     "C": 1.86,
+     "lowest": 1.63
+    },
+    {
+     "group": "bytes, owner unknown",
+     "is_type": false,
+     "A": 1.94,
+     "B": 1.84,
+     "C": 1.96,
+     "lowest": 1.84
+    }
+   ]
+  },
+  "read/point_lookup_repeated": {
+   "top10_total": {
+    "A": 42.5,
+    "B": 43.62,
+    "C": 58.9
+   },
+   "groups": [
+    {
+     "group": "Column",
+     "is_type": true,
+     "A": 17.21,
+     "B": 17.47,
+     "C": 17.86,
+     "lowest": 17.21
+    },
+    {
+     "group": "Box<future of QueryEngine::execute_inner>",
+     "is_type": true,
+     "A": 12.07,
+     "B": 12.13,
+     "C": 27.01,
+     "lowest": 12.07
+    },
+    {
+     "group": "String",
+     "is_type": true,
+     "A": 5.98,
+     "B": 6.58,
+     "C": 6.04,
+     "lowest": 5.98
+    },
+    {
+     "group": "TableId",
+     "is_type": true,
+     "A": 2.31,
+     "B": 2.24,
+     "C": 2.43,
+     "lowest": 2.24
+    },
+    {
+     "group": "SSTablePredicate",
+     "is_type": true,
+     "A": 1.76,
+     "B": 3.23,
+     "C": 2.15,
+     "lowest": 1.76
+    },
+    {
+     "group": "[String]",
+     "is_type": true,
+     "A": 1.46,
+     "B": 0.0,
+     "C": 0.0,
+     "lowest": 0.0
+    },
+    {
+     "group": "TableSchema",
+     "is_type": true,
+     "A": 0.0,
+     "B": 0.0,
+     "C": 1.61,
+     "lowest": 0.0
+    },
+    {
+     "group": "bytes, owner unknown",
+     "is_type": false,
+     "A": 1.72,
+     "B": 1.97,
+     "C": 1.8,
+     "lowest": 1.72
+    }
+   ]
+  },
+  "read/scan_partition_dense_stream": {
+   "top10_total": {
+    "A": 41.95,
+    "B": 42.4,
+    "C": 41.81
+   },
+   "groups": [
+    {
+     "group": "String",
+     "is_type": true,
+     "A": 15.83,
+     "B": 16.01,
+     "C": 15.13,
+     "lowest": 15.13
+    },
+    {
+     "group": "Arc<str>",
+     "is_type": true,
+     "A": 10.72,
+     "B": 10.39,
+     "C": 10.61,
+     "lowest": 10.39
+    },
+    {
+     "group": "Vec<u8>",
+     "is_type": true,
+     "A": 3.22,
+     "B": 3.44,
+     "C": 3.68,
+     "lowest": 3.22
+    },
+    {
+     "group": "HashMap<Arc<str>, Value>",
+     "is_type": true,
+     "A": 2.73,
+     "B": 2.39,
+     "C": 2.49,
+     "lowest": 2.39
+    },
+    {
+     "group": "RowKey",
+     "is_type": true,
+     "A": 1.51,
+     "B": 1.81,
+     "C": 2.02,
+     "lowest": 1.51
+    },
+    {
+     "group": "Vec<(Arc<str>, Value)> (RowCells)",
+     "is_type": true,
+     "A": 1.23,
+     "B": 1.34,
+     "C": 1.08,
+     "lowest": 1.08
+    },
+    {
+     "group": "unmapped",
+     "is_type": false,
+     "A": 3.3,
+     "B": 3.44,
+     "C": 3.59,
+     "lowest": 3.3
+    },
+    {
+     "group": "bytes, owner unknown",
+     "is_type": false,
+     "A": 3.4,
+     "B": 3.58,
+     "C": 3.21,
+     "lowest": 3.21
+    }
+   ]
+  },
+  "read/type_heavy": {
+   "top10_total": {
+    "A": 39.46,
+    "B": 38.64,
+    "C": 39.49
+   },
+   "groups": [
+    {
+     "group": "String",
+     "is_type": true,
+     "A": 15.03,
+     "B": 14.81,
+     "C": 15.63,
+     "lowest": 14.81
+    },
+    {
+     "group": "Value",
+     "is_type": true,
+     "A": 4.72,
+     "B": 4.02,
+     "C": 4.44,
+     "lowest": 4.02
+    },
+    {
+     "group": "Box<future of QueryEngine::execute_inner>",
+     "is_type": true,
+     "A": 4.08,
+     "B": 3.9,
+     "C": 4.51,
+     "lowest": 3.9
+    },
+    {
+     "group": "Vec<u8>",
+     "is_type": true,
+     "A": 1.57,
+     "B": 1.18,
+     "C": 1.46,
+     "lowest": 1.18
+    },
+    {
+     "group": "Box<bytes::Shared>",
+     "is_type": true,
+     "A": 1.26,
+     "B": 1.6,
+     "C": 1.17,
+     "lowest": 1.17
+    },
+    {
+     "group": "bytes, owner unknown",
+     "is_type": false,
+     "A": 9.24,
+     "B": 9.66,
+     "C": 8.98,
+     "lowest": 8.98
+    },
+    {
+     "group": "hash table, types unknown",
+     "is_type": false,
+     "A": 2.14,
+     "B": 2.23,
+     "C": 2.08,
+     "lowest": 2.08
+    },
+    {
+     "group": "unmapped",
+     "is_type": false,
+     "A": 1.42,
+     "B": 1.24,
+     "C": 1.22,
+     "lowest": 1.22
+    }
+   ]
+  }
+ },
+ "per_case_note": "denominator: the case's allocator samples with branch records; only the top 10 sites per case are in the input",
+ "per_case_only_sites": [
+  {
+   "site": "<alloc::boxed::Box<bytes::bytes::Shared> as core::ops::drop::Drop>::drop (library/alloc/src/boxed.rs:1956)",
+   "group": "Box<bytes::Shared>",
+   "std_owner_view": "Box<bytes::Shared>",
+   "rule": "2",
+   "evidence": "symbol: drop of the shared backing block of a bytes::Bytes"
+  },
+  {
+   "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::V5CompressedLegacyParser>::extract_collection_element_type (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/complex_column.rs:1531)",
+   "group": "String",
+   "std_owner_view": "String",
+   "rule": "1b",
+   "evidence": "`}` closing extract_collection_element_type; all owning locals are String (type_lower = to_lowercase(), two format!() prefixes). Closing-brace judgement."
+  },
+  {
+   "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::V5CompressedLegacyParser>::extract_map_types (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/complex_column.rs:1582)",
+   "group": "String",
+   "std_owner_view": "String",
+   "rule": "1b",
+   "evidence": "`let value_type = inner[split_pos + 1..].trim().to_string();`"
+  },
+  {
+   "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::V5CompressedLegacyParser>::parse_complex_cell_value (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/complex_column.rs:1209)",
+   "group": "Vec<u8>",
+   "std_owner_view": "Vec<u8>",
+   "rule": "1b",
+   "evidence": "`let path_bytes = data[offset..offset + path_len_usize].to_vec();`"
+  },
+  {
+   "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::V5CompressedLegacyParser>::parse_partition_header_full (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/row_framing.rs:735)",
+   "group": "Vec<u8>",
+   "std_owner_view": "Vec<u8>",
+   "rule": "1b",
+   "evidence": "`let key_bytes = data[layout.key_range].to_vec();` a local; it is passed to RowKey::new on line 737, but the line itself builds a Vec<u8>"
+  },
+  {
+   "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::V5CompressedLegacyParser>::parse_row_data_with_offset_impl (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/row_data.rs:828)",
+   "group": "Vec<(Arc<str>, Value)> (RowCells)",
+   "std_owner_view": "Vec<(Arc<str>, Value)> (RowCells)",
+   "rule": "1b",
+   "evidence": "`cells.push((Arc::clone(&ctp.name), value));` growth of cells: RowCells"
+  },
+  {
+   "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::V5CompressedLegacyParser>::parse_value_from_raw_bytes_reporting (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/raw_value/reporting.rs:544)",
+   "group": "unmapped",
+   "std_owner_view": "unmapped",
+   "rule": "3",
+   "evidence": "`}` closing parse_value_from_raw_bytes_reporting (reporting.rs:73-544); too many locals to name one dropped value"
+  },
+  {
+   "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::timestamp_policy::TimestampPolicy as cqlite_core::storage::sstable::reader::parsing::row_decoder::partition_driver::SlidingPartitionPolicy>::on_data_row (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/timestamp_policy.rs:267)",
+   "group": "Vec<(TableId, RowKey, ScanRow, i64)>",
+   "std_owner_view": "Vec<(TableId, RowKey, ScanRow, i64)>",
+   "rule": "1b",
+   "evidence": "`pending.push((` with `pending: &mut Vec<Self::Row>`, `type Row = (TableId, RowKey, ScanRow, i64);` (growth of the pending vector; the tuple fields are clones on later lines)"
+  },
+  {
+   "site": "<cqlite_core::storage::sstable::reader::types::SSTableReader>::bti_collect_partition_rows::{closure#2} (cqlite-core/src/storage/sstable/reader/data_access/bti_point/partition_extent.rs:172)",
+   "group": "ScanRow",
+   "std_owner_view": "Vec<ScanRow>",
+   "rule": "1b",
+   "evidence": "`rows.push(entry_value);` with `let mut rows: Vec<ScanRow> = Vec::new();` (line 136); Vec<T> of a CQLite type groups with T"
+  },
+  {
+   "site": "<cqlite_core::types::Value as <[_]>::to_vec_in::ConvertVec>::to_vec::<alloc::alloc::Global> (library/alloc/src/slice.rs:425)",
+   "group": "Value",
+   "std_owner_view": "Vec<Value>",
+   "rule": "2",
+   "evidence": "symbol: [Value]::to_vec, a Vec<Value> clone"
+  },
+  {
+   "site": "core::ptr::drop_glue::<[alloc::string::String]> (library/core/src/ptr/mod.rs:825)",
+   "group": "[String]",
+   "std_owner_view": "String",
+   "rule": "2",
+   "evidence": "symbol: drop of a slice of String"
+  },
+  {
+   "site": "core::ptr::drop_glue::<cqlite_core::query::result::QueryResult> (library/core/src/ptr/mod.rs:825)",
+   "group": "QueryResult",
+   "std_owner_view": "unresolved: several fields",
+   "rule": "2",
+   "evidence": "symbol: drop of QueryResult"
+  },
+  {
+   "site": "core::ptr::drop_glue::<cqlite_core::types::ScanRow> (library/core/src/ptr/mod.rs:825)",
+   "group": "ScanRow",
+   "std_owner_view": "unresolved: several fields",
+   "rule": "2",
+   "evidence": "symbol: drop of ScanRow"
+  },
+  {
+   "site": "cqlite_core::query::select_executor::limit_pushdown::collect_capped_materialized::<(cqlite_core::types::RowKey, cqlite_core::types::ScanRow), <cqlite_core::query::select_executor::SelectExecutor>::execute_sstable_scan::{closure#0}::{closure#1}> (cqlite-core/src/query/select_executor/limit_pushdown/mod.rs:559)",
+   "group": "QueryRow",
+   "std_owner_view": "Vec<QueryRow>",
+   "rule": "1b",
+   "evidence": "`let mut out = Vec::with_capacity(cap.map_or(total, |c| c.min(total)));` in a function returning Result<Vec<QueryRow>>; Vec<T> of a CQLite type groups with T"
+  },
+  {
+   "site": "cqlite_core::query::select_executor::row_build::build_row_from_scan_cached (cqlite-core/src/query/select_executor/row_build.rs:261)",
+   "group": "Vec<(Arc<str>, Value)> (RowCells)",
+   "std_owner_view": "Vec<(Arc<str>, Value)> (RowCells)",
+   "rule": "1b",
+   "evidence": "`}` closing `for (name, col_value) in cells {`: end of the loop that consumes cells (RowCells); the drop of the consumed vector. Closing-brace judgement."
+  },
+  {
+   "site": "cqlite_core::storage::sstable::bti::parser::encoding::encode_clustering_bound_oss50_typed (cqlite-core/src/storage/sstable/bti/parser/encoding.rs:289)",
+   "group": "Vec<u8>",
+   "std_owner_view": "Vec<u8>",
+   "rule": "1b",
+   "evidence": "`out.push(OSS50_NEXT_COMPONENT);` with `let mut out = Vec::new();` returned as BtiResult<Vec<u8>>"
+  },
+  {
+   "site": "cqlite_core::storage::sstable::reader::parsing::row_decoder::complex_column::read_shape::finish_list::{closure#1} (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/complex_column/read_shape.rs:67)",
+   "group": "unmapped",
+   "std_owner_view": "unmapped",
+   "rule": "3",
+   "evidence": "`elements.into_iter().map(|(_, v)| v).collect()`: builds a Vec<Value> and drops a Vec<(Vec<u8>, Value)> with its Vec<u8> paths on one line; two groups, no enclosing CQLite type"
+  }
+ ]
+}
