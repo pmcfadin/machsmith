@@ -1,0 +1,785 @@
+{
+  "cases": [
+    "cache_operations/borrow_trait_lookup",
+    "index_lookup_cold/position_0",
+    "index_lookup_warm/hot_keys",
+    "lookup_distribution/random_access",
+    "lookup_distribution/sequential_access",
+    "lookup_throughput/1000_lookups"
+  ],
+  "counts": {
+    "bucket_totals": {
+      "attributed_to_sites": 0,
+      "group_samples": 756412,
+      "hash_samples_no_caller": 6,
+      "hash_samples_no_line": 0,
+      "hash_samples_no_site": 756315,
+      "hash_samples_outside_tree": 91,
+      "hash_samples_shared_callee": 0,
+      "hash_samples_unattributed": 0,
+      "hash_samples_unresolved": 0
+    },
+    "findings_with_samples": 0,
+    "hot_findings": 0,
+    "other_totals": {
+      "lines_unparsed": 0,
+      "samples_no_debug": 1,
+      "std_leaf_samples": 310590,
+      "unsymbolised_bench_samples": 0
+    },
+    "samples": 1794285,
+    "static_findings": 1228,
+    "static_sites": 1241
+  },
+  "findings": [],
+  "inputs": {
+    "binary": {
+      "path": "work/r3-bins/cqlite/d2ae6d8d8f6d/partition_lookup",
+      "sha256": "782eb9ba54b99982e5d57e0b6b34b316a5e84238863d24d9ff5efe457c339ad6"
+    },
+    "profiles": [
+      "work/r3-profile/cqlite/A/partition_lookup",
+      "work/r3-profile/cqlite/B/partition_lookup",
+      "work/r3-profile/cqlite/C/partition_lookup"
+    ],
+    "static": {
+      "path": "round3/results/detector/cqlite-d2ae6d8d/static.json",
+      "sha256": "40e0e68fe110f050df2e9259099dcb855390310de15910b55daf97bd8c753fc7"
+    }
+  },
+  "name": "partition_lookup",
+  "profiles": [
+    {
+      "cases": {
+        "cache_operations/borrow_trait_lookup": {
+          "bench_samples_with_frames": 68483,
+          "bench_samples_with_tree_frames": 60657,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 47020,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 47014,
+            "hash_samples_outside_tree": 5,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "kernel_samples_dropped": 76,
+          "libc_compare_samples": 31043,
+          "lines_unparsed": 0,
+          "no_site_locations": [
+            {
+              "file": "cqlite-core/src/storage/sstable/index_reader/lazy.rs",
+              "line": 74,
+              "samples": 47014
+            }
+          ],
+          "outside_tree_callers": [
+            {
+              "function": "core::slice::iter::Iter::for_each",
+              "samples": 5
+            }
+          ],
+          "samples": 99826,
+          "samples_no_debug": 0,
+          "samples_other_dso": 31343,
+          "shared_callees": [],
+          "std_leaf_samples": 15873,
+          "unsymbolised_bench_samples": 0
+        },
+        "index_lookup_cold/position_0": {
+          "bench_samples_with_frames": 63813,
+          "bench_samples_with_tree_frames": 54690,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 41513,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 41510,
+            "hash_samples_outside_tree": 3,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "kernel_samples_dropped": 112,
+          "libc_compare_samples": 32129,
+          "lines_unparsed": 0,
+          "no_site_locations": [
+            {
+              "file": "cqlite-core/src/storage/sstable/index_reader/lazy.rs",
+              "line": 74,
+              "samples": 41510
+            }
+          ],
+          "outside_tree_callers": [
+            {
+              "function": "core::slice::iter::Iter::for_each",
+              "samples": 3
+            }
+          ],
+          "samples": 96156,
+          "samples_no_debug": 0,
+          "samples_other_dso": 32343,
+          "shared_callees": [],
+          "std_leaf_samples": 14104,
+          "unsymbolised_bench_samples": 0
+        },
+        "index_lookup_warm/hot_keys": {
+          "bench_samples_with_frames": 63028,
+          "bench_samples_with_tree_frames": 57590,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 45532,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 45529,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "kernel_samples_dropped": 84,
+          "libc_compare_samples": 37929,
+          "lines_unparsed": 0,
+          "no_site_locations": [
+            {
+              "file": "cqlite-core/src/storage/sstable/index_reader/lazy.rs",
+              "line": 74,
+              "samples": 45529
+            }
+          ],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 2
+            }
+          ],
+          "samples": 101201,
+          "samples_no_debug": 0,
+          "samples_other_dso": 38173,
+          "shared_callees": [],
+          "std_leaf_samples": 22802,
+          "unsymbolised_bench_samples": 0
+        },
+        "lookup_distribution/random_access": {
+          "bench_samples_with_frames": 65697,
+          "bench_samples_with_tree_frames": 56586,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 37391,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 37389,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "kernel_samples_dropped": 95,
+          "libc_compare_samples": 33857,
+          "lines_unparsed": 0,
+          "no_site_locations": [
+            {
+              "file": "cqlite-core/src/storage/sstable/index_reader/lazy.rs",
+              "line": 74,
+              "samples": 37389
+            }
+          ],
+          "outside_tree_callers": [
+            {
+              "function": "core::slice::iter::Iter::for_each",
+              "samples": 1
+            },
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 1
+            }
+          ],
+          "samples": 99886,
+          "samples_no_debug": 0,
+          "samples_other_dso": 34189,
+          "shared_callees": [],
+          "std_leaf_samples": 14055,
+          "unsymbolised_bench_samples": 0
+        },
+        "lookup_distribution/sequential_access": {
+          "bench_samples_with_frames": 63696,
+          "bench_samples_with_tree_frames": 56142,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 40526,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 40519,
+            "hash_samples_outside_tree": 6,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "kernel_samples_dropped": 87,
+          "libc_compare_samples": 37177,
+          "lines_unparsed": 0,
+          "no_site_locations": [
+            {
+              "file": "cqlite-core/src/storage/sstable/index_reader/lazy.rs",
+              "line": 74,
+              "samples": 40519
+            }
+          ],
+          "outside_tree_callers": [
+            {
+              "function": "core::slice::iter::Iter::for_each",
+              "samples": 6
+            }
+          ],
+          "samples": 101204,
+          "samples_no_debug": 0,
+          "samples_other_dso": 37508,
+          "shared_callees": [],
+          "std_leaf_samples": 22687,
+          "unsymbolised_bench_samples": 0
+        },
+        "lookup_throughput/1000_lookups": {
+          "bench_samples_with_frames": 54302,
+          "bench_samples_with_tree_frames": 51808,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 39890,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 39883,
+            "hash_samples_outside_tree": 7,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "kernel_samples_dropped": 81,
+          "libc_compare_samples": 45583,
+          "lines_unparsed": 0,
+          "no_site_locations": [
+            {
+              "file": "cqlite-core/src/storage/sstable/index_reader/lazy.rs",
+              "line": 74,
+              "samples": 39883
+            }
+          ],
+          "outside_tree_callers": [
+            {
+              "function": "core::slice::iter::Iter::for_each",
+              "samples": 7
+            }
+          ],
+          "samples": 100150,
+          "samples_no_debug": 0,
+          "samples_other_dso": 45848,
+          "shared_callees": [],
+          "std_leaf_samples": 16079,
+          "unsymbolised_bench_samples": 0
+        }
+      },
+      "dir": "work/r3-profile/cqlite/A/partition_lookup",
+      "kernel_samples_dropped": 535,
+      "libc_compare_available": true,
+      "lines_unparsed": 0,
+      "samples": 598423
+    },
+    {
+      "cases": {
+        "cache_operations/borrow_trait_lookup": {
+          "bench_samples_with_frames": 68394,
+          "bench_samples_with_tree_frames": 61419,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 48370,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 48365,
+            "hash_samples_outside_tree": 5,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "kernel_samples_dropped": 112,
+          "libc_compare_samples": 31561,
+          "lines_unparsed": 0,
+          "no_site_locations": [
+            {
+              "file": "cqlite-core/src/storage/sstable/index_reader/lazy.rs",
+              "line": 74,
+              "samples": 48365
+            }
+          ],
+          "outside_tree_callers": [
+            {
+              "function": "core::slice::iter::Iter::for_each",
+              "samples": 3
+            },
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 2
+            }
+          ],
+          "samples": 100257,
+          "samples_no_debug": 0,
+          "samples_other_dso": 31863,
+          "shared_callees": [],
+          "std_leaf_samples": 15717,
+          "unsymbolised_bench_samples": 0
+        },
+        "index_lookup_cold/position_0": {
+          "bench_samples_with_frames": 65441,
+          "bench_samples_with_tree_frames": 56999,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 44504,
+            "hash_samples_no_caller": 2,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 44499,
+            "hash_samples_outside_tree": 3,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "kernel_samples_dropped": 90,
+          "libc_compare_samples": 30334,
+          "lines_unparsed": 0,
+          "no_site_locations": [
+            {
+              "file": "cqlite-core/src/storage/sstable/index_reader/lazy.rs",
+              "line": 74,
+              "samples": 44499
+            }
+          ],
+          "outside_tree_callers": [
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 3
+            }
+          ],
+          "samples": 95974,
+          "samples_no_debug": 0,
+          "samples_other_dso": 30533,
+          "shared_callees": [],
+          "std_leaf_samples": 15596,
+          "unsymbolised_bench_samples": 0
+        },
+        "index_lookup_warm/hot_keys": {
+          "bench_samples_with_frames": 66258,
+          "bench_samples_with_tree_frames": 61393,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 50750,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 50743,
+            "hash_samples_outside_tree": 7,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "kernel_samples_dropped": 100,
+          "libc_compare_samples": 33992,
+          "lines_unparsed": 0,
+          "no_site_locations": [
+            {
+              "file": "cqlite-core/src/storage/sstable/index_reader/lazy.rs",
+              "line": 74,
+              "samples": 50743
+            }
+          ],
+          "outside_tree_callers": [
+            {
+              "function": "core::slice::iter::Iter::for_each",
+              "samples": 6
+            },
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 1
+            }
+          ],
+          "samples": 100527,
+          "samples_no_debug": 0,
+          "samples_other_dso": 34269,
+          "shared_callees": [],
+          "std_leaf_samples": 26136,
+          "unsymbolised_bench_samples": 0
+        },
+        "lookup_distribution/random_access": {
+          "bench_samples_with_frames": 66998,
+          "bench_samples_with_tree_frames": 57850,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 38568,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 38564,
+            "hash_samples_outside_tree": 4,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "kernel_samples_dropped": 87,
+          "libc_compare_samples": 32839,
+          "lines_unparsed": 0,
+          "no_site_locations": [
+            {
+              "file": "cqlite-core/src/storage/sstable/index_reader/lazy.rs",
+              "line": 74,
+              "samples": 38564
+            }
+          ],
+          "outside_tree_callers": [
+            {
+              "function": "core::slice::iter::Iter::for_each",
+              "samples": 4
+            }
+          ],
+          "samples": 100098,
+          "samples_no_debug": 0,
+          "samples_other_dso": 33100,
+          "shared_callees": [],
+          "std_leaf_samples": 14623,
+          "unsymbolised_bench_samples": 0
+        },
+        "lookup_distribution/sequential_access": {
+          "bench_samples_with_frames": 62641,
+          "bench_samples_with_tree_frames": 55243,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 38474,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 38468,
+            "hash_samples_outside_tree": 6,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "kernel_samples_dropped": 83,
+          "libc_compare_samples": 37943,
+          "lines_unparsed": 0,
+          "no_site_locations": [
+            {
+              "file": "cqlite-core/src/storage/sstable/index_reader/lazy.rs",
+              "line": 74,
+              "samples": 38468
+            }
+          ],
+          "outside_tree_callers": [
+            {
+              "function": "core::slice::iter::Iter::for_each",
+              "samples": 6
+            }
+          ],
+          "samples": 100893,
+          "samples_no_debug": 0,
+          "samples_other_dso": 38252,
+          "shared_callees": [],
+          "std_leaf_samples": 20843,
+          "unsymbolised_bench_samples": 0
+        },
+        "lookup_throughput/1000_lookups": {
+          "bench_samples_with_frames": 53465,
+          "bench_samples_with_tree_frames": 51103,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 39505,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 39500,
+            "hash_samples_outside_tree": 4,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "kernel_samples_dropped": 91,
+          "libc_compare_samples": 46674,
+          "lines_unparsed": 0,
+          "no_site_locations": [
+            {
+              "file": "cqlite-core/src/storage/sstable/index_reader/lazy.rs",
+              "line": 74,
+              "samples": 39500
+            }
+          ],
+          "outside_tree_callers": [
+            {
+              "function": "core::slice::iter::Iter::for_each",
+              "samples": 2
+            },
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 1
+            },
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 1
+            }
+          ],
+          "samples": 100406,
+          "samples_no_debug": 1,
+          "samples_other_dso": 46940,
+          "shared_callees": [],
+          "std_leaf_samples": 15706,
+          "unsymbolised_bench_samples": 0
+        }
+      },
+      "dir": "work/r3-profile/cqlite/B/partition_lookup",
+      "kernel_samples_dropped": 563,
+      "libc_compare_available": true,
+      "lines_unparsed": 0,
+      "samples": 598155
+    },
+    {
+      "cases": {
+        "cache_operations/borrow_trait_lookup": {
+          "bench_samples_with_frames": 67332,
+          "bench_samples_with_tree_frames": 58420,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 45063,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 45054,
+            "hash_samples_outside_tree": 9,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "kernel_samples_dropped": 80,
+          "libc_compare_samples": 32571,
+          "lines_unparsed": 0,
+          "no_site_locations": [
+            {
+              "file": "cqlite-core/src/storage/sstable/index_reader/lazy.rs",
+              "line": 74,
+              "samples": 45054
+            }
+          ],
+          "outside_tree_callers": [
+            {
+              "function": "core::slice::iter::Iter::for_each",
+              "samples": 8
+            },
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 1
+            }
+          ],
+          "samples": 100174,
+          "samples_no_debug": 0,
+          "samples_other_dso": 32842,
+          "shared_callees": [],
+          "std_leaf_samples": 15047,
+          "unsymbolised_bench_samples": 0
+        },
+        "index_lookup_cold/position_0": {
+          "bench_samples_with_frames": 65084,
+          "bench_samples_with_tree_frames": 56897,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 43421,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 43415,
+            "hash_samples_outside_tree": 6,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "kernel_samples_dropped": 99,
+          "libc_compare_samples": 30948,
+          "lines_unparsed": 0,
+          "no_site_locations": [
+            {
+              "file": "cqlite-core/src/storage/sstable/index_reader/lazy.rs",
+              "line": 74,
+              "samples": 43415
+            }
+          ],
+          "outside_tree_callers": [
+            {
+              "function": "core::slice::iter::Iter::for_each",
+              "samples": 4
+            },
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 2
+            }
+          ],
+          "samples": 96245,
+          "samples_no_debug": 0,
+          "samples_other_dso": 31161,
+          "shared_callees": [],
+          "std_leaf_samples": 14699,
+          "unsymbolised_bench_samples": 0
+        },
+        "index_lookup_warm/hot_keys": {
+          "bench_samples_with_frames": 62010,
+          "bench_samples_with_tree_frames": 57507,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 45859,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 45850,
+            "hash_samples_outside_tree": 9,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "kernel_samples_dropped": 94,
+          "libc_compare_samples": 38298,
+          "lines_unparsed": 0,
+          "no_site_locations": [
+            {
+              "file": "cqlite-core/src/storage/sstable/index_reader/lazy.rs",
+              "line": 74,
+              "samples": 45850
+            }
+          ],
+          "outside_tree_callers": [
+            {
+              "function": "core::slice::iter::Iter::for_each",
+              "samples": 7
+            },
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 2
+            }
+          ],
+          "samples": 100550,
+          "samples_no_debug": 0,
+          "samples_other_dso": 38540,
+          "shared_callees": [],
+          "std_leaf_samples": 21313,
+          "unsymbolised_bench_samples": 0
+        },
+        "lookup_distribution/random_access": {
+          "bench_samples_with_frames": 62923,
+          "bench_samples_with_tree_frames": 53692,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 32286,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 32282,
+            "hash_samples_outside_tree": 4,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "kernel_samples_dropped": 86,
+          "libc_compare_samples": 36834,
+          "lines_unparsed": 0,
+          "no_site_locations": [
+            {
+              "file": "cqlite-core/src/storage/sstable/index_reader/lazy.rs",
+              "line": 74,
+              "samples": 32282
+            }
+          ],
+          "outside_tree_callers": [
+            {
+              "function": "core::slice::iter::Iter::for_each",
+              "samples": 2
+            },
+            {
+              "function": "pprof::collector::HashCounter::hash",
+              "samples": 2
+            }
+          ],
+          "samples": 100035,
+          "samples_no_debug": 0,
+          "samples_other_dso": 37112,
+          "shared_callees": [],
+          "std_leaf_samples": 11045,
+          "unsymbolised_bench_samples": 0
+        },
+        "lookup_distribution/sequential_access": {
+          "bench_samples_with_frames": 58663,
+          "bench_samples_with_tree_frames": 50553,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 34833,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 34829,
+            "hash_samples_outside_tree": 4,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "kernel_samples_dropped": 89,
+          "libc_compare_samples": 41676,
+          "lines_unparsed": 0,
+          "no_site_locations": [
+            {
+              "file": "cqlite-core/src/storage/sstable/index_reader/lazy.rs",
+              "line": 74,
+              "samples": 34829
+            }
+          ],
+          "outside_tree_callers": [
+            {
+              "function": "core::slice::iter::Iter::for_each",
+              "samples": 4
+            }
+          ],
+          "samples": 100573,
+          "samples_no_debug": 0,
+          "samples_other_dso": 41910,
+          "shared_callees": [],
+          "std_leaf_samples": 18095,
+          "unsymbolised_bench_samples": 0
+        },
+        "lookup_throughput/1000_lookups": {
+          "bench_samples_with_frames": 53661,
+          "bench_samples_with_tree_frames": 51805,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 42907,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 42902,
+            "hash_samples_outside_tree": 5,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 0
+          },
+          "kernel_samples_dropped": 79,
+          "libc_compare_samples": 46282,
+          "lines_unparsed": 0,
+          "no_site_locations": [
+            {
+              "file": "cqlite-core/src/storage/sstable/index_reader/lazy.rs",
+              "line": 74,
+              "samples": 42902
+            }
+          ],
+          "outside_tree_callers": [
+            {
+              "function": "core::slice::iter::Iter::for_each",
+              "samples": 5
+            }
+          ],
+          "samples": 100130,
+          "samples_no_debug": 0,
+          "samples_other_dso": 46469,
+          "shared_callees": [],
+          "std_leaf_samples": 16170,
+          "unsymbolised_bench_samples": 0
+        }
+      },
+      "dir": "work/r3-profile/cqlite/C/partition_lookup",
+      "kernel_samples_dropped": 527,
+      "libc_compare_available": true,
+      "lines_unparsed": 0,
+      "samples": 597707
+    }
+  ],
+  "static_tool_version": "machsmith-detector 0.1.0",
+  "threshold_percent": 3.0,
+  "tool_version": "machsmith-hotjoin 3"
+}
