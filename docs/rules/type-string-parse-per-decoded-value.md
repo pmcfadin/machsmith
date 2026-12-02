@@ -257,17 +257,36 @@ Not predicted, and named now so it is not explained afterwards:
 - If the fix agent uses route 1 only, `type_json` (`"json"`, the `Custom` fall-through) is also
   untouched.
 
-## P-probe: not yet measured
+## P-probe
 
-**Placeholder. To be filled in Task 15 from a probe on `r3-probe/type-string-parse-per-decoded-value`
-(spec section 8), in the same commit as any change to this section, before any fix code. Nothing
-below is a measurement.**
+**Filled on 2026-12-02 from counter readings, before any fix code exists.** The counters were read
+by hand, one process per target case (`round3/results/probe/type-string-parse-per-decoded-value/counters.json`,
+probe branch `r3-probe/type-string-parse-per-decoded-value` at `22ac5e205b54`, binary sha256
+`ec432d62…b189`). The kind `probe` timing screen (5 sessions) had not run when this was written; its
+ledger id is appended under "Outcome" when it has. The readings are counts, not timings, and do not
+depend on that screen. The section below this paragraph down to "Proposed counters" replaces the
+placeholder that stood here in commit `904051f`; nothing else in the entry is changed.
 
-| counter | reading | record |
-|---|---|---|
-| (to be filled) | (to be filled) | (to be filled, kind `probe`) |
+Readings per decoded value in each case's timed loop (set-up baseline subtracted; all exact integers):
 
-P-probe range: (to be filled).
+| cases | `seen_before` / `decode_values` | `parse_nodes` | `lowercase_allocs` | `exact_primitive` |
+|---|---|---|---|---|
+| 23 cases (21 primitive `type_*`, `wide_row_primitives`, `text_heavy`) | 1.0 | 1 | 2 | 1.0 |
+| `type_json` | 1.0 | 1 | 2 | 0 |
+| `type_list`, `type_set` | 1.0 | 2 | 2 | 0 |
+| `type_frozen` | 1.0 | 3 | 2 | 0 |
+| `type_map`, `type_tuple` | 1.0 | 3 | 4 | 0 |
+| `type_udt` | 1.0 | 4 | 6 | 0 |
+
+`type_string_distinct` is 28 for the whole process, all from set-up.
+
+**P-probe range: ratio 0.35 to 0.59**, the same as P-share. `h` = 1.0 in all 30 target cases, so
+`f_probe = h × f = f` with the same two `f` (0.95 and 0.61). The probe confirms the assumption
+P-share made and adds nothing to it: in this bench every value repeats a type string by
+construction. What the counters add is a split P-share did not have: a fix that only matches
+primitive names directly reaches 23 of the 30 cases and none of the other 7; a memo reaches all 30.
+The counters do not measure the cost of the replacement lookup, which is what separates the two
+ends of the range.
 
 Proposed counters (`round3/probe/probe_counters.rs`; all in `cqlite-core/src`, none in `benches/`):
 

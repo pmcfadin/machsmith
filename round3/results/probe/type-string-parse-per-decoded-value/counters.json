@@ -1,0 +1,980 @@
+{
+ "rule": "type-string-parse-per-decoded-value",
+ "kind": "probe counters read by hand, not a measurement",
+ "branch": "r3-probe/type-string-parse-per-decoded-value",
+ "commit": "22ac5e205b54bf5536e59aa9e221c53479dab588",
+ "binary": "/home/dev/projects/machsmith/work/r3-bins/cqlite/22ac5e205b54/decode",
+ "sha256": "ec432d62506d59f2b3efbeab187f2a2f6f01971dc7b6dd07a1ee75d7f913b189",
+ "command": "cd work/cqlite-r3; CQLITE_DATASETS_ROOT=/home/dev/projects/machsmith/work/cqlite-datasets-r3 R3_PROBE_OUT=<file> nice -n 10 <bin> --bench --profile-time 2 '^<id>$' (one process per case, 2026-12-02 after 08:22 UTC)",
+ "note": "raw = whole process, including the bench's set-up code, which runs in every process whatever the filter. setup_baseline = a process selecting only decode/vint_decode (never reaches the counters in its loop), read twice, identical. net = raw - setup_baseline = the selected case's Criterion loop alone. Iteration counts differ per case and per run; compare ratios only.",
+ "setup_baseline": {
+  "decode_values": 30058,
+  "type_string_seen_before": 30030,
+  "type_string_distinct": 28,
+  "type_string_exact_primitive": 30051,
+  "type_parse_nodes": 30126,
+  "type_lowercase_allocs": 60238
+ },
+ "cases": {
+  "decode/text_heavy": {
+   "raw": {
+    "decode_values": 18660058,
+    "type_string_seen_before": 18660030,
+    "type_string_distinct": 28,
+    "type_string_exact_primitive": 18660051,
+    "type_parse_nodes": 18660126,
+    "type_lowercase_allocs": 37320238
+   },
+   "raw_ratios": {
+    "seen_before_per_value": 0.9999984994687583,
+    "parse_nodes_per_value": 1.0000036441473013,
+    "lowercase_allocs_per_value": 2.0000065380289813,
+    "exact_primitive_per_value": 0.9999996248671896,
+    "type_string_distinct": 28
+   },
+   "net": {
+    "decode_values": 18630000,
+    "type_string_seen_before": 18630000,
+    "type_string_distinct": 0,
+    "type_string_exact_primitive": 18630000,
+    "type_parse_nodes": 18630000,
+    "type_lowercase_allocs": 37260000
+   },
+   "net_ratios": {
+    "seen_before_per_value": 1.0,
+    "parse_nodes_per_value": 1.0,
+    "lowercase_allocs_per_value": 2.0,
+    "exact_primitive_per_value": 1.0,
+    "type_string_distinct": 0
+   }
+  },
+  "decode/type_ascii": {
+   "raw": {
+    "decode_values": 18463522,
+    "type_string_seen_before": 18463494,
+    "type_string_distinct": 28,
+    "type_string_exact_primitive": 18463515,
+    "type_parse_nodes": 18463590,
+    "type_lowercase_allocs": 36927166
+   },
+   "raw_ratios": {
+    "seen_before_per_value": 0.9999984834962691,
+    "parse_nodes_per_value": 1.0000036829376324,
+    "lowercase_allocs_per_value": 2.000006607623399,
+    "exact_primitive_per_value": 0.9999996208740672,
+    "type_string_distinct": 28
+   },
+   "net": {
+    "decode_values": 18433464,
+    "type_string_seen_before": 18433464,
+    "type_string_distinct": 0,
+    "type_string_exact_primitive": 18433464,
+    "type_parse_nodes": 18433464,
+    "type_lowercase_allocs": 36866928
+   },
+   "net_ratios": {
+    "seen_before_per_value": 1.0,
+    "parse_nodes_per_value": 1.0,
+    "lowercase_allocs_per_value": 2.0,
+    "exact_primitive_per_value": 1.0,
+    "type_string_distinct": 0
+   }
+  },
+  "decode/type_bigint": {
+   "raw": {
+    "decode_values": 21557862,
+    "type_string_seen_before": 21557834,
+    "type_string_distinct": 28,
+    "type_string_exact_primitive": 21557855,
+    "type_parse_nodes": 21557930,
+    "type_lowercase_allocs": 43115846
+   },
+   "raw_ratios": {
+    "seen_before_per_value": 0.9999987011699026,
+    "parse_nodes_per_value": 1.000003154301665,
+    "lowercase_allocs_per_value": 2.000005659188281,
+    "exact_primitive_per_value": 0.9999996752924757,
+    "type_string_distinct": 28
+   },
+   "net": {
+    "decode_values": 21527804,
+    "type_string_seen_before": 21527804,
+    "type_string_distinct": 0,
+    "type_string_exact_primitive": 21527804,
+    "type_parse_nodes": 21527804,
+    "type_lowercase_allocs": 43055608
+   },
+   "net_ratios": {
+    "seen_before_per_value": 1.0,
+    "parse_nodes_per_value": 1.0,
+    "lowercase_allocs_per_value": 2.0,
+    "exact_primitive_per_value": 1.0,
+    "type_string_distinct": 0
+   }
+  },
+  "decode/type_blob": {
+   "raw": {
+    "decode_values": 18759789,
+    "type_string_seen_before": 18759761,
+    "type_string_distinct": 28,
+    "type_string_exact_primitive": 18759782,
+    "type_parse_nodes": 18759857,
+    "type_lowercase_allocs": 37519700
+   },
+   "raw_ratios": {
+    "seen_before_per_value": 0.9999985074458994,
+    "parse_nodes_per_value": 1.0000036247742445,
+    "lowercase_allocs_per_value": 2.0000065032714387,
+    "exact_primitive_per_value": 0.9999996268614748,
+    "type_string_distinct": 28
+   },
+   "net": {
+    "decode_values": 18729731,
+    "type_string_seen_before": 18729731,
+    "type_string_distinct": 0,
+    "type_string_exact_primitive": 18729731,
+    "type_parse_nodes": 18729731,
+    "type_lowercase_allocs": 37459462
+   },
+   "net_ratios": {
+    "seen_before_per_value": 1.0,
+    "parse_nodes_per_value": 1.0,
+    "lowercase_allocs_per_value": 2.0,
+    "exact_primitive_per_value": 1.0,
+    "type_string_distinct": 0
+   }
+  },
+  "decode/type_boolean": {
+   "raw": {
+    "decode_values": 21429074,
+    "type_string_seen_before": 21429046,
+    "type_string_distinct": 28,
+    "type_string_exact_primitive": 21429067,
+    "type_parse_nodes": 21429142,
+    "type_lowercase_allocs": 42858270
+   },
+   "raw_ratios": {
+    "seen_before_per_value": 0.9999986933639783,
+    "parse_nodes_per_value": 1.0000031732589099,
+    "lowercase_allocs_per_value": 2.000005693199809,
+    "exact_primitive_per_value": 0.9999996733409946,
+    "type_string_distinct": 28
+   },
+   "net": {
+    "decode_values": 21399016,
+    "type_string_seen_before": 21399016,
+    "type_string_distinct": 0,
+    "type_string_exact_primitive": 21399016,
+    "type_parse_nodes": 21399016,
+    "type_lowercase_allocs": 42798032
+   },
+   "net_ratios": {
+    "seen_before_per_value": 1.0,
+    "parse_nodes_per_value": 1.0,
+    "lowercase_allocs_per_value": 2.0,
+    "exact_primitive_per_value": 1.0,
+    "type_string_distinct": 0
+   }
+  },
+  "decode/type_counter": {
+   "raw": {
+    "decode_values": 20860778,
+    "type_string_seen_before": 20860750,
+    "type_string_distinct": 28,
+    "type_string_exact_primitive": 20860771,
+    "type_parse_nodes": 20860846,
+    "type_lowercase_allocs": 41721678
+   },
+   "raw_ratios": {
+    "seen_before_per_value": 0.9999986577681811,
+    "parse_nodes_per_value": 1.0000032597058461,
+    "lowercase_allocs_per_value": 2.0000058482957828,
+    "exact_primitive_per_value": 0.9999996644420452,
+    "type_string_distinct": 28
+   },
+   "net": {
+    "decode_values": 20830720,
+    "type_string_seen_before": 20830720,
+    "type_string_distinct": 0,
+    "type_string_exact_primitive": 20830720,
+    "type_parse_nodes": 20830720,
+    "type_lowercase_allocs": 41661440
+   },
+   "net_ratios": {
+    "seen_before_per_value": 1.0,
+    "parse_nodes_per_value": 1.0,
+    "lowercase_allocs_per_value": 2.0,
+    "exact_primitive_per_value": 1.0,
+    "type_string_distinct": 0
+   }
+  },
+  "decode/type_date": {
+   "raw": {
+    "decode_values": 23128523,
+    "type_string_seen_before": 23128495,
+    "type_string_distinct": 28,
+    "type_string_exact_primitive": 23128516,
+    "type_parse_nodes": 23128591,
+    "type_lowercase_allocs": 46257168
+   },
+   "raw_ratios": {
+    "seen_before_per_value": 0.9999987893736232,
+    "parse_nodes_per_value": 1.0000029400926294,
+    "lowercase_allocs_per_value": 2.0000052748720702,
+    "exact_primitive_per_value": 0.9999996973434058,
+    "type_string_distinct": 28
+   },
+   "net": {
+    "decode_values": 23098465,
+    "type_string_seen_before": 23098465,
+    "type_string_distinct": 0,
+    "type_string_exact_primitive": 23098465,
+    "type_parse_nodes": 23098465,
+    "type_lowercase_allocs": 46196930
+   },
+   "net_ratios": {
+    "seen_before_per_value": 1.0,
+    "parse_nodes_per_value": 1.0,
+    "lowercase_allocs_per_value": 2.0,
+    "exact_primitive_per_value": 1.0,
+    "type_string_distinct": 0
+   }
+  },
+  "decode/type_decimal": {
+   "raw": {
+    "decode_values": 19392769,
+    "type_string_seen_before": 19392741,
+    "type_string_distinct": 28,
+    "type_string_exact_primitive": 19392762,
+    "type_parse_nodes": 19392837,
+    "type_lowercase_allocs": 38785660
+   },
+   "raw_ratios": {
+    "seen_before_per_value": 0.9999985561628667,
+    "parse_nodes_per_value": 1.0000035064616095,
+    "lowercase_allocs_per_value": 2.0000062910046523,
+    "exact_primitive_per_value": 0.9999996390407166,
+    "type_string_distinct": 28
+   },
+   "net": {
+    "decode_values": 19362711,
+    "type_string_seen_before": 19362711,
+    "type_string_distinct": 0,
+    "type_string_exact_primitive": 19362711,
+    "type_parse_nodes": 19362711,
+    "type_lowercase_allocs": 38725422
+   },
+   "net_ratios": {
+    "seen_before_per_value": 1.0,
+    "parse_nodes_per_value": 1.0,
+    "lowercase_allocs_per_value": 2.0,
+    "exact_primitive_per_value": 1.0,
+    "type_string_distinct": 0
+   }
+  },
+  "decode/type_double": {
+   "raw": {
+    "decode_values": 22104893,
+    "type_string_seen_before": 22104865,
+    "type_string_distinct": 28,
+    "type_string_exact_primitive": 22104886,
+    "type_parse_nodes": 22104961,
+    "type_lowercase_allocs": 44209908
+   },
+   "raw_ratios": {
+    "seen_before_per_value": 0.9999987333121223,
+    "parse_nodes_per_value": 1.0000030762419887,
+    "lowercase_allocs_per_value": 2.0000055191400383,
+    "exact_primitive_per_value": 0.9999996833280306,
+    "type_string_distinct": 28
+   },
+   "net": {
+    "decode_values": 22074835,
+    "type_string_seen_before": 22074835,
+    "type_string_distinct": 0,
+    "type_string_exact_primitive": 22074835,
+    "type_parse_nodes": 22074835,
+    "type_lowercase_allocs": 44149670
+   },
+   "net_ratios": {
+    "seen_before_per_value": 1.0,
+    "parse_nodes_per_value": 1.0,
+    "lowercase_allocs_per_value": 2.0,
+    "exact_primitive_per_value": 1.0,
+    "type_string_distinct": 0
+   }
+  },
+  "decode/type_duration": {
+   "raw": {
+    "decode_values": 21039531,
+    "type_string_seen_before": 21039503,
+    "type_string_distinct": 28,
+    "type_string_exact_primitive": 21039524,
+    "type_parse_nodes": 21039599,
+    "type_lowercase_allocs": 42079184
+   },
+   "raw_ratios": {
+    "seen_before_per_value": 0.9999986691718555,
+    "parse_nodes_per_value": 1.0000032320112078,
+    "lowercase_allocs_per_value": 2.0000057986083437,
+    "exact_primitive_per_value": 0.9999996672929639,
+    "type_string_distinct": 28
+   },
+   "net": {
+    "decode_values": 21009473,
+    "type_string_seen_before": 21009473,
+    "type_string_distinct": 0,
+    "type_string_exact_primitive": 21009473,
+    "type_parse_nodes": 21009473,
+    "type_lowercase_allocs": 42018946
+   },
+   "net_ratios": {
+    "seen_before_per_value": 1.0,
+    "parse_nodes_per_value": 1.0,
+    "lowercase_allocs_per_value": 2.0,
+    "exact_primitive_per_value": 1.0,
+    "type_string_distinct": 0
+   }
+  },
+  "decode/type_float": {
+   "raw": {
+    "decode_values": 22813642,
+    "type_string_seen_before": 22813614,
+    "type_string_distinct": 28,
+    "type_string_exact_primitive": 22813635,
+    "type_parse_nodes": 22813710,
+    "type_lowercase_allocs": 45627406
+   },
+   "raw_ratios": {
+    "seen_before_per_value": 0.9999987726641805,
+    "parse_nodes_per_value": 1.0000029806727044,
+    "lowercase_allocs_per_value": 2.0000053476774995,
+    "exact_primitive_per_value": 0.9999996931660451,
+    "type_string_distinct": 28
+   },
+   "net": {
+    "decode_values": 22783584,
+    "type_string_seen_before": 22783584,
+    "type_string_distinct": 0,
+    "type_string_exact_primitive": 22783584,
+    "type_parse_nodes": 22783584,
+    "type_lowercase_allocs": 45567168
+   },
+   "net_ratios": {
+    "seen_before_per_value": 1.0,
+    "parse_nodes_per_value": 1.0,
+    "lowercase_allocs_per_value": 2.0,
+    "exact_primitive_per_value": 1.0,
+    "type_string_distinct": 0
+   }
+  },
+  "decode/type_frozen": {
+   "raw": {
+    "decode_values": 6216297,
+    "type_string_seen_before": 6216269,
+    "type_string_distinct": 28,
+    "type_string_exact_primitive": 30051,
+    "type_parse_nodes": 18588843,
+    "type_lowercase_allocs": 12432716
+   },
+   "raw_ratios": {
+    "seen_before_per_value": 0.9999954957107101,
+    "parse_nodes_per_value": 2.9903402298828388,
+    "lowercase_allocs_per_value": 2.000019625831906,
+    "exact_primitive_per_value": 0.0048342284803959655,
+    "type_string_distinct": 28
+   },
+   "net": {
+    "decode_values": 6186239,
+    "type_string_seen_before": 6186239,
+    "type_string_distinct": 0,
+    "type_string_exact_primitive": 0,
+    "type_parse_nodes": 18558717,
+    "type_lowercase_allocs": 12372478
+   },
+   "net_ratios": {
+    "seen_before_per_value": 1.0,
+    "parse_nodes_per_value": 3.0,
+    "lowercase_allocs_per_value": 2.0,
+    "exact_primitive_per_value": 0.0,
+    "type_string_distinct": 0
+   }
+  },
+  "decode/type_inet": {
+   "raw": {
+    "decode_values": 17452230,
+    "type_string_seen_before": 17452202,
+    "type_string_distinct": 28,
+    "type_string_exact_primitive": 17452223,
+    "type_parse_nodes": 17452298,
+    "type_lowercase_allocs": 34904582
+   },
+   "raw_ratios": {
+    "seen_before_per_value": 0.9999983956205024,
+    "parse_nodes_per_value": 1.0000038963502085,
+    "lowercase_allocs_per_value": 2.000006990510668,
+    "exact_primitive_per_value": 0.9999995989051256,
+    "type_string_distinct": 28
+   },
+   "net": {
+    "decode_values": 17422172,
+    "type_string_seen_before": 17422172,
+    "type_string_distinct": 0,
+    "type_string_exact_primitive": 17422172,
+    "type_parse_nodes": 17422172,
+    "type_lowercase_allocs": 34844344
+   },
+   "net_ratios": {
+    "seen_before_per_value": 1.0,
+    "parse_nodes_per_value": 1.0,
+    "lowercase_allocs_per_value": 2.0,
+    "exact_primitive_per_value": 1.0,
+    "type_string_distinct": 0
+   }
+  },
+  "decode/type_int": {
+   "raw": {
+    "decode_values": 23187682,
+    "type_string_seen_before": 23187654,
+    "type_string_distinct": 28,
+    "type_string_exact_primitive": 23187675,
+    "type_parse_nodes": 23187750,
+    "type_lowercase_allocs": 46375486
+   },
+   "raw_ratios": {
+    "seen_before_per_value": 0.9999987924623083,
+    "parse_nodes_per_value": 1.0000029325915372,
+    "lowercase_allocs_per_value": 2.0000052614142283,
+    "exact_primitive_per_value": 0.9999996981155771,
+    "type_string_distinct": 28
+   },
+   "net": {
+    "decode_values": 23157624,
+    "type_string_seen_before": 23157624,
+    "type_string_distinct": 0,
+    "type_string_exact_primitive": 23157624,
+    "type_parse_nodes": 23157624,
+    "type_lowercase_allocs": 46315248
+   },
+   "net_ratios": {
+    "seen_before_per_value": 1.0,
+    "parse_nodes_per_value": 1.0,
+    "lowercase_allocs_per_value": 2.0,
+    "exact_primitive_per_value": 1.0,
+    "type_string_distinct": 0
+   }
+  },
+  "decode/type_json": {
+   "raw": {
+    "decode_values": 12035356,
+    "type_string_seen_before": 12035328,
+    "type_string_distinct": 28,
+    "type_string_exact_primitive": 30051,
+    "type_parse_nodes": 12035424,
+    "type_lowercase_allocs": 24070834
+   },
+   "raw_ratios": {
+    "seen_before_per_value": 0.9999976735212486,
+    "parse_nodes_per_value": 1.0000056500198249,
+    "lowercase_allocs_per_value": 2.0000101368002743,
+    "exact_primitive_per_value": 0.002496893319981561,
+    "type_string_distinct": 28
+   },
+   "net": {
+    "decode_values": 12005298,
+    "type_string_seen_before": 12005298,
+    "type_string_distinct": 0,
+    "type_string_exact_primitive": 0,
+    "type_parse_nodes": 12005298,
+    "type_lowercase_allocs": 24010596
+   },
+   "net_ratios": {
+    "seen_before_per_value": 1.0,
+    "parse_nodes_per_value": 1.0,
+    "lowercase_allocs_per_value": 2.0,
+    "exact_primitive_per_value": 0.0,
+    "type_string_distinct": 0
+   }
+  },
+  "decode/type_list": {
+   "raw": {
+    "decode_values": 13339205,
+    "type_string_seen_before": 13339177,
+    "type_string_distinct": 28,
+    "type_string_exact_primitive": 30051,
+    "type_parse_nodes": 26648420,
+    "type_lowercase_allocs": 26678532
+   },
+   "raw_ratios": {
+    "seen_before_per_value": 0.9999979009243805,
+    "parse_nodes_per_value": 1.9977517400774634,
+    "lowercase_allocs_per_value": 2.0000091459723426,
+    "exact_primitive_per_value": 0.002252832908707828,
+    "type_string_distinct": 28
+   },
+   "net": {
+    "decode_values": 13309147,
+    "type_string_seen_before": 13309147,
+    "type_string_distinct": 0,
+    "type_string_exact_primitive": 0,
+    "type_parse_nodes": 26618294,
+    "type_lowercase_allocs": 26618294
+   },
+   "net_ratios": {
+    "seen_before_per_value": 1.0,
+    "parse_nodes_per_value": 2.0,
+    "lowercase_allocs_per_value": 2.0,
+    "exact_primitive_per_value": 0.0,
+    "type_string_distinct": 0
+   }
+  },
+  "decode/type_map": {
+   "raw": {
+    "decode_values": 7115933,
+    "type_string_seen_before": 7115905,
+    "type_string_distinct": 28,
+    "type_string_exact_primitive": 30051,
+    "type_parse_nodes": 21287751,
+    "type_lowercase_allocs": 28403738
+   },
+   "raw_ratios": {
+    "seen_before_per_value": 0.9999960651681234,
+    "parse_nodes_per_value": 2.9915614719812567,
+    "lowercase_allocs_per_value": 3.99156906058559,
+    "exact_primitive_per_value": 0.004223058311538346,
+    "type_string_distinct": 28
+   },
+   "net": {
+    "decode_values": 7085875,
+    "type_string_seen_before": 7085875,
+    "type_string_distinct": 0,
+    "type_string_exact_primitive": 0,
+    "type_parse_nodes": 21257625,
+    "type_lowercase_allocs": 28343500
+   },
+   "net_ratios": {
+    "seen_before_per_value": 1.0,
+    "parse_nodes_per_value": 3.0,
+    "lowercase_allocs_per_value": 4.0,
+    "exact_primitive_per_value": 0.0,
+    "type_string_distinct": 0
+   }
+  },
+  "decode/type_set": {
+   "raw": {
+    "decode_values": 14612640,
+    "type_string_seen_before": 14612612,
+    "type_string_distinct": 28,
+    "type_string_exact_primitive": 30051,
+    "type_parse_nodes": 29195290,
+    "type_lowercase_allocs": 29225402
+   },
+   "raw_ratios": {
+    "seen_before_per_value": 0.9999980838506937,
+    "parse_nodes_per_value": 1.9979476672250873,
+    "lowercase_allocs_per_value": 2.0000083489362632,
+    "exact_primitive_per_value": 0.002056507243044378,
+    "type_string_distinct": 28
+   },
+   "net": {
+    "decode_values": 14582582,
+    "type_string_seen_before": 14582582,
+    "type_string_distinct": 0,
+    "type_string_exact_primitive": 0,
+    "type_parse_nodes": 29165164,
+    "type_lowercase_allocs": 29165164
+   },
+   "net_ratios": {
+    "seen_before_per_value": 1.0,
+    "parse_nodes_per_value": 2.0,
+    "lowercase_allocs_per_value": 2.0,
+    "exact_primitive_per_value": 0.0,
+    "type_string_distinct": 0
+   }
+  },
+  "decode/type_smallint": {
+   "raw": {
+    "decode_values": 21483952,
+    "type_string_seen_before": 21483924,
+    "type_string_distinct": 28,
+    "type_string_exact_primitive": 21483945,
+    "type_parse_nodes": 21484020,
+    "type_lowercase_allocs": 42968026
+   },
+   "raw_ratios": {
+    "seen_before_per_value": 0.9999986967016125,
+    "parse_nodes_per_value": 1.0000031651532268,
+    "lowercase_allocs_per_value": 2.00000567865726,
+    "exact_primitive_per_value": 0.9999996741754031,
+    "type_string_distinct": 28
+   },
+   "net": {
+    "decode_values": 21453894,
+    "type_string_seen_before": 21453894,
+    "type_string_distinct": 0,
+    "type_string_exact_primitive": 21453894,
+    "type_parse_nodes": 21453894,
+    "type_lowercase_allocs": 42907788
+   },
+   "net_ratios": {
+    "seen_before_per_value": 1.0,
+    "parse_nodes_per_value": 1.0,
+    "lowercase_allocs_per_value": 2.0,
+    "exact_primitive_per_value": 1.0,
+    "type_string_distinct": 0
+   }
+  },
+  "decode/type_text": {
+   "raw": {
+    "decode_values": 18574079,
+    "type_string_seen_before": 18574051,
+    "type_string_distinct": 28,
+    "type_string_exact_primitive": 18574072,
+    "type_parse_nodes": 18574147,
+    "type_lowercase_allocs": 37148280
+   },
+   "raw_ratios": {
+    "seen_before_per_value": 0.9999984925228325,
+    "parse_nodes_per_value": 1.0000036610159782,
+    "lowercase_allocs_per_value": 2.0000065682933728,
+    "exact_primitive_per_value": 0.9999996231307081,
+    "type_string_distinct": 28
+   },
+   "net": {
+    "decode_values": 18544021,
+    "type_string_seen_before": 18544021,
+    "type_string_distinct": 0,
+    "type_string_exact_primitive": 18544021,
+    "type_parse_nodes": 18544021,
+    "type_lowercase_allocs": 37088042
+   },
+   "net_ratios": {
+    "seen_before_per_value": 1.0,
+    "parse_nodes_per_value": 1.0,
+    "lowercase_allocs_per_value": 2.0,
+    "exact_primitive_per_value": 1.0,
+    "type_string_distinct": 0
+   }
+  },
+  "decode/type_time": {
+   "raw": {
+    "decode_values": 21436306,
+    "type_string_seen_before": 21436278,
+    "type_string_distinct": 28,
+    "type_string_exact_primitive": 21436299,
+    "type_parse_nodes": 21436374,
+    "type_lowercase_allocs": 42872734
+   },
+   "raw_ratios": {
+    "seen_before_per_value": 0.9999986938048001,
+    "parse_nodes_per_value": 1.0000031721883424,
+    "lowercase_allocs_per_value": 2.0000056912790853,
+    "exact_primitive_per_value": 0.9999996734512,
+    "type_string_distinct": 28
+   },
+   "net": {
+    "decode_values": 21406248,
+    "type_string_seen_before": 21406248,
+    "type_string_distinct": 0,
+    "type_string_exact_primitive": 21406248,
+    "type_parse_nodes": 21406248,
+    "type_lowercase_allocs": 42812496
+   },
+   "net_ratios": {
+    "seen_before_per_value": 1.0,
+    "parse_nodes_per_value": 1.0,
+    "lowercase_allocs_per_value": 2.0,
+    "exact_primitive_per_value": 1.0,
+    "type_string_distinct": 0
+   }
+  },
+  "decode/type_timestamp": {
+   "raw": {
+    "decode_values": 20917929,
+    "type_string_seen_before": 20917901,
+    "type_string_distinct": 28,
+    "type_string_exact_primitive": 20917922,
+    "type_parse_nodes": 20917997,
+    "type_lowercase_allocs": 41835980
+   },
+   "raw_ratios": {
+    "seen_before_per_value": 0.9999986614353649,
+    "parse_nodes_per_value": 1.0000032507998282,
+    "lowercase_allocs_per_value": 2.000005832317339,
+    "exact_primitive_per_value": 0.9999996653588412,
+    "type_string_distinct": 28
+   },
+   "net": {
+    "decode_values": 20887871,
+    "type_string_seen_before": 20887871,
+    "type_string_distinct": 0,
+    "type_string_exact_primitive": 20887871,
+    "type_parse_nodes": 20887871,
+    "type_lowercase_allocs": 41775742
+   },
+   "net_ratios": {
+    "seen_before_per_value": 1.0,
+    "parse_nodes_per_value": 1.0,
+    "lowercase_allocs_per_value": 2.0,
+    "exact_primitive_per_value": 1.0,
+    "type_string_distinct": 0
+   }
+  },
+  "decode/type_timeuuid": {
+   "raw": {
+    "decode_values": 20051309,
+    "type_string_seen_before": 20051281,
+    "type_string_distinct": 28,
+    "type_string_exact_primitive": 20051302,
+    "type_parse_nodes": 20051377,
+    "type_lowercase_allocs": 40102740
+   },
+   "raw_ratios": {
+    "seen_before_per_value": 0.9999986035824394,
+    "parse_nodes_per_value": 1.0000033912997899,
+    "lowercase_allocs_per_value": 2.0000060843907996,
+    "exact_primitive_per_value": 0.9999996508956098,
+    "type_string_distinct": 28
+   },
+   "net": {
+    "decode_values": 20021251,
+    "type_string_seen_before": 20021251,
+    "type_string_distinct": 0,
+    "type_string_exact_primitive": 20021251,
+    "type_parse_nodes": 20021251,
+    "type_lowercase_allocs": 40042502
+   },
+   "net_ratios": {
+    "seen_before_per_value": 1.0,
+    "parse_nodes_per_value": 1.0,
+    "lowercase_allocs_per_value": 2.0,
+    "exact_primitive_per_value": 1.0,
+    "type_string_distinct": 0
+   }
+  },
+  "decode/type_tinyint": {
+   "raw": {
+    "decode_values": 21691326,
+    "type_string_seen_before": 21691298,
+    "type_string_distinct": 28,
+    "type_string_exact_primitive": 21691319,
+    "type_parse_nodes": 21691394,
+    "type_lowercase_allocs": 43382774
+   },
+   "raw_ratios": {
+    "seen_before_per_value": 0.9999987091614408,
+    "parse_nodes_per_value": 1.0000031348936436,
+    "lowercase_allocs_per_value": 2.0000056243680078,
+    "exact_primitive_per_value": 0.9999996772903602,
+    "type_string_distinct": 28
+   },
+   "net": {
+    "decode_values": 21661268,
+    "type_string_seen_before": 21661268,
+    "type_string_distinct": 0,
+    "type_string_exact_primitive": 21661268,
+    "type_parse_nodes": 21661268,
+    "type_lowercase_allocs": 43322536
+   },
+   "net_ratios": {
+    "seen_before_per_value": 1.0,
+    "parse_nodes_per_value": 1.0,
+    "lowercase_allocs_per_value": 2.0,
+    "exact_primitive_per_value": 1.0,
+    "type_string_distinct": 0
+   }
+  },
+  "decode/type_tuple": {
+   "raw": {
+    "decode_values": 8925808,
+    "type_string_seen_before": 8925780,
+    "type_string_distinct": 28,
+    "type_string_exact_primitive": 30051,
+    "type_parse_nodes": 26717376,
+    "type_lowercase_allocs": 35643238
+   },
+   "raw_ratios": {
+    "seen_before_per_value": 0.999996863029095,
+    "parse_nodes_per_value": 2.9932725418247847,
+    "lowercase_allocs_per_value": 3.9932785916972446,
+    "exact_primitive_per_value": 0.003366754023837394,
+    "type_string_distinct": 28
+   },
+   "net": {
+    "decode_values": 8895750,
+    "type_string_seen_before": 8895750,
+    "type_string_distinct": 0,
+    "type_string_exact_primitive": 0,
+    "type_parse_nodes": 26687250,
+    "type_lowercase_allocs": 35583000
+   },
+   "net_ratios": {
+    "seen_before_per_value": 1.0,
+    "parse_nodes_per_value": 3.0,
+    "lowercase_allocs_per_value": 4.0,
+    "exact_primitive_per_value": 0.0,
+    "type_string_distinct": 0
+   }
+  },
+  "decode/type_udt": {
+   "raw": {
+    "decode_values": 7004811,
+    "type_string_seen_before": 7004783,
+    "type_string_distinct": 28,
+    "type_string_exact_primitive": 30051,
+    "type_parse_nodes": 27929138,
+    "type_lowercase_allocs": 41908756
+   },
+   "raw_ratios": {
+    "seen_before_per_value": 0.9999960027472548,
+    "parse_nodes_per_value": 3.9871365551475977,
+    "lowercase_allocs_per_value": 5.982853213312964,
+    "exact_primitive_per_value": 0.004290051508884394,
+    "type_string_distinct": 28
+   },
+   "net": {
+    "decode_values": 6974753,
+    "type_string_seen_before": 6974753,
+    "type_string_distinct": 0,
+    "type_string_exact_primitive": 0,
+    "type_parse_nodes": 27899012,
+    "type_lowercase_allocs": 41848518
+   },
+   "net_ratios": {
+    "seen_before_per_value": 1.0,
+    "parse_nodes_per_value": 4.0,
+    "lowercase_allocs_per_value": 6.0,
+    "exact_primitive_per_value": 0.0,
+    "type_string_distinct": 0
+   }
+  },
+  "decode/type_uuid": {
+   "raw": {
+    "decode_values": 22604417,
+    "type_string_seen_before": 22604389,
+    "type_string_distinct": 28,
+    "type_string_exact_primitive": 22604410,
+    "type_parse_nodes": 22604485,
+    "type_lowercase_allocs": 45208956
+   },
+   "raw_ratios": {
+    "seen_before_per_value": 0.9999987613040408,
+    "parse_nodes_per_value": 1.0000030082616154,
+    "lowercase_allocs_per_value": 2.000005397175251,
+    "exact_primitive_per_value": 0.9999996903260102,
+    "type_string_distinct": 28
+   },
+   "net": {
+    "decode_values": 22574359,
+    "type_string_seen_before": 22574359,
+    "type_string_distinct": 0,
+    "type_string_exact_primitive": 22574359,
+    "type_parse_nodes": 22574359,
+    "type_lowercase_allocs": 45148718
+   },
+   "net_ratios": {
+    "seen_before_per_value": 1.0,
+    "parse_nodes_per_value": 1.0,
+    "lowercase_allocs_per_value": 2.0,
+    "exact_primitive_per_value": 1.0,
+    "type_string_distinct": 0
+   }
+  },
+  "decode/type_varchar": {
+   "raw": {
+    "decode_values": 17512602,
+    "type_string_seen_before": 17512574,
+    "type_string_distinct": 28,
+    "type_string_exact_primitive": 17512595,
+    "type_parse_nodes": 17512670,
+    "type_lowercase_allocs": 35025326
+   },
+   "raw_ratios": {
+    "seen_before_per_value": 0.9999984011513537,
+    "parse_nodes_per_value": 1.0000038829181408,
+    "lowercase_allocs_per_value": 2.000006966411959,
+    "exact_primitive_per_value": 0.9999996002878384,
+    "type_string_distinct": 28
+   },
+   "net": {
+    "decode_values": 17482544,
+    "type_string_seen_before": 17482544,
+    "type_string_distinct": 0,
+    "type_string_exact_primitive": 17482544,
+    "type_parse_nodes": 17482544,
+    "type_lowercase_allocs": 34965088
+   },
+   "net_ratios": {
+    "seen_before_per_value": 1.0,
+    "parse_nodes_per_value": 1.0,
+    "lowercase_allocs_per_value": 2.0,
+    "exact_primitive_per_value": 1.0,
+    "type_string_distinct": 0
+   }
+  },
+  "decode/type_varint": {
+   "raw": {
+    "decode_values": 18177888,
+    "type_string_seen_before": 18177860,
+    "type_string_distinct": 28,
+    "type_string_exact_primitive": 18177881,
+    "type_parse_nodes": 18177956,
+    "type_lowercase_allocs": 36355898
+   },
+   "raw_ratios": {
+    "seen_before_per_value": 0.9999984596670416,
+    "parse_nodes_per_value": 1.000003740808613,
+    "lowercase_allocs_per_value": 2.000006711450747,
+    "exact_primitive_per_value": 0.9999996149167604,
+    "type_string_distinct": 28
+   },
+   "net": {
+    "decode_values": 18147830,
+    "type_string_seen_before": 18147830,
+    "type_string_distinct": 0,
+    "type_string_exact_primitive": 18147830,
+    "type_parse_nodes": 18147830,
+    "type_lowercase_allocs": 36295660
+   },
+   "net_ratios": {
+    "seen_before_per_value": 1.0,
+    "parse_nodes_per_value": 1.0,
+    "lowercase_allocs_per_value": 2.0,
+    "exact_primitive_per_value": 1.0,
+    "type_string_distinct": 0
+   }
+  },
+  "decode/wide_row_primitives": {
+   "raw": {
+    "decode_values": 22550058,
+    "type_string_seen_before": 22550030,
+    "type_string_distinct": 28,
+    "type_string_exact_primitive": 22550051,
+    "type_parse_nodes": 22550126,
+    "type_lowercase_allocs": 45100238
+   },
+   "raw_ratios": {
+    "seen_before_per_value": 0.9999987583180495,
+    "parse_nodes_per_value": 1.0000030155133082,
+    "lowercase_allocs_per_value": 2.0000054101856413,
+    "exact_primitive_per_value": 0.9999996895795124,
+    "type_string_distinct": 28
+   },
+   "net": {
+    "decode_values": 22520000,
+    "type_string_seen_before": 22520000,
+    "type_string_distinct": 0,
+    "type_string_exact_primitive": 22520000,
+    "type_parse_nodes": 22520000,
+    "type_lowercase_allocs": 45040000
+   },
+   "net_ratios": {
+    "seen_before_per_value": 1.0,
+    "parse_nodes_per_value": 1.0,
+    "lowercase_allocs_per_value": 2.0,
+    "exact_primitive_per_value": 1.0,
+    "type_string_distinct": 0
+   }
+  }
+ }
+}
