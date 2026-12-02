@@ -1,0 +1,62 @@
+{
+ "codebase": "arrow-rs",
+ "commit": "f90e061326bd821a7af09281d9e92de6f3b603d9",
+ "groups": [
+  {
+   "kind": "bucket",
+   "name": "memcpy",
+   "share_A": 14.088888804458435
+  },
+  {
+   "bucket": "other",
+   "kind": "function",
+   "name": "<parquet::parquet_thrift::ThriftSliceInputProtocol as parquet::parquet_thrift::ThriftCompactInputProtocol>::read_byte",
+   "share_A": 8.301244483789036
+  },
+  {
+   "kind": "bucket",
+   "name": "allocator",
+   "share_A": 8.199104741677637
+  },
+  {
+   "bucket": "other",
+   "kind": "function",
+   "name": "<alloc::sync::Arc<parquet::schema::types::ColumnDescriptor> as core::ops::drop::Drop>::drop",
+   "share_A": 6.7639558791774865
+  },
+  {
+   "bucket": "other",
+   "kind": "function",
+   "name": "<core::result::Result<parquet::file::metadata::PageEncodingStats, parquet::errors::ParquetError> as core::ops::try_trait::Try>::branch",
+   "share_A": 6.76199287111459
+  },
+  {
+   "bucket": "other",
+   "kind": "function",
+   "name": "parquet::file::metadata::thrift::read_column_metadata",
+   "share_A": 6.328927963303148
+  },
+  {
+   "bucket": "other",
+   "kind": "function",
+   "name": "core::sync::atomic::atomic_add::<usize, usize>",
+   "share_A": 4.023216686328409
+  },
+  {
+   "bucket": "other",
+   "kind": "function",
+   "name": "<core::result::Result<parquet::file::page_index::offset_index::PageLocation, parquet::errors::ParquetError> as core::ops::try_trait::Try>::branch",
+   "share_A": 3.483262823350171
+  },
+  {
+   "bucket": "other",
+   "kind": "function",
+   "name": "<parquet::parquet_thrift::ThriftSliceInputProtocol as parquet::parquet_thrift::ThriftCompactInputProtocol>::skip_till_depth",
+   "share_A": 3.3698516155872973
+  }
+ ],
+ "rule": "D3-27, D3-29 (round3/groups_from_a.py)",
+ "source": "round3/results/profile/arrow-rs/A/metadata.json",
+ "workload": "metadata",
+ "written_before": "profile B of this workload"
+}

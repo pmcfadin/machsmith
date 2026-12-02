@@ -1,0 +1,45 @@
+{
+ "codebase": "arrow-rs",
+ "commit": "f90e061326bd821a7af09281d9e92de6f3b603d9",
+ "groups": [
+  {
+   "kind": "bucket",
+   "name": "memcpy",
+   "share_A": 14.166743533868384
+  },
+  {
+   "bucket": "other",
+   "kind": "function",
+   "name": "<usize as core::cmp::PartialOrd>::lt",
+   "share_A": 4.814418923605967
+  },
+  {
+   "bucket": "other",
+   "kind": "function",
+   "name": "<parquet::encodings::decoding::DeltaBitPackDecoder<parquet::data_type::Int32Type> as parquet::encodings::decoding::Decoder<parquet::data_type::Int32Type>>::get",
+   "share_A": 4.804881825546651
+  },
+  {
+   "bucket": "other",
+   "kind": "function",
+   "name": "parquet::encodings::decoding::byte_stream_split_decoder::join_streams_const::<4>",
+   "share_A": 4.2060898023170346
+  },
+  {
+   "bucket": "other",
+   "kind": "function",
+   "name": "<parquet::util::bit_util::BitReader>::get_batch::<i32>",
+   "share_A": 4.039952301988349
+  },
+  {
+   "bucket": "other",
+   "kind": "function",
+   "name": "<usize>::unchecked_add",
+   "share_A": 3.1600350097061365
+  }
+ ],
+ "rule": "D3-27, D3-29 (round3/groups_from_a.py)",
+ "source": "round3/results/profile/arrow-rs/A/arrow_reader.json",
+ "workload": "arrow_reader",
+ "written_before": "profile B of this workload"
+}
