@@ -76,6 +76,9 @@ fargs=()
 # rustup would otherwise download the file's toolchain). Unset: the checkout's file decides, as before.
 toolchain=$(r3_cb "$cb" .toolchain)
 [ -z "$toolchain" ] || export RUSTUP_TOOLCHAIN=$toolchain
+# `build_env` in codebases.json: variables exported to the bench build only (D3-31: arrow-rs's
+# bench profile has no debug info, which the detector's hot join needs; CQLite's has it already).
+while IFS= read -r kv; do [ -z "$kv" ] || export "$kv"; done < <(jq -r --arg c "$cb" '.[$c].build_env // {} | to_entries[] | "\(.key)=\(.value)"' "$R3_CODEBASES")
 rustc_v=$(cd "$wt" && rustc -V) || { echo "build.sh: rustc -V failed in $wt" >&2; exit 1; }
 json=$(cd "$wt" && nice -n 10 bash -c '. /home/dev/projects/machsmith/round3/env.sh
     tdir=$1; shift

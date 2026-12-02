@@ -46,6 +46,9 @@
     "test": {
       "mode": "command",
       "command": "export RUSTUP_TOOLCHAIN=1.97.1 CARGO_BUILD_JOBS=10; cargo test -p parquet --no-fail-fast; a=$?; cargo test -p parquet --all-features --no-fail-fast; b=$?; [ \"$a\" -eq 0 ] && [ \"$b\" -eq 0 ]"
+    },
+    "build_env": {
+      "CARGO_PROFILE_BENCH_DEBUG": "true"
     }
   }
 }

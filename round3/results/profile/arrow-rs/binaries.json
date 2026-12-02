@@ -1,26 +1,35 @@
 {
   "arrow_reader": {
     "branch": "r3/base",
+    "build_env": {
+      "CARGO_PROFILE_BENCH_DEBUG": "true"
+    },
     "commit": "f90e061326bd821a7af09281d9e92de6f3b603d9",
     "features": "arrow,test_common,experimental",
     "path": "work/r3-bins/arrow-rs/f90e061326bd/arrow_reader",
     "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
-    "sha256": "943bcbaece5876eda0fda6bed44c52a97d36f924124258a7a4dd3b1aba68dade"
+    "sha256": "7e2e98d82f1e31a125eab602d8f4b0ee533d339411e2f6a17e96b25b48e74663"
   },
   "arrow_writer": {
     "branch": "r3/base",
+    "build_env": {
+      "CARGO_PROFILE_BENCH_DEBUG": "true"
+    },
     "commit": "f90e061326bd821a7af09281d9e92de6f3b603d9",
     "features": "arrow,test_common,experimental",
     "path": "work/r3-bins/arrow-rs/f90e061326bd/arrow_writer",
     "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
-    "sha256": "c6715bd1d5c0615fb89e104440780954577b78902cba6e5421ea18ffe09ba592"
+    "sha256": "fdab761ab7141b63bf4e36a6ff759d414d8155d7230031e6781934cc2cba03d6"
   },
   "metadata": {
     "branch": "r3/base",
+    "build_env": {
+      "CARGO_PROFILE_BENCH_DEBUG": "true"
+    },
     "commit": "f90e061326bd821a7af09281d9e92de6f3b603d9",
     "features": "arrow,test_common,experimental",
     "path": "work/r3-bins/arrow-rs/f90e061326bd/metadata",
     "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
-    "sha256": "d24117d3eadc6badc9309df923ce2bb56c3bd2345dbd1d26fe0220ab143cfe88"
+    "sha256": "33704f01dc59b24fb1ceb4a340f11706573464b4c6e6aa1006cdf12726398e36"
   }
 }
