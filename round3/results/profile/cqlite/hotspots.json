@@ -1,0 +1,899 @@
+{
+ "codebase": "cqlite",
+ "floor": 3.0,
+ "workloads": {
+  "decode": {
+   "cases": 31,
+   "groups": [
+    {
+     "confirmed": true,
+     "highest": 69.15334448603554,
+     "kind": "physical-functions",
+     "lowest": 66.28341320727614,
+     "name": "H2",
+     "shares": {
+      "A": 66.9896834368786,
+      "B": 66.28341320727614,
+      "C": 69.15334448603554
+     },
+     "target_case_lowest": {
+      "decode/text_heavy": 72.05557693476192,
+      "decode/type_ascii": 66.9043291390928,
+      "decode/type_bigint": 78.15161316737635,
+      "decode/type_blob": 67.91525129805878,
+      "decode/type_boolean": 78.26147718538188,
+      "decode/type_counter": 78.42584870736123,
+      "decode/type_date": 77.16483384411994,
+      "decode/type_decimal": 62.776278214607046,
+      "decode/type_double": 80.58736333157576,
+      "decode/type_duration": 67.01742781836586,
+      "decode/type_float": 78.90526442259556,
+      "decode/type_frozen": 36.982168452494314,
+      "decode/type_inet": 56.13944800243977,
+      "decode/type_int": 71.24921114690936,
+      "decode/type_json": 29.390469154045068,
+      "decode/type_list": 51.68856421405134,
+      "decode/type_map": 46.90667564143174,
+      "decode/type_set": 53.64575076360485,
+      "decode/type_smallint": 75.1010448365853,
+      "decode/type_text": 65.56386738217734,
+      "decode/type_time": 70.16397338403041,
+      "decode/type_timestamp": 76.12534070867405,
+      "decode/type_timeuuid": 75.5833863850899,
+      "decode/type_tinyint": 75.59423004124245,
+      "decode/type_tuple": 60.150572699639675,
+      "decode/type_udt": 59.303018860424906,
+      "decode/type_uuid": 72.71182445042533,
+      "decode/type_varchar": 65.28868637208465,
+      "decode/type_varint": 59.54860793322472,
+      "decode/wide_row_primitives": 85.51361281111788
+     },
+     "target_cases": [
+      "decode/text_heavy",
+      "decode/type_ascii",
+      "decode/type_bigint",
+      "decode/type_blob",
+      "decode/type_boolean",
+      "decode/type_counter",
+      "decode/type_date",
+      "decode/type_decimal",
+      "decode/type_double",
+      "decode/type_duration",
+      "decode/type_float",
+      "decode/type_frozen",
+      "decode/type_inet",
+      "decode/type_int",
+      "decode/type_json",
+      "decode/type_list",
+      "decode/type_map",
+      "decode/type_set",
+      "decode/type_smallint",
+      "decode/type_text",
+      "decode/type_time",
+      "decode/type_timestamp",
+      "decode/type_timeuuid",
+      "decode/type_tinyint",
+      "decode/type_tuple",
+      "decode/type_udt",
+      "decode/type_uuid",
+      "decode/type_varchar",
+      "decode/type_varint",
+      "decode/wide_row_primitives"
+     ]
+    },
+    {
+     "confirmed": true,
+     "highest": 23.365751124154905,
+     "kind": "function",
+     "lowest": 20.055015630469935,
+     "name": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+     "shares": {
+      "A": 20.055015630469935,
+      "B": 21.083684822209744,
+      "C": 23.365751124154905
+     },
+     "target_case_lowest": {
+      "decode/text_heavy": 15.893848057806698,
+      "decode/type_ascii": 37.79937939968468,
+      "decode/type_bigint": 29.51502620373403,
+      "decode/type_blob": 11.888076220787301,
+      "decode/type_boolean": 28.811004521996068,
+      "decode/type_counter": 34.723267497915096,
+      "decode/type_date": 12.436295648502758,
+      "decode/type_decimal": 15.521456793021164,
+      "decode/type_double": 42.566928977187935,
+      "decode/type_float": 42.0142573940207,
+      "decode/type_frozen": 8.895466272023679,
+      "decode/type_inet": 7.927455457291844,
+      "decode/type_int": 30.42149666190587,
+      "decode/type_json": 4.221155030168698,
+      "decode/type_list": 13.967619536303118,
+      "decode/type_map": 7.444963176623351,
+      "decode/type_set": 18.42797805891119,
+      "decode/type_text": 11.315606657068352,
+      "decode/type_time": 14.406788211435432,
+      "decode/type_timestamp": 26.68951418951419,
+      "decode/type_tinyint": 28.07774302165727,
+      "decode/type_tuple": 16.35357330424595,
+      "decode/type_udt": 20.98396168293022,
+      "decode/type_uuid": 11.681025846523744,
+      "decode/type_varchar": 31.768491316425845,
+      "decode/type_varint": 18.91325437938167,
+      "decode/wide_row_primitives": 27.296506694088635
+     },
+     "target_cases": [
+      "decode/text_heavy",
+      "decode/type_ascii",
+      "decode/type_bigint",
+      "decode/type_blob",
+      "decode/type_boolean",
+      "decode/type_counter",
+      "decode/type_date",
+      "decode/type_decimal",
+      "decode/type_double",
+      "decode/type_float",
+      "decode/type_frozen",
+      "decode/type_inet",
+      "decode/type_int",
+      "decode/type_json",
+      "decode/type_list",
+      "decode/type_map",
+      "decode/type_set",
+      "decode/type_text",
+      "decode/type_time",
+      "decode/type_timestamp",
+      "decode/type_tinyint",
+      "decode/type_tuple",
+      "decode/type_udt",
+      "decode/type_uuid",
+      "decode/type_varchar",
+      "decode/type_varint",
+      "decode/wide_row_primitives"
+     ]
+    },
+    {
+     "confirmed": true,
+     "highest": 19.25689144595495,
+     "kind": "function",
+     "lowest": 18.419671189229422,
+     "name": "<core::result::Result<cqlite_core::types::comparator::ComparatorType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+     "shares": {
+      "A": 18.591297021636763,
+      "B": 18.419671189229422,
+      "C": 19.25689144595495
+     },
+     "target_case_lowest": {
+      "decode/text_heavy": 17.943005286290077,
+      "decode/type_ascii": 16.773723065242798,
+      "decode/type_bigint": 19.555560104814937,
+      "decode/type_blob": 17.159207806086272,
+      "decode/type_boolean": 20.528664264252274,
+      "decode/type_counter": 24.66590728800114,
+      "decode/type_date": 21.55619654267572,
+      "decode/type_decimal": 15.142980088409029,
+      "decode/type_double": 24.66450346512839,
+      "decode/type_duration": 14.891314151709208,
+      "decode/type_float": 23.228338573059133,
+      "decode/type_frozen": 8.731508838949075,
+      "decode/type_inet": 16.386474534919184,
+      "decode/type_int": 23.017902813299234,
+      "decode/type_json": 4.249476665435291,
+      "decode/type_list": 9.691696121919716,
+      "decode/type_map": 10.60540069686411,
+      "decode/type_set": 9.057568935814917,
+      "decode/type_smallint": 21.26377341978599,
+      "decode/type_text": 15.946936777647917,
+      "decode/type_time": 20.420126522252378,
+      "decode/type_timestamp": 22.281345198011866,
+      "decode/type_timeuuid": 20.46539975620966,
+      "decode/type_tinyint": 22.77076618773658,
+      "decode/type_tuple": 7.392757211586851,
+      "decode/type_udt": 8.585567502037085,
+      "decode/type_uuid": 24.676345205587097,
+      "decode/type_varchar": 18.70687858000854,
+      "decode/type_varint": 17.79667221906976,
+      "decode/wide_row_primitives": 23.837609652405618
+     },
+     "target_cases": [
+      "decode/text_heavy",
+      "decode/type_ascii",
+      "decode/type_bigint",
+      "decode/type_blob",
+      "decode/type_boolean",
+      "decode/type_counter",
+      "decode/type_date",
+      "decode/type_decimal",
+      "decode/type_double",
+      "decode/type_duration",
+      "decode/type_float",
+      "decode/type_frozen",
+      "decode/type_inet",
+      "decode/type_int",
+      "decode/type_json",
+      "decode/type_list",
+      "decode/type_map",
+      "decode/type_set",
+      "decode/type_smallint",
+      "decode/type_text",
+      "decode/type_time",
+      "decode/type_timestamp",
+      "decode/type_timeuuid",
+      "decode/type_tinyint",
+      "decode/type_tuple",
+      "decode/type_udt",
+      "decode/type_uuid",
+      "decode/type_varchar",
+      "decode/type_varint",
+      "decode/wide_row_primitives"
+     ]
+    },
+    {
+     "confirmed": true,
+     "highest": 12.635766056886535,
+     "kind": "function",
+     "lowest": 9.352564018856345,
+     "name": "<cqlite_core::schema::CqlType>::parse_with_depth",
+     "shares": {
+      "A": 11.279369009155683,
+      "B": 9.352564018856345,
+      "C": 12.635766056886535
+     },
+     "target_case_lowest": {
+      "decode/text_heavy": 23.666781439248172,
+      "decode/type_blob": 26.81906743785129,
+      "decode/type_date": 21.266750796226187,
+      "decode/type_duration": 18.1373580670054,
+      "decode/type_inet": 13.340576395242453,
+      "decode/type_json": 4.570865656938801,
+      "decode/type_map": 12.148925587957653,
+      "decode/type_smallint": 26.36210324002977,
+      "decode/type_text": 27.046102111293457,
+      "decode/type_time": 16.4775427756654,
+      "decode/type_timeuuid": 26.40989616490681,
+      "decode/type_tuple": 9.985506371157678,
+      "decode/type_udt": 6.998628694079536,
+      "decode/type_uuid": 18.42916920417264,
+      "decode/wide_row_primitives": 9.343769655461598
+     },
+     "target_cases": [
+      "decode/text_heavy",
+      "decode/type_blob",
+      "decode/type_date",
+      "decode/type_duration",
+      "decode/type_inet",
+      "decode/type_json",
+      "decode/type_map",
+      "decode/type_smallint",
+      "decode/type_text",
+      "decode/type_time",
+      "decode/type_timeuuid",
+      "decode/type_tuple",
+      "decode/type_udt",
+      "decode/type_uuid",
+      "decode/wide_row_primitives"
+     ]
+    },
+    {
+     "confirmed": true,
+     "highest": 7.616448780525683,
+     "kind": "function",
+     "lowest": 6.999160639619748,
+     "name": "core::ptr::read_volatile::<cqlite_core::types::Value>",
+     "shares": {
+      "A": 7.616448780525683,
+      "B": 7.311991538150146,
+      "C": 6.999160639619748
+     },
+     "target_case_lowest": {
+      "decode/type_bigint": 9.755773010153947,
+      "decode/type_boolean": 8.234057463209531,
+      "decode/type_counter": 9.683373141988591,
+      "decode/type_date": 10.231756905634677,
+      "decode/type_decimal": 3.2994570513712933,
+      "decode/type_double": 10.350680992131645,
+      "decode/type_duration": 5.621286955127884,
+      "decode/type_float": 10.625689770026945,
+      "decode/type_frozen": 3.9993184118997265,
+      "decode/type_inet": 13.133992043630418,
+      "decode/type_int": 11.170697055498303,
+      "decode/type_json": 3.7488228576008336,
+      "decode/type_list": 7.850899899503609,
+      "decode/type_map": 5.1750079189103575,
+      "decode/type_set": 8.491485636985756,
+      "decode/type_smallint": 8.207367039261705,
+      "decode/type_time": 9.855417553701331,
+      "decode/type_timestamp": 9.338423921757254,
+      "decode/type_timeuuid": 7.794063283677527,
+      "decode/type_tinyint": 8.244224223621194,
+      "decode/type_tuple": 6.7840261786450125,
+      "decode/type_udt": 4.63262913130751,
+      "decode/type_uuid": 7.221578295974697
+     },
+     "target_cases": [
+      "decode/type_bigint",
+      "decode/type_boolean",
+      "decode/type_counter",
+      "decode/type_date",
+      "decode/type_decimal",
+      "decode/type_double",
+      "decode/type_duration",
+      "decode/type_float",
+      "decode/type_frozen",
+      "decode/type_inet",
+      "decode/type_int",
+      "decode/type_json",
+      "decode/type_list",
+      "decode/type_map",
+      "decode/type_set",
+      "decode/type_smallint",
+      "decode/type_time",
+      "decode/type_timestamp",
+      "decode/type_timeuuid",
+      "decode/type_tinyint",
+      "decode/type_tuple",
+      "decode/type_udt",
+      "decode/type_uuid"
+     ]
+    },
+    {
+     "confirmed": true,
+     "highest": 4.8868815210436285,
+     "kind": "function",
+     "lowest": 4.694932440521063,
+     "name": "cqlite_core::storage::sstable::reader::parsing::comparator_value_parsing::parse_value_with_comparator_at_depth",
+     "shares": {
+      "A": 4.694932440521063,
+      "B": 4.8868815210436285,
+      "C": 4.876851810569479
+     },
+     "target_case_lowest": {
+      "decode/text_heavy": 17.977347416660805,
+      "decode/type_ascii": 16.115512343456167,
+      "decode/type_blob": 14.899368567085922,
+      "decode/type_map": 29.131602684191225,
+      "decode/type_text": 17.41087160073699,
+      "decode/type_tuple": 8.829709892342473,
+      "decode/type_udt": 7.36017672457074,
+      "decode/type_varchar": 15.720766779506219,
+      "decode/type_varint": 13.08872252018085
+     },
+     "target_cases": [
+      "decode/text_heavy",
+      "decode/type_ascii",
+      "decode/type_blob",
+      "decode/type_map",
+      "decode/type_text",
+      "decode/type_tuple",
+      "decode/type_udt",
+      "decode/type_varchar",
+      "decode/type_varint"
+     ]
+    },
+    {
+     "confirmed": true,
+     "highest": 6.138562791365779,
+     "kind": "bucket",
+     "lowest": 4.068700904040884,
+     "name": "allocator",
+     "shares": {
+      "A": 5.3956666940601625,
+      "B": 6.138562791365779,
+      "C": 4.068700904040884
+     },
+     "target_case_lowest": {
+      "decode/text_heavy": 3.3114579459915783,
+      "decode/type_ascii": 3.5509942783979516,
+      "decode/type_boolean": 3.059365301832015,
+      "decode/type_counter": 3.385156468566404,
+      "decode/type_decimal": 6.729709694869072,
+      "decode/type_duration": 4.936032940280714,
+      "decode/type_float": 3.21019921590535,
+      "decode/type_frozen": 7.3009619880423,
+      "decode/type_json": 4.049369853132702,
+      "decode/type_list": 4.457839770098829,
+      "decode/type_map": 5.381268151496228,
+      "decode/type_set": 3.869260762313997,
+      "decode/type_smallint": 4.287369640787949,
+      "decode/type_text": 3.1120687051337557,
+      "decode/type_timestamp": 4.201563093405825,
+      "decode/type_timeuuid": 4.348130164153903,
+      "decode/type_tinyint": 3.860558048937217,
+      "decode/type_tuple": 4.805250420770633,
+      "decode/type_udt": 4.994477357164374,
+      "decode/type_varchar": 5.037078216671795,
+      "decode/type_varint": 3.2889577090916404,
+      "decode/wide_row_primitives": 4.890029252318721
+     },
+     "target_cases": [
+      "decode/text_heavy",
+      "decode/type_ascii",
+      "decode/type_boolean",
+      "decode/type_counter",
+      "decode/type_decimal",
+      "decode/type_duration",
+      "decode/type_float",
+      "decode/type_frozen",
+      "decode/type_json",
+      "decode/type_list",
+      "decode/type_map",
+      "decode/type_set",
+      "decode/type_smallint",
+      "decode/type_text",
+      "decode/type_timestamp",
+      "decode/type_timeuuid",
+      "decode/type_tinyint",
+      "decode/type_tuple",
+      "decode/type_udt",
+      "decode/type_varchar",
+      "decode/type_varint",
+      "decode/wide_row_primitives"
+     ]
+    },
+    {
+     "confirmed": true,
+     "highest": 4.1847339714076615,
+     "kind": "function",
+     "lowest": 3.612739785058567,
+     "name": "<core::result::Result<cqlite_core::schema::CqlType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+     "shares": {
+      "A": 4.1847339714076615,
+      "B": 3.612739785058567,
+      "C": 4.123107481421317
+     },
+     "target_case_lowest": {
+      "decode/type_boolean": 4.211545564351098,
+      "decode/type_date": 3.018648719027302,
+      "decode/type_frozen": 6.2086274823510585,
+      "decode/type_json": 3.3776628494027827,
+      "decode/type_list": 11.177876500533372,
+      "decode/type_map": 6.7340433956287615,
+      "decode/type_set": 12.482957608040838,
+      "decode/type_timeuuid": 4.209382477553619,
+      "decode/type_tinyint": 4.263712617800004,
+      "decode/type_tuple": 8.43534117076718,
+      "decode/type_udt": 7.145295712420926,
+      "decode/type_varchar": 3.2362780816614216,
+      "decode/wide_row_primitives": 4.163547997564943
+     },
+     "target_cases": [
+      "decode/type_boolean",
+      "decode/type_date",
+      "decode/type_frozen",
+      "decode/type_json",
+      "decode/type_list",
+      "decode/type_map",
+      "decode/type_set",
+      "decode/type_timeuuid",
+      "decode/type_tinyint",
+      "decode/type_tuple",
+      "decode/type_udt",
+      "decode/type_varchar",
+      "decode/wide_row_primitives"
+     ]
+    },
+    {
+     "confirmed": true,
+     "highest": 3.584500972851565,
+     "kind": "function",
+     "lowest": 3.0191946441617232,
+     "name": "<core::result::Result<cqlite_core::types::Value, cqlite_core::error::Error>>::expect",
+     "shares": {
+      "A": 3.0191946441617232,
+      "B": 3.584500972851565,
+      "C": 3.5834355879755004
+     },
+     "target_case_lowest": {
+      "decode/type_bigint": 3.0308907899303783,
+      "decode/type_boolean": 3.547720534653663,
+      "decode/type_counter": 5.21225311718162,
+      "decode/type_date": 3.1867149928213574,
+      "decode/type_decimal": 11.620310605171538,
+      "decode/type_double": 3.1226214797900895,
+      "decode/type_duration": 4.155077876668786,
+      "decode/type_float": 5.747034705665233,
+      "decode/type_int": 5.955037068905142,
+      "decode/type_json": 3.127693633788942,
+      "decode/type_time": 7.976166633286601,
+      "decode/type_timestamp": 5.969537668152472,
+      "decode/wide_row_primitives": 4.69039599816649
+     },
+     "target_cases": [
+      "decode/type_bigint",
+      "decode/type_boolean",
+      "decode/type_counter",
+      "decode/type_date",
+      "decode/type_decimal",
+      "decode/type_double",
+      "decode/type_duration",
+      "decode/type_float",
+      "decode/type_int",
+      "decode/type_json",
+      "decode/type_time",
+      "decode/type_timestamp",
+      "decode/wide_row_primitives"
+     ]
+    },
+    {
+     "confirmed": false,
+     "highest": 3.0313922992353333,
+     "kind": "function",
+     "lowest": 2.6895754710821507,
+     "name": "<core::result::Result<cqlite_core::types::Value, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+     "shares": {
+      "A": 3.0313922992353333,
+      "B": 2.6895754710821507,
+      "C": 2.7868509253318186
+     },
+     "target_case_lowest": {
+      "decode/type_frozen": 20.070795752254863,
+      "decode/type_list": 25.36694708130224,
+      "decode/type_set": 21.63006286305403,
+      "decode/type_tuple": 5.941580105765305,
+      "decode/type_udt": 11.939953810623557
+     },
+     "target_cases": [
+      "decode/type_frozen",
+      "decode/type_list",
+      "decode/type_set",
+      "decode/type_tuple",
+      "decode/type_udt"
+     ]
+    }
+   ]
+  },
+  "partition_lookup": {
+   "cases": 6,
+   "groups": [
+    {
+     "confirmed": true,
+     "highest": 37.9130577356464,
+     "kind": "function",
+     "lowest": 35.666842206451506,
+     "name": "__bcmp_ifunc_target",
+     "shares": {
+      "A": 36.38195724429041,
+      "B": 35.666842206451506,
+      "C": 37.9130577356464
+     },
+     "target_case_lowest": {
+      "cache_operations/borrow_trait_lookup": 31.097108969607117,
+      "index_lookup_cold/position_0": 31.60647675412091,
+      "index_lookup_warm/hot_keys": 33.81380126732122,
+      "lookup_distribution/random_access": 32.80684928769806,
+      "lookup_distribution/sequential_access": 36.7347140429232,
+      "lookup_throughput/1000_lookups": 45.51472790813779
+     },
+     "target_cases": [
+      "cache_operations/borrow_trait_lookup",
+      "index_lookup_cold/position_0",
+      "index_lookup_warm/hot_keys",
+      "lookup_distribution/random_access",
+      "lookup_distribution/sequential_access",
+      "lookup_throughput/1000_lookups"
+     ]
+    },
+    {
+     "confirmed": true,
+     "highest": 7.676939923598399,
+     "kind": "function",
+     "lowest": 7.55269722455986,
+     "name": "<rustc_hash::FxHasher as core::hash::Hasher>::write",
+     "shares": {
+      "A": 7.607996350407655,
+      "B": 7.676939923598399,
+      "C": 7.55269722455986
+     },
+     "target_case_lowest": {
+      "cache_operations/borrow_trait_lookup": 10.812186794976741,
+      "index_lookup_cold/position_0": 10.428866151249297,
+      "lookup_distribution/random_access": 10.456920889814388,
+      "lookup_throughput/1000_lookups": 7.284425233551779
+     },
+     "target_cases": [
+      "cache_operations/borrow_trait_lookup",
+      "index_lookup_cold/position_0",
+      "lookup_distribution/random_access",
+      "lookup_throughput/1000_lookups"
+     ]
+    },
+    {
+     "confirmed": true,
+     "highest": 6.237513687923698,
+     "kind": "function",
+     "lowest": 5.639552489765052,
+     "name": "<[u8] as core::cmp::PartialEq>::eq",
+     "shares": {
+      "A": 6.149663365211564,
+      "B": 6.237513687923698,
+      "C": 5.639552489765052
+     },
+     "target_case_lowest": {
+      "index_lookup_warm/hot_keys": 8.68423669816012,
+      "lookup_distribution/random_access": 4.330484330484331,
+      "lookup_distribution/sequential_access": 7.330993407773458,
+      "lookup_throughput/1000_lookups": 9.355018624384996
+     },
+     "target_cases": [
+      "index_lookup_warm/hot_keys",
+      "lookup_distribution/random_access",
+      "lookup_distribution/sequential_access",
+      "lookup_throughput/1000_lookups"
+     ]
+    },
+    {
+     "confirmed": true,
+     "highest": 5.443572318211834,
+     "kind": "function",
+     "lowest": 4.968153292499502,
+     "name": "<hashbrown::raw::RawTableInner>::probe_seq",
+     "shares": {
+      "A": 5.216711256084743,
+      "B": 5.443572318211834,
+      "C": 4.968153292499502
+     },
+     "target_case_lowest": {
+      "cache_operations/borrow_trait_lookup": 6.026511864508214,
+      "index_lookup_cold/position_0": 6.46137526519406,
+      "index_lookup_warm/hot_keys": 7.967312575962688,
+      "lookup_distribution/sequential_access": 4.790550147653943
+     },
+     "target_cases": [
+      "cache_operations/borrow_trait_lookup",
+      "index_lookup_cold/position_0",
+      "index_lookup_warm/hot_keys",
+      "lookup_distribution/sequential_access"
+     ]
+    },
+    {
+     "confirmed": true,
+     "highest": 5.3298689826286125,
+     "kind": "function",
+     "lowest": 4.583045771970663,
+     "name": "<hashbrown::raw::RawTableInner>::find_inner",
+     "shares": {
+      "A": 4.583045771970663,
+      "B": 4.885355802425793,
+      "C": 5.3298689826286125
+     },
+     "target_case_lowest": {
+      "cache_operations/borrow_trait_lookup": 6.1256586460441165,
+      "index_lookup_cold/position_0": 5.371479678855193,
+      "index_lookup_warm/hot_keys": 4.1155719805140265,
+      "lookup_throughput/1000_lookups": 7.003565523972671
+     },
+     "target_cases": [
+      "cache_operations/borrow_trait_lookup",
+      "index_lookup_cold/position_0",
+      "index_lookup_warm/hot_keys",
+      "lookup_throughput/1000_lookups"
+     ]
+    },
+    {
+     "confirmed": true,
+     "highest": 3.5800149571612847,
+     "kind": "function",
+     "lowest": 3.478696993254257,
+     "name": "<cqlite_core::storage::sstable::index_reader::IndexReader>::lookup_partition",
+     "shares": {
+      "A": 3.531615596325676,
+      "B": 3.478696993254257,
+      "C": 3.5800149571612847
+     },
+     "target_case_lowest": {
+      "cache_operations/borrow_trait_lookup": 4.1712798108860225,
+      "index_lookup_cold/position_0": 4.9332432853654735,
+      "lookup_distribution/random_access": 5.1022142250212426,
+      "lookup_distribution/sequential_access": 3.717244377692581
+     },
+     "target_cases": [
+      "cache_operations/borrow_trait_lookup",
+      "index_lookup_cold/position_0",
+      "lookup_distribution/random_access",
+      "lookup_distribution/sequential_access"
+     ]
+    },
+    {
+     "confirmed": true,
+     "highest": 3.639357691568239,
+     "kind": "function",
+     "lowest": 3.2930850734557233,
+     "name": "<hashbrown::control::bitmask::BitMask>::lowest_set_bit",
+     "shares": {
+      "A": 3.297333157315143,
+      "B": 3.639357691568239,
+      "C": 3.2930850734557233
+     },
+     "target_case_lowest": {
+      "index_lookup_warm/hot_keys": 6.03353721801168,
+      "lookup_distribution/sequential_access": 3.9722390701281656,
+      "lookup_throughput/1000_lookups": 3.9980029955067398
+     },
+     "target_cases": [
+      "index_lookup_warm/hot_keys",
+      "lookup_distribution/sequential_access",
+      "lookup_throughput/1000_lookups"
+     ]
+    },
+    {
+     "confirmed": false,
+     "highest": 3.2797005890846185,
+     "kind": "function",
+     "lowest": 2.9472293970626344,
+     "name": "<usize as core::slice::index::SliceIndex<[cqlite_core::storage::sstable::index_reader::PartitionIndexEntry]>>::get",
+     "shares": {
+      "A": 3.122206198625387,
+      "B": 2.9472293970626344,
+      "C": 3.2797005890846185
+     },
+     "target_case_lowest": {
+      "cache_operations/borrow_trait_lookup": 3.1568868009216313,
+      "index_lookup_cold/position_0": 3.5790943380498885,
+      "lookup_distribution/random_access": 3.985605038236617,
+      "lookup_distribution/sequential_access": 3.730089719773922
+     },
+     "target_cases": [
+      "cache_operations/borrow_trait_lookup",
+      "index_lookup_cold/position_0",
+      "lookup_distribution/random_access",
+      "lookup_distribution/sequential_access"
+     ]
+    }
+   ]
+  },
+  "read": {
+   "cases": 9,
+   "groups": [
+    {
+     "confirmed": true,
+     "highest": 31.424287376071202,
+     "kind": "bucket",
+     "lowest": 29.95025365170996,
+     "name": "allocator",
+     "shares": {
+      "A": 29.95025365170996,
+      "B": 31.424287376071202,
+      "C": 30.270203264028225
+     },
+     "target_case_lowest": {
+      "read/clustering_point_bti": 14.078273409915958,
+      "read/clustering_range_bti": 20.029712235073944,
+      "read/clustering_slice": 22.114074174310595,
+      "read/full_scan": 29.442251765683423,
+      "read/get_partition_big": 39.36400275238376,
+      "read/get_partition_bti": 33.178224264053476,
+      "read/point_lookup_repeated": 33.054102247565304,
+      "read/scan_partition_dense_stream": 40.66293874572226,
+      "read/type_heavy": 35.05351569038687
+     },
+     "target_cases": [
+      "read/clustering_point_bti",
+      "read/clustering_range_bti",
+      "read/clustering_slice",
+      "read/full_scan",
+      "read/get_partition_big",
+      "read/get_partition_bti",
+      "read/point_lookup_repeated",
+      "read/scan_partition_dense_stream",
+      "read/type_heavy"
+     ]
+    },
+    {
+     "confirmed": true,
+     "highest": 6.357801295123923,
+     "kind": "function",
+     "lowest": 5.286170133293491,
+     "name": "<alloc::sync::Arc<str> as core::clone::Clone>::clone",
+     "shares": {
+      "A": 6.227040146943059,
+      "B": 5.286170133293491,
+      "C": 6.357801295123923
+     },
+     "target_case_lowest": {
+      "read/clustering_slice": 17.37043955170495,
+      "read/full_scan": 14.266722060656418,
+      "read/get_partition_big": 3.6702065585249155,
+      "read/scan_partition_dense_stream": 6.566269219010424
+     },
+     "target_cases": [
+      "read/clustering_slice",
+      "read/full_scan",
+      "read/get_partition_big",
+      "read/scan_partition_dense_stream"
+     ]
+    },
+    {
+     "confirmed": true,
+     "highest": 5.261304333906065,
+     "kind": "bucket",
+     "lowest": 4.642700953380565,
+     "name": "memcpy",
+     "shares": {
+      "A": 4.642700953380565,
+      "B": 5.261304333906065,
+      "C": 4.654262467185842
+     },
+     "target_case_lowest": {
+      "read/clustering_point_bti": 9.102391963797304,
+      "read/clustering_range_bti": 7.357196168041796,
+      "read/get_partition_big": 5.248654254531088,
+      "read/get_partition_bti": 6.86857601975328,
+      "read/point_lookup_repeated": 6.93720489638857
+     },
+     "target_cases": [
+      "read/clustering_point_bti",
+      "read/clustering_range_bti",
+      "read/get_partition_big",
+      "read/get_partition_bti",
+      "read/point_lookup_repeated"
+     ]
+    },
+    {
+     "confirmed": true,
+     "highest": 3.2756564751259636,
+     "kind": "function",
+     "lowest": 3.02733103529236,
+     "name": "<alloc::sync::Arc<str> as core::ops::drop::Drop>::drop",
+     "shares": {
+      "A": 3.2481632117554446,
+      "B": 3.02733103529236,
+      "C": 3.2756564751259636
+     },
+     "target_case_lowest": {
+      "read/clustering_slice": 6.913849930890498,
+      "read/full_scan": 5.8298712089738265,
+      "read/scan_partition_dense_stream": 4.6825842973658
+     },
+     "target_cases": [
+      "read/clustering_slice",
+      "read/full_scan",
+      "read/scan_partition_dense_stream"
+     ]
+    },
+    {
+     "confirmed": false,
+     "highest": 3.5085506042851202,
+     "kind": "function",
+     "lowest": 2.749645155437926,
+     "name": "<core::result::Result<cqlite_core::types::Value, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+     "shares": {
+      "A": 3.4627831715210355,
+      "B": 2.749645155437926,
+      "C": 3.5085506042851202
+     },
+     "target_case_lowest": {
+      "read/clustering_point_bti": 5.351039492512555,
+      "read/clustering_range_bti": 3.8379212504355618,
+      "read/clustering_slice": 5.8620141483188934,
+      "read/full_scan": 3.560448691316992
+     },
+     "target_cases": [
+      "read/clustering_point_bti",
+      "read/clustering_range_bti",
+      "read/clustering_slice",
+      "read/full_scan"
+     ]
+    },
+    {
+     "confirmed": false,
+     "highest": 3.592142373677149,
+     "kind": "function",
+     "lowest": 2.07538712741321,
+     "name": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+     "shares": {
+      "A": 3.5851263885244467,
+      "B": 2.07538712741321,
+      "C": 3.592142373677149
+     },
+     "target_case_lowest": {
+      "read/clustering_point_bti": 5.153257927212739,
+      "read/clustering_range_bti": 4.036039623674648
+     },
+     "target_cases": [
+      "read/clustering_point_bti",
+      "read/clustering_range_bti"
+     ]
+    }
+   ]
+  }
+ }
+}

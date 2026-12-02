@@ -1,0 +1,4200 @@
+{
+  "samples": 3095214,
+  "per_case": {
+    "decode/text_heavy": {
+      "own_decoding": 21.25858262613169,
+      "allocator": 3.671034776092196,
+      "memcpy": 0.08405403763190408,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0010126992485771575,
+      "other_cqlite": 24.91847771048954,
+      "bench_harness": 0.25722560913859804,
+      "other": 49.8096125412675
+    },
+    "decode/type_ascii": {
+      "own_decoding": 18.75468267684285,
+      "allocator": 5.359479735872052,
+      "memcpy": 0.05794032146888704,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0009989710598083974,
+      "other_cqlite": 1.1318342107629142,
+      "bench_harness": 0.2327602569353566,
+      "other": 74.46230382705814
+    },
+    "decode/type_bigint": {
+      "own_decoding": 0.007145919679862799,
+      "allocator": 1.759937932583352,
+      "memcpy": 0.008166765348414626,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 1.0984299393617674,
+      "bench_harness": 0.1868147573449846,
+      "other": 96.93950468568161
+    },
+    "decode/type_blob": {
+      "own_decoding": 15.109165006522597,
+      "allocator": 2.443192735142132,
+      "memcpy": 0.02022510542336202,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 28.117952814829046,
+      "bench_harness": 0.1820259488102582,
+      "other": 54.127438389272605
+    },
+    "decode/type_boolean": {
+      "own_decoding": 0.0009991507218863967,
+      "allocator": 3.919668281960334,
+      "memcpy": 0.008992356496977568,
+      "decompression": 0.0009991507218863967,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 1.1370335215067193,
+      "bench_harness": 0.20982165159614327,
+      "other": 94.72248588699605
+    },
+    "decode/type_counter": {
+      "own_decoding": 0.0059949642300467605,
+      "allocator": 3.385156468566404,
+      "memcpy": 0.0029974821150233802,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0009991607050077935,
+      "other_cqlite": 1.6995723592182566,
+      "bench_harness": 0.20582710523160544,
+      "other": 94.69945245993365
+    },
+    "decode/type_date": {
+      "own_decoding": 0.004016023935502656,
+      "allocator": 2.1294966918002833,
+      "memcpy": 0.00502002991937832,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 33.01974879770283,
+      "bench_harness": 0.2550175199044186,
+      "other": 64.58670093673759
+    },
+    "decode/type_decimal": {
+      "own_decoding": 0.025043575821930158,
+      "allocator": 6.729709694869072,
+      "memcpy": 0.028048804920561776,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0010017430328772064,
+      "other_cqlite": 1.4605413419349669,
+      "bench_harness": 0.20736080780558172,
+      "other": 91.54829403161501
+    },
+    "decode/type_double": {
+      "own_decoding": 0.0019970443743259976,
+      "allocator": 1.628589687262851,
+      "memcpy": 0.006989655310140991,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 1.1173463274353956,
+      "bench_harness": 0.1767384271278508,
+      "other": 97.06833885848944
+    },
+    "decode/type_duration": {
+      "own_decoding": 0.014025666970556117,
+      "allocator": 4.936032940280714,
+      "memcpy": 0.0060110001302383365,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 42.54686075518198,
+      "bench_harness": 0.15328050332107757,
+      "other": 52.34378913411543
+    },
+    "decode/type_float": {
+      "own_decoding": 0.004004885960872264,
+      "allocator": 3.7455695949057852,
+      "memcpy": 0.007008550431526463,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 1.3536514547748253,
+      "bench_harness": 0.24429804361320812,
+      "other": 94.64546747031379
+    },
+    "decode/type_frozen": {
+      "own_decoding": 0.6799592024478531,
+      "allocator": 7.7465352078875265,
+      "memcpy": 2.1518708877467354,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 1.2899226046437213,
+      "bench_harness": 0.2599844009359438,
+      "other": 87.87172769633823
+    },
+    "decode/type_inet": {
+      "own_decoding": 16.69529923546018,
+      "allocator": 2.5025869777067826,
+      "memcpy": 0.04621397068426816,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 24.67625104232597,
+      "bench_harness": 0.23307915649456987,
+      "other": 55.84656961732823
+    },
+    "decode/type_int": {
+      "own_decoding": 0.0009979940319956887,
+      "allocator": 2.878214788275566,
+      "memcpy": 0.002993982095987066,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 0.6975978283649864,
+      "bench_harness": 0.17864093172722828,
+      "other": 96.24155447550423
+    },
+    "decode/type_json": {
+      "own_decoding": 0.11420785830210985,
+      "allocator": 4.049369853132702,
+      "memcpy": 0.11921697489430765,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 15.14055581157707,
+      "bench_harness": 0.2484521829730109,
+      "other": 80.3281973191208
+    },
+    "decode/type_list": {
+      "own_decoding": 0.18724529133164444,
+      "allocator": 4.457839770098829,
+      "memcpy": 0.012015740620212479,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0010013117183510398,
+      "other_cqlite": 0.47061650762498874,
+      "bench_harness": 0.2663489170813766,
+      "other": 94.6049324615246
+    },
+    "decode/type_map": {
+      "own_decoding": 29.192066371286685,
+      "allocator": 5.381268151496228,
+      "memcpy": 0.1803998533012182,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0009912079851715286,
+      "other_cqlite": 17.055715800846492,
+      "bench_harness": 0.2368987084559953,
+      "other": 47.952659906628206
+    },
+    "decode/type_set": {
+      "own_decoding": 0.19594970955677568,
+      "allocator": 3.869260762313997,
+      "memcpy": 0.010941354340733667,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 0.5590037399538473,
+      "bench_harness": 0.301384578658391,
+      "other": 95.06345985517626
+    },
+    "decode/type_smallint": {
+      "own_decoding": 0.005966824456024504,
+      "allocator": 4.550698118461355,
+      "memcpy": 0.007955765941366004,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 45.52289271649628,
+      "bench_harness": 0.2197780341302359,
+      "other": 49.69270854051474
+    },
+    "decode/type_text": {
+      "own_decoding": 18.98069066099274,
+      "allocator": 6.05751845525288,
+      "memcpy": 0.05793800633322345,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 31.05976605032615,
+      "bench_harness": 0.20777767788466342,
+      "other": 43.63630914921035
+    },
+    "decode/type_time": {
+      "own_decoding": 0.02118793700120065,
+      "allocator": 3.290183931472158,
+      "memcpy": 0.0030268481430286644,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0010089493810095547,
+      "other_cqlite": 31.97562378295481,
+      "bench_harness": 0.19371828115383452,
+      "other": 64.51525026989395
+    },
+    "decode/type_timestamp": {
+      "own_decoding": 0.004997101681025006,
+      "allocator": 4.201563093405825,
+      "memcpy": 0.005996522017230006,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 0.5456835035679306,
+      "bench_harness": 0.19788522656859023,
+      "other": 95.0438745527594
+    },
+    "decode/type_timeuuid": {
+      "own_decoding": 0.007993125911715923,
+      "allocator": 5.222508642567392,
+      "memcpy": 0.010990548128609397,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 43.81332054433187,
+      "bench_harness": 0.25777831065283857,
+      "other": 50.68740882840757
+    },
+    "decode/type_tinyint": {
+      "own_decoding": 0.004977006231211801,
+      "allocator": 4.978997033704286,
+      "memcpy": 0.009954012462423603,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 1.7389659771854034,
+      "bench_harness": 0.1931078417710179,
+      "other": 93.07399812864566
+    },
+    "decode/type_tuple": {
+      "own_decoding": 9.317052478487456,
+      "allocator": 5.096351957338505,
+      "memcpy": 0.07877832989940613,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 12.680281178039026,
+      "bench_harness": 0.25855451864420476,
+      "other": 72.5689815375914
+    },
+    "decode/type_udt": {
+      "own_decoding": 7.784761828259298,
+      "allocator": 5.348823198650494,
+      "memcpy": 0.06928267330709294,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 9.931520604064584,
+      "bench_harness": 0.2861675636597317,
+      "other": 76.5794441320588
+    },
+    "decode/type_uuid": {
+      "own_decoding": 0.0,
+      "allocator": 2.33,
+      "memcpy": 0.012,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.001,
+      "other_cqlite": 35.167,
+      "bench_harness": 0.195,
+      "other": 62.295
+    },
+    "decode/type_varchar": {
+      "own_decoding": 15.720766779506219,
+      "allocator": 5.037078216671795,
+      "memcpy": 0.0347453168276533,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 0.7405716100979818,
+      "bench_harness": 0.1965592209107244,
+      "other": 78.27027885598562
+    },
+    "decode/type_varint": {
+      "own_decoding": 14.530335632553744,
+      "allocator": 3.2889577090916404,
+      "memcpy": 0.09853801757596477,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 1.5846522010175559,
+      "bench_harness": 0.3257787519858427,
+      "other": 80.17173768777525
+    },
+    "decode/vint_decode": {
+      "own_decoding": 1.5132547495768696,
+      "allocator": 0.02103133669167059,
+      "memcpy": 1.6744949975463441,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 0.0,
+      "bench_harness": 0.1362029423841524,
+      "other": 96.65501597380096
+    },
+    "decode/wide_row_primitives": {
+      "own_decoding": 0.013971637575721285,
+      "allocator": 6.00580820933505,
+      "memcpy": 0.006985818787860643,
+      "decompression": 0.0,
+      "checksum": 0.0,
+      "sync": 0.0,
+      "other_cqlite": 12.344939772262308,
+      "bench_harness": 0.2345239164496073,
+      "other": 81.39377064558946
+    }
+  },
+  "workload": {
+    "own_decoding": 5.487633488346848,
+    "allocator": 4.068700904040884,
+    "memcpy": 0.15591813683964986,
+    "decompression": 3.2307943812608756e-05,
+    "checksum": 0.0,
+    "sync": 0.00025846355050087005,
+    "other_cqlite": 13.6875188597622,
+    "bench_harness": 0.22382943473375347,
+    "other": 76.37610840478236
+  },
+  "workload_dir": "/home/dev/projects/machsmith/work/r3-profile/cqlite/C/decode",
+  "codebase": "cqlite",
+  "commit": "d2ae6d8d8f6dcfc93b2dad889e00f0b4fb8e38e1",
+  "case_filter": null,
+  "callgraph": false,
+  "case_samples": {
+    "decode/text_heavy": 98746,
+    "decode/type_ascii": 100103,
+    "decode/type_bigint": 97958,
+    "decode/type_blob": 98887,
+    "decode/type_boolean": 100085,
+    "decode/type_counter": 100084,
+    "decode/type_date": 99601,
+    "decode/type_decimal": 99826,
+    "decode/type_double": 100148,
+    "decode/type_duration": 99817,
+    "decode/type_float": 99878,
+    "decode/type_frozen": 100006,
+    "decode/type_inet": 99537,
+    "decode/type_int": 100201,
+    "decode/type_json": 99818,
+    "decode/type_list": 99869,
+    "decode/type_map": 100887,
+    "decode/type_set": 100536,
+    "decode/type_smallint": 100556,
+    "decode/type_text": 100107,
+    "decode/type_time": 99113,
+    "decode/type_timestamp": 100058,
+    "decode/type_timeuuid": 100086,
+    "decode/type_tinyint": 100462,
+    "decode/type_tuple": 99012,
+    "decode/type_udt": 99592,
+    "decode/type_uuid": 100000,
+    "decode/type_varchar": 100733,
+    "decode/type_varint": 99454,
+    "decode/vint_decode": 99851,
+    "decode/wide_row_primitives": 100203
+  },
+  "top_self": [
+    {
+      "function": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+      "bucket": "other",
+      "share": 23.365751124154905,
+      "physical_symbols": [
+        "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth",
+        "_RNvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing13custom_scalar20decode_custom_scalar",
+        "_RNvCs84SZbMwQodh_14rustc_demangle12try_demangle",
+        "_RNvMsu_NtNtCs4NRVxsYgnAr_4core3str7patternNtB5_11StrSearcher3new",
+        "_RNvNtNtNtCs7CQfc7ASFvy_11cqlite_core6parser26enhanced_statistics_parser12marshal_type27convert_marshal_type_to_cql"
+      ]
+    },
+    {
+      "function": "<core::result::Result<cqlite_core::types::comparator::ComparatorType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+      "bucket": "other",
+      "share": 19.25689144595495,
+      "physical_symbols": [
+        "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench",
+        "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core5types10comparatorNtB2_14ComparatorType13from_cql_type"
+      ]
+    },
+    {
+      "function": "<cqlite_core::schema::CqlType>::parse_with_depth",
+      "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/schema/cql_type_parser.rs",
+      "bucket": "other_cqlite",
+      "share": 12.635766056886535,
+      "physical_symbols": [
+        "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+      ]
+    },
+    {
+      "function": "core::ptr::read_volatile::<cqlite_core::types::Value>",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+      "bucket": "other",
+      "share": 6.999160639619748,
+      "physical_symbols": [
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_",
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvNtCslcOTbA28dL2_6decode11decode_impl13bench_row_sets_00EB12_",
+        "_RNvNtCslcOTbA28dL2_6decode11decode_impl13bench_row_set"
+      ]
+    },
+    {
+      "function": "cqlite_core::storage::sstable::reader::parsing::comparator_value_parsing::parse_value_with_comparator_at_depth",
+      "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/storage/sstable/reader/parsing/comparator_value_parsing.rs",
+      "bucket": "own_decoding",
+      "share": 4.876851810569479,
+      "physical_symbols": [
+        "_RNvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing24comparator_value_parsing36parse_value_with_comparator_at_depth"
+      ]
+    },
+    {
+      "function": "<core::result::Result<cqlite_core::schema::CqlType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+      "bucket": "other",
+      "share": 4.123107481421317,
+      "physical_symbols": [
+        "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench",
+        "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+      ]
+    },
+    {
+      "function": "<core::result::Result<cqlite_core::types::Value, cqlite_core::error::Error>>::expect",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+      "bucket": "other",
+      "share": 3.5834355879755004,
+      "physical_symbols": [
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_",
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvNtCslcOTbA28dL2_6decode11decode_impl13bench_row_sets_00EB12_",
+        "_RNvNtCslcOTbA28dL2_6decode11decode_impl13bench_row_set"
+      ]
+    },
+    {
+      "function": "malloc",
+      "source_file": "",
+      "bucket": "allocator",
+      "share": 3.23505902984414,
+      "physical_symbols": [
+        "malloc"
+      ]
+    },
+    {
+      "function": "<u64>::swap_bytes",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/num/uint_macros.rs",
+      "bucket": "other",
+      "share": 2.9771447143880843,
+      "physical_symbols": [
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCslcOTbA28dL2_6decode17bench_vint_decode00EB10_",
+        "_RNvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing24comparator_value_parsing36parse_value_with_comparator_at_depth"
+      ]
+    },
+    {
+      "function": "<core::result::Result<cqlite_core::types::Value, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+      "bucket": "other",
+      "share": 2.7868509253318186,
+      "physical_symbols": [
+        "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing13value_parsingNtNtB6_5types13SSTableReader16parse_list_value",
+        "_RINvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing13value_parsing20parse_set_value_withNCNvMB2_NtNtB6_5types13SSTableReader15parse_set_value0EBc_",
+        "_RINvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing13value_parsing22parse_tuple_value_withNCNvMB2_NtNtB6_5types13SSTableReader17parse_tuple_value0EBc_",
+        "_RNvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing20frozen_value_parsing23parse_frozen_inner_with",
+        "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+      ]
+    },
+    {
+      "function": "<str>::to_lowercase",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+      "bucket": "other",
+      "share": 1.4910439148957066,
+      "physical_symbols": [
+        "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+      ]
+    },
+    {
+      "function": "<core::str::pattern::MultiCharEqSearcher<cqlite_core::schema::vector_type::split_leading_identifier::{closure#0}> as core::str::pattern::Searcher>::next_match",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/str/pattern.rs",
+      "bucket": "other",
+      "share": 0.9080470687971817,
+      "physical_symbols": [
+        "_RNvNtNtCs7CQfc7ASFvy_11cqlite_core6schema11vector_type24split_leading_identifier"
+      ]
+    },
+    {
+      "function": "alloc::str::convert_while_ascii",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+      "bucket": "other",
+      "share": 0.9050101220787965,
+      "physical_symbols": [
+        "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+      ]
+    },
+    {
+      "function": "<bytes::bytes::Bytes as core::ops::drop::Drop>::drop",
+      "source_file": "/home/dev/.cache-dev/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/bytes-1.12.1/src/bytes.rs",
+      "bucket": "other",
+      "share": 0.8768052871303891,
+      "physical_symbols": [
+        "_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueECslcOTbA28dL2_6decode"
+      ]
+    },
+    {
+      "function": "<u8>::is_ascii_uppercase",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/num/mod.rs",
+      "bucket": "other",
+      "share": 0.8199433060201976,
+      "physical_symbols": [
+        "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase",
+        "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+      ]
+    },
+    {
+      "function": "<[u8] as core::cmp::PartialEq>::eq",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+      "bucket": "other",
+      "share": 0.7207256105716762,
+      "physical_symbols": [
+        "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth",
+        "_RNvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing13custom_scalar20decode_custom_scalar"
+      ]
+    },
+    {
+      "function": "<serde_json::de::SeqAccess<serde_json::read::StrRead> as serde_core::de::SeqAccess>::next_element_seed::<core::marker::PhantomData<serde_json::value::Value>>",
+      "source_file": "/home/dev/.cache-dev/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.151/src/lib.rs",
+      "bucket": "other",
+      "share": 0.7164609619884118,
+      "physical_symbols": [
+        "_RINvXNtNtCsiURKBxE6mCK_10serde_json5value2deNtB5_5ValueNtNtCs3S2vXlNmwcx_10serde_core2de11Deserialize11deserializeQINtNtB7_2de12DeserializerNtNtB7_4read7StrReadEECs7CQfc7ASFvy_11cqlite_core"
+      ]
+    },
+    {
+      "function": "cqlite_core::storage::sstable::reader::parsing::custom_scalar::decode_custom_scalar",
+      "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/storage/sstable/reader/parsing/custom_scalar.rs",
+      "bucket": "own_decoding",
+      "share": 0.5366349467274314,
+      "physical_symbols": [
+        "_RNvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing13custom_scalar20decode_custom_scalar"
+      ]
+    },
+    {
+      "function": "libc_malloc_internal_ab250",
+      "source_file": "",
+      "bucket": "allocator",
+      "share": 0.49011150763727485,
+      "physical_symbols": [
+        "libc_malloc_internal_ab250"
+      ]
+    },
+    {
+      "function": "core::str::validations::next_code_point::<core::slice::iter::Iter<u8>>",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/str/validations.rs",
+      "bucket": "other",
+      "share": 0.48639609409882484,
+      "physical_symbols": [
+        "_RNvNtNtCs7CQfc7ASFvy_11cqlite_core6schema11vector_type24split_leading_identifier",
+        "_RINvMNtCs4NRVxsYgnAr_4core3stre12trim_matchesNvMNtNtB5_4char7methodsc13is_whitespaceECs7CQfc7ASFvy_11cqlite_core",
+        "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType21split_top_level_types",
+        "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+      ]
+    },
+    {
+      "function": "<cqlite_core::types::comparator::ComparatorType>::from_cql_type",
+      "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/types/comparator.rs",
+      "bucket": "other_cqlite",
+      "share": 0.4615189773631161,
+      "physical_symbols": [
+        "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core5types10comparatorNtB2_14ComparatorType13from_cql_type"
+      ]
+    },
+    {
+      "function": "core::slice::index::get_offset_len_noubcheck::<u8>",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/index.rs",
+      "bucket": "other",
+      "share": 0.4600974278353613,
+      "physical_symbols": [
+        "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase",
+        "_RNvMs4_NtNtCsjdQVitYQfOy_5gimli4read5dwarfINtB5_4UnitINtNtB7_12endian_slice11EndianSliceNtNtB9_9endianity12LittleEndianEjE3newCsbmQrzDkredu_9backtrace",
+        "_RINvMNtNtCs4NRVxsYgnAr_4core4cell4onceINtB3_8OnceCellINtNtB7_6result6ResultNtNtCsg1zDtaKmHFi_9addr2line4line5LinesNtNtCsjdQVitYQfOy_5gimli4read5ErrorEE8try_initNCINvB2_11get_or_initNCINvMB1d_NtB1d_9LazyLines6borrowINtNtB1Q_12endian_slice11EndianSliceNtNtB1S_9endianity12LittleEndianEE0E0zECsbmQrzDkredu_9backtrace"
+      ]
+    },
+    {
+      "function": "<alloc::boxed::Box<cqlite_core::types::comparator::ComparatorType>>::new",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/boxed.rs",
+      "bucket": "other",
+      "share": 0.4520527498260217,
+      "physical_symbols": [
+        "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core5types10comparatorNtB2_14ComparatorType13from_cql_type"
+      ]
+    },
+    {
+      "function": "alloc::fmt::format::format_inner",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/fmt.rs",
+      "bucket": "other",
+      "share": 0.38536915379679726,
+      "physical_symbols": [
+        "_RNvNvNtCscdodAO9FK5_5alloc3fmt6format12format_inner"
+      ]
+    },
+    {
+      "function": "core::ptr::write::<cqlite_core::types::comparator::ComparatorType>",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+      "bucket": "other",
+      "share": 0.2965223083121232,
+      "physical_symbols": [
+        "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core5types10comparatorNtB2_14ComparatorType13from_cql_type"
+      ]
+    },
+    {
+      "function": "<str>::is_char_boundary",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/str/mod.rs",
+      "bucket": "other",
+      "share": 0.2844714452700201,
+      "physical_symbols": [
+        "_RNvNtNtCs7CQfc7ASFvy_11cqlite_core6schema11vector_type24split_leading_identifier",
+        "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth",
+        "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType21split_top_level_types"
+      ]
+    },
+    {
+      "function": "cqlite_core::schema::vector_type::split_leading_identifier",
+      "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/schema/vector_type.rs",
+      "bucket": "other_cqlite",
+      "share": 0.2641820565557018,
+      "physical_symbols": [
+        "_RNvNtNtCs7CQfc7ASFvy_11cqlite_core6schema11vector_type24split_leading_identifier"
+      ]
+    },
+    {
+      "function": "cfree",
+      "source_file": "",
+      "bucket": "allocator",
+      "share": 0.2346525959109774,
+      "physical_symbols": [
+        "cfree"
+      ]
+    },
+    {
+      "function": "<core::str::iter::CharIndices as core::iter::traits::iterator::Iterator>::next",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/str/iter.rs",
+      "bucket": "other",
+      "share": 0.23445874824810176,
+      "physical_symbols": [
+        "_RNvNtNtCs7CQfc7ASFvy_11cqlite_core6schema11vector_type24split_leading_identifier",
+        "_RINvMNtCs4NRVxsYgnAr_4core3stre12trim_matchesNvMNtNtB5_4char7methodsc13is_whitespaceECs7CQfc7ASFvy_11cqlite_core",
+        "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType21split_top_level_types"
+      ]
+    },
+    {
+      "function": "<char>::is_whitespace",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/char/methods.rs",
+      "bucket": "other",
+      "share": 0.20467082405287648,
+      "physical_symbols": [
+        "_RINvMNtCs4NRVxsYgnAr_4core3stre12trim_matchesNvMNtNtB5_4char7methodsc13is_whitespaceECs7CQfc7ASFvy_11cqlite_core"
+      ]
+    },
+    {
+      "function": "<serde_json::read::StrRead>::new",
+      "source_file": "/home/dev/.cache-dev/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.151/src/read.rs",
+      "bucket": "other",
+      "share": 0.18570606103487514,
+      "physical_symbols": [
+        "_RNvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing13custom_scalar20decode_custom_scalar"
+      ]
+    },
+    {
+      "function": "core::ptr::drop_glue::<cqlite_core::types::Value>",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+      "bucket": "other",
+      "share": 0.18218449515930077,
+      "physical_symbols": [
+        "_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueECslcOTbA28dL2_6decode"
+      ]
+    },
+    {
+      "function": "<alloc::raw_vec::RawVecInner>::finish_grow",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/raw_vec/mod.rs",
+      "bucket": "other",
+      "share": 0.18144141245161077,
+      "physical_symbols": [
+        "_RNvMs4_NtCscdodAO9FK5_5alloc7raw_vecNtB5_11RawVecInner11finish_growB7_",
+        "_RNvMs4_NtCscdodAO9FK5_5alloc7raw_vecNtB5_11RawVecInner11finish_growCs7CQfc7ASFvy_11cqlite_core",
+        "_RNvMs4_NtCscdodAO9FK5_5alloc7raw_vecNtB5_11RawVecInner11finish_growCsiURKBxE6mCK_10serde_json"
+      ]
+    },
+    {
+      "function": "<core::alloc::layout::Layout>::is_size_alignment_valid",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+      "bucket": "other",
+      "share": 0.1789537007780399,
+      "physical_symbols": [
+        "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+      ]
+    },
+    {
+      "function": "serde_json::de::from_trait::<serde_json::read::StrRead, serde_json::value::Value>",
+      "source_file": "/home/dev/.cache-dev/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.151/src/lib.rs",
+      "bucket": "other",
+      "share": 0.17397827743089816,
+      "physical_symbols": [
+        "_RINvNtCsiURKBxE6mCK_10serde_json2de10from_traitNtNtB4_4read7StrReadNtNtB4_5value5ValueECs7CQfc7ASFvy_11cqlite_core"
+      ]
+    },
+    {
+      "function": "<str>::trim_matches::<<char>::is_whitespace>",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/str/mod.rs",
+      "bucket": "other",
+      "share": 0.17081209893726249,
+      "physical_symbols": [
+        "_RINvMNtCs4NRVxsYgnAr_4core3stre12trim_matchesNvMNtNtB5_4char7methodsc13is_whitespaceECs7CQfc7ASFvy_11cqlite_core"
+      ]
+    },
+    {
+      "function": "<u8>::to_ascii_lowercase",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/num/mod.rs",
+      "bucket": "other",
+      "share": 0.16809823165700336,
+      "physical_symbols": [
+        "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth",
+        "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+      ]
+    },
+    {
+      "function": "__memcpy_ifunc_target",
+      "source_file": "",
+      "bucket": "memcpy",
+      "share": 0.15543351768246072,
+      "physical_symbols": [
+        "__memcpy_ifunc_target"
+      ]
+    },
+    {
+      "function": "<str>::trim",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/str/mod.rs",
+      "bucket": "other",
+      "share": 0.1328502649574472,
+      "physical_symbols": [
+        "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth",
+        "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType21split_top_level_types"
+      ]
+    },
+    {
+      "function": "core::ptr::write::<serde_json::value::Value>",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+      "bucket": "other",
+      "share": 0.11530705146720065,
+      "physical_symbols": [
+        "_RINvXNtNtCsiURKBxE6mCK_10serde_json5value2deNtB5_5ValueNtNtCs3S2vXlNmwcx_10serde_core2de11Deserialize11deserializeQINtNtB7_2de12DeserializerNtNtB7_4read7StrReadEECs7CQfc7ASFvy_11cqlite_core"
+      ]
+    }
+  ],
+  "own_decoding_top": [
+    {
+      "function": "cqlite_core::storage::sstable::reader::parsing::comparator_value_parsing::parse_value_with_comparator_at_depth",
+      "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/storage/sstable/reader/parsing/comparator_value_parsing.rs",
+      "bucket": "own_decoding",
+      "share": 4.876851810569479,
+      "physical_symbols": [
+        "_RNvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing24comparator_value_parsing36parse_value_with_comparator_at_depth"
+      ]
+    },
+    {
+      "function": "cqlite_core::storage::sstable::reader::parsing::custom_scalar::decode_custom_scalar",
+      "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/storage/sstable/reader/parsing/custom_scalar.rs",
+      "bucket": "own_decoding",
+      "share": 0.5366349467274314,
+      "physical_symbols": [
+        "_RNvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing13custom_scalar20decode_custom_scalar"
+      ]
+    },
+    {
+      "function": "cqlite_core::parser::vint::decode_unsigned",
+      "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/parser/vint.rs",
+      "bucket": "own_decoding",
+      "share": 0.033697185396550935,
+      "physical_symbols": [
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCslcOTbA28dL2_6decode17bench_vint_decode00EB10_",
+        "_RINvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing13value_parsing20parse_set_value_withNCNvMB2_NtNtB6_5types13SSTableReader15parse_set_value0EBc_",
+        "_RINvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing13value_parsing20parse_map_value_withNCNvMB2_NtNtB6_5types13SSTableReader15parse_map_value0EBc_"
+      ]
+    },
+    {
+      "function": "cqlite_core::parser::vint::zigzag_decode",
+      "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/parser/vint.rs",
+      "bucket": "own_decoding",
+      "share": 0.015443197142426986,
+      "physical_symbols": [
+        "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCslcOTbA28dL2_6decode17bench_vint_decode00EB10_"
+      ]
+    },
+    {
+      "function": "cqlite_core::storage::sstable::reader::parsing::comparator_value_parsing::parse_value_with_comparator",
+      "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/storage/sstable/reader/parsing/comparator_value_parsing.rs",
+      "bucket": "own_decoding",
+      "share": 0.005169271010017401,
+      "physical_symbols": [
+        "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing13value_parsingNtNtB6_5types13SSTableReader36parse_value_with_comparator_at_depth",
+        "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+      ]
+    },
+    {
+      "function": "cqlite_core::storage::sstable::reader::parsing::value_parsing::parse_tuple_value_with::<<cqlite_core::storage::sstable::reader::types::SSTableReader>::parse_tuple_value::{closure#0}>",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/iter/macros.rs",
+      "bucket": "own_decoding",
+      "share": 0.005136963066204792,
+      "physical_symbols": [
+        "_RINvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing13value_parsing22parse_tuple_value_withNCNvMB2_NtNtB6_5types13SSTableReader17parse_tuple_value0EBc_"
+      ]
+    },
+    {
+      "function": "cqlite_core::storage::sstable::reader::parsing::frozen_value_parsing::read_element",
+      "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/storage/sstable/reader/parsing/frozen_value_parsing.rs",
+      "bucket": "own_decoding",
+      "share": 0.003295410268886093,
+      "physical_symbols": [
+        "_RNvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing20frozen_value_parsing12read_element"
+      ]
+    },
+    {
+      "function": "cqlite_core::storage::sstable::reader::parsing::frozen_value_parsing::read_i32_be",
+      "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/storage/sstable/reader/parsing/frozen_value_parsing.rs",
+      "bucket": "own_decoding",
+      "share": 0.002810791111696962,
+      "physical_symbols": [
+        "_RNvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing20frozen_value_parsing11read_i32_be"
+      ]
+    },
+    {
+      "function": "cqlite_core::storage::sstable::reader::parsing::frozen_value_parsing::decode_elements::<cqlite_core::storage::sstable::reader::parsing::frozen_value_parsing::parse_frozen_inner_with::{closure#0}>",
+      "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/storage/sstable/reader/parsing/frozen_value_parsing.rs",
+      "bucket": "own_decoding",
+      "share": 0.002552327561196092,
+      "physical_symbols": [
+        "_RNvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing20frozen_value_parsing23parse_frozen_inner_with"
+      ]
+    },
+    {
+      "function": "cqlite_core::storage::sstable::reader::parsing::value_parsing::parse_map_value_with::<<cqlite_core::storage::sstable::reader::types::SSTableReader>::parse_map_value::{closure#0}>",
+      "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/storage/sstable/reader/parsing/value_parsing.rs",
+      "bucket": "own_decoding",
+      "share": 0.0012923177525043504,
+      "physical_symbols": [
+        "_RINvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing13value_parsing20parse_map_value_withNCNvMB2_NtNtB6_5types13SSTableReader15parse_map_value0EBc_"
+      ]
+    },
+    {
+      "function": "cqlite_core::storage::sstable::reader::parsing::frozen_value_parsing::parse_frozen_inner_with",
+      "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/storage/sstable/reader/parsing/frozen_value_parsing.rs",
+      "bucket": "own_decoding",
+      "share": 0.0009692383143782627,
+      "physical_symbols": [
+        "_RNvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing20frozen_value_parsing23parse_frozen_inner_with"
+      ]
+    },
+    {
+      "function": "cqlite_core::storage::sstable::reader::parsing::value_parsing::parse_list_value_with::<<cqlite_core::storage::sstable::reader::types::SSTableReader>::parse_list_value::{closure#0}>",
+      "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/vec/mod.rs",
+      "bucket": "own_decoding",
+      "share": 0.0009046224267530452,
+      "physical_symbols": [
+        "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing13value_parsingNtNtB6_5types13SSTableReader16parse_list_value"
+      ]
+    },
+    {
+      "function": "cqlite_core::storage::sstable::reader::parsing::frozen_value_parsing::parse_frozen_inner_with::{closure#0}",
+      "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/storage/sstable/reader/parsing/frozen_value_parsing.rs",
+      "bucket": "own_decoding",
+      "share": 0.0007107747638773926,
+      "physical_symbols": [
+        "_RNvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing20frozen_value_parsing23parse_frozen_inner_with"
+      ]
+    },
+    {
+      "function": "cqlite_core::storage::sstable::reader::parsing::frozen_value_parsing::read_count",
+      "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/storage/sstable/reader/parsing/frozen_value_parsing.rs",
+      "bucket": "own_decoding",
+      "share": 0.0005815429886269576,
+      "physical_symbols": [
+        "_RNvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing20frozen_value_parsing10read_count"
+      ]
+    },
+    {
+      "function": "cqlite_core::parser::vint::parse_vint_length",
+      "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/parser/vint.rs",
+      "bucket": "own_decoding",
+      "share": 0.0005169271010017401,
+      "physical_symbols": [
+        "_RINvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing13value_parsing20parse_map_value_withNCNvMB2_NtNtB6_5types13SSTableReader15parse_map_value0EBc_",
+        "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing13value_parsingNtNtB6_5types13SSTableReader16parse_list_value"
+      ]
+    }
+  ],
+  "per_case_top_self": {
+    "decode/text_heavy": [
+      {
+        "function": "<cqlite_core::schema::CqlType>::parse_with_depth",
+        "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/schema/cql_type_parser.rs",
+        "bucket": "other_cqlite",
+        "share": 23.666781439248172,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "cqlite_core::storage::sstable::reader::parsing::comparator_value_parsing::parse_value_with_comparator_at_depth",
+        "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/storage/sstable/reader/parsing/comparator_value_parsing.rs",
+        "bucket": "own_decoding",
+        "share": 21.25858262613169,
+        "physical_symbols": [
+          "_RNvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing24comparator_value_parsing36parse_value_with_comparator_at_depth"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::comparator::ComparatorType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 17.943005286290077,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 17.910598910335608,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "malloc",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 2.9732849938225345,
+        "physical_symbols": [
+          "malloc"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::schema::CqlType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 2.66137362526077,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "<str>::to_lowercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 2.147935106232151,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "<bytes::bytes::Bytes as core::ops::drop::Drop>::drop",
+        "source_file": "/home/dev/.cache-dev/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/bytes-1.12.1/src/bytes.rs",
+        "bucket": "other",
+        "share": 1.2689121584671783,
+        "physical_symbols": [
+          "_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueECslcOTbA28dL2_6decode"
+        ]
+      },
+      {
+        "function": "alloc::str::convert_while_ascii",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 0.9114293237194419,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "<core::str::pattern::MultiCharEqSearcher<cqlite_core::schema::vector_type::split_leading_identifier::{closure#0}> as core::str::pattern::Searcher>::next_match",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/str/pattern.rs",
+        "bucket": "other",
+        "share": 0.8850991432564357,
+        "physical_symbols": [
+          "_RNvNtNtCs7CQfc7ASFvy_11cqlite_core6schema11vector_type24split_leading_identifier"
+        ]
+      }
+    ],
+    "decode/type_ascii": [
+      {
+        "function": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 41.990749527986175,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "cqlite_core::storage::sstable::reader::parsing::comparator_value_parsing::parse_value_with_comparator_at_depth",
+        "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/storage/sstable/reader/parsing/comparator_value_parsing.rs",
+        "bucket": "own_decoding",
+        "share": 18.753683705783043,
+        "physical_symbols": [
+          "_RNvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing24comparator_value_parsing36parse_value_with_comparator_at_depth"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::comparator::ComparatorType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 16.773723065242798,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "malloc",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 4.008870863011099,
+        "physical_symbols": [
+          "malloc"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::schema::CqlType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 2.6672527296884208,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "core::ptr::read_volatile::<cqlite_core::types::Value>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+        "bucket": "other",
+        "share": 1.6822672647173411,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "<core::str::pattern::MultiCharEqSearcher<cqlite_core::schema::vector_type::split_leading_identifier::{closure#0}> as core::str::pattern::Searcher>::next_match",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/str/pattern.rs",
+        "bucket": "other",
+        "share": 1.6752744672986823,
+        "physical_symbols": [
+          "_RNvNtNtCs7CQfc7ASFvy_11cqlite_core6schema11vector_type24split_leading_identifier"
+        ]
+      },
+      {
+        "function": "libc_malloc_internal_ab250",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 1.1268393554638723,
+        "physical_symbols": [
+          "libc_malloc_internal_ab250"
+        ]
+      },
+      {
+        "function": "<str>::to_lowercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 1.1028640500284708,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "<bytes::bytes::Bytes as core::ops::drop::Drop>::drop",
+        "source_file": "/home/dev/.cache-dev/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/bytes-1.12.1/src/bytes.rs",
+        "bucket": "other",
+        "share": 0.9939762045093553,
+        "physical_symbols": [
+          "_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueECslcOTbA28dL2_6decode"
+        ]
+      }
+    ],
+    "decode/type_bigint": [
+      {
+        "function": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 42.91124767757611,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::comparator::ComparatorType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 24.385961330366076,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "core::ptr::read_volatile::<cqlite_core::types::Value>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+        "bucket": "other",
+        "share": 12.259335633638907,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::schema::CqlType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 4.350844239367892,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::Value, cqlite_core::error::Error>>::expect",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 3.0308907899303783,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "<str>::to_lowercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 1.8028134506625288,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "<u8>::is_ascii_uppercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/num/mod.rs",
+        "bucket": "other",
+        "share": 1.5414769595132607,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase",
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "malloc",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 1.3536413564997243,
+        "physical_symbols": [
+          "malloc"
+        ]
+      },
+      {
+        "function": "alloc::str::convert_while_ascii",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 1.3046407644092366,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "<[u8] as core::cmp::PartialEq>::eq",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 1.046366810265624,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "core::slice::index::get_offset_len_noubcheck::<u8>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/index.rs",
+        "bucket": "other",
+        "share": 1.022887359888932,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase",
+          "_RNvMs4_NtNtCsjdQVitYQfOy_5gimli4read5dwarfINtB5_4UnitINtNtB7_12endian_slice11EndianSliceNtNtB9_9endianity12LittleEndianEjE3newCsbmQrzDkredu_9backtrace"
+        ]
+      }
+    ],
+    "decode/type_blob": [
+      {
+        "function": "<cqlite_core::schema::CqlType>::parse_with_depth",
+        "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/schema/cql_type_parser.rs",
+        "bucket": "other_cqlite",
+        "share": 27.60524639234682,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::comparator::ComparatorType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 22.235480902444205,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "cqlite_core::storage::sstable::reader::parsing::comparator_value_parsing::parse_value_with_comparator_at_depth",
+        "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/storage/sstable/reader/parsing/comparator_value_parsing.rs",
+        "bucket": "own_decoding",
+        "share": 15.109165006522597,
+        "physical_symbols": [
+          "_RNvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing24comparator_value_parsing36parse_value_with_comparator_at_depth"
+        ]
+      },
+      {
+        "function": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 12.265515183997897,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<bytes::bytes::Bytes as core::ops::drop::Drop>::drop",
+        "source_file": "/home/dev/.cache-dev/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/bytes-1.12.1/src/bytes.rs",
+        "bucket": "other",
+        "share": 10.582786412774176,
+        "physical_symbols": [
+          "_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueECslcOTbA28dL2_6decode"
+        ]
+      },
+      {
+        "function": "core::ptr::read_volatile::<cqlite_core::types::Value>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+        "bucket": "other",
+        "share": 2.28442565756874,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "malloc",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 2.1388048985205335,
+        "physical_symbols": [
+          "malloc"
+        ]
+      },
+      {
+        "function": "<str>::to_lowercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 1.170022348741493,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "alloc::str::convert_while_ascii",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 1.1629435618433162,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "<u8>::is_ascii_uppercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/num/mod.rs",
+        "bucket": "other",
+        "share": 0.7554076875625714,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase",
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      }
+    ],
+    "decode/type_boolean": [
+      {
+        "function": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 41.847429684767945,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::comparator::ComparatorType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 23.867712444422242,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "core::ptr::read_volatile::<cqlite_core::types::Value>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+        "bucket": "other",
+        "share": 9.94554628565719,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::schema::CqlType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 4.934805415396912,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::Value, cqlite_core::error::Error>>::expect",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 4.871858919918069,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "malloc",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 3.510016485986911,
+        "physical_symbols": [
+          "malloc"
+        ]
+      },
+      {
+        "function": "<str>::to_lowercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 1.9383524004596093,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "alloc::str::convert_while_ascii",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 1.3878203527002049,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "<u8>::is_ascii_uppercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/num/mod.rs",
+        "bucket": "other",
+        "share": 1.2349502922515863,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase",
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<[u8] as core::cmp::PartialEq>::eq",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 1.04810910725883,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<core::str::pattern::MultiCharEqSearcher<cqlite_core::schema::vector_type::split_leading_identifier::{closure#0}> as core::str::pattern::Searcher>::next_match",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/str/pattern.rs",
+        "bucket": "other",
+        "share": 1.0381176000399661,
+        "physical_symbols": [
+          "_RNvNtNtCs7CQfc7ASFvy_11cqlite_core6schema11vector_type24split_leading_identifier"
+        ]
+      }
+    ],
+    "decode/type_counter": [
+      {
+        "function": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 39.62471523919907,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::comparator::ComparatorType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 29.575156868230685,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "core::ptr::read_volatile::<cqlite_core::types::Value>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+        "bucket": "other",
+        "share": 10.278366172415172,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::Value, cqlite_core::error::Error>>::expect",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 5.223612165780744,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_",
+          "_RNvNtCslcOTbA28dL2_6decode11decode_impl13bench_row_set"
+        ]
+      },
+      {
+        "function": "malloc",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 2.9475240797729905,
+        "physical_symbols": [
+          "malloc"
+        ]
+      },
+      {
+        "function": "<str>::to_lowercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 2.6477758682706525,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "alloc::str::convert_while_ascii",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 1.4038207905359499,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "<u8>::is_ascii_uppercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/num/mod.rs",
+        "bucket": "other",
+        "share": 1.1670197034491028,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase",
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<core::str::pattern::MultiCharEqSearcher<cqlite_core::schema::vector_type::split_leading_identifier::{closure#0}> as core::str::pattern::Searcher>::next_match",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/str/pattern.rs",
+        "bucket": "other",
+        "share": 0.9312177770672635,
+        "physical_symbols": [
+          "_RNvNtNtCs7CQfc7ASFvy_11cqlite_core6schema11vector_type24split_leading_identifier"
+        ]
+      },
+      {
+        "function": "<[u8] as core::cmp::PartialEq>::eq",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 0.9032412773270453,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      }
+    ],
+    "decode/type_date": [
+      {
+        "function": "<cqlite_core::schema::CqlType>::parse_with_depth",
+        "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/schema/cql_type_parser.rs",
+        "bucket": "other_cqlite",
+        "share": 32.65629863153984,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::comparator::ComparatorType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 26.052951275589603,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "core::ptr::read_volatile::<cqlite_core::types::Value>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+        "bucket": "other",
+        "share": 13.143442334916315,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 12.565134888203934,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::schema::CqlType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 3.3051876989186857,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::Value, cqlite_core::error::Error>>::expect",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 3.1867149928213574,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "malloc",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 1.9196594411702694,
+        "physical_symbols": [
+          "malloc"
+        ]
+      },
+      {
+        "function": "<str>::to_lowercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 1.675685987088483,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "<[u8] as core::cmp::PartialEq>::eq",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 1.5552052690234033,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "core::ptr::drop_glue::<cqlite_core::types::Value>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+        "bucket": "other",
+        "share": 0.7570205118422506,
+        "physical_symbols": [
+          "_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueECslcOTbA28dL2_6decode"
+        ]
+      }
+    ],
+    "decode/type_decimal": [
+      {
+        "function": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 37.894937190711836,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::comparator::ComparatorType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 25.255945344900127,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::Value, cqlite_core::error::Error>>::expect",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 12.528800112195219,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "malloc",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 6.058541862841344,
+        "physical_symbols": [
+          "malloc"
+        ]
+      },
+      {
+        "function": "core::ptr::read_volatile::<cqlite_core::types::Value>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+        "bucket": "other",
+        "share": 3.986937270851281,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "<str>::to_lowercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 2.1046621120750104,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "<alloc::raw_vec::RawVecInner>::current_memory",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/raw_vec/mod.rs",
+        "bucket": "other",
+        "share": 1.5787470198144773,
+        "physical_symbols": [
+          "_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueECslcOTbA28dL2_6decode"
+        ]
+      },
+      {
+        "function": "<core::str::pattern::MultiCharEqSearcher<cqlite_core::schema::vector_type::split_leading_identifier::{closure#0}> as core::str::pattern::Searcher>::next_match",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/str/pattern.rs",
+        "bucket": "other",
+        "share": 1.1820567787951035,
+        "physical_symbols": [
+          "_RNvNtNtCs7CQfc7ASFvy_11cqlite_core6schema11vector_type24split_leading_identifier"
+        ]
+      },
+      {
+        "function": "alloc::str::convert_while_ascii",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 1.1279626550197344,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "<u8>::is_ascii_uppercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/num/mod.rs",
+        "bucket": "other",
+        "share": 0.9746959709895218,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase",
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      }
+    ],
+    "decode/type_double": [
+      {
+        "function": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 43.364820066301874,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::comparator::ComparatorType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 28.688540959380116,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "core::ptr::read_volatile::<cqlite_core::types::Value>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+        "bucket": "other",
+        "share": 10.350680992131645,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::Value, cqlite_core::error::Error>>::expect",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 5.572752326556696,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_",
+          "_RNvNtCslcOTbA28dL2_6decode11decode_impl13bench_row_set"
+        ]
+      },
+      {
+        "function": "<str>::to_lowercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 1.6355793425729919,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "<u8>::is_ascii_uppercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/num/mod.rs",
+        "bucket": "other",
+        "share": 1.4258896832687622,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase",
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "malloc",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 1.2990773654990615,
+        "physical_symbols": [
+          "malloc"
+        ]
+      },
+      {
+        "function": "alloc::str::convert_while_ascii",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 1.2122059352158805,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "core::slice::index::get_offset_len_noubcheck::<u8>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/index.rs",
+        "bucket": "other",
+        "share": 0.9795502656069018,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "<core::str::pattern::MultiCharEqSearcher<cqlite_core::schema::vector_type::split_leading_identifier::{closure#0}> as core::str::pattern::Searcher>::next_match",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/str/pattern.rs",
+        "bucket": "other",
+        "share": 0.881695091264928,
+        "physical_symbols": [
+          "_RNvNtNtCs7CQfc7ASFvy_11cqlite_core6schema11vector_type24split_leading_identifier"
+        ]
+      }
+    ],
+    "decode/type_duration": [
+      {
+        "function": "<cqlite_core::schema::CqlType>::parse_with_depth",
+        "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/schema/cql_type_parser.rs",
+        "bucket": "other_cqlite",
+        "share": 41.4678862318042,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::comparator::ComparatorType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 27.428193594277527,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::Value, cqlite_core::error::Error>>::expect",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 8.311209513409539,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "core::ptr::read_volatile::<cqlite_core::types::Value>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+        "bucket": "other",
+        "share": 5.621286955127884,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "malloc",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 4.609435266537764,
+        "physical_symbols": [
+          "malloc"
+        ]
+      },
+      {
+        "function": "<str>::to_lowercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 2.6839115581514172,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "alloc::str::convert_while_ascii",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 1.6570323692357014,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "<core::str::pattern::MultiCharEqSearcher<cqlite_core::schema::vector_type::split_leading_identifier::{closure#0}> as core::str::pattern::Searcher>::next_match",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/str/pattern.rs",
+        "bucket": "other",
+        "share": 1.3524750293036256,
+        "physical_symbols": [
+          "_RNvNtNtCs7CQfc7ASFvy_11cqlite_core6schema11vector_type24split_leading_identifier"
+        ]
+      },
+      {
+        "function": "<u8>::is_ascii_uppercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/num/mod.rs",
+        "bucket": "other",
+        "share": 1.2112165262430248,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase",
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "core::slice::index::get_offset_len_noubcheck::<u8>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/index.rs",
+        "bucket": "other",
+        "share": 0.8024685173868179,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      }
+    ],
+    "decode/type_float": [
+      {
+        "function": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 42.0142573940207,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::comparator::ComparatorType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 23.228338573059133,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "core::ptr::read_volatile::<cqlite_core::types::Value>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+        "bucket": "other",
+        "share": 10.83622018863013,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::Value, cqlite_core::error::Error>>::expect",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 5.820100522637618,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::schema::CqlType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 4.2581949978974345,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "malloc",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 3.202907547207593,
+        "physical_symbols": [
+          "malloc"
+        ]
+      },
+      {
+        "function": "<str>::to_lowercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 2.864494683513887,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "<[u8] as core::cmp::PartialEq>::eq",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 1.422735737599872,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<core::str::pattern::MultiCharEqSearcher<cqlite_core::schema::vector_type::split_leading_identifier::{closure#0}> as core::str::pattern::Searcher>::next_match",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/str/pattern.rs",
+        "bucket": "other",
+        "share": 0.909109113118004,
+        "physical_symbols": [
+          "_RNvNtNtCs7CQfc7ASFvy_11cqlite_core6schema11vector_type24split_leading_identifier"
+        ]
+      },
+      {
+        "function": "<cqlite_core::types::comparator::ComparatorType>::from_cql_type",
+        "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/types/comparator.rs",
+        "bucket": "other_cqlite",
+        "share": 0.7859588698211818,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core5types10comparatorNtB2_14ComparatorType13from_cql_type"
+        ]
+      }
+    ],
+    "decode/type_frozen": [
+      {
+        "function": "<core::result::Result<cqlite_core::types::Value, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 20.070795752254863,
+        "physical_symbols": [
+          "_RNvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing20frozen_value_parsing23parse_frozen_inner_with",
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "alloc::fmt::format::format_inner",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/fmt.rs",
+        "bucket": "other",
+        "share": 11.927284362938224,
+        "physical_symbols": [
+          "_RNvNvNtCscdodAO9FK5_5alloc3fmt6format12format_inner"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::comparator::ComparatorType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 10.726356418614882,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core5types10comparatorNtB2_14ComparatorType13from_cql_type",
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 8.895466272023679,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::schema::CqlType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 6.2086274823510585,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth",
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "<alloc::raw_vec::RawVecInner>::finish_grow",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/raw_vec/mod.rs",
+        "bucket": "other",
+        "share": 4.391736495810251,
+        "physical_symbols": [
+          "_RNvMs4_NtCscdodAO9FK5_5alloc7raw_vecNtB5_11RawVecInner11finish_growB7_"
+        ]
+      },
+      {
+        "function": "core::ptr::read_volatile::<cqlite_core::types::Value>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+        "bucket": "other",
+        "share": 4.106753594784313,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "malloc",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 3.4087954722716636,
+        "physical_symbols": [
+          "malloc"
+        ]
+      },
+      {
+        "function": "realloc",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 3.061816291022539,
+        "physical_symbols": [
+          "realloc"
+        ]
+      },
+      {
+        "function": "<alloc::boxed::Box<cqlite_core::types::comparator::ComparatorType>>::new",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/boxed.rs",
+        "bucket": "other",
+        "share": 2.759834409935404,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core5types10comparatorNtB2_14ComparatorType13from_cql_type"
+        ]
+      },
+      {
+        "function": "__memcpy_ifunc_target",
+        "source_file": "",
+        "bucket": "memcpy",
+        "share": 2.1518708877467354,
+        "physical_symbols": [
+          "__memcpy_ifunc_target"
+        ]
+      },
+      {
+        "function": "<usize as core::fmt::Display>::fmt",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/fmt/num.rs",
+        "bucket": "other",
+        "share": 1.9548827070375778,
+        "physical_symbols": [
+          "_RNvXsi_NtNtNtCs4NRVxsYgnAr_4core3fmt3num3impjNtB9_7Display3fmt"
+        ]
+      },
+      {
+        "function": "<alloc::string::String as core::fmt::Write>::write_str",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/string.rs",
+        "bucket": "other",
+        "share": 1.7398956062636242,
+        "physical_symbols": [
+          "_RNvXsZ_NtCscdodAO9FK5_5alloc6stringNtB5_6StringNtNtCs4NRVxsYgnAr_4core3fmt5Write9write_str.1634"
+        ]
+      },
+      {
+        "function": "<alloc::raw_vec::RawVecInner<_>>::reserve::do_reserve_and_handle::<alloc::alloc::Global>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/raw_vec/mod.rs",
+        "bucket": "other",
+        "share": 1.3589184648921064,
+        "physical_symbols": [
+          "_RINvNvMs2_NtCscdodAO9FK5_5alloc7raw_vecINtB8_11RawVecInnerpE7reserve21do_reserve_and_handleNtNtBa_5alloc6GlobalEBa_"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::Value, cqlite_core::error::Error>>::expect",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 1.2149271043737375,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "<usize>::_fmt_inner",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/fmt/num.rs",
+        "bucket": "other",
+        "share": 1.008939463632182,
+        "physical_symbols": [
+          "_RNvMsk_NtNtNtCs4NRVxsYgnAr_4core3fmt3num3impj10__fmt_inner"
+        ]
+      }
+    ],
+    "decode/type_inet": [
+      {
+        "function": "<cqlite_core::schema::CqlType>::parse_with_depth",
+        "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/schema/cql_type_parser.rs",
+        "bucket": "other_cqlite",
+        "share": 24.196027607824227,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::comparator::ComparatorType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 22.438892070285423,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "cqlite_core::storage::sstable::reader::parsing::custom_scalar::decode_custom_scalar",
+        "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/storage/sstable/reader/parsing/custom_scalar.rs",
+        "bucket": "own_decoding",
+        "share": 16.67721550780112,
+        "physical_symbols": [
+          "_RNvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing13custom_scalar20decode_custom_scalar"
+        ]
+      },
+      {
+        "function": "core::ptr::read_volatile::<cqlite_core::types::Value>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+        "bucket": "other",
+        "share": 16.2401920893738,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 9.860654831871566,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth",
+          "_RNvCs84SZbMwQodh_14rustc_demangle12try_demangle"
+        ]
+      },
+      {
+        "function": "malloc",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 2.037433316254257,
+        "physical_symbols": [
+          "malloc"
+        ]
+      },
+      {
+        "function": "<bytes::bytes::Bytes as core::ops::drop::Drop>::drop",
+        "source_file": "/home/dev/.cache-dev/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/bytes-1.12.1/src/bytes.rs",
+        "bucket": "other",
+        "share": 1.4597586827009053,
+        "physical_symbols": [
+          "_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueECslcOTbA28dL2_6decode"
+        ]
+      },
+      {
+        "function": "<str>::to_lowercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 1.0990887810562906,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "alloc::str::convert_while_ascii",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 0.613842088871475,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::Value, cqlite_core::error::Error>>::expect",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 0.5003164652340336,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      }
+    ],
+    "decode/type_int": [
+      {
+        "function": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 47.80591012065748,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::comparator::ComparatorType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 24.149459586231675,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "core::ptr::read_volatile::<cqlite_core::types::Value>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+        "bucket": "other",
+        "share": 11.257372680911368,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_",
+          "_RNvNtCslcOTbA28dL2_6decode11decode_impl13bench_row_set"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::Value, cqlite_core::error::Error>>::expect",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 6.1646091356373685,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::schema::CqlType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 3.35425794153751,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "malloc",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 2.509954990469157,
+        "physical_symbols": [
+          "malloc"
+        ]
+      },
+      {
+        "function": "<str>::to_lowercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 0.9540822945878784,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "<[u8] as core::cmp::PartialEq>::eq",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 0.4241474635981677,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<cqlite_core::types::comparator::ComparatorType>::from_cql_type",
+        "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/types/comparator.rs",
+        "bucket": "other_cqlite",
+        "share": 0.4041875829582539,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core5types10comparatorNtB2_14ComparatorType13from_cql_type"
+        ]
+      },
+      {
+        "function": "<core::alloc::layout::Layout>::is_size_alignment_valid",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/alloc/layout.rs",
+        "bucket": "other",
+        "share": 0.3632698276464307,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      }
+    ],
+    "decode/type_json": [
+      {
+        "function": "<serde_json::de::SeqAccess<serde_json::read::StrRead> as serde_core::de::SeqAccess>::next_element_seed::<core::marker::PhantomData<serde_json::value::Value>>",
+        "source_file": "/home/dev/.cache-dev/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.151/src/lib.rs",
+        "bucket": "other",
+        "share": 22.216433909715683,
+        "physical_symbols": [
+          "_RINvXNtNtCsiURKBxE6mCK_10serde_json5value2deNtB5_5ValueNtNtCs3S2vXlNmwcx_10serde_core2de11Deserialize11deserializeQINtNtB7_2de12DeserializerNtNtB7_4read7StrReadEECs7CQfc7ASFvy_11cqlite_core"
+        ]
+      },
+      {
+        "function": "<cqlite_core::schema::CqlType>::parse_with_depth",
+        "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/schema/cql_type_parser.rs",
+        "bucket": "other_cqlite",
+        "share": 14.362139093149532,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::comparator::ComparatorType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 8.073694123304413,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::Value, cqlite_core::error::Error>>::expect",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 7.607846280230019,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_",
+          "_RNvNtCslcOTbA28dL2_6decode11decode_impl13bench_row_set"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::schema::CqlType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 7.140996613837184,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "<serde_json::read::StrRead>::new",
+        "source_file": "/home/dev/.cache-dev/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.151/src/read.rs",
+        "bucket": "other",
+        "share": 5.758480434390591,
+        "physical_symbols": [
+          "_RNvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing13custom_scalar20decode_custom_scalar"
+        ]
+      },
+      {
+        "function": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 5.7394457913402395,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth",
+          "_RNvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing13custom_scalar20decode_custom_scalar"
+        ]
+      },
+      {
+        "function": "serde_json::de::from_trait::<serde_json::read::StrRead, serde_json::value::Value>",
+        "source_file": "/home/dev/.cache-dev/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.151/src/lib.rs",
+        "bucket": "other",
+        "share": 5.394818569797031,
+        "physical_symbols": [
+          "_RINvNtCsiURKBxE6mCK_10serde_json2de10from_traitNtNtB4_4read7StrReadNtNtB4_5value5ValueECs7CQfc7ASFvy_11cqlite_core"
+        ]
+      },
+      {
+        "function": "core::ptr::read_volatile::<cqlite_core::types::Value>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+        "bucket": "other",
+        "share": 3.7488228576008336,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "core::ptr::write::<serde_json::value::Value>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+        "bucket": "other",
+        "share": 3.5755074235107895,
+        "physical_symbols": [
+          "_RINvXNtNtCsiURKBxE6mCK_10serde_json5value2deNtB5_5ValueNtNtCs3S2vXlNmwcx_10serde_core2de11Deserialize11deserializeQINtNtB7_2de12DeserializerNtNtB7_4read7StrReadEECs7CQfc7ASFvy_11cqlite_core"
+        ]
+      },
+      {
+        "function": "<alloc::boxed::Box<serde_json::value::Value>>::new",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/boxed.rs",
+        "bucket": "other",
+        "share": 2.5175819992386144,
+        "physical_symbols": [
+          "_RNvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing13custom_scalar20decode_custom_scalar"
+        ]
+      },
+      {
+        "function": "malloc",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 2.5055601194173396,
+        "physical_symbols": [
+          "malloc"
+        ]
+      },
+      {
+        "function": "<&mut serde_json::de::Deserializer<serde_json::read::StrRead> as serde_core::de::Deserializer>::deserialize_any::<<serde_json::value::Value as serde_core::de::Deserialize>::deserialize::ValueVisitor>",
+        "source_file": "/home/dev/.cache-dev/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.151/src/de.rs",
+        "bucket": "other",
+        "share": 1.6069246027770543,
+        "physical_symbols": [
+          "_RINvXNtNtCsiURKBxE6mCK_10serde_json5value2deNtB5_5ValueNtNtCs3S2vXlNmwcx_10serde_core2de11Deserialize11deserializeQINtNtB7_2de12DeserializerNtNtB7_4read7StrReadEECs7CQfc7ASFvy_11cqlite_core"
+        ]
+      }
+    ],
+    "decode/type_list": [
+      {
+        "function": "<core::result::Result<cqlite_core::types::Value, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 26.091179445073045,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing13value_parsingNtNtB6_5types13SSTableReader16parse_list_value"
+        ]
+      },
+      {
+        "function": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 23.838228078783207,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::schema::CqlType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 12.869859515965915,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench",
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::comparator::ComparatorType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 9.691696121919716,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench",
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core5types10comparatorNtB2_14ComparatorType13from_cql_type"
+        ]
+      },
+      {
+        "function": "core::ptr::read_volatile::<cqlite_core::types::Value>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+        "bucket": "other",
+        "share": 8.263825611551132,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "<alloc::boxed::Box<cqlite_core::types::comparator::ComparatorType>>::new",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/boxed.rs",
+        "bucket": "other",
+        "share": 5.173777648719823,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core5types10comparatorNtB2_14ComparatorType13from_cql_type"
+        ]
+      },
+      {
+        "function": "malloc",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 3.9972363796573513,
+        "physical_symbols": [
+          "malloc"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::Value, cqlite_core::error::Error>>::expect",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 2.3781153310837198,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "<alloc::raw_vec::RawVecInner>::non_null::<cqlite_core::types::Value>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/raw_vec/mod.rs",
+        "bucket": "other",
+        "share": 1.0133274589712524,
+        "physical_symbols": [
+          "_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueECslcOTbA28dL2_6decode"
+        ]
+      },
+      {
+        "function": "<str>::to_lowercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 0.9582553144619451,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      }
+    ],
+    "decode/type_map": [
+      {
+        "function": "cqlite_core::storage::sstable::reader::parsing::comparator_value_parsing::parse_value_with_comparator_at_depth",
+        "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/storage/sstable/reader/parsing/comparator_value_parsing.rs",
+        "bucket": "own_decoding",
+        "share": 29.131602684191225,
+        "physical_symbols": [
+          "_RNvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing24comparator_value_parsing36parse_value_with_comparator_at_depth"
+        ]
+      },
+      {
+        "function": "<cqlite_core::schema::CqlType>::parse_with_depth",
+        "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/schema/cql_type_parser.rs",
+        "bucket": "other_cqlite",
+        "share": 13.323817736675686,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::comparator::ComparatorType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 11.06881957041046,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core5types10comparatorNtB2_14ComparatorType13from_cql_type",
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 7.444963176623351,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::schema::CqlType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 7.086145885991257,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench",
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "core::ptr::read_volatile::<cqlite_core::types::Value>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+        "bucket": "other",
+        "share": 5.1869913864026085,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::Value, cqlite_core::error::Error>>::expect",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 2.9537997958111553,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "malloc",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 2.8417932934867722,
+        "physical_symbols": [
+          "malloc"
+        ]
+      },
+      {
+        "function": "<cqlite_core::schema::CqlType>::parse",
+        "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/schema/cql_type_parser.rs",
+        "bucket": "other_cqlite",
+        "share": 2.3392508450048073,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "libc_malloc_internal_ab250",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 1.8535589322707584,
+        "physical_symbols": [
+          "libc_malloc_internal_ab250"
+        ]
+      }
+    ],
+    "decode/type_set": [
+      {
+        "function": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 25.322272618763428,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth",
+          "_RNvMsu_NtNtCs4NRVxsYgnAr_4core3str7patternNtB5_11StrSearcher3new"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::Value, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 21.63006286305403,
+        "physical_symbols": [
+          "_RINvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing13value_parsing20parse_set_value_withNCNvMB2_NtNtB6_5types13SSTableReader15parse_set_value0EBc_"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::schema::CqlType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 12.91776080210074,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench",
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::comparator::ComparatorType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 12.55669610885653,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench",
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core5types10comparatorNtB2_14ComparatorType13from_cql_type"
+        ]
+      },
+      {
+        "function": "core::ptr::read_volatile::<cqlite_core::types::Value>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+        "bucket": "other",
+        "share": 8.491485636985756,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "<alloc::boxed::Box<cqlite_core::types::comparator::ComparatorType>>::new",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/boxed.rs",
+        "bucket": "other",
+        "share": 5.426911753003899,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core5types10comparatorNtB2_14ComparatorType13from_cql_type"
+        ]
+      },
+      {
+        "function": "malloc",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 3.151110050131296,
+        "physical_symbols": [
+          "malloc"
+        ]
+      },
+      {
+        "function": "<str>::to_lowercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 1.6173311052757222,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "<alloc::raw_vec::RawVecInner>::non_null::<cqlite_core::types::Value>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/raw_vec/mod.rs",
+        "bucket": "other",
+        "share": 1.1587888915413385,
+        "physical_symbols": [
+          "_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueECslcOTbA28dL2_6decode"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::Value, cqlite_core::error::Error>>::expect",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 0.9290204503859314,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      }
+    ],
+    "decode/type_smallint": [
+      {
+        "function": "<cqlite_core::schema::CqlType>::parse_with_depth",
+        "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/schema/cql_type_parser.rs",
+        "bucket": "other_cqlite",
+        "share": 44.233064163252315,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::comparator::ComparatorType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 21.26377341978599,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "core::ptr::read_volatile::<cqlite_core::types::Value>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+        "bucket": "other",
+        "share": 8.207367039261705,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::schema::CqlType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 5.085723378018218,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "malloc",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 4.3756712677513026,
+        "physical_symbols": [
+          "malloc"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::Value, cqlite_core::error::Error>>::expect",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 3.581089144357373,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "<str>::is_char_boundary",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/str/mod.rs",
+        "bucket": "other",
+        "share": 2.7258443056605275,
+        "physical_symbols": [
+          "_RNvNtNtCs7CQfc7ASFvy_11cqlite_core6schema11vector_type24split_leading_identifier",
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "alloc::str::convert_while_ascii",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 1.4022037471657585,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "<core::str::pattern::MultiCharEqSearcher<cqlite_core::schema::vector_type::split_leading_identifier::{closure#0}> as core::str::pattern::Searcher>::next_match",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/str/pattern.rs",
+        "bucket": "other",
+        "share": 1.248060782051792,
+        "physical_symbols": [
+          "_RNvNtNtCs7CQfc7ASFvy_11cqlite_core6schema11vector_type24split_leading_identifier"
+        ]
+      },
+      {
+        "function": "<u8>::is_ascii_uppercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/num/mod.rs",
+        "bucket": "other",
+        "share": 1.2311547794263893,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase",
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<str>::to_lowercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 1.0431998090616175,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      }
+    ],
+    "decode/type_text": [
+      {
+        "function": "<cqlite_core::schema::CqlType>::parse_with_depth",
+        "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/schema/cql_type_parser.rs",
+        "bucket": "other_cqlite",
+        "share": 30.18769916189677,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "cqlite_core::storage::sstable::reader::parsing::comparator_value_parsing::parse_value_with_comparator_at_depth",
+        "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/storage/sstable/reader/parsing/comparator_value_parsing.rs",
+        "bucket": "own_decoding",
+        "share": 18.979691729849062,
+        "physical_symbols": [
+          "_RNvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing24comparator_value_parsing36parse_value_with_comparator_at_depth"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::comparator::ComparatorType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 15.946936777647917,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 12.212932162586032,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "malloc",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 4.46821900566394,
+        "physical_symbols": [
+          "malloc"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::schema::CqlType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 2.4094219185471544,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "core::ptr::read_volatile::<cqlite_core::types::Value>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+        "bucket": "other",
+        "share": 1.8480226158010928,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "<core::str::pattern::MultiCharEqSearcher<cqlite_core::schema::vector_type::split_leading_identifier::{closure#0}> as core::str::pattern::Searcher>::next_match",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/str/pattern.rs",
+        "bucket": "other",
+        "share": 1.3645399422617799,
+        "physical_symbols": [
+          "_RNvNtNtCs7CQfc7ASFvy_11cqlite_core6schema11vector_type24split_leading_identifier"
+        ]
+      },
+      {
+        "function": "libc_malloc_internal_ab250",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 1.252659654170038,
+        "physical_symbols": [
+          "libc_malloc_internal_ab250"
+        ]
+      },
+      {
+        "function": "<bytes::bytes::Bytes as core::ops::drop::Drop>::drop",
+        "source_file": "/home/dev/.cache-dev/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/bytes-1.12.1/src/bytes.rs",
+        "bucket": "other",
+        "share": 1.0638616680152237,
+        "physical_symbols": [
+          "_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueECslcOTbA28dL2_6decode"
+        ]
+      },
+      {
+        "function": "<str>::to_lowercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 1.0378894582796407,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      }
+    ],
+    "decode/type_time": [
+      {
+        "function": "<cqlite_core::schema::CqlType>::parse_with_depth",
+        "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/schema/cql_type_parser.rs",
+        "bucket": "other_cqlite",
+        "share": 31.306690343345473,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::comparator::ComparatorType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 20.420126522252378,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 14.406788211435432,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "core::ptr::read_volatile::<cqlite_core::types::Value>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+        "bucket": "other",
+        "share": 9.855417553701331,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::Value, cqlite_core::error::Error>>::expect",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 9.083571277229021,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "malloc",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 2.8200135199217056,
+        "physical_symbols": [
+          "malloc"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::schema::CqlType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 2.6656442646272436,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "<[u8] as core::cmp::PartialEq>::eq",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 2.4123979699938456,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth",
+          "_RNvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing13custom_scalar20decode_custom_scalar"
+        ]
+      },
+      {
+        "function": "<str>::to_lowercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 1.6072563639482207,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "<core::str::pattern::MultiCharEqSearcher<cqlite_core::schema::vector_type::split_leading_identifier::{closure#0}> as core::str::pattern::Searcher>::next_match",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/str/pattern.rs",
+        "bucket": "other",
+        "share": 1.1209427623016153,
+        "physical_symbols": [
+          "_RNvNtNtCs7CQfc7ASFvy_11cqlite_core6schema11vector_type24split_leading_identifier"
+        ]
+      }
+    ],
+    "decode/type_timestamp": [
+      {
+        "function": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 42.56231385796238,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth",
+          "_RNvCs84SZbMwQodh_14rustc_demangle12try_demangle",
+          "_RNvNtNtNtCs7CQfc7ASFvy_11cqlite_core6parser26enhanced_statistics_parser12marshal_type27convert_marshal_type_to_cql"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::comparator::ComparatorType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 23.354454416438465,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "core::ptr::read_volatile::<cqlite_core::types::Value>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+        "bucket": "other",
+        "share": 9.44052449579244,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::Value, cqlite_core::error::Error>>::expect",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 5.969537668152472,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_",
+          "_RNvNtCslcOTbA28dL2_6decode11decode_impl13bench_row_set"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::schema::CqlType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 5.855603749825101,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "malloc",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 4.038657578604409,
+        "physical_symbols": [
+          "malloc"
+        ]
+      },
+      {
+        "function": "<str>::to_lowercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 1.3522157148853664,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "alloc::str::convert_while_ascii",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 1.2542725219372763,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "<u8>::is_ascii_uppercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/num/mod.rs",
+        "bucket": "other",
+        "share": 1.1413380239461113,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase",
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<core::str::pattern::MultiCharEqSearcher<cqlite_core::schema::vector_type::split_leading_identifier::{closure#0}> as core::str::pattern::Searcher>::next_match",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/str/pattern.rs",
+        "bucket": "other",
+        "share": 1.1023606308341163,
+        "physical_symbols": [
+          "_RNvNtNtCs7CQfc7ASFvy_11cqlite_core6schema11vector_type24split_leading_identifier"
+        ]
+      }
+    ],
+    "decode/type_timeuuid": [
+      {
+        "function": "<cqlite_core::schema::CqlType>::parse_with_depth",
+        "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/schema/cql_type_parser.rs",
+        "bucket": "other_cqlite",
+        "share": 42.25965669524209,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::comparator::ComparatorType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 20.46539975620966,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "core::ptr::read_volatile::<cqlite_core::types::Value>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+        "bucket": "other",
+        "share": 7.8952101192974045,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_",
+          "_RNvNtCslcOTbA28dL2_6decode11decode_impl13bench_row_set"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::schema::CqlType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 4.778890154467158,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "malloc",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 4.761904761904762,
+        "physical_symbols": [
+          "malloc"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::Value, cqlite_core::error::Error>>::expect",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 3.3760965569610137,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "<core::str::pattern::MultiCharEqSearcher<cqlite_core::schema::vector_type::split_leading_identifier::{closure#0}> as core::str::pattern::Searcher>::next_match",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/str/pattern.rs",
+        "bucket": "other",
+        "share": 2.325999640309334,
+        "physical_symbols": [
+          "_RNvNtNtCs7CQfc7ASFvy_11cqlite_core6schema11vector_type24split_leading_identifier"
+        ]
+      },
+      {
+        "function": "alloc::str::convert_while_ascii",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 1.8693923226025617,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "<str>::is_char_boundary",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/str/mod.rs",
+        "bucket": "other",
+        "share": 1.5586595527846052,
+        "physical_symbols": [
+          "_RNvNtNtCs7CQfc7ASFvy_11cqlite_core6schema11vector_type24split_leading_identifier",
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<u8>::is_ascii_uppercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/num/mod.rs",
+        "bucket": "other",
+        "share": 1.4797274344064104,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase",
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<str>::to_lowercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 1.2529224866614712,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "core::str::validations::next_code_point::<core::slice::iter::Iter<u8>>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/str/validations.rs",
+        "bucket": "other",
+        "share": 1.1130427832064425,
+        "physical_symbols": [
+          "_RNvNtNtCs7CQfc7ASFvy_11cqlite_core6schema11vector_type24split_leading_identifier",
+          "_RINvMNtCs4NRVxsYgnAr_4core3stre12trim_matchesNvMNtNtB5_4char7methodsc13is_whitespaceECs7CQfc7ASFvy_11cqlite_core"
+        ]
+      }
+    ],
+    "decode/type_tinyint": [
+      {
+        "function": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 38.664370607792,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::comparator::ComparatorType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 23.01367681312337,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "core::ptr::read_volatile::<cqlite_core::types::Value>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+        "bucket": "other",
+        "share": 11.799486372956938,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_",
+          "_RNvNtCslcOTbA28dL2_6decode11decode_impl13bench_row_set"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::Value, cqlite_core::error::Error>>::expect",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 4.881447711572535,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::schema::CqlType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 4.736119129621151,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "malloc",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 4.083135912086162,
+        "physical_symbols": [
+          "malloc"
+        ]
+      },
+      {
+        "function": "<str>::to_lowercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 1.7001453285819514,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "alloc::str::convert_while_ascii",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 1.364695108598276,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "<core::str::pattern::MultiCharEqSearcher<cqlite_core::schema::vector_type::split_leading_identifier::{closure#0}> as core::str::pattern::Searcher>::next_match",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/str/pattern.rs",
+        "bucket": "other",
+        "share": 1.2910354163763413,
+        "physical_symbols": [
+          "_RNvNtNtCs7CQfc7ASFvy_11cqlite_core6schema11vector_type24split_leading_identifier"
+        ]
+      },
+      {
+        "function": "<u8>::is_ascii_uppercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/num/mod.rs",
+        "bucket": "other",
+        "share": 1.1885090880133782,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase",
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<[u8] as core::cmp::PartialEq>::eq",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 1.1616332543648344,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<cqlite_core::types::comparator::ComparatorType>::from_cql_type",
+        "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/types/comparator.rs",
+        "bucket": "other_cqlite",
+        "share": 1.0272540861221158,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core5types10comparatorNtB2_14ComparatorType13from_cql_type"
+        ]
+      }
+    ],
+    "decode/type_tuple": [
+      {
+        "function": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 16.35357330424595,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<cqlite_core::schema::CqlType>::parse_with_depth",
+        "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/schema/cql_type_parser.rs",
+        "bucket": "other_cqlite",
+        "share": 11.26328121843817,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::comparator::ComparatorType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 11.1552135094736,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core5types10comparatorNtB2_14ComparatorType13from_cql_type",
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "cqlite_core::storage::sstable::reader::parsing::comparator_value_parsing::parse_value_with_comparator_at_depth",
+        "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/storage/sstable/reader/parsing/comparator_value_parsing.rs",
+        "bucket": "own_decoding",
+        "share": 9.236254191411142,
+        "physical_symbols": [
+          "_RNvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing24comparator_value_parsing36parse_value_with_comparator_at_depth"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::schema::CqlType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 8.43534117076718,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench",
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "core::ptr::read_volatile::<cqlite_core::types::Value>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+        "bucket": "other",
+        "share": 6.7840261786450125,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::Value, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 5.956853714701248,
+        "physical_symbols": [
+          "_RINvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing13value_parsing22parse_tuple_value_withNCNvMB2_NtNtB6_5types13SSTableReader17parse_tuple_value0EBc_"
+        ]
+      },
+      {
+        "function": "core::ptr::write::<cqlite_core::types::comparator::ComparatorType>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+        "bucket": "other",
+        "share": 4.610552256292166,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core5types10comparatorNtB2_14ComparatorType13from_cql_type"
+        ]
+      },
+      {
+        "function": "malloc",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 4.310588615521351,
+        "physical_symbols": [
+          "malloc"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::Value, cqlite_core::error::Error>>::expect",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 2.6511937946915527,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "<str>::to_lowercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 1.2998424433402012,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "alloc::str::convert_while_ascii",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 1.1301660404799418,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "<alloc::vec::Vec<cqlite_core::schema::CqlType>>::new",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/vec/mod.rs",
+        "bucket": "other",
+        "share": 1.1079465115339555,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<str>::trim_matches::<<char>::is_whitespace>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/str/mod.rs",
+        "bucket": "other",
+        "share": 1.1079465115339555,
+        "physical_symbols": [
+          "_RINvMNtCs4NRVxsYgnAr_4core3stre12trim_matchesNvMNtNtB5_4char7methodsc13is_whitespaceECs7CQfc7ASFvy_11cqlite_core"
+        ]
+      }
+    ],
+    "decode/type_udt": [
+      {
+        "function": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 21.60615310466704,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::Value, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 12.528114708008676,
+        "physical_symbols": [
+          "_RINvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing13value_parsing22parse_tuple_value_withNCNvMB2_NtNtB6_5types13SSTableReader17parse_tuple_value0EBc_"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::comparator::ComparatorType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 9.03184994778697,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core5types10comparatorNtB2_14ComparatorType13from_cql_type",
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::schema::CqlType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 8.012691782472487,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench",
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "cqlite_core::storage::sstable::reader::parsing::comparator_value_parsing::parse_value_with_comparator_at_depth",
+        "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/storage/sstable/reader/parsing/comparator_value_parsing.rs",
+        "bucket": "own_decoding",
+        "share": 7.662262029078641,
+        "physical_symbols": [
+          "_RNvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing24comparator_value_parsing36parse_value_with_comparator_at_depth"
+        ]
+      },
+      {
+        "function": "<cqlite_core::schema::CqlType>::parse_with_depth",
+        "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/schema/cql_type_parser.rs",
+        "bucket": "other_cqlite",
+        "share": 7.101976062334324,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "core::ptr::read_volatile::<cqlite_core::types::Value>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+        "bucket": "other",
+        "share": 4.718250461884489,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_",
+          "_RNvNtCslcOTbA28dL2_6decode11decode_impl13bench_row_set"
+        ]
+      },
+      {
+        "function": "core::ptr::write::<cqlite_core::types::comparator::ComparatorType>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+        "bucket": "other",
+        "share": 4.631898144429272,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core5types10comparatorNtB2_14ComparatorType13from_cql_type"
+        ]
+      },
+      {
+        "function": "malloc",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 4.347738774198731,
+        "physical_symbols": [
+          "malloc"
+        ]
+      },
+      {
+        "function": "<cqlite_core::types::comparator::ComparatorType>::from_cql_type",
+        "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/types/comparator.rs",
+        "bucket": "other_cqlite",
+        "share": 1.6668005462286128,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core5types10comparatorNtB2_14ComparatorType13from_cql_type"
+        ]
+      },
+      {
+        "function": "<str>::trim_matches::<<char>::is_whitespace>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/str/mod.rs",
+        "bucket": "other",
+        "share": 1.5071491686079204,
+        "physical_symbols": [
+          "_RINvMNtCs4NRVxsYgnAr_4core3stre12trim_matchesNvMNtNtB5_4char7methodsc13is_whitespaceECs7CQfc7ASFvy_11cqlite_core"
+        ]
+      },
+      {
+        "function": "<*mut &str>::add",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mut_ptr.rs",
+        "bucket": "other",
+        "share": 1.144670254638927,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType21split_top_level_types"
+        ]
+      },
+      {
+        "function": "<str>::to_lowercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 1.0844244517631938,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "<str>::trim",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/str/mod.rs",
+        "bucket": "other",
+        "share": 1.0181540685998876,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType21split_top_level_types",
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      }
+    ],
+    "decode/type_uuid": [
+      {
+        "function": "<cqlite_core::schema::CqlType>::parse_with_depth",
+        "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/schema/cql_type_parser.rs",
+        "bucket": "other_cqlite",
+        "share": 34.692,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::comparator::ComparatorType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 24.994,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "core::ptr::read_volatile::<cqlite_core::types::Value>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+        "bucket": "other",
+        "share": 12.856,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 12.151,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::schema::CqlType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 3.18,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::Value, cqlite_core::error::Error>>::expect",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 2.977,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_",
+          "_RNvNtCslcOTbA28dL2_6decode11decode_impl13bench_row_set"
+        ]
+      },
+      {
+        "function": "malloc",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 2.087,
+        "physical_symbols": [
+          "malloc"
+        ]
+      },
+      {
+        "function": "<str>::to_lowercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 1.589,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "<[u8] as core::cmp::PartialEq>::eq",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 1.575,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "core::ptr::drop_glue::<cqlite_core::types::Value>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+        "bucket": "other",
+        "share": 0.683,
+        "physical_symbols": [
+          "_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueECslcOTbA28dL2_6decode"
+        ]
+      }
+    ],
+    "decode/type_varchar": [
+      {
+        "function": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 36.89555557761607,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::comparator::ComparatorType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 20.83726286321265,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "cqlite_core::storage::sstable::reader::parsing::comparator_value_parsing::parse_value_with_comparator_at_depth",
+        "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/storage/sstable/reader/parsing/comparator_value_parsing.rs",
+        "bucket": "own_decoding",
+        "share": 15.720766779506219,
+        "physical_symbols": [
+          "_RNvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing24comparator_value_parsing36parse_value_with_comparator_at_depth"
+        ]
+      },
+      {
+        "function": "<bytes::bytes::Bytes as core::ops::drop::Drop>::drop",
+        "source_file": "/home/dev/.cache-dev/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/bytes-1.12.1/src/bytes.rs",
+        "bucket": "other",
+        "share": 5.3875095549621275,
+        "physical_symbols": [
+          "_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueECslcOTbA28dL2_6decode"
+        ]
+      },
+      {
+        "function": "malloc",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 3.966922458380074,
+        "physical_symbols": [
+          "malloc"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::schema::CqlType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 3.394121092392761,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "core::ptr::read_volatile::<cqlite_core::types::Value>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+        "bucket": "other",
+        "share": 2.6694330557017065,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "<core::str::pattern::MultiCharEqSearcher<cqlite_core::schema::vector_type::split_leading_identifier::{closure#0}> as core::str::pattern::Searcher>::next_match",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/str/pattern.rs",
+        "bucket": "other",
+        "share": 1.5913355107065212,
+        "physical_symbols": [
+          "_RNvNtNtCs7CQfc7ASFvy_11cqlite_core6schema11vector_type24split_leading_identifier"
+        ]
+      },
+      {
+        "function": "<str>::to_lowercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 1.5575829172168008,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "<u8>::is_ascii_uppercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/num/mod.rs",
+        "bucket": "other",
+        "share": 0.8775674307327291,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase",
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      }
+    ],
+    "decode/type_varint": [
+      {
+        "function": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 36.3977316146158,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth",
+          "_RNvXsf_NtNtCs4NRVxsYgnAr_4core5slice3cmpNtNtCslAmrs0orwAi_9criterion6report11BenchmarkIdNtB5_13SliceContains14slice_containsCslcOTbA28dL2_6decode"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::comparator::ComparatorType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 18.545257103786675,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "cqlite_core::storage::sstable::reader::parsing::comparator_value_parsing::parse_value_with_comparator_at_depth",
+        "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/storage/sstable/reader/parsing/comparator_value_parsing.rs",
+        "bucket": "own_decoding",
+        "share": 14.529330142578479,
+        "physical_symbols": [
+          "_RNvNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing24comparator_value_parsing36parse_value_with_comparator_at_depth"
+        ]
+      },
+      {
+        "function": "<bytes::bytes::Bytes as core::ops::drop::Drop>::drop",
+        "source_file": "/home/dev/.cache-dev/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/bytes-1.12.1/src/bytes.rs",
+        "bucket": "other",
+        "share": 6.395921732660326,
+        "physical_symbols": [
+          "_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueECslcOTbA28dL2_6decode"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::schema::CqlType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 3.0194863957206346,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "core::ptr::read_volatile::<cqlite_core::types::Value>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+        "bucket": "other",
+        "share": 2.9269813179962596,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iterNtNtCs7CQfc7ASFvy_11cqlite_core5types5ValueNCNCNvNtCslcOTbA28dL2_6decode11decode_impl11bench_typess_00EB1I_"
+        ]
+      },
+      {
+        "function": "<u8>::is_ascii_uppercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/num/mod.rs",
+        "bucket": "other",
+        "share": 2.6142739356888614,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth",
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "<core::str::pattern::MultiCharEqSearcher<cqlite_core::schema::vector_type::split_leading_identifier::{closure#0}> as core::str::pattern::Searcher>::next_match",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/str/pattern.rs",
+        "bucket": "other",
+        "share": 1.88629919359704,
+        "physical_symbols": [
+          "_RNvNtNtCs7CQfc7ASFvy_11cqlite_core6schema11vector_type24split_leading_identifier"
+        ]
+      },
+      {
+        "function": "malloc",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 1.661069439137692,
+        "physical_symbols": [
+          "malloc"
+        ]
+      },
+      {
+        "function": "<str>::to_lowercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 1.4861141834415912,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "libc_malloc_internal_ab250",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 1.2317252196995596,
+        "physical_symbols": [
+          "libc_malloc_internal_ab250"
+        ]
+      },
+      {
+        "function": "alloc::str::convert_while_ascii",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 1.2277032597984998,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      }
+    ],
+    "decode/vint_decode": [
+      {
+        "function": "<u64>::swap_bytes",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/num/uint_macros.rs",
+        "bucket": "other",
+        "share": 92.28350241860372,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCslcOTbA28dL2_6decode17bench_vint_decode00EB10_"
+        ]
+      },
+      {
+        "function": "__memcpy_ifunc_target",
+        "source_file": "",
+        "bucket": "memcpy",
+        "share": 1.6734935053229312,
+        "physical_symbols": [
+          "__memcpy_ifunc_target"
+        ]
+      },
+      {
+        "function": "cqlite_core::parser::vint::decode_unsigned",
+        "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/parser/vint.rs",
+        "bucket": "own_decoding",
+        "share": 1.0345414667855104,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCslcOTbA28dL2_6decode17bench_vint_decode00EB10_"
+        ]
+      },
+      {
+        "function": "<u8>::leading_zeros",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/num/uint_macros.rs",
+        "bucket": "other",
+        "share": 0.8522698821243653,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCslcOTbA28dL2_6decode17bench_vint_decode00EB10_"
+        ]
+      },
+      {
+        "function": "core::hint::black_box::<&[u8]>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/hint.rs",
+        "bucket": "other",
+        "share": 0.8041982554005468,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCslcOTbA28dL2_6decode17bench_vint_decode00EB10_"
+        ]
+      },
+      {
+        "function": "core::hint::black_box::<(i64, usize)>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/hint.rs",
+        "bucket": "other",
+        "share": 0.6589818830056785,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCslcOTbA28dL2_6decode17bench_vint_decode00EB10_"
+        ]
+      },
+      {
+        "function": "core::ptr::copy_nonoverlapping::<u8>",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/mod.rs",
+        "bucket": "other",
+        "share": 0.5678460906751059,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCslcOTbA28dL2_6decode17bench_vint_decode00EB10_",
+          "_RNvMs4_NtNtCsjdQVitYQfOy_5gimli4read5dwarfINtB5_4UnitINtNtB7_12endian_slice11EndianSliceNtNtB9_9endianity12LittleEndianEjE3newCsbmQrzDkredu_9backtrace"
+        ]
+      },
+      {
+        "function": "cqlite_core::parser::vint::zigzag_decode",
+        "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/parser/vint.rs",
+        "bucket": "own_decoding",
+        "share": 0.4787132827913591,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCslcOTbA28dL2_6decode17bench_vint_decode00EB10_"
+        ]
+      },
+      {
+        "function": "<u8>::leading_ones",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/num/uint_macros.rs",
+        "bucket": "other",
+        "share": 0.32949094150283925,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCslcOTbA28dL2_6decode17bench_vint_decode00EB10_"
+        ]
+      },
+      {
+        "function": "<core::ptr::non_null::NonNull<&[u8]> as core::cmp::PartialEq>::eq",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/ptr/non_null.rs",
+        "bucket": "other",
+        "share": 0.26138947031076304,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvCslcOTbA28dL2_6decode17bench_vint_decode00EB10_"
+        ]
+      }
+    ],
+    "decode/wide_row_primitives": [
+      {
+        "function": "<u8 as core::slice::cmp::SlicePartialEq<u8>>::equal_same_length",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/slice/cmp.rs",
+        "bucket": "other",
+        "share": 31.26353502390148,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::comparator::ComparatorType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 23.837609652405618,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "<cqlite_core::schema::CqlType>::parse_with_depth",
+        "source_file": "/home/dev/projects/machsmith/work/cqlite-r3-wt/d2ae6d8d8f6d/cqlite-core/src/schema/cql_type_parser.rs",
+        "bucket": "other_cqlite",
+        "share": 10.44978693252697,
+        "physical_symbols": [
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::types::Value, cqlite_core::error::Error>>::expect",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 6.226360488208936,
+        "physical_symbols": [
+          "_RINvMNtCslAmrs0orwAi_9criterion7bencherNtB3_7Bencher4iteruNCNCNvNtCslcOTbA28dL2_6decode11decode_impl13bench_row_sets_00EB12_"
+        ]
+      },
+      {
+        "function": "malloc",
+        "source_file": "",
+        "bucket": "allocator",
+        "share": 4.804247377823019,
+        "physical_symbols": [
+          "malloc"
+        ]
+      },
+      {
+        "function": "<core::result::Result<cqlite_core::schema::CqlType, cqlite_core::error::Error> as core::ops::try_trait::Try>::branch",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/result.rs",
+        "bucket": "other",
+        "share": 4.163547997564943,
+        "physical_symbols": [
+          "_RNvMNtNtNtNtNtCs7CQfc7ASFvy_11cqlite_core7storage7sstable6reader7parsing10bench_shimNtNtB6_5types13SSTableReader22decode_value_for_bench"
+        ]
+      },
+      {
+        "function": "<str>::to_lowercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 3.1166731534983985,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "alloc::str::convert_while_ascii",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/alloc/src/str.rs",
+        "bucket": "other",
+        "share": 2.0688003353193016,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase"
+        ]
+      },
+      {
+        "function": "<core::str::pattern::MultiCharEqSearcher<cqlite_core::schema::vector_type::split_leading_identifier::{closure#0}> as core::str::pattern::Searcher>::next_match",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/str/pattern.rs",
+        "bucket": "other",
+        "share": 1.8352743929822461,
+        "physical_symbols": [
+          "_RNvNtNtCs7CQfc7ASFvy_11cqlite_core6schema11vector_type24split_leading_identifier"
+        ]
+      },
+      {
+        "function": "<u8>::is_ascii_uppercase",
+        "source_file": "/rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library/core/src/num/mod.rs",
+        "bucket": "other",
+        "share": 1.250461563027055,
+        "physical_symbols": [
+          "_RNvMs3_NtCscdodAO9FK5_5alloc3stre12to_lowercase",
+          "_RNvMNtNtCs7CQfc7ASFvy_11cqlite_core6schema15cql_type_parserNtB4_7CqlType16parse_with_depth"
+        ]
+      }
+    ]
+  },
+  "per_case_meta": {
+    "decode/text_heavy": {
+      "samples": 98746,
+      "no_samples": false
+    },
+    "decode/type_ascii": {
+      "samples": 100103,
+      "no_samples": false
+    },
+    "decode/type_bigint": {
+      "samples": 97958,
+      "no_samples": false
+    },
+    "decode/type_blob": {
+      "samples": 98887,
+      "no_samples": false
+    },
+    "decode/type_boolean": {
+      "samples": 100085,
+      "no_samples": false
+    },
+    "decode/type_counter": {
+      "samples": 100084,
+      "no_samples": false
+    },
+    "decode/type_date": {
+      "samples": 99601,
+      "no_samples": false
+    },
+    "decode/type_decimal": {
+      "samples": 99826,
+      "no_samples": false
+    },
+    "decode/type_double": {
+      "samples": 100148,
+      "no_samples": false
+    },
+    "decode/type_duration": {
+      "samples": 99817,
+      "no_samples": false
+    },
+    "decode/type_float": {
+      "samples": 99878,
+      "no_samples": false
+    },
+    "decode/type_frozen": {
+      "samples": 100006,
+      "no_samples": false
+    },
+    "decode/type_inet": {
+      "samples": 99537,
+      "no_samples": false
+    },
+    "decode/type_int": {
+      "samples": 100201,
+      "no_samples": false
+    },
+    "decode/type_json": {
+      "samples": 99818,
+      "no_samples": false
+    },
+    "decode/type_list": {
+      "samples": 99869,
+      "no_samples": false
+    },
+    "decode/type_map": {
+      "samples": 100887,
+      "no_samples": false
+    },
+    "decode/type_set": {
+      "samples": 100536,
+      "no_samples": false
+    },
+    "decode/type_smallint": {
+      "samples": 100556,
+      "no_samples": false
+    },
+    "decode/type_text": {
+      "samples": 100107,
+      "no_samples": false
+    },
+    "decode/type_time": {
+      "samples": 99113,
+      "no_samples": false
+    },
+    "decode/type_timestamp": {
+      "samples": 100058,
+      "no_samples": false
+    },
+    "decode/type_timeuuid": {
+      "samples": 100086,
+      "no_samples": false
+    },
+    "decode/type_tinyint": {
+      "samples": 100462,
+      "no_samples": false
+    },
+    "decode/type_tuple": {
+      "samples": 99012,
+      "no_samples": false
+    },
+    "decode/type_udt": {
+      "samples": 99592,
+      "no_samples": false
+    },
+    "decode/type_uuid": {
+      "samples": 100000,
+      "no_samples": false
+    },
+    "decode/type_varchar": {
+      "samples": 100733,
+      "no_samples": false
+    },
+    "decode/type_varint": {
+      "samples": 99454,
+      "no_samples": false
+    },
+    "decode/vint_decode": {
+      "samples": 99851,
+      "no_samples": false
+    },
+    "decode/wide_row_primitives": {
+      "samples": 100203,
+      "no_samples": false
+    }
+  }
+}

@@ -1,0 +1,1248 @@
+{
+  "samples": 182740,
+  "bucket_samples": {
+    "allocator": 55588,
+    "memcpy": 8711
+  },
+  "brstack_empty_pct": 0.03830578964649228,
+  "no_caller_pct": {
+    "allocator": 4.519286125503742,
+    "memcpy": 0.022967386311437757
+  },
+  "inconsistent_pct": {
+    "allocator": 33.286557282671275,
+    "memcpy": 24.31097841065687
+  },
+  "sites": {
+    "allocator": [
+      {
+        "site": "alloc::str::convert_while_ascii (library/alloc/src/str.rs:822)",
+        "share_of_bucket": 7.428396660909614,
+        "share_of_workload": 2.259494363576666
+      },
+      {
+        "site": "<cqlite_core::query::engine::QueryEngine>::execute::{closure#0}::{closure#0} (cqlite-core/src/query/engine/deadline.rs:304)",
+        "share_of_bucket": 5.301885434657455,
+        "share_of_workload": 1.6126737441173251
+      },
+      {
+        "site": "<u8 as <[_]>::to_vec_in::ConvertVec>::to_vec::<alloc::alloc::Global> (library/alloc/src/slice.rs:448)",
+        "share_of_bucket": 4.994242947610823,
+        "share_of_workload": 1.5190981722666084
+      },
+      {
+        "site": "core::ptr::drop_glue::<cqlite_core::schema::Column> (library/core/src/ptr/mod.rs:825)",
+        "share_of_bucket": 4.519286125503742,
+        "share_of_workload": 1.3746306227426945
+      },
+      {
+        "site": "<cqlite_core::schema::Column as core::clone::Clone>::clone (cqlite-core/src/schema/mod.rs:239)",
+        "share_of_bucket": 3.452432354634427,
+        "share_of_workload": 1.0501258618802671
+      },
+      {
+        "site": "cqlite_core::query::select_executor::row_build::build_row_from_scan_cached (cqlite-core/src/query/select_executor/row_build.rs:246)",
+        "share_of_bucket": 2.52230857800806,
+        "share_of_workload": 0.7672102440626026
+      },
+      {
+        "site": "<hashbrown::raw::RawTableInner>::free_buckets::<alloc::alloc::Global> (/rust/deps/hashbrown-0.17.1/src/raw.rs:3114)",
+        "share_of_bucket": 2.200273459988486,
+        "share_of_workload": 0.669256867680858
+      },
+      {
+        "site": "<cqlite_core::schema::Column as <[_]>::to_vec_in::ConvertVec>::to_vec::<alloc::alloc::Global> (library/alloc/src/slice.rs:425)",
+        "share_of_bucket": 2.090529648819804,
+        "share_of_workload": 0.6358761081317719
+      },
+      {
+        "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::RowColumnResolution>::build::{closure#0}::{closure#1} (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/mod.rs:218)",
+        "share_of_bucket": 1.871042026482441,
+        "share_of_workload": 0.5691145890335997
+      },
+      {
+        "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::V5CompressedLegacyParser>::parse_row_data_with_offset_impl (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/row_data.rs:75)",
+        "share_of_bucket": 1.8242659758203799,
+        "share_of_workload": 0.5548867243077596
+      },
+      {
+        "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::V5CompressedLegacyParser>::is_complex_column (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/udt.rs:605)",
+        "share_of_bucket": 1.2647524467472655,
+        "share_of_workload": 0.38469957316405823
+      },
+      {
+        "site": "<alloc::vec::Vec<u8>>::append_elements (library/alloc/src/vec/mod.rs:2932)",
+        "share_of_bucket": 1.172999424294761,
+        "share_of_workload": 0.3567910692787567
+      },
+      {
+        "site": "core::ptr::copy_nonoverlapping::<u8> (library/core/src/ptr/mod.rs:551)",
+        "share_of_bucket": 1.1100316637881404,
+        "share_of_workload": 0.3376381744555106
+      },
+      {
+        "site": "<cqlite_core::schema::Column as core::clone::Clone>::clone (cqlite-core/src/schema/mod.rs:243)",
+        "share_of_bucket": 0.9912924582613701,
+        "share_of_workload": 0.30152128707453213
+      },
+      {
+        "site": "<cqlite_core::types::Value>::into_owned::compact (cqlite-core/src/types.rs:1330)",
+        "share_of_bucket": 0.9751007484168106,
+        "share_of_workload": 0.296596256977126
+      },
+      {
+        "site": "<cqlite_core::types::RowKey>::new (cqlite-core/src/types.rs:1707)",
+        "share_of_bucket": 0.9499136442141624,
+        "share_of_workload": 0.2889350990478275
+      },
+      {
+        "site": "<cqlite_core::query::select_optimizer::SSTablePredicate as core::clone::Clone>::clone (cqlite-core/src/query/select_optimizer.rs:93)",
+        "share_of_bucket": 0.9211283822682786,
+        "share_of_workload": 0.28017948998577213
+      },
+      {
+        "site": "<cqlite_core::query::select_executor::row_build::PartitionKeyCache>::columns_for::{closure#1} (cqlite-core/src/query/select_executor/row_build.rs:161)",
+        "share_of_bucket": 0.8005900978698907,
+        "share_of_workload": 0.24351537703841525
+      },
+      {
+        "site": "cqlite_core::parser::vint::decode_unsigned (cqlite-core/src/parser/vint.rs:57)",
+        "share_of_bucket": 0.6602619458837076,
+        "share_of_workload": 0.20083178286089526
+      },
+      {
+        "site": "<cqlite_core::types::TableId>::new::<alloc::string::String> (cqlite-core/src/types.rs:1786)",
+        "share_of_bucket": 0.6206822107081175,
+        "share_of_workload": 0.1887928204005691
+      },
+      {
+        "site": "core::ptr::drop_glue::<(alloc::string::String, alloc::string::String)> (library/core/src/ptr/mod.rs:825)",
+        "share_of_bucket": 0.6152849740932642,
+        "share_of_workload": 0.18715114370143374
+      },
+      {
+        "site": "core::ptr::drop_glue::<cqlite_core::query::select_optimizer::SSTablePredicate> (library/core/src/ptr/mod.rs:825)",
+        "share_of_bucket": 0.6062895797351756,
+        "share_of_workload": 0.18441501586954143
+      },
+      {
+        "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::RowColumnResolution>::build::{closure#0}::{closure#1} (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/mod.rs:214)",
+        "share_of_bucket": 0.5793033966609096,
+        "share_of_workload": 0.1762066323738645
+      },
+      {
+        "site": "core::ptr::drop_glue::<cqlite_core::schema::TableSchema> (library/core/src/ptr/mod.rs:825)",
+        "share_of_bucket": 0.5595135290731146,
+        "share_of_workload": 0.17018715114370142
+      },
+      {
+        "site": "cqlite_core::query::select_executor::row_build::parse_table_id (cqlite-core/src/query/select_executor/row_build.rs:26)",
+        "share_of_bucket": 0.5541162924582613,
+        "share_of_workload": 0.16854547444456605
+      }
+    ],
+    "memcpy": [
+      {
+        "site": "<cqlite_core::storage::sstable::reader::types::SSTableReader>::bti_pull_decompressed_chunk::{closure#0} (cqlite-core/src/storage/sstable/reader/data_access/bti_point.rs:787)",
+        "share_of_bucket": 28.1005971520441,
+        "share_of_workload": 1.3390609609280946
+      },
+      {
+        "site": "<cqlite_core::query::engine::QueryEngine>::execute::{closure#0}::{closure#0} (cqlite-core/src/query/engine/deadline.rs:304)",
+        "share_of_bucket": 9.416628387689482,
+        "share_of_workload": 0.44872496443033816
+      },
+      {
+        "site": "cqlite_core::storage::read_projection::with_needed::<<cqlite_core::query::select_executor::SelectExecutor>::execute_inner::{closure#0}>::{closure#0} (cqlite-core/src/storage/read_projection.rs:33)",
+        "share_of_bucket": 4.30638493339458,
+        "share_of_workload": 0.20520958739192294
+      },
+      {
+        "site": "alloc::str::convert_while_ascii (library/alloc/src/str.rs:822)",
+        "share_of_bucket": 2.8020211299954063,
+        "share_of_workload": 0.13352303819634453
+      },
+      {
+        "site": "<cqlite_core::query::select_executor::SelectExecutor>::execute_inner::{closure#0} (cqlite-core/src/query/select_executor/execute.rs:44)",
+        "share_of_bucket": 2.400091869545246,
+        "share_of_workload": 0.11437014337309839
+      },
+      {
+        "site": "core::ptr::copy_nonoverlapping::<u8> (library/core/src/ptr/mod.rs:551)",
+        "share_of_bucket": 1.8718419843821774,
+        "share_of_workload": 0.08919776731968918
+      },
+      {
+        "site": "cqlite_core::storage::sstable::compression::snappy_decompress_raw (cqlite-core/src/storage/sstable/compression.rs:148)",
+        "share_of_bucket": 1.4928801102434544,
+        "share_of_workload": 0.07113932362919996
+      },
+      {
+        "site": "<cqlite_core::query::engine::QueryEngine>::execute::{closure#0} (cqlite-core/src/query/engine/deadline.rs:293)",
+        "share_of_bucket": 1.136885622416169,
+        "share_of_workload": 0.05417533107146766
+      },
+      {
+        "site": "<cqlite_core::query::engine::QueryEngine>::bounded::<cqlite_core::query::result::QueryResult>::{closure#0} (cqlite-core/src/query/engine/deadline.rs:263)",
+        "share_of_bucket": 0.8268259072117593,
+        "share_of_workload": 0.03940024077924921
+      },
+      {
+        "site": "<cqlite_core::schema::SchemaManager>::find_schema_by_table::{closure#0} (cqlite-core/src/schema/mod.rs:1008)",
+        "share_of_bucket": 0.8038585209003215,
+        "share_of_workload": 0.03830578964649228
+      },
+      {
+        "site": "<cqlite_core::query::select_optimizer::OptimizedQueryPlan as core::clone::Clone>::clone (cqlite-core/src/query/select_optimizer.rs:33)",
+        "share_of_bucket": 0.7923748277446027,
+        "share_of_workload": 0.03775856408011382
+      },
+      {
+        "site": "<hashbrown::raw::RawTableInner>::free_buckets::<alloc::alloc::Global> (/rust/deps/hashbrown-0.17.1/src/raw.rs:3114)",
+        "share_of_bucket": 0.757923748277446,
+        "share_of_workload": 0.03611688738097844
+      },
+      {
+        "site": "<u8 as <[_]>::to_vec_in::ConvertVec>::to_vec::<alloc::alloc::Global> (library/alloc/src/slice.rs:448)",
+        "share_of_bucket": 0.757923748277446,
+        "share_of_workload": 0.03611688738097844
+      },
+      {
+        "site": "<cqlite_core::query::select_executor::SelectExecutor>::execute_inner::{closure#0} (cqlite-core/src/query/select_executor/execute.rs:412)",
+        "share_of_bucket": 0.7234726688102894,
+        "share_of_workload": 0.03447521068184305
+      },
+      {
+        "site": "core::ptr::drop_glue::<cqlite_core::storage::sstable::version_gate::VersionGates> (library/core/src/ptr/mod.rs:825)",
+        "share_of_bucket": 0.7234726688102894,
+        "share_of_workload": 0.03447521068184305
+      },
+      {
+        "site": "core::ptr::drop_glue::<cqlite_core::query::select_optimizer::OptimizedQueryPlan> (library/core/src/ptr/mod.rs:825)",
+        "share_of_bucket": 0.7119889756545705,
+        "share_of_workload": 0.0339279851154646
+      },
+      {
+        "site": "<cqlite_core::schema::CqlType>::parse_with_depth (cqlite-core/src/schema/cql_type_parser.rs:276)",
+        "share_of_bucket": 0.7005052824988516,
+        "share_of_workload": 0.033380759549086134
+      },
+      {
+        "site": "core::ptr::drop_glue::<cqlite_core::query::select_optimizer::SSTablePredicate> (library/core/src/ptr/mod.rs:825)",
+        "share_of_bucket": 0.7005052824988516,
+        "share_of_workload": 0.033380759549086134
+      },
+      {
+        "site": "<cqlite_core::query::engine::QueryEngine>::execute_select_query::{closure#0} (cqlite-core/src/query/engine.rs:376)",
+        "share_of_bucket": 0.6890215893431327,
+        "share_of_workload": 0.03283353398270767
+      },
+      {
+        "site": "<cqlite_core::storage::sstable::reader::read_at::MmapReadAt as cqlite_core::storage::sstable::reader::read_at::ReadAt>::read_at (cqlite-core/src/storage/sstable/reader/read_at.rs:364)",
+        "share_of_bucket": 0.6890215893431327,
+        "share_of_workload": 0.03283353398270767
+      },
+      {
+        "site": "<cqlite_core::query::select_ast::ColumnRef as core::clone::Clone>::clone (cqlite-core/src/query/select_ast.rs:87)",
+        "share_of_bucket": 0.6775378961874139,
+        "share_of_workload": 0.032286308416329214
+      },
+      {
+        "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::V5CompressedLegacyParser>::parse_row_data_with_offset_impl (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/row_data.rs:828)",
+        "share_of_bucket": 0.6430868167202572,
+        "share_of_workload": 0.030644631717193827
+      },
+      {
+        "site": "<cqlite_core::storage::sstable::reader::source::MmapCursor as tokio::io::async_read::AsyncRead>::poll_read (cqlite-core/src/storage/sstable/reader/source.rs:310)",
+        "share_of_bucket": 0.5627009646302251,
+        "share_of_workload": 0.026814052752544597
+      },
+      {
+        "site": "<cqlite_core::query::select_ast::SelectStatement>::get_referenced_columns (cqlite-core/src/query/select_ast.rs:399)",
+        "share_of_bucket": 0.5512172714745062,
+        "share_of_workload": 0.026266827186166138
+      },
+      {
+        "site": "<cqlite_core::schema::Column as core::clone::Clone>::clone (cqlite-core/src/schema/mod.rs:243)",
+        "share_of_bucket": 0.5397335783187873,
+        "share_of_workload": 0.025719601619787678
+      }
+    ]
+  },
+  "other_sites_pct": {
+    "allocator": 13.608232584916523,
+    "memcpy": 12.2875516766192
+  },
+  "per_case_sites": {
+    "read/clustering_point_bti": {
+      "allocator": [
+        {
+          "site": "<u8 as <[_]>::to_vec_in::ConvertVec>::to_vec::<alloc::alloc::Global> (library/alloc/src/slice.rs:448)",
+          "share_of_bucket": 11.774628879892038,
+          "share_of_case": 1.7338168811167967
+        },
+        {
+          "site": "alloc::str::convert_while_ascii (library/alloc/src/str.rs:822)",
+          "share_of_bucket": 6.0728744939271255,
+          "share_of_case": 0.894232202295196
+        },
+        {
+          "site": "cqlite_core::parser::vint::decode_unsigned (cqlite-core/src/parser/vint.rs:57)",
+          "share_of_bucket": 5.2631578947368425,
+          "share_of_case": 0.7750012419891699
+        },
+        {
+          "site": "<cqlite_core::query::engine::QueryEngine>::execute::{closure#0}::{closure#0} (cqlite-core/src/query/engine/deadline.rs:304)",
+          "share_of_bucket": 3.8124156545209176,
+          "share_of_case": 0.5613791047742064
+        },
+        {
+          "site": "<cqlite_core::schema::Column as core::clone::Clone>::clone (cqlite-core/src/schema/mod.rs:239)",
+          "share_of_bucket": 2.5978407557354926,
+          "share_of_case": 0.3825326643151672
+        },
+        {
+          "site": "cqlite_core::query::select_executor::limit_pushdown::collect_capped_materialized::<(cqlite_core::types::RowKey, cqlite_core::types::ScanRow), <cqlite_core::query::select_executor::SelectExecutor>::execute_sstable_scan::{closure#0}::{closure#1}> (cqlite-core/src/query/select_executor/limit_pushdown/mod.rs:559)",
+          "share_of_bucket": 2.5641025641025643,
+          "share_of_case": 0.3775647076357494
+        },
+        {
+          "site": "<cqlite_core::query::select_optimizer::SSTablePredicate as core::clone::Clone>::clone (cqlite-core/src/query/select_optimizer.rs:93)",
+          "share_of_bucket": 2.395411605937922,
+          "share_of_case": 0.35272492423866064
+        },
+        {
+          "site": "cqlite_core::storage::sstable::bti::parser::encoding::encode_clustering_bound_oss50_typed (cqlite-core/src/storage/sstable/bti/parser/encoding.rs:289)",
+          "share_of_bucket": 1.6869095816464237,
+          "share_of_case": 0.24839783397088777
+        },
+        {
+          "site": "<cqlite_core::types::Value as <[_]>::to_vec_in::ConvertVec>::to_vec::<alloc::alloc::Global> (library/alloc/src/slice.rs:425)",
+          "share_of_bucket": 1.5856950067476383,
+          "share_of_case": 0.2334939639326345
+        },
+        {
+          "site": "<cqlite_core::types::Value>::into_owned::compact (cqlite-core/src/types.rs:1330)",
+          "share_of_bucket": 1.5856950067476383,
+          "share_of_case": 0.2334939639326345
+        }
+      ],
+      "memcpy": [
+        {
+          "site": "<cqlite_core::storage::sstable::reader::types::SSTableReader>::bti_pull_decompressed_chunk::{closure#0} (cqlite-core/src/storage/sstable/reader/data_access/bti_point.rs:787)",
+          "share_of_bucket": 67.09129511677283,
+          "share_of_case": 6.279497242784043
+        },
+        {
+          "site": "alloc::str::convert_while_ascii (library/alloc/src/str.rs:822)",
+          "share_of_bucket": 5.89171974522293,
+          "share_of_case": 0.5514431914153709
+        },
+        {
+          "site": "<cqlite_core::query::engine::QueryEngine>::execute::{closure#0}::{closure#0} (cqlite-core/src/query/engine/deadline.rs:304)",
+          "share_of_bucket": 2.760084925690021,
+          "share_of_case": 0.2583337473297233
+        },
+        {
+          "site": "cqlite_core::storage::read_projection::with_needed::<<cqlite_core::query::select_executor::SelectExecutor>::execute_inner::{closure#0}>::{closure#0} (cqlite-core/src/storage/read_projection.rs:33)",
+          "share_of_bucket": 1.5392781316348196,
+          "share_of_case": 0.1440707437031149
+        },
+        {
+          "site": "<cqlite_core::schema::CqlType>::parse_with_depth (cqlite-core/src/schema/cql_type_parser.rs:276)",
+          "share_of_bucket": 1.326963906581741,
+          "share_of_case": 0.12419891698544389
+        },
+        {
+          "site": "<cqlite_core::schema::CqlType>::parse_with_depth (cqlite-core/src/schema/cql_type_parser.rs:?)",
+          "share_of_bucket": 1.1146496815286624,
+          "share_of_case": 0.10432709026777287
+        },
+        {
+          "site": "core::ptr::copy_nonoverlapping::<u8> (library/core/src/ptr/mod.rs:551)",
+          "share_of_bucket": 0.9023354564755839,
+          "share_of_case": 0.08445526355010184
+        },
+        {
+          "site": "<cqlite_core::query::select_executor::SelectExecutor>::execute_inner::{closure#0} (cqlite-core/src/query/select_executor/execute.rs:412)",
+          "share_of_bucket": 0.6369426751592356,
+          "share_of_case": 0.059615480153013066
+        },
+        {
+          "site": "<cqlite_core::query::select_executor::SelectExecutor>::execute_inner::{closure#0} (cqlite-core/src/query/select_executor/execute.rs:44)",
+          "share_of_bucket": 0.47770700636942676,
+          "share_of_case": 0.0447116101147598
+        },
+        {
+          "site": "<alloc::string::String>::with_capacity (library/alloc/src/string.rs:494)",
+          "share_of_bucket": 0.42462845010615713,
+          "share_of_case": 0.039743653435342044
+        }
+      ]
+    },
+    "read/clustering_range_bti": {
+      "allocator": [
+        {
+          "site": "<u8 as <[_]>::to_vec_in::ConvertVec>::to_vec::<alloc::alloc::Global> (library/alloc/src/slice.rs:448)",
+          "share_of_bucket": 15.610104861773117,
+          "share_of_case": 3.222632226322263
+        },
+        {
+          "site": "alloc::str::convert_while_ascii (library/alloc/src/str.rs:822)",
+          "share_of_bucket": 3.646329837940896,
+          "share_of_case": 0.7527675276752768
+        },
+        {
+          "site": "core::ptr::copy_nonoverlapping::<u8> (library/core/src/ptr/mod.rs:551)",
+          "share_of_bucket": 3.098188751191611,
+          "share_of_case": 0.6396063960639606
+        },
+        {
+          "site": "<cqlite_core::types::Value>::into_owned::compact (cqlite-core/src/types.rs:1330)",
+          "share_of_bucket": 3.0505243088655862,
+          "share_of_case": 0.6297662976629766
+        },
+        {
+          "site": "core::ptr::drop_glue::<cqlite_core::query::result::QueryResult> (library/core/src/ptr/mod.rs:825)",
+          "share_of_bucket": 2.931363203050524,
+          "share_of_case": 0.6051660516605166
+        },
+        {
+          "site": "cqlite_core::parser::vint::decode_unsigned (cqlite-core/src/parser/vint.rs:57)",
+          "share_of_bucket": 2.430886558627264,
+          "share_of_case": 0.5018450184501845
+        },
+        {
+          "site": "cqlite_core::query::select_executor::limit_pushdown::collect_capped_materialized::<(cqlite_core::types::RowKey, cqlite_core::types::ScanRow), <cqlite_core::query::select_executor::SelectExecutor>::execute_sstable_scan::{closure#0}::{closure#1}> (cqlite-core/src/query/select_executor/limit_pushdown/mod.rs:559)",
+          "share_of_bucket": 1.7159199237368923,
+          "share_of_case": 0.35424354243542433
+        },
+        {
+          "site": "core::ptr::drop_glue::<cqlite_core::schema::Column> (library/core/src/ptr/mod.rs:825)",
+          "share_of_bucket": 1.5014299332697807,
+          "share_of_case": 0.30996309963099633
+        },
+        {
+          "site": "core::ptr::drop_glue::<cqlite_core::query::select_optimizer::SSTablePredicate> (library/core/src/ptr/mod.rs:825)",
+          "share_of_bucket": 1.453765490943756,
+          "share_of_case": 0.3001230012300123
+        },
+        {
+          "site": "cqlite_core::query::select_executor::row_build::build_row_from_scan_cached (cqlite-core/src/query/select_executor/row_build.rs:246)",
+          "share_of_bucket": 1.4299332697807436,
+          "share_of_case": 0.2952029520295203
+        }
+      ],
+      "memcpy": [
+        {
+          "site": "<cqlite_core::storage::sstable::reader::types::SSTableReader>::bti_pull_decompressed_chunk::{closure#0} (cqlite-core/src/storage/sstable/reader/data_access/bti_point.rs:787)",
+          "share_of_bucket": 62.00873362445415,
+          "share_of_case": 4.890528905289053
+        },
+        {
+          "site": "alloc::str::convert_while_ascii (library/alloc/src/str.rs:822)",
+          "share_of_bucket": 4.616344354335621,
+          "share_of_case": 0.3640836408364084
+        },
+        {
+          "site": "<cqlite_core::query::engine::QueryEngine>::execute::{closure#0}::{closure#0} (cqlite-core/src/query/engine/deadline.rs:304)",
+          "share_of_bucket": 4.054897067997505,
+          "share_of_case": 0.3198031980319803
+        },
+        {
+          "site": "<cqlite_core::schema::CqlType>::parse_with_depth (cqlite-core/src/schema/cql_type_parser.rs:276)",
+          "share_of_bucket": 1.1852776044915783,
+          "share_of_case": 0.09348093480934809
+        },
+        {
+          "site": "core::ptr::copy_nonoverlapping::<u8> (library/core/src/ptr/mod.rs:551)",
+          "share_of_bucket": 0.8733624454148472,
+          "share_of_case": 0.06888068880688807
+        },
+        {
+          "site": "cqlite_core::storage::read_projection::with_needed::<<cqlite_core::query::select_executor::SelectExecutor>::execute_inner::{closure#0}>::{closure#0} (cqlite-core/src/storage/read_projection.rs:33)",
+          "share_of_bucket": 0.8733624454148472,
+          "share_of_case": 0.06888068880688807
+        },
+        {
+          "site": "<u8 as <[_]>::to_vec_in::ConvertVec>::to_vec::<alloc::alloc::Global> (library/alloc/src/slice.rs:448)",
+          "share_of_bucket": 0.7485963817841547,
+          "share_of_case": 0.05904059040590406
+        },
+        {
+          "site": "<cqlite_core::query::select_ast::ColumnRef as core::clone::Clone>::clone (cqlite-core/src/query/select_ast.rs:87)",
+          "share_of_bucket": 0.6862133499688085,
+          "share_of_case": 0.05412054120541206
+        },
+        {
+          "site": "<alloc::string::String>::with_capacity (library/alloc/src/string.rs:494)",
+          "share_of_bucket": 0.6238303181534622,
+          "share_of_case": 0.04920049200492005
+        },
+        {
+          "site": "<cqlite_core::schema::CqlType>::parse_with_depth (cqlite-core/src/schema/cql_type_parser.rs:?)",
+          "share_of_bucket": 0.561447286338116,
+          "share_of_case": 0.04428044280442804
+        }
+      ]
+    },
+    "read/clustering_slice": {
+      "allocator": [
+        {
+          "site": "alloc::str::convert_while_ascii (library/alloc/src/str.rs:822)",
+          "share_of_bucket": 17.626827171109202,
+          "share_of_case": 3.9726757424543386
+        },
+        {
+          "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::V5CompressedLegacyParser>::parse_row_data_with_offset_impl (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/row_data.rs:75)",
+          "share_of_bucket": 12.919174548581255,
+          "share_of_case": 2.9116806356281186
+        },
+        {
+          "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::timestamp_policy::TimestampPolicy as cqlite_core::storage::sstable::reader::parsing::row_decoder::partition_driver::SlidingPartitionPolicy>::on_data_row (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/timestamp_policy.rs:267)",
+          "share_of_bucket": 3.0739466895958727,
+          "share_of_case": 0.6927958916719151
+        },
+        {
+          "site": "<u8 as <[_]>::to_vec_in::ConvertVec>::to_vec::<alloc::alloc::Global> (library/alloc/src/slice.rs:448)",
+          "share_of_bucket": 2.063628546861565,
+          "share_of_case": 0.4650937454580689
+        },
+        {
+          "site": "<hashbrown::raw::RawTableInner>::free_buckets::<alloc::alloc::Global> (/rust/deps/hashbrown-0.17.1/src/raw.rs:3114)",
+          "share_of_bucket": 1.0748065348237317,
+          "share_of_case": 0.24223632575941087
+        },
+        {
+          "site": "<alloc::vec::Vec<u8>>::append_elements (library/alloc/src/vec/mod.rs:2932)",
+          "share_of_bucket": 0.9243336199484092,
+          "share_of_case": 0.20832324015309336
+        },
+        {
+          "site": "cqlite_core::query::select_executor::row_build::build_row_from_scan_cached (cqlite-core/src/query/select_executor/row_build.rs:246)",
+          "share_of_bucket": 0.9243336199484092,
+          "share_of_case": 0.20832324015309336
+        },
+        {
+          "site": "cqlite_core::query::select_executor::row_build::build_row_from_scan_cached (cqlite-core/src/query/select_executor/row_build.rs:261)",
+          "share_of_bucket": 0.9028374892519346,
+          "share_of_case": 0.20347851363790515
+        },
+        {
+          "site": "core::ptr::drop_glue::<cqlite_core::types::ScanRow> (library/core/src/ptr/mod.rs:825)",
+          "share_of_bucket": 0.8598452278589854,
+          "share_of_case": 0.1937890606075287
+        },
+        {
+          "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::V5CompressedLegacyParser>::parse_value_from_raw_bytes_reporting (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/raw_value/reporting.rs:544)",
+          "share_of_bucket": 0.6448839208942391,
+          "share_of_case": 0.14534179545564652
+        }
+      ],
+      "memcpy": [
+        {
+          "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::timestamp_policy::TimestampPolicy as cqlite_core::storage::sstable::reader::parsing::row_decoder::partition_driver::SlidingPartitionPolicy>::on_data_row (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/timestamp_policy.rs:267)",
+          "share_of_bucket": 15.100671140939598,
+          "share_of_case": 0.2180126931834698
+        },
+        {
+          "site": "<cqlite_core::storage::sstable::reader::read_at::MmapReadAt as cqlite_core::storage::sstable::reader::read_at::ReadAt>::read_at (cqlite-core/src/storage/sstable/reader/read_at.rs:364)",
+          "share_of_bucket": 10.06711409395973,
+          "share_of_case": 0.14534179545564652
+        },
+        {
+          "site": "alloc::str::convert_while_ascii (library/alloc/src/str.rs:822)",
+          "share_of_bucket": 10.06711409395973,
+          "share_of_case": 0.14534179545564652
+        },
+        {
+          "site": "core::ptr::copy_nonoverlapping::<u8> (library/core/src/ptr/mod.rs:551)",
+          "share_of_bucket": 6.040268456375839,
+          "share_of_case": 0.08720507727338792
+        },
+        {
+          "site": "<cqlite_core::schema::CqlType>::parse_with_depth (cqlite-core/src/schema/cql_type_parser.rs:276)",
+          "share_of_bucket": 5.704697986577181,
+          "share_of_case": 0.0823603507581997
+        },
+        {
+          "site": "<cqlite_core::storage::sstable::reader::types::SSTableReader>::read_compressed_chunk_sync (cqlite-core/src/storage/sstable/reader/scan_stream_windowed_read.rs:265)",
+          "share_of_bucket": 3.6912751677852347,
+          "share_of_case": 0.053291991667070396
+        },
+        {
+          "site": "<cqlite_core::storage::sstable::reader::window_cursor::WindowCursor>::refill_owned (cqlite-core/src/storage/sstable/reader/window_cursor.rs:269)",
+          "share_of_bucket": 3.3557046979865772,
+          "share_of_case": 0.04844726515188218
+        },
+        {
+          "site": "<cqlite_core::schema::CqlType>::parse_with_depth (cqlite-core/src/schema/cql_type_parser.rs:?)",
+          "share_of_bucket": 3.0201342281879193,
+          "share_of_case": 0.04360253863669396
+        },
+        {
+          "site": "<cqlite_core::storage::sstable::reader::types::SSTableReader>::drain_scan_window::{closure#0} (cqlite-core/src/storage/sstable/reader/scan_stream_windowed.rs:978)",
+          "share_of_bucket": 2.0134228187919465,
+          "share_of_case": 0.029068359091129307
+        },
+        {
+          "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::V5CompressedLegacyParser>::parse_row_data_with_offset_impl (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/row_data.rs:828)",
+          "share_of_bucket": 1.6778523489932886,
+          "share_of_case": 0.02422363257594109
+        }
+      ]
+    },
+    "read/full_scan": {
+      "allocator": [
+        {
+          "site": "<hashbrown::raw::RawTableInner>::free_buckets::<alloc::alloc::Global> (/rust/deps/hashbrown-0.17.1/src/raw.rs:3114)",
+          "share_of_bucket": 14.745653573728267,
+          "share_of_case": 4.569034317637669
+        },
+        {
+          "site": "<u8 as <[_]>::to_vec_in::ConvertVec>::to_vec::<alloc::alloc::Global> (library/alloc/src/slice.rs:448)",
+          "share_of_bucket": 10.431423052157115,
+          "share_of_case": 3.232242617717478
+        },
+        {
+          "site": "cqlite_core::query::select_executor::row_build::build_row_from_scan_cached (cqlite-core/src/query/select_executor/row_build.rs:246)",
+          "share_of_bucket": 8.564069542820349,
+          "share_of_case": 2.653631284916201
+        },
+        {
+          "site": "alloc::str::convert_while_ascii (library/alloc/src/str.rs:822)",
+          "share_of_bucket": 5.698647778493239,
+          "share_of_case": 1.7657621707901037
+        },
+        {
+          "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::V5CompressedLegacyParser>::parse_row_data_with_offset_impl (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/row_data.rs:75)",
+          "share_of_bucket": 3.3966516419832584,
+          "share_of_case": 1.0524740622505986
+        },
+        {
+          "site": "<cqlite_core::query::select_executor::row_build::PartitionKeyCache>::columns_for::{closure#1} (cqlite-core/src/query/select_executor/row_build.rs:161)",
+          "share_of_bucket": 3.3322601416613007,
+          "share_of_case": 1.0325219473264167
+        },
+        {
+          "site": "<cqlite_core::types::RowKey>::new (cqlite-core/src/types.rs:1707)",
+          "share_of_bucket": 3.042498390212492,
+          "share_of_case": 0.9427374301675978
+        },
+        {
+          "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::V5CompressedLegacyParser>::parse_partition_header_full (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/row_framing.rs:735)",
+          "share_of_bucket": 2.2376046361880233,
+          "share_of_case": 0.6933359936153233
+        },
+        {
+          "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::V5CompressedLegacyParser>::parse_row_data_with_offset_impl (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/row_data.rs:828)",
+          "share_of_bucket": 2.1249195106245975,
+          "share_of_case": 0.6584197924980048
+        },
+        {
+          "site": "<cqlite_core::query::engine::QueryEngine>::execute::{closure#0}::{closure#0} (cqlite-core/src/query/engine/deadline.rs:304)",
+          "share_of_bucket": 2.1088216355441083,
+          "share_of_case": 0.6534317637669593
+        }
+      ],
+      "memcpy": [
+        {
+          "site": "cqlite_core::storage::sstable::compression::snappy_decompress_raw (cqlite-core/src/storage/sstable/compression.rs:148)",
+          "share_of_bucket": 29.539295392953928,
+          "share_of_case": 0.5436951316839586
+        },
+        {
+          "site": "<cqlite_core::storage::sstable::reader::source::MmapCursor as tokio::io::async_read::AsyncRead>::poll_read (cqlite-core/src/storage/sstable/reader/source.rs:310)",
+          "share_of_bucket": 11.11111111111111,
+          "share_of_case": 0.20450917797286514
+        },
+        {
+          "site": "<cqlite_core::storage::sstable::reader::types::SSTableReader>::stitch_all_chunks_cancellable::{closure#0} (cqlite-core/src/storage/sstable/reader/data_access/mod.rs:444)",
+          "share_of_bucket": 7.8590785907859075,
+          "share_of_case": 0.14465283320031924
+        },
+        {
+          "site": "cqlite_core::storage::sstable::reader::block_io::read_nb_format_chunk_data::{closure#0} (cqlite-core/src/storage/sstable/reader/block_io.rs:512)",
+          "share_of_bucket": 6.504065040650406,
+          "share_of_case": 0.11971268954509177
+        },
+        {
+          "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::V5CompressedLegacyParser>::parse_row_data_with_offset_impl (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/row_data.rs:828)",
+          "share_of_bucket": 2.9810298102981028,
+          "share_of_case": 0.0548683160415004
+        },
+        {
+          "site": "cqlite_core::parser::vint::decode_unsigned (cqlite-core/src/parser/vint.rs:57)",
+          "share_of_bucket": 2.9810298102981028,
+          "share_of_case": 0.0548683160415004
+        },
+        {
+          "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::V5CompressedLegacyParser>::parse_block::{closure#0} (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/block_emit.rs:30)",
+          "share_of_bucket": 1.897018970189702,
+          "share_of_case": 0.034916201117318434
+        },
+        {
+          "site": "<u8 as <[_]>::to_vec_in::ConvertVec>::to_vec::<alloc::alloc::Global> (library/alloc/src/slice.rs:448)",
+          "share_of_bucket": 1.3550135501355014,
+          "share_of_case": 0.024940143655227454
+        },
+        {
+          "site": "<cqlite_core::query::engine::QueryEngine>::execute::{closure#0}::{closure#0} (cqlite-core/src/query/engine/deadline.rs:304)",
+          "share_of_bucket": 1.084010840108401,
+          "share_of_case": 0.019952114924181964
+        },
+        {
+          "site": "core::ptr::copy_nonoverlapping::<u8> (library/core/src/ptr/mod.rs:551)",
+          "share_of_bucket": 0.8130081300813008,
+          "share_of_case": 0.014964086193136472
+        }
+      ]
+    },
+    "read/get_partition_big": {
+      "allocator": [
+        {
+          "site": "core::ptr::drop_glue::<cqlite_core::schema::Column> (library/core/src/ptr/mod.rs:825)",
+          "share_of_bucket": 14.6099116781158,
+          "share_of_case": 5.830233013510868
+        },
+        {
+          "site": "<cqlite_core::schema::Column as <[_]>::to_vec_in::ConvertVec>::to_vec::<alloc::alloc::Global> (library/alloc/src/slice.rs:425)",
+          "share_of_bucket": 13.162414131501473,
+          "share_of_case": 5.252594478167222
+        },
+        {
+          "site": "<cqlite_core::schema::Column as core::clone::Clone>::clone (cqlite-core/src/schema/mod.rs:239)",
+          "share_of_bucket": 9.568204121687929,
+          "share_of_case": 3.818288623457999
+        },
+        {
+          "site": "<cqlite_core::query::engine::QueryEngine>::execute::{closure#0}::{closure#0} (cqlite-core/src/query/engine/deadline.rs:304)",
+          "share_of_bucket": 7.948969578017665,
+          "share_of_case": 3.172116702565107
+        },
+        {
+          "site": "cqlite_core::query::select_executor::row_build::build_row_from_scan_cached (cqlite-core/src/query/select_executor/row_build.rs:246)",
+          "share_of_bucket": 5.912659470068695,
+          "share_of_case": 2.3595065596240454
+        },
+        {
+          "site": "alloc::str::convert_while_ascii (library/alloc/src/str.rs:822)",
+          "share_of_bucket": 2.600588812561335,
+          "share_of_case": 1.0377912668885843
+        },
+        {
+          "site": "<cqlite_core::schema::Column as core::clone::Clone>::clone (cqlite-core/src/schema/mod.rs:243)",
+          "share_of_bucket": 2.5760549558390577,
+          "share_of_case": 1.028000783238692
+        },
+        {
+          "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::RowColumnResolution>::build::{closure#0}::{closure#1} (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/mod.rs:218)",
+          "share_of_bucket": 2.441118743866536,
+          "share_of_case": 0.9741531231642843
+        },
+        {
+          "site": "<alloc::vec::Vec<u8>>::append_elements (library/alloc/src/vec/mod.rs:2932)",
+          "share_of_bucket": 1.9749754661432777,
+          "share_of_case": 0.7881339338163306
+        },
+        {
+          "site": "<cqlite_core::query::select_optimizer::SSTablePredicate as core::clone::Clone>::clone (cqlite-core/src/query/select_optimizer.rs:93)",
+          "share_of_bucket": 1.7051030421982336,
+          "share_of_case": 0.6804386136675151
+        }
+      ],
+      "memcpy": [
+        {
+          "site": "<cqlite_core::storage::sstable::reader::types::SSTableReader>::bti_pull_decompressed_chunk::{closure#0} (cqlite-core/src/storage/sstable/reader/data_access/bti_point.rs:787)",
+          "share_of_bucket": 16.56441717791411,
+          "share_of_case": 0.9252007049148228
+        },
+        {
+          "site": "<cqlite_core::query::engine::QueryEngine>::execute::{closure#0}::{closure#0} (cqlite-core/src/query/engine/deadline.rs:304)",
+          "share_of_bucket": 13.40929009640666,
+          "share_of_case": 0.7489719992167613
+        },
+        {
+          "site": "cqlite_core::storage::read_projection::with_needed::<<cqlite_core::query::select_executor::SelectExecutor>::execute_inner::{closure#0}>::{closure#0} (cqlite-core/src/storage/read_projection.rs:33)",
+          "share_of_bucket": 6.310254163014899,
+          "share_of_case": 0.35245741139612297
+        },
+        {
+          "site": "<cqlite_core::query::select_executor::SelectExecutor>::execute_inner::{closure#0} (cqlite-core/src/query/select_executor/execute.rs:44)",
+          "share_of_bucket": 4.206836108676599,
+          "share_of_case": 0.2349716075974153
+        },
+        {
+          "site": "<cqlite_core::schema::Column as core::clone::Clone>::clone (cqlite-core/src/schema/mod.rs:243)",
+          "share_of_bucket": 2.2787028921998247,
+          "share_of_case": 0.12727628744859995
+        },
+        {
+          "site": "core::ptr::copy_nonoverlapping::<u8> (library/core/src/ptr/mod.rs:551)",
+          "share_of_bucket": 2.2787028921998247,
+          "share_of_case": 0.12727628744859995
+        },
+        {
+          "site": "<cqlite_core::schema::SchemaManager>::find_schema_by_table::{closure#0} (cqlite-core/src/schema/mod.rs:1008)",
+          "share_of_bucket": 1.4899211218229622,
+          "share_of_case": 0.0832191110240846
+        },
+        {
+          "site": "<hashbrown::raw::RawTableInner>::free_buckets::<alloc::alloc::Global> (/rust/deps/hashbrown-0.17.1/src/raw.rs:3114)",
+          "share_of_bucket": 1.4899211218229622,
+          "share_of_case": 0.0832191110240846
+        },
+        {
+          "site": "<cqlite_core::query::engine::QueryEngine>::bounded::<cqlite_core::query::result::QueryResult>::{closure#0} (cqlite-core/src/query/engine/deadline.rs:263)",
+          "share_of_bucket": 1.3146362839614374,
+          "share_of_case": 0.07342862737419228
+        },
+        {
+          "site": "<cqlite_core::query::select_executor::SelectExecutor>::execute_inner::{closure#0} (cqlite-core/src/query/select_executor/execute.rs:53)",
+          "share_of_bucket": 1.3146362839614374,
+          "share_of_case": 0.07342862737419228
+        }
+      ]
+    },
+    "read/get_partition_bti": {
+      "allocator": [
+        {
+          "site": "<cqlite_core::query::engine::QueryEngine>::execute::{closure#0}::{closure#0} (cqlite-core/src/query/engine/deadline.rs:304)",
+          "share_of_bucket": 12.336719883889696,
+          "share_of_case": 4.131829671398017
+        },
+        {
+          "site": "core::ptr::drop_glue::<cqlite_core::schema::Column> (library/core/src/ptr/mod.rs:825)",
+          "share_of_bucket": 8.417997097242381,
+          "share_of_case": 2.819366128718647
+        },
+        {
+          "site": "<cqlite_core::schema::Column as core::clone::Clone>::clone (cqlite-core/src/schema/mod.rs:239)",
+          "share_of_bucket": 7.750362844702467,
+          "share_of_case": 2.5957612288547542
+        },
+        {
+          "site": "alloc::str::convert_while_ascii (library/alloc/src/str.rs:822)",
+          "share_of_bucket": 4.121915820029027,
+          "share_of_case": 1.3805172078553374
+        },
+        {
+          "site": "cqlite_core::query::select_executor::row_build::parse_table_id (cqlite-core/src/query/select_executor/row_build.rs:26)",
+          "share_of_bucket": 2.235123367198839,
+          "share_of_case": 0.7485903169356407
+        },
+        {
+          "site": "<cqlite_core::types::TableId>::new::<alloc::string::String> (cqlite-core/src/types.rs:1786)",
+          "share_of_bucket": 2.0609579100145137,
+          "share_of_case": 0.6902586039276687
+        },
+        {
+          "site": "<u8 as <[_]>::to_vec_in::ConvertVec>::to_vec::<alloc::alloc::Global> (library/alloc/src/slice.rs:448)",
+          "share_of_bucket": 1.9448476052249637,
+          "share_of_case": 0.6513707952556873
+        },
+        {
+          "site": "<cqlite_core::query::select_optimizer::SSTablePredicate as core::clone::Clone>::clone (cqlite-core/src/query/select_optimizer.rs:93)",
+          "share_of_bucket": 1.9158200290275762,
+          "share_of_case": 0.641648843087692
+        },
+        {
+          "site": "<cqlite_core::schema::Column as core::clone::Clone>::clone (cqlite-core/src/schema/mod.rs:243)",
+          "share_of_bucket": 1.9013062409288823,
+          "share_of_case": 0.6367878670036944
+        },
+        {
+          "site": "core::ptr::drop_glue::<cqlite_core::schema::TableSchema> (library/core/src/ptr/mod.rs:825)",
+          "share_of_bucket": 1.8432510885341074,
+          "share_of_case": 0.6173439626677036
+        }
+      ],
+      "memcpy": [
+        {
+          "site": "<cqlite_core::query::engine::QueryEngine>::execute::{closure#0}::{closure#0} (cqlite-core/src/query/engine/deadline.rs:304)",
+          "share_of_bucket": 20.245842371655822,
+          "share_of_case": 1.3610733035193467
+        },
+        {
+          "site": "cqlite_core::storage::read_projection::with_needed::<<cqlite_core::query::select_executor::SelectExecutor>::execute_inner::{closure#0}>::{closure#0} (cqlite-core/src/storage/read_projection.rs:33)",
+          "share_of_bucket": 9.255242227042661,
+          "share_of_case": 0.6222049387517014
+        },
+        {
+          "site": "<cqlite_core::query::select_executor::SelectExecutor>::execute_inner::{closure#0} (cqlite-core/src/query/select_executor/execute.rs:44)",
+          "share_of_bucket": 4.6276211135213305,
+          "share_of_case": 0.3111024693758507
+        },
+        {
+          "site": "<cqlite_core::query::engine::QueryEngine>::execute::{closure#0} (cqlite-core/src/query/engine/deadline.rs:293)",
+          "share_of_bucket": 2.386117136659436,
+          "share_of_case": 0.160412210771923
+        },
+        {
+          "site": "core::ptr::copy_nonoverlapping::<u8> (library/core/src/ptr/mod.rs:551)",
+          "share_of_bucket": 2.0968908170643528,
+          "share_of_case": 0.14096830643593233
+        },
+        {
+          "site": "<cqlite_core::query::select_optimizer::OptimizedQueryPlan as core::clone::Clone>::clone (cqlite-core/src/query/select_optimizer.rs:33)",
+          "share_of_bucket": 2.0245842371655822,
+          "share_of_case": 0.13610733035193467
+        },
+        {
+          "site": "<cqlite_core::query::engine::QueryEngine>::execute_select_query::{closure#0} (cqlite-core/src/query/engine.rs:376)",
+          "share_of_bucket": 1.9522776572668112,
+          "share_of_case": 0.13124635426793702
+        },
+        {
+          "site": "<cqlite_core::schema::SchemaManager>::find_schema_by_table::{closure#0} (cqlite-core/src/schema/mod.rs:1008)",
+          "share_of_bucket": 1.8076644974692697,
+          "share_of_case": 0.12152440209994167
+        },
+        {
+          "site": "<cqlite_core::query::engine::QueryEngine>::bounded::<cqlite_core::query::result::QueryResult>::{closure#0} (cqlite-core/src/query/engine/deadline.rs:263)",
+          "share_of_bucket": 1.735357917570499,
+          "share_of_case": 0.116663426015944
+        },
+        {
+          "site": "<hashbrown::raw::RawTableInner>::free_buckets::<alloc::alloc::Global> (/rust/deps/hashbrown-0.17.1/src/raw.rs:3114)",
+          "share_of_bucket": 1.6630513376717282,
+          "share_of_case": 0.11180244993194634
+        }
+      ]
+    },
+    "read/point_lookup_repeated": {
+      "allocator": [
+        {
+          "site": "<cqlite_core::query::engine::QueryEngine>::execute::{closure#0}::{closure#0} (cqlite-core/src/query/engine/deadline.rs:304)",
+          "share_of_bucket": 12.068716616139744,
+          "share_of_case": 4.095630021555947
+        },
+        {
+          "site": "core::ptr::drop_glue::<cqlite_core::schema::Column> (library/core/src/ptr/mod.rs:825)",
+          "share_of_bucket": 8.546268225783168,
+          "share_of_case": 2.900254752106604
+        },
+        {
+          "site": "<cqlite_core::schema::Column as core::clone::Clone>::clone (cqlite-core/src/schema/mod.rs:239)",
+          "share_of_bucket": 6.727298975025263,
+          "share_of_case": 2.28297080148932
+        },
+        {
+          "site": "alloc::str::convert_while_ascii (library/alloc/src/str.rs:822)",
+          "share_of_bucket": 3.7678648765699436,
+          "share_of_case": 1.2786596119929454
+        },
+        {
+          "site": "<cqlite_core::types::TableId>::new::<alloc::string::String> (cqlite-core/src/types.rs:1786)",
+          "share_of_bucket": 2.30980222318464,
+          "share_of_case": 0.7838526357044876
+        },
+        {
+          "site": "cqlite_core::query::select_executor::row_build::parse_table_id (cqlite-core/src/query/select_executor/row_build.rs:26)",
+          "share_of_bucket": 2.2087483759203117,
+          "share_of_case": 0.7495590828924162
+        },
+        {
+          "site": "<cqlite_core::schema::Column as core::clone::Clone>::clone (cqlite-core/src/schema/mod.rs:243)",
+          "share_of_bucket": 1.9344593619171357,
+          "share_of_case": 0.6564765824025083
+        },
+        {
+          "site": "<cqlite_core::query::select_optimizer::SSTablePredicate as core::clone::Clone>::clone (cqlite-core/src/query/select_optimizer.rs:93)",
+          "share_of_bucket": 1.7612241951782879,
+          "share_of_case": 0.5976876347246718
+        },
+        {
+          "site": "<u8 as <[_]>::to_vec_in::ConvertVec>::to_vec::<alloc::alloc::Global> (library/alloc/src/slice.rs:448)",
+          "share_of_bucket": 1.717915403493576,
+          "share_of_case": 0.5829903978052127
+        },
+        {
+          "site": "core::ptr::drop_glue::<[alloc::string::String]> (library/core/src/ptr/mod.rs:825)",
+          "share_of_bucket": 1.4580626533853038,
+          "share_of_case": 0.49480697628845777
+        }
+      ],
+      "memcpy": [
+        {
+          "site": "<cqlite_core::query::engine::QueryEngine>::execute::{closure#0}::{closure#0} (cqlite-core/src/query/engine/deadline.rs:304)",
+          "share_of_bucket": 17.523680649526387,
+          "share_of_case": 1.2688614540466392
+        },
+        {
+          "site": "cqlite_core::storage::read_projection::with_needed::<<cqlite_core::query::select_executor::SelectExecutor>::execute_inner::{closure#0}>::{closure#0} (cqlite-core/src/storage/read_projection.rs:33)",
+          "share_of_bucket": 8.795669824086604,
+          "share_of_case": 0.6368802665098962
+        },
+        {
+          "site": "<cqlite_core::query::select_executor::SelectExecutor>::execute_inner::{closure#0} (cqlite-core/src/query/select_executor/execute.rs:44)",
+          "share_of_bucket": 5.142083897158322,
+          "share_of_case": 0.37233000195963156
+        },
+        {
+          "site": "<cqlite_core::query::engine::QueryEngine>::execute::{closure#0} (cqlite-core/src/query/engine/deadline.rs:293)",
+          "share_of_bucket": 2.6387009472259813,
+          "share_of_case": 0.19106407995296884
+        },
+        {
+          "site": "core::ptr::copy_nonoverlapping::<u8> (library/core/src/ptr/mod.rs:551)",
+          "share_of_bucket": 2.6387009472259813,
+          "share_of_case": 0.19106407995296884
+        },
+        {
+          "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::V5CompressedLegacyParser>::parse_row_data_with_offset_impl (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/row_data.rs:828)",
+          "share_of_bucket": 1.9621109607577807,
+          "share_of_case": 0.14207329022143836
+        },
+        {
+          "site": "<cqlite_core::query::engine::QueryEngine>::bounded::<cqlite_core::query::result::QueryResult>::{closure#0} (cqlite-core/src/query/engine/deadline.rs:263)",
+          "share_of_bucket": 1.8944519621109608,
+          "share_of_case": 0.13717421124828533
+        },
+        {
+          "site": "core::ptr::drop_glue::<cqlite_core::storage::sstable::version_gate::VersionGates> (library/core/src/ptr/mod.rs:825)",
+          "share_of_bucket": 1.6914749661705006,
+          "share_of_case": 0.12247697432882618
+        },
+        {
+          "site": "<cqlite_core::query::select_optimizer::OptimizedQueryPlan as core::clone::Clone>::clone (cqlite-core/src/query/select_optimizer.rs:33)",
+          "share_of_bucket": 1.5561569688768606,
+          "share_of_case": 0.11267881638252009
+        },
+        {
+          "site": "<cqlite_core::query::engine::QueryEngine>::execute_select_query::{closure#0} (cqlite-core/src/query/engine.rs:376)",
+          "share_of_bucket": 1.4884979702300405,
+          "share_of_case": 0.10777973740936704
+        }
+      ]
+    },
+    "read/scan_partition_dense_stream": {
+      "allocator": [
+        {
+          "site": "alloc::str::convert_while_ascii (library/alloc/src/str.rs:822)",
+          "share_of_bucket": 10.242041254322165,
+          "share_of_case": 4.327237922522794
+        },
+        {
+          "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::RowColumnResolution>::build::{closure#0}::{closure#1} (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/mod.rs:218)",
+          "share_of_bucket": 9.490878740908549,
+          "share_of_case": 4.009873558007153
+        },
+        {
+          "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::V5CompressedLegacyParser>::is_complex_column (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/udt.rs:605)",
+          "share_of_bucket": 5.591987599856921,
+          "share_of_case": 2.362601380283109
+        },
+        {
+          "site": "<u8 as <[_]>::to_vec_in::ConvertVec>::to_vec::<alloc::alloc::Global> (library/alloc/src/slice.rs:448)",
+          "share_of_bucket": 3.398116132109217,
+          "share_of_case": 1.4356959347136165
+        },
+        {
+          "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::RowColumnResolution>::build::{closure#0}::{closure#1} (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/mod.rs:214)",
+          "share_of_bucket": 3.302730416120186,
+          "share_of_case": 1.3953956979497255
+        },
+        {
+          "site": "<alloc::vec::Vec<u8>>::append_elements (library/alloc/src/vec/mod.rs:2932)",
+          "share_of_bucket": 3.2192679146297842,
+          "share_of_case": 1.3601329907813209
+        },
+        {
+          "site": "cqlite_core::query::select_executor::row_build::build_row_from_scan_cached (cqlite-core/src/query/select_executor/row_build.rs:246)",
+          "share_of_bucket": 2.730416120186002,
+          "share_of_case": 1.1535942773663794
+        },
+        {
+          "site": "<cqlite_core::types::RowKey>::new (cqlite-core/src/types.rs:1707)",
+          "share_of_bucket": 1.5142482413258616,
+          "share_of_case": 0.6397662586267694
+        },
+        {
+          "site": "<cqlite_core::query::select_executor::row_build::PartitionKeyCache>::columns_for::{closure#1} (cqlite-core/src/query/select_executor/row_build.rs:161)",
+          "share_of_bucket": 1.2280910933587694,
+          "share_of_case": 0.5188655483350965
+        },
+        {
+          "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::V5CompressedLegacyParser>::parse_row_data_with_offset_impl (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/row_data.rs:75)",
+          "share_of_bucket": 1.2280910933587694,
+          "share_of_case": 0.5188655483350965
+        }
+      ],
+      "memcpy": [
+        {
+          "site": "<cqlite_core::storage::sstable::reader::window_cursor::WindowCursor>::refill_owned (cqlite-core/src/storage/sstable/reader/window_cursor.rs:269)",
+          "share_of_bucket": 9.064327485380117,
+          "share_of_case": 0.15616341746007759
+        },
+        {
+          "site": "<cqlite_core::storage::sstable::reader::read_at::MmapReadAt as cqlite_core::storage::sstable::reader::read_at::ReadAt>::read_at (cqlite-core/src/storage/sstable/reader/read_at.rs:364)",
+          "share_of_bucket": 8.771929824561404,
+          "share_of_case": 0.1511258878645912
+        },
+        {
+          "site": "<cqlite_core::query::result::QueryResultIterator>::next_async::{closure#0} (cqlite-core/src/query/result.rs:351)",
+          "share_of_bucket": 5.847953216374269,
+          "share_of_case": 0.10075059190972747
+        },
+        {
+          "site": "<cqlite_core::query::result::QueryResultIterator>::next_async::{closure#0} (cqlite-core/src/query/result.rs:356)",
+          "share_of_bucket": 3.508771929824561,
+          "share_of_case": 0.06045035514583648
+        },
+        {
+          "site": "<cqlite_core::query::select_executor::SelectExecutor>::execute_streaming_background::{closure#0} (cqlite-core/src/query/select_executor/streaming.rs:342)",
+          "share_of_bucket": 3.508771929824561,
+          "share_of_case": 0.06045035514583648
+        },
+        {
+          "site": "<cqlite_core::storage::sstable::reader::types::SSTableReader>::read_compressed_chunk_sync (cqlite-core/src/storage/sstable/reader/scan_stream_windowed_read.rs:265)",
+          "share_of_bucket": 3.508771929824561,
+          "share_of_case": 0.06045035514583648
+        },
+        {
+          "site": "cqlite_core::parser::vint::decode_unsigned (cqlite-core/src/parser/vint.rs:57)",
+          "share_of_bucket": 3.508771929824561,
+          "share_of_case": 0.06045035514583648
+        },
+        {
+          "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::V5CompressedLegacyParser>::parse_row_data_with_offset_impl (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/row_data.rs:828)",
+          "share_of_bucket": 2.3391812865497075,
+          "share_of_case": 0.04030023676389099
+        },
+        {
+          "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::V5CompressedLegacyParser>::is_complex_column (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/udt.rs:605)",
+          "share_of_bucket": 1.4619883040935673,
+          "share_of_case": 0.02518764797743187
+        },
+        {
+          "site": "<u8 as <[_]>::to_vec_in::ConvertVec>::to_vec::<alloc::alloc::Global> (library/alloc/src/slice.rs:448)",
+          "share_of_bucket": 1.4619883040935673,
+          "share_of_case": 0.02518764797743187
+        }
+      ]
+    },
+    "read/type_heavy": {
+      "allocator": [
+        {
+          "site": "alloc::str::convert_while_ascii (library/alloc/src/str.rs:822)",
+          "share_of_bucket": 13.96446418656302,
+          "share_of_case": 4.947378774466411
+        },
+        {
+          "site": "<u8 as <[_]>::to_vec_in::ConvertVec>::to_vec::<alloc::alloc::Global> (library/alloc/src/slice.rs:448)",
+          "share_of_bucket": 6.718489727928929,
+          "share_of_case": 2.380249827874496
+        },
+        {
+          "site": "<cqlite_core::types::Value>::into_owned::compact (cqlite-core/src/types.rs:1330)",
+          "share_of_bucket": 4.719600222098834,
+          "share_of_case": 1.6720763253663815
+        },
+        {
+          "site": "<cqlite_core::query::engine::QueryEngine>::execute::{closure#0}::{closure#0} (cqlite-core/src/query/engine/deadline.rs:304)",
+          "share_of_bucket": 4.081066074403109,
+          "share_of_case": 1.4458542342874003
+        },
+        {
+          "site": "core::ptr::copy_nonoverlapping::<u8> (library/core/src/ptr/mod.rs:551)",
+          "share_of_bucket": 2.526374236535258,
+          "share_of_case": 0.8950526212255336
+        },
+        {
+          "site": "<hashbrown::raw::RawTableInner>::free_buckets::<alloc::alloc::Global> (/rust/deps/hashbrown-0.17.1/src/raw.rs:3114)",
+          "share_of_bucket": 2.1377012770682953,
+          "share_of_case": 0.7573522179600669
+        },
+        {
+          "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::V5CompressedLegacyParser>::parse_complex_cell_value (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/complex_column.rs:1209)",
+          "share_of_bucket": 1.5685730149916712,
+          "share_of_case": 0.5557194846070621
+        },
+        {
+          "site": "cqlite_core::storage::sstable::reader::parsing::row_decoder::complex_column::read_shape::finish_list::{closure#1} (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/complex_column/read_shape.rs:67)",
+          "share_of_bucket": 1.4158800666296503,
+          "share_of_case": 0.5016228976099144
+        },
+        {
+          "site": "<alloc::boxed::Box<bytes::bytes::Shared> as core::ops::drop::Drop>::drop (library/alloc/src/boxed.rs:1956)",
+          "share_of_bucket": 1.263187118267629,
+          "share_of_case": 0.4475263106127668
+        },
+        {
+          "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::V5CompressedLegacyParser>::extract_collection_element_type (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/complex_column.rs:1531)",
+          "share_of_bucket": 1.0688506385341476,
+          "share_of_case": 0.37867610898003345
+        }
+      ],
+      "memcpy": [
+        {
+          "site": "alloc::str::convert_while_ascii (library/alloc/src/str.rs:822)",
+          "share_of_bucket": 11.904761904761905,
+          "share_of_case": 0.12294678862988098
+        },
+        {
+          "site": "cqlite_core::storage::sstable::compression::snappy_decompress_raw (cqlite-core/src/storage/sstable/compression.rs:148)",
+          "share_of_bucket": 10.0,
+          "share_of_case": 0.10327530244910003
+        },
+        {
+          "site": "core::ptr::copy_nonoverlapping::<u8> (library/core/src/ptr/mod.rs:551)",
+          "share_of_bucket": 7.142857142857143,
+          "share_of_case": 0.07376807317792859
+        },
+        {
+          "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::V5CompressedLegacyParser>::extract_map_types (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/complex_column.rs:1581)",
+          "share_of_bucket": 3.8095238095238093,
+          "share_of_case": 0.039342972361561916
+        },
+        {
+          "site": "<cqlite_core::storage::sstable::reader::source::MmapCursor as tokio::io::async_read::AsyncRead>::poll_read (cqlite-core/src/storage/sstable/reader/source.rs:310)",
+          "share_of_bucket": 3.8095238095238093,
+          "share_of_case": 0.039342972361561916
+        },
+        {
+          "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::V5CompressedLegacyParser>::cell_path_key_allowed_widths (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/complex_column/cell_path_key.rs:819)",
+          "share_of_bucket": 2.857142857142857,
+          "share_of_case": 0.029507229271171435
+        },
+        {
+          "site": "<alloc::vec::Vec<u8>>::append_elements (library/alloc/src/vec/mod.rs:2932)",
+          "share_of_bucket": 1.9047619047619047,
+          "share_of_case": 0.019671486180780958
+        },
+        {
+          "site": "<cqlite_core::storage::sstable::reader::parsing::row_decoder::V5CompressedLegacyParser>::parse_row_data_with_offset_impl (cqlite-core/src/storage/sstable/reader/parsing/row_decoder/row_data.rs:651)",
+          "share_of_bucket": 1.9047619047619047,
+          "share_of_case": 0.019671486180780958
+        },
+        {
+          "site": "<alloc::string::String>::with_capacity (library/alloc/src/string.rs:494)",
+          "share_of_bucket": 1.4285714285714286,
+          "share_of_case": 0.014753614635585718
+        },
+        {
+          "site": "<cqlite_core::query::engine::QueryEngine>::execute::{closure#0}::{closure#0} (cqlite-core/src/query/engine/deadline.rs:304)",
+          "share_of_bucket": 1.4285714285714286,
+          "share_of_case": 0.014753614635585718
+        }
+      ]
+    }
+  },
+  "workload_dir": "/home/dev/projects/machsmith/work/r3-profile/cqlite/A-br/read",
+  "codebase": "cqlite",
+  "commit": "d2ae6d8d8f6dcfc93b2dad889e00f0b4fb8e38e1",
+  "case_filter": null,
+  "branch": true,
+  "case_samples": {
+    "read/clustering_point_bti": 20129,
+    "read/clustering_range_bti": 20325,
+    "read/clustering_slice": 20641,
+    "read/full_scan": 20048,
+    "read/get_partition_big": 20428,
+    "read/get_partition_bti": 20572,
+    "read/point_lookup_repeated": 20412,
+    "read/scan_partition_dense_stream": 19851,
+    "read/type_heavy": 20334
+  }
+}

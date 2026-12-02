@@ -1,0 +1,905 @@
+{
+ "codebase": "arrow-rs",
+ "floor": 3.0,
+ "workloads": {
+  "arrow_reader": {
+   "cases": 47,
+   "groups": [
+    {
+     "confirmed": true,
+     "highest": 15.113865381303283,
+     "kind": "bucket",
+     "lowest": 14.677186722346276,
+     "name": "memcpy",
+     "shares": {
+      "A": 15.113865381303283,
+      "B": 14.995117003307024,
+      "C": 14.677186722346276
+     },
+     "target_case_lowest": {
+      "arrow_array_reader/FixedLenByteArray(2)/byte_stream_split encoded, mandatory, no NULLs": 3.2614573808048926,
+      "arrow_array_reader/FixedLenByteArray(2)/byte_stream_split encoded, optional, no NULLs": 3.7067281052232492,
+      "arrow_array_reader/FixedLenByteArray(2)/plain encoded, mandatory, no NULLs": 45.39046302695232,
+      "arrow_array_reader/FixedLenByteArray(2)/plain encoded, optional, half NULLs": 3.5201754214225582,
+      "arrow_array_reader/FixedLenByteArray(2)/plain encoded, optional, no NULLs": 36.66445329791944,
+      "arrow_array_reader/Int32Array/binary packed increasing value": 6.396455223880597,
+      "arrow_array_reader/Int32Array/binary packed single value": 7.384129689527609,
+      "arrow_array_reader/Int32Array/binary packed skip increasing value": 7.06798386184533,
+      "arrow_array_reader/Int32Array/binary packed skip single value": 8.683834643813011,
+      "arrow_array_reader/Int32Array/binary packed skip stepped increasing value": 3.5796722687472577,
+      "arrow_array_reader/Int32Array/binary packed skip, optional, half NULLs": 3.181651800335215,
+      "arrow_array_reader/Int32Array/binary packed stepped increasing value": 4.0457482274037,
+      "arrow_array_reader/Int32Array/binary packed, mandatory, no NULLs": 3.035959913539006,
+      "arrow_array_reader/Int32Array/binary packed, optional, half NULLs": 3.255410737773526,
+      "arrow_array_reader/Int32Array/binary packed, optional, no NULLs": 3.2857380205431923,
+      "arrow_array_reader/Int32Array/byte_stream_split encoded, mandatory, no NULLs": 3.804862800261798,
+      "arrow_array_reader/Int32Array/byte_stream_split encoded, optional, half NULLs": 3.560460559027405,
+      "arrow_array_reader/Int32Array/byte_stream_split encoded, optional, no NULLs": 4.169343065693431,
+      "arrow_array_reader/Int32Array/dictionary encoded, mandatory, no NULLs": 4.397600416294391,
+      "arrow_array_reader/Int32Array/dictionary encoded, optional, half NULLs": 3.82169367382701,
+      "arrow_array_reader/Int32Array/dictionary encoded, optional, no NULLs": 4.910718672916851,
+      "arrow_array_reader/Int32Array/plain encoded, mandatory, no NULLs": 53.78339242023269,
+      "arrow_array_reader/Int32Array/plain encoded, optional, half NULLs": 5.850377380626491,
+      "arrow_array_reader/Int32Array/plain encoded, optional, no NULLs": 45.77457122215294,
+      "arrow_array_reader/ListArray/StringList/90pct NULLs": 3.928295653363829,
+      "arrow_array_reader/ListArray/StringList/99pct NULLs": 5.0969972844667595,
+      "arrow_array_reader/ListArray/StringList/half NULLs": 5.242763164482182,
+      "arrow_array_reader/ListArray/StringList/no NULLs": 10.004664401100419,
+      "arrow_array_reader/StringArray/const delta byte array encoded, mandatory, no NULLs": 18.657829328914666,
+      "arrow_array_reader/StringArray/const delta length byte array encoded, mandatory, no NULLs": 24.01387125134317,
+      "arrow_array_reader/StringArray/const prefix delta byte array encoded, mandatory, no NULLs": 79.63672057222827,
+      "arrow_array_reader/StringArray/dictionary encoded, mandatory, no NULLs": 54.89073170731707,
+      "arrow_array_reader/StringArray/dictionary encoded, optional, half NULLs": 18.393567147350307,
+      "arrow_array_reader/StringArray/dictionary encoded, optional, no NULLs": 50.806760485922204,
+      "arrow_array_reader/StringArray/plain encoded, mandatory, no NULLs": 21.71651698555252,
+      "arrow_array_reader/StringArray/plain encoded, optional, half NULLs": 12.270750058782037,
+      "arrow_array_reader/StringArray/plain encoded, optional, no NULLs": 23.05152497869047,
+      "arrow_array_reader/struct/Int32Array/plain encoded, mandatory struct, optional data, half NULLs": 5.259477257495848,
+      "arrow_array_reader/struct/Int32Array/plain encoded, mandatory struct, optional data, no NULLs": 49.55436016384543,
+      "arrow_array_reader/struct/Int32Array/plain encoded, optional struct, optional data, half NULLs": 3.476631521718025,
+      "arrow_array_reader/struct/Int32Array/plain encoded, optional struct, optional data, no NULLs": 10.173716600451819
+     },
+     "target_cases": [
+      "arrow_array_reader/FixedLenByteArray(2)/byte_stream_split encoded, mandatory, no NULLs",
+      "arrow_array_reader/FixedLenByteArray(2)/byte_stream_split encoded, optional, no NULLs",
+      "arrow_array_reader/FixedLenByteArray(2)/plain encoded, mandatory, no NULLs",
+      "arrow_array_reader/FixedLenByteArray(2)/plain encoded, optional, half NULLs",
+      "arrow_array_reader/FixedLenByteArray(2)/plain encoded, optional, no NULLs",
+      "arrow_array_reader/Int32Array/binary packed increasing value",
+      "arrow_array_reader/Int32Array/binary packed single value",
+      "arrow_array_reader/Int32Array/binary packed skip increasing value",
+      "arrow_array_reader/Int32Array/binary packed skip single value",
+      "arrow_array_reader/Int32Array/binary packed skip stepped increasing value",
+      "arrow_array_reader/Int32Array/binary packed skip, optional, half NULLs",
+      "arrow_array_reader/Int32Array/binary packed stepped increasing value",
+      "arrow_array_reader/Int32Array/binary packed, mandatory, no NULLs",
+      "arrow_array_reader/Int32Array/binary packed, optional, half NULLs",
+      "arrow_array_reader/Int32Array/binary packed, optional, no NULLs",
+      "arrow_array_reader/Int32Array/byte_stream_split encoded, mandatory, no NULLs",
+      "arrow_array_reader/Int32Array/byte_stream_split encoded, optional, half NULLs",
+      "arrow_array_reader/Int32Array/byte_stream_split encoded, optional, no NULLs",
+      "arrow_array_reader/Int32Array/dictionary encoded, mandatory, no NULLs",
+      "arrow_array_reader/Int32Array/dictionary encoded, optional, half NULLs",
+      "arrow_array_reader/Int32Array/dictionary encoded, optional, no NULLs",
+      "arrow_array_reader/Int32Array/plain encoded, mandatory, no NULLs",
+      "arrow_array_reader/Int32Array/plain encoded, optional, half NULLs",
+      "arrow_array_reader/Int32Array/plain encoded, optional, no NULLs",
+      "arrow_array_reader/ListArray/StringList/90pct NULLs",
+      "arrow_array_reader/ListArray/StringList/99pct NULLs",
+      "arrow_array_reader/ListArray/StringList/half NULLs",
+      "arrow_array_reader/ListArray/StringList/no NULLs",
+      "arrow_array_reader/StringArray/const delta byte array encoded, mandatory, no NULLs",
+      "arrow_array_reader/StringArray/const delta length byte array encoded, mandatory, no NULLs",
+      "arrow_array_reader/StringArray/const prefix delta byte array encoded, mandatory, no NULLs",
+      "arrow_array_reader/StringArray/dictionary encoded, mandatory, no NULLs",
+      "arrow_array_reader/StringArray/dictionary encoded, optional, half NULLs",
+      "arrow_array_reader/StringArray/dictionary encoded, optional, no NULLs",
+      "arrow_array_reader/StringArray/plain encoded, mandatory, no NULLs",
+      "arrow_array_reader/StringArray/plain encoded, optional, half NULLs",
+      "arrow_array_reader/StringArray/plain encoded, optional, no NULLs",
+      "arrow_array_reader/struct/Int32Array/plain encoded, mandatory struct, optional data, half NULLs",
+      "arrow_array_reader/struct/Int32Array/plain encoded, mandatory struct, optional data, no NULLs",
+      "arrow_array_reader/struct/Int32Array/plain encoded, optional struct, optional data, half NULLs",
+      "arrow_array_reader/struct/Int32Array/plain encoded, optional struct, optional data, no NULLs"
+     ]
+    },
+    {
+     "confirmed": true,
+     "highest": 8.313325575672748,
+     "kind": "function",
+     "lowest": 8.207940213678258,
+     "name": "<alloc::vec::Vec<i32> as parquet::arrow::record_reader::buffer::ValuesBuffer>::pad_nulls",
+     "shares": {
+      "A": 8.313325575672748,
+      "B": 8.207940213678258,
+      "C": 8.302515828409792
+     },
+     "target_case_lowest": {
+      "arrow_array_reader/Int32Array/binary packed skip, optional, half NULLs": 39.77090425323786,
+      "arrow_array_reader/Int32Array/binary packed, optional, half NULLs": 49.131799771322264,
+      "arrow_array_reader/Int32Array/byte_stream_split encoded, optional, half NULLs": 54.30482300065321,
+      "arrow_array_reader/Int32Array/dictionary encoded, optional, half NULLs": 55.90285297997598,
+      "arrow_array_reader/Int32Array/plain encoded, optional, half NULLs": 75.65410459804967,
+      "arrow_array_reader/struct/Int32Array/plain encoded, mandatory struct, optional data, half NULLs": 75.29552902621722,
+      "arrow_array_reader/struct/Int32Array/plain encoded, optional struct, optional data, half NULLs": 37.196365119123904
+     },
+     "target_cases": [
+      "arrow_array_reader/Int32Array/binary packed skip, optional, half NULLs",
+      "arrow_array_reader/Int32Array/binary packed, optional, half NULLs",
+      "arrow_array_reader/Int32Array/byte_stream_split encoded, optional, half NULLs",
+      "arrow_array_reader/Int32Array/dictionary encoded, optional, half NULLs",
+      "arrow_array_reader/Int32Array/plain encoded, optional, half NULLs",
+      "arrow_array_reader/struct/Int32Array/plain encoded, mandatory struct, optional data, half NULLs",
+      "arrow_array_reader/struct/Int32Array/plain encoded, optional struct, optional data, half NULLs"
+     ]
+    },
+    {
+     "confirmed": true,
+     "highest": 8.374045929508808,
+     "kind": "function",
+     "lowest": 8.025612447164312,
+     "name": "<parquet::encodings::decoding::DeltaBitPackDecoder<parquet::data_type::Int32Type> as parquet::encodings::decoding::Decoder<parquet::data_type::Int32Type>>::get",
+     "shares": {
+      "A": 8.025612447164312,
+      "B": 8.374045929508808,
+      "C": 8.113400398308041
+     },
+     "target_case_lowest": {
+      "arrow_array_reader/Int32Array/binary packed increasing value": 34.03044627676825,
+      "arrow_array_reader/Int32Array/binary packed single value": 30.098735560412113,
+      "arrow_array_reader/Int32Array/binary packed skip increasing value": 29.965039799324497,
+      "arrow_array_reader/Int32Array/binary packed skip single value": 24.793720791557462,
+      "arrow_array_reader/Int32Array/binary packed skip stepped increasing value": 25.09204326510368,
+      "arrow_array_reader/Int32Array/binary packed skip, mandatory, no NULLs": 28.360607255520506,
+      "arrow_array_reader/Int32Array/binary packed skip, optional, half NULLs": 13.108058643342902,
+      "arrow_array_reader/Int32Array/binary packed skip, optional, no NULLs": 28.294168211522727,
+      "arrow_array_reader/Int32Array/binary packed stepped increasing value": 39.317552426338914,
+      "arrow_array_reader/Int32Array/binary packed, mandatory, no NULLs": 42.21315136033155,
+      "arrow_array_reader/Int32Array/binary packed, optional, half NULLs": 16.227231057435528,
+      "arrow_array_reader/Int32Array/binary packed, optional, no NULLs": 45.62123461101895,
+      "arrow_array_reader/StringArray/const delta length byte array encoded, mandatory, no NULLs": 3.778736897736281
+     },
+     "target_cases": [
+      "arrow_array_reader/Int32Array/binary packed increasing value",
+      "arrow_array_reader/Int32Array/binary packed single value",
+      "arrow_array_reader/Int32Array/binary packed skip increasing value",
+      "arrow_array_reader/Int32Array/binary packed skip single value",
+      "arrow_array_reader/Int32Array/binary packed skip stepped increasing value",
+      "arrow_array_reader/Int32Array/binary packed skip, mandatory, no NULLs",
+      "arrow_array_reader/Int32Array/binary packed skip, optional, half NULLs",
+      "arrow_array_reader/Int32Array/binary packed skip, optional, no NULLs",
+      "arrow_array_reader/Int32Array/binary packed stepped increasing value",
+      "arrow_array_reader/Int32Array/binary packed, mandatory, no NULLs",
+      "arrow_array_reader/Int32Array/binary packed, optional, half NULLs",
+      "arrow_array_reader/Int32Array/binary packed, optional, no NULLs",
+      "arrow_array_reader/StringArray/const delta length byte array encoded, mandatory, no NULLs"
+     ]
+    },
+    {
+     "confirmed": true,
+     "highest": 5.409195617865779,
+     "kind": "function",
+     "lowest": 5.157576189418357,
+     "name": "<parquet::util::bit_util::BitReader>::get_batch::<i32>",
+     "shares": {
+      "A": 5.409195617865779,
+      "B": 5.157576189418357,
+      "C": 5.242550183619095
+     },
+     "target_case_lowest": {
+      "arrow_array_reader/Int32Array/binary packed increasing value": 24.654850746268657,
+      "arrow_array_reader/Int32Array/binary packed single value": 22.67015298157977,
+      "arrow_array_reader/Int32Array/binary packed skip increasing value": 19.01323479506806,
+      "arrow_array_reader/Int32Array/binary packed skip single value": 20.37559331361354,
+      "arrow_array_reader/Int32Array/binary packed skip stepped increasing value": 17.69519848915511,
+      "arrow_array_reader/Int32Array/binary packed skip, mandatory, no NULLs": 12.617806197737334,
+      "arrow_array_reader/Int32Array/binary packed skip, optional, half NULLs": 6.6127553309791836,
+      "arrow_array_reader/Int32Array/binary packed skip, optional, no NULLs": 12.766878955813015,
+      "arrow_array_reader/Int32Array/binary packed stepped increasing value": 16.5396169917116,
+      "arrow_array_reader/Int32Array/binary packed, mandatory, no NULLs": 12.164374430208508,
+      "arrow_array_reader/Int32Array/binary packed, optional, half NULLs": 5.050289723067382,
+      "arrow_array_reader/Int32Array/binary packed, optional, no NULLs": 11.853036083839266,
+      "arrow_array_reader/Int32Array/dictionary encoded, mandatory, no NULLs": 11.943067484662576,
+      "arrow_array_reader/Int32Array/dictionary encoded, optional, half NULLs": 3.6709121393064095,
+      "arrow_array_reader/Int32Array/dictionary encoded, optional, no NULLs": 10.93291476148229,
+      "arrow_array_reader/StringArray/const delta byte array encoded, mandatory, no NULLs": 3.1034650811443054,
+      "arrow_array_reader/StringArray/const delta length byte array encoded, mandatory, no NULLs": 3.8947294855282992
+     },
+     "target_cases": [
+      "arrow_array_reader/Int32Array/binary packed increasing value",
+      "arrow_array_reader/Int32Array/binary packed single value",
+      "arrow_array_reader/Int32Array/binary packed skip increasing value",
+      "arrow_array_reader/Int32Array/binary packed skip single value",
+      "arrow_array_reader/Int32Array/binary packed skip stepped increasing value",
+      "arrow_array_reader/Int32Array/binary packed skip, mandatory, no NULLs",
+      "arrow_array_reader/Int32Array/binary packed skip, optional, half NULLs",
+      "arrow_array_reader/Int32Array/binary packed skip, optional, no NULLs",
+      "arrow_array_reader/Int32Array/binary packed stepped increasing value",
+      "arrow_array_reader/Int32Array/binary packed, mandatory, no NULLs",
+      "arrow_array_reader/Int32Array/binary packed, optional, half NULLs",
+      "arrow_array_reader/Int32Array/binary packed, optional, no NULLs",
+      "arrow_array_reader/Int32Array/dictionary encoded, mandatory, no NULLs",
+      "arrow_array_reader/Int32Array/dictionary encoded, optional, half NULLs",
+      "arrow_array_reader/Int32Array/dictionary encoded, optional, no NULLs",
+      "arrow_array_reader/StringArray/const delta byte array encoded, mandatory, no NULLs",
+      "arrow_array_reader/StringArray/const delta length byte array encoded, mandatory, no NULLs"
+     ]
+    },
+    {
+     "confirmed": true,
+     "highest": 4.972713898307926,
+     "kind": "function",
+     "lowest": 4.878298682912037,
+     "name": "<arrow_buffer::buffer::boolean::BooleanBuffer as core::convert::From<&[bool]>>::from",
+     "shares": {
+      "A": 4.904989635824197,
+      "B": 4.972713898307926,
+      "C": 4.878298682912037
+     },
+     "target_case_lowest": {
+      "arrow_array_reader/BooleanArray/plain encoded, mandatory, no NULLs": 84.37258515128099,
+      "arrow_array_reader/BooleanArray/plain encoded, optional, half NULLs": 64.23985644502044,
+      "arrow_array_reader/BooleanArray/plain encoded, optional, no NULLs": 83.51566458997824
+     },
+     "target_cases": [
+      "arrow_array_reader/BooleanArray/plain encoded, mandatory, no NULLs",
+      "arrow_array_reader/BooleanArray/plain encoded, optional, half NULLs",
+      "arrow_array_reader/BooleanArray/plain encoded, optional, no NULLs"
+     ]
+    },
+    {
+     "confirmed": true,
+     "highest": 4.3480256346847845,
+     "kind": "function",
+     "lowest": 4.335530346617596,
+     "name": "<parquet::encodings::decoding::byte_stream_split_decoder::ByteStreamSplitDecoder<parquet::data_type::Int32Type> as parquet::encodings::decoding::Decoder<parquet::data_type::Int32Type>>::get",
+     "shares": {
+      "A": 4.346555550450911,
+      "B": 4.3480256346847845,
+      "C": 4.335530346617596
+     },
+     "target_case_lowest": {
+      "arrow_array_reader/Int32Array/byte_stream_split encoded, mandatory, no NULLs": 89.15924114688028,
+      "arrow_array_reader/Int32Array/byte_stream_split encoded, optional, half NULLs": 28.413828115084595,
+      "arrow_array_reader/Int32Array/byte_stream_split encoded, optional, no NULLs": 86.29975669099757
+     },
+     "target_cases": [
+      "arrow_array_reader/Int32Array/byte_stream_split encoded, mandatory, no NULLs",
+      "arrow_array_reader/Int32Array/byte_stream_split encoded, optional, half NULLs",
+      "arrow_array_reader/Int32Array/byte_stream_split encoded, optional, no NULLs"
+     ]
+    },
+    {
+     "confirmed": true,
+     "highest": 4.224169958637698,
+     "kind": "function",
+     "lowest": 4.1477630743307845,
+     "name": "<parquet::arrow::array_reader::fixed_len_byte_array::ValueDecoder as parquet::column::reader::decoder::ColumnValueDecoder>::read",
+     "shares": {
+      "A": 4.224169958637698,
+      "B": 4.184455724003806,
+      "C": 4.1477630743307845
+     },
+     "target_case_lowest": {
+      "arrow_array_reader/FixedLenByteArray(2)/byte_stream_split encoded, mandatory, no NULLs": 88.94722869531873,
+      "arrow_array_reader/FixedLenByteArray(2)/byte_stream_split encoded, optional, half NULLs": 20.392197767810575,
+      "arrow_array_reader/FixedLenByteArray(2)/byte_stream_split encoded, optional, no NULLs": 85.47922867611666
+     },
+     "target_cases": [
+      "arrow_array_reader/FixedLenByteArray(2)/byte_stream_split encoded, mandatory, no NULLs",
+      "arrow_array_reader/FixedLenByteArray(2)/byte_stream_split encoded, optional, half NULLs",
+      "arrow_array_reader/FixedLenByteArray(2)/byte_stream_split encoded, optional, no NULLs"
+     ]
+    },
+    {
+     "confirmed": true,
+     "highest": 3.170403580858927,
+     "kind": "function",
+     "lowest": 3.0844611728413174,
+     "name": "<parquet::arrow::array_reader::fixed_len_byte_array::FixedLenByteArrayBuffer as parquet::arrow::record_reader::buffer::ValuesBuffer>::pad_nulls",
+     "shares": {
+      "A": 3.170403580858927,
+      "B": 3.0844611728413174,
+      "C": 3.1427632755174124
+     },
+     "target_case_lowest": {
+      "arrow_array_reader/FixedLenByteArray(2)/byte_stream_split encoded, optional, half NULLs": 64.92646291853552,
+      "arrow_array_reader/FixedLenByteArray(2)/plain encoded, optional, half NULLs": 82.74503269063
+     },
+     "target_cases": [
+      "arrow_array_reader/FixedLenByteArray(2)/byte_stream_split encoded, optional, half NULLs",
+      "arrow_array_reader/FixedLenByteArray(2)/plain encoded, optional, half NULLs"
+     ]
+    }
+   ]
+  },
+  "arrow_writer": {
+   "cases": 29,
+   "groups": [
+    {
+     "confirmed": true,
+     "highest": 10.496695558347708,
+     "kind": "function",
+     "lowest": 10.033318072714296,
+     "name": "<core::iter::adapters::map::Map<core::iter::adapters::map::Map<core::ops::range::Range<usize>, parquet::arrow::arrow_writer::levels::expand_typed_ree<arrow_array::types::Int32Type>::{closure#0}>, <arrow_array::array::primitive_array::PrimitiveArray<arrow_array::types::Int32Type> as core::iter::traits::collect::FromIterator<i32>>::from_iter<core::iter::adapters::map::Map<core::ops::range::Range<usize>, parquet::arrow::arrow_writer::levels::expand_typed_ree<arrow_array::types::Int32Type>::{closure#0}>>::{closure#0}> as core::iter::traits::iterator::Iterator>::fold::<(), core::iter::traits::iterator::Iterator::for_each::call<i32, <alloc::vec::Vec<i32>>::extend_trusted<core::iter::adapters::map::Map<core::iter::adapters::map::Map<core::ops::range::Range<usize>, parquet::arrow::arrow_writer::levels::expand_typed_ree<arrow_array::types::Int32Type>::{closure#0}>, <arrow_array::array::primitive_array::PrimitiveArray<arrow_array::types::Int32Type> as core::iter::traits::collect::FromIterator<i32>>::from_iter<core::iter::adapters::map::Map<core::ops::range::Range<usize>, parquet::arrow::arrow_writer::levels::expand_typed_ree<arrow_array::types::Int32Type>::{closure#0}>>::{closure#0}>>::{closure#0}>::{closure#0}>",
+     "shares": {
+      "A": 10.395117676388105,
+      "B": 10.496695558347708,
+      "C": 10.033318072714296
+     },
+     "target_case_lowest": {
+      "bool_ree/default": 62.422252116799875,
+      "fixed_size_binary_ree/default": 25.650115188765056,
+      "int32_ree/default": 47.49398696982198,
+      "int32_ree_95pct_null/default": 72.35240193634507,
+      "string_ree/default": 16.71111860761762,
+      "string_ree_95pct_null/default": 63.30415541310078
+     },
+     "target_cases": [
+      "bool_ree/default",
+      "fixed_size_binary_ree/default",
+      "int32_ree/default",
+      "int32_ree_95pct_null/default",
+      "string_ree/default",
+      "string_ree_95pct_null/default"
+     ]
+    },
+    {
+     "confirmed": true,
+     "highest": 9.082806255368387,
+     "kind": "function",
+     "lowest": 8.99356319797368,
+     "name": "rand_chacha::guts::refill_wide::impl_avx2",
+     "shares": {
+      "A": 8.99356319797368,
+      "B": 9.082806255368387,
+      "C": 9.065176458708113
+     },
+     "target_case_lowest": {
+      "bool/default": 8.816204812588234,
+      "bool_non_null/default": 8.768487168557941,
+      "bool_ree/default": 8.624675179747157,
+      "decimal/default": 9.360866306567079,
+      "fixed_size_binary_ree/default": 8.95143703276282,
+      "float_with_nans/default": 8.955272876487484,
+      "fsb/default": 8.632737665274332,
+      "int32_ree/default": 8.686006958768905,
+      "int32_ree_95pct_null/default": 8.70165413292455,
+      "large_string_non_null/default": 8.724132917629195,
+      "list_nested/default": 8.793291834977817,
+      "list_primitive/default": 8.998717895694611,
+      "list_primitive_non_null/default": 9.146372039380212,
+      "list_primitive_sparse_99pct_null/default": 8.757246607632032,
+      "list_struct_with_list/default": 8.995267384529129,
+      "primitive/default": 8.423772609819121,
+      "primitive_all_null/default": 8.59701021575356,
+      "primitive_non_null/default": 8.604616459980994,
+      "primitive_sparse_99pct_null/default": 8.714351462443066,
+      "short_string_non_null/default": 8.355865678150893,
+      "string/default": 9.08692513920396,
+      "string_and_binary_view/default": 8.695106058940823,
+      "string_dictionary/default": 8.69144238111357,
+      "string_non_null/default": 9.108323036992196,
+      "string_ree/default": 10.714461471835907,
+      "string_ree_95pct_null/default": 8.916893291893292,
+      "struct_all_null/default": 8.874891258820117,
+      "struct_non_null/default": 8.677128965484043,
+      "struct_sparse_99pct_null/default": 8.401147253442137
+     },
+     "target_cases": [
+      "bool/default",
+      "bool_non_null/default",
+      "bool_ree/default",
+      "decimal/default",
+      "fixed_size_binary_ree/default",
+      "float_with_nans/default",
+      "fsb/default",
+      "int32_ree/default",
+      "int32_ree_95pct_null/default",
+      "large_string_non_null/default",
+      "list_nested/default",
+      "list_primitive/default",
+      "list_primitive_non_null/default",
+      "list_primitive_sparse_99pct_null/default",
+      "list_struct_with_list/default",
+      "primitive/default",
+      "primitive_all_null/default",
+      "primitive_non_null/default",
+      "primitive_sparse_99pct_null/default",
+      "short_string_non_null/default",
+      "string/default",
+      "string_and_binary_view/default",
+      "string_dictionary/default",
+      "string_non_null/default",
+      "string_ree/default",
+      "string_ree_95pct_null/default",
+      "struct_all_null/default",
+      "struct_non_null/default",
+      "struct_sparse_99pct_null/default"
+     ]
+    },
+    {
+     "confirmed": true,
+     "highest": 8.199853961997517,
+     "kind": "bucket",
+     "lowest": 7.91129473064009,
+     "name": "memcpy",
+     "shares": {
+      "A": 8.199853961997517,
+      "B": 7.91129473064009,
+      "C": 8.098878599789982
+     },
+     "target_case_lowest": {
+      "decimal/default": 5.158555811128628,
+      "fixed_size_binary_ree/default": 4.010210593490747,
+      "fsb/default": 10.891617725573946,
+      "large_string_non_null/default": 3.8196856372065975,
+      "list_primitive/default": 14.020046184837616,
+      "list_primitive_non_null/default": 19.255984272563893,
+      "list_primitive_sparse_99pct_null/default": 3.896073043450717,
+      "list_struct_with_list/default": 3.025081213000676,
+      "primitive_all_null/default": 11.604847594564818,
+      "primitive_non_null/default": 3.666528146277531,
+      "short_string_non_null/default": 6.886512468144134,
+      "string/default": 28.32670488783293,
+      "string_and_binary_view/default": 3.6960885500898017,
+      "string_dictionary/default": 25.17284889549556,
+      "string_non_null/default": 31.905373370209404,
+      "string_ree/default": 25.497780533656165,
+      "struct_all_null/default": 11.213691143719101,
+      "struct_sparse_99pct_null/default": 3.4803375258716764
+     },
+     "target_cases": [
+      "decimal/default",
+      "fixed_size_binary_ree/default",
+      "fsb/default",
+      "large_string_non_null/default",
+      "list_primitive/default",
+      "list_primitive_non_null/default",
+      "list_primitive_sparse_99pct_null/default",
+      "list_struct_with_list/default",
+      "primitive_all_null/default",
+      "primitive_non_null/default",
+      "short_string_non_null/default",
+      "string/default",
+      "string_and_binary_view/default",
+      "string_dictionary/default",
+      "string_non_null/default",
+      "string_ree/default",
+      "struct_all_null/default",
+      "struct_sparse_99pct_null/default"
+     ]
+    },
+    {
+     "confirmed": true,
+     "highest": 7.882445641757353,
+     "kind": "function",
+     "lowest": 7.760025497628147,
+     "name": "<alloc::vec::Vec<u8> as alloc::vec::spec_from_iter_nested::SpecFromIterNested<u8, core::iter::adapters::take::Take<rand::distr::distribution::Iter<&rand::distr::other::Alphanumeric, &mut rand::rngs::std::StdRng, u8>>>>::from_iter",
+     "shares": {
+      "A": 7.760025497628147,
+      "B": 7.882445641757353,
+      "C": 7.8812587684737165
+     },
+     "target_case_lowest": {
+      "bool/default": 7.472677378931841,
+      "bool_non_null/default": 7.765616078106528,
+      "bool_ree/default": 7.531437399953809,
+      "decimal/default": 8.304689047975947,
+      "fixed_size_binary_ree/default": 8.031759795295537,
+      "float_with_nans/default": 7.437213595219975,
+      "fsb/default": 7.466002952168588,
+      "int32_ree/default": 7.415681359995641,
+      "int32_ree_95pct_null/default": 7.448484263992028,
+      "large_string_non_null/default": 7.493867406881415,
+      "list_nested/default": 7.651433798671598,
+      "list_primitive/default": 7.712212777805074,
+      "list_primitive_non_null/default": 7.995553846925302,
+      "list_primitive_sparse_99pct_null/default": 7.474600296164902,
+      "list_struct_with_list/default": 7.493404948071393,
+      "primitive/default": 7.403629292550945,
+      "primitive_all_null/default": 7.498134594929273,
+      "primitive_non_null/default": 7.442254981268702,
+      "primitive_sparse_99pct_null/default": 7.495516655822,
+      "short_string_non_null/default": 7.42846543436885,
+      "string/default": 8.04107914536095,
+      "string_and_binary_view/default": 7.463377871284797,
+      "string_dictionary/default": 7.492541308164021,
+      "string_non_null/default": 7.824666440008956,
+      "string_ree/default": 9.43351691581432,
+      "string_ree_95pct_null/default": 7.513531745394388,
+      "struct_all_null/default": 7.485271121921941,
+      "struct_non_null/default": 7.453683757001293,
+      "struct_sparse_99pct_null/default": 7.0416067570517695
+     },
+     "target_cases": [
+      "bool/default",
+      "bool_non_null/default",
+      "bool_ree/default",
+      "decimal/default",
+      "fixed_size_binary_ree/default",
+      "float_with_nans/default",
+      "fsb/default",
+      "int32_ree/default",
+      "int32_ree_95pct_null/default",
+      "large_string_non_null/default",
+      "list_nested/default",
+      "list_primitive/default",
+      "list_primitive_non_null/default",
+      "list_primitive_sparse_99pct_null/default",
+      "list_struct_with_list/default",
+      "primitive/default",
+      "primitive_all_null/default",
+      "primitive_non_null/default",
+      "primitive_sparse_99pct_null/default",
+      "short_string_non_null/default",
+      "string/default",
+      "string_and_binary_view/default",
+      "string_dictionary/default",
+      "string_non_null/default",
+      "string_ree/default",
+      "string_ree_95pct_null/default",
+      "struct_all_null/default",
+      "struct_non_null/default",
+      "struct_sparse_99pct_null/default"
+     ]
+    },
+    {
+     "confirmed": true,
+     "highest": 6.415287745526049,
+     "kind": "function",
+     "lowest": 6.2284533518757,
+     "name": "__bcmp_ifunc_target",
+     "shares": {
+      "A": 6.2284533518757,
+      "B": 6.415287745526049,
+      "C": 6.3753647089391485
+     },
+     "target_case_lowest": {
+      "fixed_size_binary_ree/default": 7.774516060412678,
+      "fsb/default": 5.710324795352522,
+      "large_string_non_null/default": 36.71792966415198,
+      "list_primitive/default": 14.30332106373299,
+      "list_primitive_non_null/default": 13.34277644424465,
+      "short_string_non_null/default": 16.19236411211989,
+      "string/default": 21.550937571948733,
+      "string_and_binary_view/default": 7.256543833296046,
+      "string_dictionary/default": 23.843083227356225,
+      "string_non_null/default": 24.8306286434536,
+      "string_ree/default": 9.124704956726987
+     },
+     "target_cases": [
+      "fixed_size_binary_ree/default",
+      "fsb/default",
+      "large_string_non_null/default",
+      "list_primitive/default",
+      "list_primitive_non_null/default",
+      "short_string_non_null/default",
+      "string/default",
+      "string_and_binary_view/default",
+      "string_dictionary/default",
+      "string_non_null/default",
+      "string_ree/default"
+     ]
+    },
+    {
+     "confirmed": true,
+     "highest": 3.3601388204199125,
+     "kind": "function",
+     "lowest": 3.337975878640742,
+     "name": "<parquet::column::writer::GenericColumnWriter<parquet::column::writer::encoder::ColumnValueEncoderImpl<parquet::data_type::Int32Type>>>::write_mini_batch",
+     "shares": {
+      "A": 3.3601388204199125,
+      "B": 3.337975878640742,
+      "C": 3.3472380832435564
+     },
+     "target_case_lowest": {
+      "list_nested/default": 25.57928648132681,
+      "list_primitive/default": 7.006079655899748,
+      "list_primitive_non_null/default": 5.56772026008324,
+      "list_primitive_sparse_99pct_null/default": 9.104446709562337,
+      "list_struct_with_list/default": 19.453224643708758,
+      "primitive/default": 6.490206636602275,
+      "primitive_sparse_99pct_null/default": 9.842414204642326,
+      "struct_sparse_99pct_null/default": 8.672152003553173
+     },
+     "target_cases": [
+      "list_nested/default",
+      "list_primitive/default",
+      "list_primitive_non_null/default",
+      "list_primitive_sparse_99pct_null/default",
+      "list_struct_with_list/default",
+      "primitive/default",
+      "primitive_sparse_99pct_null/default",
+      "struct_sparse_99pct_null/default"
+     ]
+    },
+    {
+     "confirmed": false,
+     "highest": 3.1173927374203427,
+     "kind": "function",
+     "lowest": 2.996585528604184,
+     "name": "<parquet::arrow::arrow_writer::byte_array::ByteArrayEncoder as parquet::column::writer::encoder::ColumnValueEncoder>::write_gather",
+     "shares": {
+      "A": 3.11159877885698,
+      "B": 2.996585528604184,
+      "C": 3.1173927374203427
+     },
+     "target_case_lowest": {
+      "list_primitive/default": 3.9883652139617434,
+      "list_primitive_non_null/default": 7.034834901059381,
+      "short_string_non_null/default": 32.691000679646585,
+      "string/default": 12.105090990479141,
+      "string_and_binary_view/default": 13.676186588371984,
+      "string_non_null/default": 12.539510075069142,
+      "string_ree/default": 5.179266068586006
+     },
+     "target_cases": [
+      "list_primitive/default",
+      "list_primitive_non_null/default",
+      "short_string_non_null/default",
+      "string/default",
+      "string_and_binary_view/default",
+      "string_non_null/default",
+      "string_ree/default"
+     ]
+    }
+   ]
+  },
+  "metadata": {
+   "cases": 16,
+   "groups": [
+    {
+     "confirmed": true,
+     "highest": 26.927632151323657,
+     "kind": "function",
+     "lowest": 26.163540369447905,
+     "name": "parquet::file::metadata::thrift::read_row_group",
+     "shares": {
+      "A": 26.927632151323657,
+      "B": 26.664245740329935,
+      "C": 26.163540369447905
+     },
+     "target_case_lowest": {
+      "decode metadata (wide) with schema": 33.80989720399153,
+      "decode metadata (wide) with skip PES": 42.27441106673612,
+      "decode metadata (wide) with skip all stats": 23.46663504580085,
+      "decode metadata (wide) with skip column stats": 18.680110915049156,
+      "decode metadata (wide) with skip size stats": 36.90213093813994,
+      "decode metadata (wide) with stats mask": 46.538751687445405,
+      "decode metadata with schema": 25.469551505957966,
+      "decode metadata with skip PES": 18.89926378164841,
+      "decode metadata with skip column stats": 9.139601254120105,
+      "decode metadata with stats mask": 18.914053543053683,
+      "decode parquet metadata": 14.466921487809502,
+      "decode parquet metadata (wide)": 31.919011463450946,
+      "decode parquet metadata no path_in_schema (wide)": 33.18777292576419,
+      "decode parquet metadata w/ size stats (wide)": 40.37106052013287,
+      "open(default)": 14.637198092405518
+     },
+     "target_cases": [
+      "decode metadata (wide) with schema",
+      "decode metadata (wide) with skip PES",
+      "decode metadata (wide) with skip all stats",
+      "decode metadata (wide) with skip column stats",
+      "decode metadata (wide) with skip size stats",
+      "decode metadata (wide) with stats mask",
+      "decode metadata with schema",
+      "decode metadata with skip PES",
+      "decode metadata with skip column stats",
+      "decode metadata with stats mask",
+      "decode parquet metadata",
+      "decode parquet metadata (wide)",
+      "decode parquet metadata no path_in_schema (wide)",
+      "decode parquet metadata w/ size stats (wide)",
+      "open(default)"
+     ]
+    },
+    {
+     "confirmed": true,
+     "highest": 14.528310633641775,
+     "kind": "bucket",
+     "lowest": 12.707814445828145,
+     "name": "memcpy",
+     "shares": {
+      "A": 14.528310633641775,
+      "B": 14.40463714014592,
+      "C": 12.707814445828145
+     },
+     "target_case_lowest": {
+      "decode metadata (wide) with schema": 18.074116954278242,
+      "decode metadata (wide) with skip PES": 21.253689876714706,
+      "decode metadata (wide) with skip all stats": 11.6262961469673,
+      "decode metadata (wide) with skip column stats": 14.151158525098898,
+      "decode metadata (wide) with skip size stats": 11.087839463368383,
+      "decode metadata (wide) with stats mask": 22.254427062653857,
+      "decode metadata with schema": 13.048961936011509,
+      "decode metadata with skip PES": 10.18634903533449,
+      "decode metadata with skip column stats": 8.127662995417639,
+      "decode metadata with stats mask": 8.823118107719354,
+      "decode parquet metadata": 7.514651174642002,
+      "decode parquet metadata (wide)": 16.189121322932678,
+      "decode parquet metadata no path_in_schema (wide)": 14.275481482228791,
+      "decode parquet metadata w/ size stats (wide)": 10.755533950867338,
+      "open(default)": 7.940140845070423,
+      "open(page index)": 4.142910293925407
+     },
+     "target_cases": [
+      "decode metadata (wide) with schema",
+      "decode metadata (wide) with skip PES",
+      "decode metadata (wide) with skip all stats",
+      "decode metadata (wide) with skip column stats",
+      "decode metadata (wide) with skip size stats",
+      "decode metadata (wide) with stats mask",
+      "decode metadata with schema",
+      "decode metadata with skip PES",
+      "decode metadata with skip column stats",
+      "decode metadata with stats mask",
+      "decode parquet metadata",
+      "decode parquet metadata (wide)",
+      "decode parquet metadata no path_in_schema (wide)",
+      "decode parquet metadata w/ size stats (wide)",
+      "open(default)",
+      "open(page index)"
+     ]
+    },
+    {
+     "confirmed": true,
+     "highest": 8.449597379880347,
+     "kind": "bucket",
+     "lowest": 8.214055963995476,
+     "name": "allocator",
+     "shares": {
+      "A": 8.214055963995476,
+      "B": 8.449597379880347,
+      "C": 8.337030406807804
+     },
+     "target_case_lowest": {
+      "decode metadata (wide) with schema": 6.124146947831341,
+      "decode metadata (wide) with skip column stats": 8.460158039281783,
+      "decode metadata with schema": 10.440909363086565,
+      "decode metadata with skip PES": 11.92620056497175,
+      "decode metadata with skip column stats": 14.255492761945057,
+      "decode metadata with stats mask": 12.501759961381419,
+      "decode parquet metadata": 13.596871409276917,
+      "decode parquet metadata (wide)": 6.881999675377374,
+      "decode parquet metadata no path_in_schema (wide)": 7.129669797520203,
+      "decode parquet metadata w/ size stats (wide)": 11.08939813648955,
+      "open(default)": 12.646530947130916,
+      "open(page index)": 3.2605207205038713
+     },
+     "target_cases": [
+      "decode metadata (wide) with schema",
+      "decode metadata (wide) with skip column stats",
+      "decode metadata with schema",
+      "decode metadata with skip PES",
+      "decode metadata with skip column stats",
+      "decode metadata with stats mask",
+      "decode parquet metadata",
+      "decode parquet metadata (wide)",
+      "decode parquet metadata no path_in_schema (wide)",
+      "decode parquet metadata w/ size stats (wide)",
+      "open(default)",
+      "open(page index)"
+     ]
+    },
+    {
+     "confirmed": true,
+     "highest": 7.156070619569173,
+     "kind": "function",
+     "lowest": 7.009961547410957,
+     "name": "parquet::parquet_thrift::read_thrift_vec::<parquet::file::metadata::PageEncodingStats, parquet::parquet_thrift::ThriftSliceInputProtocol>",
+     "shares": {
+      "A": 7.156070619569173,
+      "B": 7.009961547410957,
+      "C": 7.03215805313408
+     },
+     "target_case_lowest": {
+      "decode metadata (wide) with schema": 19.911570668609585,
+      "decode metadata (wide) with skip column stats": 14.21461218905226,
+      "decode metadata with schema": 13.054874023273916,
+      "decode metadata with skip column stats": 9.170217695709551,
+      "decode parquet metadata": 8.079294705192886,
+      "decode parquet metadata (wide)": 17.61841565062967,
+      "decode parquet metadata no path_in_schema (wide)": 14.90703281847439,
+      "open(default)": 7.225156494522691
+     },
+     "target_cases": [
+      "decode metadata (wide) with schema",
+      "decode metadata (wide) with skip column stats",
+      "decode metadata with schema",
+      "decode metadata with skip column stats",
+      "decode parquet metadata",
+      "decode parquet metadata (wide)",
+      "decode parquet metadata no path_in_schema (wide)",
+      "open(default)"
+     ]
+    },
+    {
+     "confirmed": true,
+     "highest": 7.342258198422582,
+     "kind": "function",
+     "lowest": 5.771839609239911,
+     "name": "core::ptr::drop_glue::<parquet::file::metadata::ColumnChunkMetaData>",
+     "shares": {
+      "A": 5.794533657714434,
+      "B": 5.771839609239911,
+      "C": 7.342258198422582
+     },
+     "target_case_lowest": {
+      "decode metadata (wide) with schema": 10.41789346561137,
+      "decode metadata (wide) with skip PES": 7.765074112100159,
+      "decode metadata (wide) with skip all stats": 6.28264999208485,
+      "decode metadata (wide) with skip column stats": 9.32745880586399,
+      "decode metadata (wide) with skip size stats": 6.34415360596906,
+      "decode metadata (wide) with stats mask": 7.96871277693957,
+      "decode metadata with schema": 4.302309335143011,
+      "decode parquet metadata (wide)": 9.129533975576921,
+      "decode parquet metadata no path_in_schema (wide)": 9.778052188606896,
+      "decode parquet metadata w/ size stats (wide)": 8.209519012843112
+     },
+     "target_cases": [
+      "decode metadata (wide) with schema",
+      "decode metadata (wide) with skip PES",
+      "decode metadata (wide) with skip all stats",
+      "decode metadata (wide) with skip column stats",
+      "decode metadata (wide) with skip size stats",
+      "decode metadata (wide) with stats mask",
+      "decode metadata with schema",
+      "decode parquet metadata (wide)",
+      "decode parquet metadata no path_in_schema (wide)",
+      "decode parquet metadata w/ size stats (wide)"
+     ]
+    },
+    {
+     "confirmed": true,
+     "highest": 5.754090330657143,
+     "kind": "function",
+     "lowest": 5.034376297218763,
+     "name": "<parquet::parquet_thrift::ThriftSliceInputProtocol as parquet::parquet_thrift::ThriftCompactInputProtocol>::skip_till_depth",
+     "shares": {
+      "A": 5.722583033750748,
+      "B": 5.754090330657143,
+      "C": 5.034376297218763
+     },
+     "target_case_lowest": {
+      "decode metadata (wide) with skip PES": 7.725202101254972,
+      "decode metadata (wide) with skip all stats": 33.34780675908983,
+      "decode metadata (wide) with skip column stats": 8.273762901418785,
+      "decode metadata (wide) with skip size stats": 12.551122935624019,
+      "decode metadata with schema": 8.171493582962416,
+      "decode metadata with skip PES": 4.941602859617855,
+      "decode metadata with skip column stats": 5.9118422518474505
+     },
+     "target_cases": [
+      "decode metadata (wide) with skip PES",
+      "decode metadata (wide) with skip all stats",
+      "decode metadata (wide) with skip column stats",
+      "decode metadata (wide) with skip size stats",
+      "decode metadata with schema",
+      "decode metadata with skip PES",
+      "decode metadata with skip column stats"
+     ]
+    },
+    {
+     "confirmed": true,
+     "highest": 3.6272182440846823,
+     "kind": "function",
+     "lowest": 3.3919937582748956,
+     "name": "parquet::file::page_index::index_reader::decode_offset_index",
+     "shares": {
+      "A": 3.538662505850354,
+      "B": 3.3919937582748956,
+      "C": 3.6272182440846823
+     },
+     "target_case_lowest": {
+      "open(page index)": 55.32787723785166
+     },
+     "target_cases": [
+      "open(page index)"
+     ]
+    }
+   ]
+  }
+ }
+}
