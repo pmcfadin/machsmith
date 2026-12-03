@@ -260,7 +260,24 @@ Not predicted, and named now so it is not explained afterwards:
 
 ## P-probe
 
-To be filled from the probe (counters only, no work removed), before any fix code exists.
+**P-probe: predicted ratio 0.73 to 0.93, the same as P-share** (filled 2026-12-03 from by-hand
+counter readings, before any fix code exists).
+
+- Probe branch `r3-probe/out-of-line-bcmp-on-short-key-map-hit` at `8c9915f6eccc`; binary
+  `work/r3-bins/cqlite/8c9915f6eccc/partition_lookup`, sha256 `f87b726d…7189`; readings in
+  `round3/results/probe/out-of-line-bcmp-on-short-key-map-hit/counters.json` (one unmeasured run
+  per case; counts, not times; no ledger record yet, the kind `probe` timing run needs a window).
+- In all 6 target cases: every lookup is a hit, every looked-up key is 16 bytes or shorter, and
+  there is exactly one compare per lookup, all in the 9 to 16 byte band, all equal. Misses, length
+  mismatches and tag-collision compares read 0.
+- So `h`, the fraction of lookups on which the precondition holds, is 1.0 and the probe changes
+  nothing in the arithmetic above. As said in advance, this is a statement about the bench fixture
+  (10 keys of 16 bytes, hits only), not independent support for the rule; counting cannot tell
+  comparing from waiting, which is what separates the two ends of the range.
+- To count compares the probe wraps the private map's key in a private type with one line of
+  `unsafe`; its tests have not been run.
+
+The plan as written before the readings:
 
 Proposed counters (in `cqlite-core/src`, none in `benches/`):
 

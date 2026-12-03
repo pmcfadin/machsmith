@@ -1,0 +1,315 @@
+{
+ "rule": "out-of-line-bcmp-on-short-key-map-hit",
+ "kind": "probe counters read by hand, not a measurement",
+ "branch": "r3-probe/out-of-line-bcmp-on-short-key-map-hit",
+ "commit": "8c9915f6eccce849d6870fb99518d6a3bdb381d0",
+ "binary": "/home/dev/projects/machsmith/work/r3-bins/cqlite/8c9915f6eccc/partition_lookup",
+ "sha256": "f87b726d8e32924a9c537dd47dd51ac630fc58d59cdc521216161163fa2e7189",
+ "command": "cd work/cqlite-r3; CQLITE_DATASETS_ROOT=/home/dev/projects/machsmith/work/cqlite-datasets-r3 R3_PROBE_OUT=<file> nice -n 10 <bin> --bench --profile-time 1 '^<id>$' (one process per case, 2026-12-03 08:04 UTC, lock not held)",
+ "note": "raw = whole process, including the bench's set-up code, which runs in every process whatever the filter. setup_baseline = a process whose filter selects no case, read twice, identical, all zero: the set-up code never reaches a counter, so net = raw. key_eq_len_le_8 / le_16 / le_32 / gt_32 are EXCLUSIVE bands (0..=8, 9..=16, 17..=32, 33..) summing to key_eq_calls; the share of compares at or under 16 bytes is (le_8 + le_16) / key_eq_calls. key_eq_* count the lookup-side equality only (not the equality used while the map is built). Iteration counts come from Criterion's --profile-time loop; compare ratios only.",
+ "setup_baseline": {
+  "lookup_partition_calls": 0,
+  "lookups": 0,
+  "lookup_hits": 0,
+  "lookup_misses": 0,
+  "lookup_key_len_le_16": 0,
+  "lookup_key_len_gt_16": 0,
+  "key_eq_len_mismatch": 0,
+  "key_eq_calls": 0,
+  "key_eq_len_le_8": 0,
+  "key_eq_len_le_16": 0,
+  "key_eq_len_le_32": 0,
+  "key_eq_len_gt_32": 0,
+  "key_eq_true": 0
+ },
+ "cases": {
+  "cache_operations/borrow_trait_lookup": {
+   "raw": {
+    "lookup_partition_calls": 33554431,
+    "lookups": 33554431,
+    "lookup_hits": 33554431,
+    "lookup_misses": 0,
+    "lookup_key_len_le_16": 33554431,
+    "lookup_key_len_gt_16": 0,
+    "key_eq_len_mismatch": 0,
+    "key_eq_calls": 33554431,
+    "key_eq_len_le_8": 0,
+    "key_eq_len_le_16": 33554431,
+    "key_eq_len_le_32": 0,
+    "key_eq_len_gt_32": 0,
+    "key_eq_true": 33554431
+   },
+   "raw_ratios": {
+    "hits_per_lookup": 1.0,
+    "lookup_key_len_le_16_per_lookup": 1.0,
+    "key_eq_calls_per_lookup": 1.0,
+    "key_eq_len_le_16_bytes_per_key_eq_call": 1.0,
+    "key_eq_true_per_key_eq_call": 1.0,
+    "lookups_per_lookup_partition_call": 1.0
+   },
+   "net": {
+    "lookup_partition_calls": 33554431,
+    "lookups": 33554431,
+    "lookup_hits": 33554431,
+    "lookup_misses": 0,
+    "lookup_key_len_le_16": 33554431,
+    "lookup_key_len_gt_16": 0,
+    "key_eq_len_mismatch": 0,
+    "key_eq_calls": 33554431,
+    "key_eq_len_le_8": 0,
+    "key_eq_len_le_16": 33554431,
+    "key_eq_len_le_32": 0,
+    "key_eq_len_gt_32": 0,
+    "key_eq_true": 33554431
+   },
+   "net_ratios": {
+    "hits_per_lookup": 1.0,
+    "lookup_key_len_le_16_per_lookup": 1.0,
+    "key_eq_calls_per_lookup": 1.0,
+    "key_eq_len_le_16_bytes_per_key_eq_call": 1.0,
+    "key_eq_true_per_key_eq_call": 1.0,
+    "lookups_per_lookup_partition_call": 1.0
+   }
+  },
+  "index_lookup_cold/position_0": {
+   "raw": {
+    "lookup_partition_calls": 33554431,
+    "lookups": 33554431,
+    "lookup_hits": 33554431,
+    "lookup_misses": 0,
+    "lookup_key_len_le_16": 33554431,
+    "lookup_key_len_gt_16": 0,
+    "key_eq_len_mismatch": 0,
+    "key_eq_calls": 33554431,
+    "key_eq_len_le_8": 0,
+    "key_eq_len_le_16": 33554431,
+    "key_eq_len_le_32": 0,
+    "key_eq_len_gt_32": 0,
+    "key_eq_true": 33554431
+   },
+   "raw_ratios": {
+    "hits_per_lookup": 1.0,
+    "lookup_key_len_le_16_per_lookup": 1.0,
+    "key_eq_calls_per_lookup": 1.0,
+    "key_eq_len_le_16_bytes_per_key_eq_call": 1.0,
+    "key_eq_true_per_key_eq_call": 1.0,
+    "lookups_per_lookup_partition_call": 1.0
+   },
+   "net": {
+    "lookup_partition_calls": 33554431,
+    "lookups": 33554431,
+    "lookup_hits": 33554431,
+    "lookup_misses": 0,
+    "lookup_key_len_le_16": 33554431,
+    "lookup_key_len_gt_16": 0,
+    "key_eq_len_mismatch": 0,
+    "key_eq_calls": 33554431,
+    "key_eq_len_le_8": 0,
+    "key_eq_len_le_16": 33554431,
+    "key_eq_len_le_32": 0,
+    "key_eq_len_gt_32": 0,
+    "key_eq_true": 33554431
+   },
+   "net_ratios": {
+    "hits_per_lookup": 1.0,
+    "lookup_key_len_le_16_per_lookup": 1.0,
+    "key_eq_calls_per_lookup": 1.0,
+    "key_eq_len_le_16_bytes_per_key_eq_call": 1.0,
+    "key_eq_true_per_key_eq_call": 1.0,
+    "lookups_per_lookup_partition_call": 1.0
+   }
+  },
+  "index_lookup_warm/hot_keys": {
+   "raw": {
+    "lookup_partition_calls": 33554431,
+    "lookups": 33554431,
+    "lookup_hits": 33554431,
+    "lookup_misses": 0,
+    "lookup_key_len_le_16": 33554431,
+    "lookup_key_len_gt_16": 0,
+    "key_eq_len_mismatch": 0,
+    "key_eq_calls": 33554431,
+    "key_eq_len_le_8": 0,
+    "key_eq_len_le_16": 33554431,
+    "key_eq_len_le_32": 0,
+    "key_eq_len_gt_32": 0,
+    "key_eq_true": 33554431
+   },
+   "raw_ratios": {
+    "hits_per_lookup": 1.0,
+    "lookup_key_len_le_16_per_lookup": 1.0,
+    "key_eq_calls_per_lookup": 1.0,
+    "key_eq_len_le_16_bytes_per_key_eq_call": 1.0,
+    "key_eq_true_per_key_eq_call": 1.0,
+    "lookups_per_lookup_partition_call": 1.0
+   },
+   "net": {
+    "lookup_partition_calls": 33554431,
+    "lookups": 33554431,
+    "lookup_hits": 33554431,
+    "lookup_misses": 0,
+    "lookup_key_len_le_16": 33554431,
+    "lookup_key_len_gt_16": 0,
+    "key_eq_len_mismatch": 0,
+    "key_eq_calls": 33554431,
+    "key_eq_len_le_8": 0,
+    "key_eq_len_le_16": 33554431,
+    "key_eq_len_le_32": 0,
+    "key_eq_len_gt_32": 0,
+    "key_eq_true": 33554431
+   },
+   "net_ratios": {
+    "hits_per_lookup": 1.0,
+    "lookup_key_len_le_16_per_lookup": 1.0,
+    "key_eq_calls_per_lookup": 1.0,
+    "key_eq_len_le_16_bytes_per_key_eq_call": 1.0,
+    "key_eq_true_per_key_eq_call": 1.0,
+    "lookups_per_lookup_partition_call": 1.0
+   }
+  },
+  "lookup_distribution/random_access": {
+   "raw": {
+    "lookup_partition_calls": 33554431,
+    "lookups": 33554431,
+    "lookup_hits": 33554431,
+    "lookup_misses": 0,
+    "lookup_key_len_le_16": 33554431,
+    "lookup_key_len_gt_16": 0,
+    "key_eq_len_mismatch": 0,
+    "key_eq_calls": 33554431,
+    "key_eq_len_le_8": 0,
+    "key_eq_len_le_16": 33554431,
+    "key_eq_len_le_32": 0,
+    "key_eq_len_gt_32": 0,
+    "key_eq_true": 33554431
+   },
+   "raw_ratios": {
+    "hits_per_lookup": 1.0,
+    "lookup_key_len_le_16_per_lookup": 1.0,
+    "key_eq_calls_per_lookup": 1.0,
+    "key_eq_len_le_16_bytes_per_key_eq_call": 1.0,
+    "key_eq_true_per_key_eq_call": 1.0,
+    "lookups_per_lookup_partition_call": 1.0
+   },
+   "net": {
+    "lookup_partition_calls": 33554431,
+    "lookups": 33554431,
+    "lookup_hits": 33554431,
+    "lookup_misses": 0,
+    "lookup_key_len_le_16": 33554431,
+    "lookup_key_len_gt_16": 0,
+    "key_eq_len_mismatch": 0,
+    "key_eq_calls": 33554431,
+    "key_eq_len_le_8": 0,
+    "key_eq_len_le_16": 33554431,
+    "key_eq_len_le_32": 0,
+    "key_eq_len_gt_32": 0,
+    "key_eq_true": 33554431
+   },
+   "net_ratios": {
+    "hits_per_lookup": 1.0,
+    "lookup_key_len_le_16_per_lookup": 1.0,
+    "key_eq_calls_per_lookup": 1.0,
+    "key_eq_len_le_16_bytes_per_key_eq_call": 1.0,
+    "key_eq_true_per_key_eq_call": 1.0,
+    "lookups_per_lookup_partition_call": 1.0
+   }
+  },
+  "lookup_distribution/sequential_access": {
+   "raw": {
+    "lookup_partition_calls": 33554431,
+    "lookups": 33554431,
+    "lookup_hits": 33554431,
+    "lookup_misses": 0,
+    "lookup_key_len_le_16": 33554431,
+    "lookup_key_len_gt_16": 0,
+    "key_eq_len_mismatch": 0,
+    "key_eq_calls": 33554431,
+    "key_eq_len_le_8": 0,
+    "key_eq_len_le_16": 33554431,
+    "key_eq_len_le_32": 0,
+    "key_eq_len_gt_32": 0,
+    "key_eq_true": 33554431
+   },
+   "raw_ratios": {
+    "hits_per_lookup": 1.0,
+    "lookup_key_len_le_16_per_lookup": 1.0,
+    "key_eq_calls_per_lookup": 1.0,
+    "key_eq_len_le_16_bytes_per_key_eq_call": 1.0,
+    "key_eq_true_per_key_eq_call": 1.0,
+    "lookups_per_lookup_partition_call": 1.0
+   },
+   "net": {
+    "lookup_partition_calls": 33554431,
+    "lookups": 33554431,
+    "lookup_hits": 33554431,
+    "lookup_misses": 0,
+    "lookup_key_len_le_16": 33554431,
+    "lookup_key_len_gt_16": 0,
+    "key_eq_len_mismatch": 0,
+    "key_eq_calls": 33554431,
+    "key_eq_len_le_8": 0,
+    "key_eq_len_le_16": 33554431,
+    "key_eq_len_le_32": 0,
+    "key_eq_len_gt_32": 0,
+    "key_eq_true": 33554431
+   },
+   "net_ratios": {
+    "hits_per_lookup": 1.0,
+    "lookup_key_len_le_16_per_lookup": 1.0,
+    "key_eq_calls_per_lookup": 1.0,
+    "key_eq_len_le_16_bytes_per_key_eq_call": 1.0,
+    "key_eq_true_per_key_eq_call": 1.0,
+    "lookups_per_lookup_partition_call": 1.0
+   }
+  },
+  "lookup_throughput/1000_lookups": {
+   "raw": {
+    "lookup_partition_calls": 32767000,
+    "lookups": 32767000,
+    "lookup_hits": 32767000,
+    "lookup_misses": 0,
+    "lookup_key_len_le_16": 32767000,
+    "lookup_key_len_gt_16": 0,
+    "key_eq_len_mismatch": 0,
+    "key_eq_calls": 32767000,
+    "key_eq_len_le_8": 0,
+    "key_eq_len_le_16": 32767000,
+    "key_eq_len_le_32": 0,
+    "key_eq_len_gt_32": 0,
+    "key_eq_true": 32767000
+   },
+   "raw_ratios": {
+    "hits_per_lookup": 1.0,
+    "lookup_key_len_le_16_per_lookup": 1.0,
+    "key_eq_calls_per_lookup": 1.0,
+    "key_eq_len_le_16_bytes_per_key_eq_call": 1.0,
+    "key_eq_true_per_key_eq_call": 1.0,
+    "lookups_per_lookup_partition_call": 1.0
+   },
+   "net": {
+    "lookup_partition_calls": 32767000,
+    "lookups": 32767000,
+    "lookup_hits": 32767000,
+    "lookup_misses": 0,
+    "lookup_key_len_le_16": 32767000,
+    "lookup_key_len_gt_16": 0,
+    "key_eq_len_mismatch": 0,
+    "key_eq_calls": 32767000,
+    "key_eq_len_le_8": 0,
+    "key_eq_len_le_16": 32767000,
+    "key_eq_len_le_32": 0,
+    "key_eq_len_gt_32": 0,
+    "key_eq_true": 32767000
+   },
+   "net_ratios": {
+    "hits_per_lookup": 1.0,
+    "lookup_key_len_le_16_per_lookup": 1.0,
+    "key_eq_calls_per_lookup": 1.0,
+    "key_eq_len_le_16_bytes_per_key_eq_call": 1.0,
+    "key_eq_true_per_key_eq_call": 1.0,
+    "lookups_per_lookup_partition_call": 1.0
+   }
+  }
+ }
+}
