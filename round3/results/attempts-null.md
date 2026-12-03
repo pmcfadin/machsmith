@@ -1,0 +1,14 @@
+# Round 3 null runs
+
+Every row is one `r3 run --kind null` attempt, in order. Bands are the referee's (`r3 nullband`).
+
+| ledger id | codebase | workload | started (UTC) | status | valid / replaced sessions | b workload (40) | b workload (first 20) | note |
+|---|---|---|---|---|---|---|---|---|
+| R3-000015 | cqlite | decode | 2026-12-02 22:01 | refused | 0 / 0 | - | - | controller error: both arms given at one path; the referee refuses that. No session ran. Not a null try under R20 or R21. |
+| R3-000016 | cqlite | decode | 2026-12-02 22:54 | OK | 40 / 2 | 0.0128 | 0.0275 | second arm is `decode.copy`, a byte-identical copy (same sha256), as round 2 did |
+
+Target-set bands from R3-000016:
+
+| target set | cases | sessions a confirmation uses | b targets | T |
+|---|---|---|---|---|
+| `targets/type-string-parse-per-decoded-value.json` | 30 | 20 | 0.0273 | 0.0549 |

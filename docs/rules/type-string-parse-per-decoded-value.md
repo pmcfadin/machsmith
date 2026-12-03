@@ -333,3 +333,19 @@ stated in advance:
 ## Outcome
 
 (appended after the confirmation run)
+
+### Probe timing run (appended 2026-12-03; R3-000017)
+
+- Kind `probe`, 5 sessions, probe binary `22ac5e205b54` against the base. In every session
+  `type_string_seen_before / decode_values` read 0.99999998 (28 distinct type strings over about
+  1.27 to 1.29 billion decoded values) and `type_parse_nodes / decode_values` read 1.157 to 1.159.
+  Neither "pattern is misdescribed" condition is met. P-probe stays 0.35 to 0.59.
+- The probe binary was slower than the base in every case (point ratios 1.14 to 1.70 on the 30
+  target cases), so it removed no work and is not a fix attempt.
+
+### Screens (appended 2026-12-03; null R3-000016, T 0.0549)
+
+- Attempt 1 (`8687c54d7df3`): 0.5276 (0.5147 to 0.5449), R3-000018.
+- Attempt 2 (`1d5bb6174f19`): 0.6070 (0.6054 to 0.6087), R3-000019. Chosen under D3-33.
+- These are 5-session screens, not the verdict. No confirmation has run: the branch has not passed
+  the test gate.

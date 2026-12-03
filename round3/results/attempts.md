@@ -4,3 +4,19 @@
 |---|---|---|---|---|
 | type-string-parse-per-decoded-value | 1 | 8687c54d7df3493956e0cb94529cc7968ecb544f | dc764b6273f60eb092908b01773e7daab14e06ff3f0b6d414b3f4f8542965030 | per-thread bounded memo (FxHashMap, exact type-string bytes -> Rc<ComparatorType>, Ok results only) in front of `ComparatorType::from_data_type` in `parse_value_with_schema_type`; built 2026-12-02, not screened, new tests not run |
 | type-string-parse-per-decoded-value | 2 | 1d5bb6174f19dd22eab5d0815562a848744a8517 | a1ac572014d94aab2f51bf3ca5ae75ff22b619a306c757795429700ca5824c7c | attempt 1 with the memo's FxHashMap replaced by std HashMap (default keyed hasher; crate rule #1590 E8), plus two comment updates; built 2026-12-02, not screened, new tests not run |
+
+## Screens (2026-12-03, in the window; null R3-000016, T 0.0549 on the 30 target cases)
+
+| rule id | attempt | ledger id | target-set ratio (95% interval) | per-case point range (30 targets) | screen |
+|---|---|---|---|---|---|
+| type-string-parse-per-decoded-value | 1 | R3-000018 | 0.5276 (0.5147 to 0.5449) | 0.3604 to 0.7105 | below 1 − T |
+| type-string-parse-per-decoded-value | 2 | R3-000019 | 0.6070 (0.6054 to 0.6087) | 0.3673 to 0.7405 | below 1 − T |
+
+- Screens are 5 sessions each and are not verdicts for the rule; the confirmation decides.
+- Choice by the rule fixed in D3-33 before either screen: attempt 2's screen is below 1 − T
+  (0.9451), so **attempt 2 (`1d5bb6174f19`, std `HashMap`) is the branch that goes to the test gate
+  and the confirmation.** Attempt 1 screened lower (0.5276 against 0.6070, R3-000018 against
+  R3-000019); it is not taken because it uses the non-keyed map on string keys, which the crate's
+  own rule forbids (review finding, D3-33).
+- R3-000019 replaced 2 sessions on the noise gate; R3-000018 replaced none.
+- The new tests in both attempts have still not been compiled or run.
