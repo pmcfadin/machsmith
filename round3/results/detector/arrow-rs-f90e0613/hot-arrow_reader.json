@@ -1,0 +1,4654 @@
+{
+  "cases": [
+    "arrow_array_reader/BooleanArray/plain encoded, mandatory, no NULLs",
+    "arrow_array_reader/BooleanArray/plain encoded, optional, half NULLs",
+    "arrow_array_reader/BooleanArray/plain encoded, optional, no NULLs",
+    "arrow_array_reader/FixedLenByteArray(2)/byte_stream_split encoded, mandatory, no NULLs",
+    "arrow_array_reader/FixedLenByteArray(2)/byte_stream_split encoded, optional, half NULLs",
+    "arrow_array_reader/FixedLenByteArray(2)/byte_stream_split encoded, optional, no NULLs",
+    "arrow_array_reader/FixedLenByteArray(2)/plain encoded, mandatory, no NULLs",
+    "arrow_array_reader/FixedLenByteArray(2)/plain encoded, optional, half NULLs",
+    "arrow_array_reader/FixedLenByteArray(2)/plain encoded, optional, no NULLs",
+    "arrow_array_reader/Int32Array/binary packed increasing value",
+    "arrow_array_reader/Int32Array/binary packed single value",
+    "arrow_array_reader/Int32Array/binary packed skip increasing value",
+    "arrow_array_reader/Int32Array/binary packed skip single value",
+    "arrow_array_reader/Int32Array/binary packed skip stepped increasing value",
+    "arrow_array_reader/Int32Array/binary packed skip, mandatory, no NULLs",
+    "arrow_array_reader/Int32Array/binary packed skip, optional, half NULLs",
+    "arrow_array_reader/Int32Array/binary packed skip, optional, no NULLs",
+    "arrow_array_reader/Int32Array/binary packed stepped increasing value",
+    "arrow_array_reader/Int32Array/binary packed, mandatory, no NULLs",
+    "arrow_array_reader/Int32Array/binary packed, optional, half NULLs",
+    "arrow_array_reader/Int32Array/binary packed, optional, no NULLs",
+    "arrow_array_reader/Int32Array/byte_stream_split encoded, mandatory, no NULLs",
+    "arrow_array_reader/Int32Array/byte_stream_split encoded, optional, half NULLs",
+    "arrow_array_reader/Int32Array/byte_stream_split encoded, optional, no NULLs",
+    "arrow_array_reader/Int32Array/dictionary encoded, mandatory, no NULLs",
+    "arrow_array_reader/Int32Array/dictionary encoded, optional, half NULLs",
+    "arrow_array_reader/Int32Array/dictionary encoded, optional, no NULLs",
+    "arrow_array_reader/Int32Array/plain encoded, mandatory, no NULLs",
+    "arrow_array_reader/Int32Array/plain encoded, optional, half NULLs",
+    "arrow_array_reader/Int32Array/plain encoded, optional, no NULLs",
+    "arrow_array_reader/ListArray/StringList/90pct NULLs",
+    "arrow_array_reader/ListArray/StringList/99pct NULLs",
+    "arrow_array_reader/ListArray/StringList/half NULLs",
+    "arrow_array_reader/ListArray/StringList/no NULLs",
+    "arrow_array_reader/StringArray/const delta byte array encoded, mandatory, no NULLs",
+    "arrow_array_reader/StringArray/const delta length byte array encoded, mandatory, no NULLs",
+    "arrow_array_reader/StringArray/const prefix delta byte array encoded, mandatory, no NULLs",
+    "arrow_array_reader/StringArray/dictionary encoded, mandatory, no NULLs",
+    "arrow_array_reader/StringArray/dictionary encoded, optional, half NULLs",
+    "arrow_array_reader/StringArray/dictionary encoded, optional, no NULLs",
+    "arrow_array_reader/StringArray/plain encoded, mandatory, no NULLs",
+    "arrow_array_reader/StringArray/plain encoded, optional, half NULLs",
+    "arrow_array_reader/StringArray/plain encoded, optional, no NULLs",
+    "arrow_array_reader/struct/Int32Array/plain encoded, mandatory struct, optional data, half NULLs",
+    "arrow_array_reader/struct/Int32Array/plain encoded, mandatory struct, optional data, no NULLs",
+    "arrow_array_reader/struct/Int32Array/plain encoded, optional struct, optional data, half NULLs",
+    "arrow_array_reader/struct/Int32Array/plain encoded, optional struct, optional data, no NULLs"
+  ],
+  "counts": {
+    "bucket_totals": {
+      "attributed_to_sites": 0,
+      "group_samples": 3231,
+      "hash_samples_no_caller": 91,
+      "hash_samples_no_line": 0,
+      "hash_samples_no_site": 0,
+      "hash_samples_outside_tree": 401,
+      "hash_samples_shared_callee": 0,
+      "hash_samples_unattributed": 0,
+      "hash_samples_unresolved": 2739
+    },
+    "findings_with_samples": 0,
+    "hot_findings": 0,
+    "other_totals": {
+      "lines_unparsed": 0,
+      "samples_no_debug": 16360,
+      "std_leaf_samples": 864,
+      "unsymbolised_bench_samples": 26494
+    },
+    "samples": 14337324,
+    "static_findings": 48,
+    "static_sites": 48
+  },
+  "findings": [],
+  "inputs": {
+    "binary": {
+      "path": "work/r3-bins/arrow-rs/f90e061326bd/arrow_reader",
+      "sha256": "7e2e98d82f1e31a125eab602d8f4b0ee533d339411e2f6a17e96b25b48e74663"
+    },
+    "profiles": [
+      "work/r3-profile/arrow-rs/A/arrow_reader",
+      "work/r3-profile/arrow-rs/B/arrow_reader",
+      "work/r3-profile/arrow-rs/C/arrow_reader"
+    ],
+    "static": {
+      "path": "round3/results/detector/arrow-rs-f90e0613/static.json",
+      "sha256": "ba06026a102b6b308b747ed1cc541bc18c55e703066e71c7209044ab30bd1231"
+    }
+  },
+  "name": "arrow_reader",
+  "profiles": [
+    {
+      "cases": {
+        "arrow_array_reader/BooleanArray/plain encoded, mandatory, no NULLs": {
+          "bench_samples_with_frames": 99450,
+          "bench_samples_with_tree_frames": 98399,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 23,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 0,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 23
+          },
+          "kernel_samples_dropped": 56,
+          "libc_compare_samples": 9,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [],
+          "samples": 100441,
+          "samples_no_debug": 36,
+          "samples_other_dso": 881,
+          "shared_callees": [],
+          "std_leaf_samples": 7,
+          "unsymbolised_bench_samples": 74
+        },
+        "arrow_array_reader/BooleanArray/plain encoded, optional, half NULLs": {
+          "bench_samples_with_frames": 97064,
+          "bench_samples_with_tree_frames": 95907,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 25,
+            "hash_samples_no_caller": 4,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 0,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 21
+          },
+          "kernel_samples_dropped": 56,
+          "libc_compare_samples": 6,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [],
+          "samples": 99288,
+          "samples_no_debug": 46,
+          "samples_other_dso": 2099,
+          "shared_callees": [],
+          "std_leaf_samples": 4,
+          "unsymbolised_bench_samples": 79
+        },
+        "arrow_array_reader/BooleanArray/plain encoded, optional, no NULLs": {
+          "bench_samples_with_frames": 104831,
+          "bench_samples_with_tree_frames": 103707,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 18,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 16
+          },
+          "kernel_samples_dropped": 60,
+          "libc_compare_samples": 7,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            }
+          ],
+          "samples": 106218,
+          "samples_no_debug": 63,
+          "samples_other_dso": 1245,
+          "shared_callees": [],
+          "std_leaf_samples": 5,
+          "unsymbolised_bench_samples": 79
+        },
+        "arrow_array_reader/FixedLenByteArray(2)/byte_stream_split encoded, mandatory, no NULLs": {
+          "bench_samples_with_frames": 105118,
+          "bench_samples_with_tree_frames": 103127,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 36,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 4,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 31
+          },
+          "kernel_samples_dropped": 62,
+          "libc_compare_samples": 10,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 4
+            }
+          ],
+          "samples": 109512,
+          "samples_no_debug": 65,
+          "samples_other_dso": 4114,
+          "shared_callees": [],
+          "std_leaf_samples": 7,
+          "unsymbolised_bench_samples": 215
+        },
+        "arrow_array_reader/FixedLenByteArray(2)/byte_stream_split encoded, optional, half NULLs": {
+          "bench_samples_with_frames": 97730,
+          "bench_samples_with_tree_frames": 96146,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 22,
+            "hash_samples_no_caller": 2,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 4,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 16
+          },
+          "kernel_samples_dropped": 47,
+          "libc_compare_samples": 1,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 3
+            },
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            }
+          ],
+          "samples": 101922,
+          "samples_no_debug": 74,
+          "samples_other_dso": 3960,
+          "shared_callees": [],
+          "std_leaf_samples": 6,
+          "unsymbolised_bench_samples": 158
+        },
+        "arrow_array_reader/FixedLenByteArray(2)/byte_stream_split encoded, optional, no NULLs": {
+          "bench_samples_with_frames": 104848,
+          "bench_samples_with_tree_frames": 102255,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 21,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 5,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 15
+          },
+          "kernel_samples_dropped": 43,
+          "libc_compare_samples": 5,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 3
+            },
+            {
+              "function": "[u8]::get_hash",
+              "samples": 2
+            }
+          ],
+          "samples": 109800,
+          "samples_no_debug": 83,
+          "samples_other_dso": 4708,
+          "shared_callees": [],
+          "std_leaf_samples": 7,
+          "unsymbolised_bench_samples": 161
+        },
+        "arrow_array_reader/FixedLenByteArray(2)/plain encoded, mandatory, no NULLs": {
+          "bench_samples_with_frames": 49291,
+          "bench_samples_with_tree_frames": 34674,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 41,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 24,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 17
+          },
+          "kernel_samples_dropped": 36,
+          "libc_compare_samples": 9,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 20
+            },
+            {
+              "function": "[u8]::get_hash",
+              "samples": 3
+            },
+            {
+              "function": "new::KEYS::{K#0}::call_once",
+              "samples": 1
+            }
+          ],
+          "samples": 101361,
+          "samples_no_debug": 385,
+          "samples_other_dso": 50178,
+          "shared_callees": [],
+          "std_leaf_samples": 5,
+          "unsymbolised_bench_samples": 1507
+        },
+        "arrow_array_reader/FixedLenByteArray(2)/plain encoded, optional, half NULLs": {
+          "bench_samples_with_frames": 96397,
+          "bench_samples_with_tree_frames": 94541,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 15,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 0,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 15
+          },
+          "kernel_samples_dropped": 51,
+          "libc_compare_samples": 7,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [],
+          "samples": 102165,
+          "samples_no_debug": 76,
+          "samples_other_dso": 5474,
+          "shared_callees": [],
+          "std_leaf_samples": 2,
+          "unsymbolised_bench_samples": 218
+        },
+        "arrow_array_reader/FixedLenByteArray(2)/plain encoded, optional, no NULLs": {
+          "bench_samples_with_frames": 55286,
+          "bench_samples_with_tree_frames": 40967,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 31,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 17,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 14
+          },
+          "kernel_samples_dropped": 53,
+          "libc_compare_samples": 9,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 13
+            },
+            {
+              "function": "[u8]::get_hash",
+              "samples": 2
+            },
+            {
+              "function": "new::KEYS::{K#0}::call_once",
+              "samples": 1
+            },
+            {
+              "function": "std::thread::local::LocalKey::try_with",
+              "samples": 1
+            }
+          ],
+          "samples": 102037,
+          "samples_no_debug": 514,
+          "samples_other_dso": 45222,
+          "shared_callees": [],
+          "std_leaf_samples": 4,
+          "unsymbolised_bench_samples": 1015
+        },
+        "arrow_array_reader/Int32Array/binary packed increasing value": {
+          "bench_samples_with_frames": 94051,
+          "bench_samples_with_tree_frames": 91088,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 19,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 17
+          },
+          "kernel_samples_dropped": 56,
+          "libc_compare_samples": 12,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 2
+            }
+          ],
+          "samples": 102684,
+          "samples_no_debug": 84,
+          "samples_other_dso": 8455,
+          "shared_callees": [],
+          "std_leaf_samples": 5,
+          "unsymbolised_bench_samples": 94
+        },
+        "arrow_array_reader/Int32Array/binary packed single value": {
+          "bench_samples_with_frames": 90117,
+          "bench_samples_with_tree_frames": 86991,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 20,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 19
+          },
+          "kernel_samples_dropped": 52,
+          "libc_compare_samples": 3,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            }
+          ],
+          "samples": 98403,
+          "samples_no_debug": 66,
+          "samples_other_dso": 8167,
+          "shared_callees": [],
+          "std_leaf_samples": 7,
+          "unsymbolised_bench_samples": 53
+        },
+        "arrow_array_reader/Int32Array/binary packed skip increasing value": {
+          "bench_samples_with_frames": 93812,
+          "bench_samples_with_tree_frames": 90169,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 18,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 0,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 18
+          },
+          "kernel_samples_dropped": 51,
+          "libc_compare_samples": 10,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [],
+          "samples": 103187,
+          "samples_no_debug": 159,
+          "samples_other_dso": 9132,
+          "shared_callees": [],
+          "std_leaf_samples": 4,
+          "unsymbolised_bench_samples": 84
+        },
+        "arrow_array_reader/Int32Array/binary packed skip single value": {
+          "bench_samples_with_frames": 92355,
+          "bench_samples_with_tree_frames": 88058,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 24,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 4,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 20
+          },
+          "kernel_samples_dropped": 46,
+          "libc_compare_samples": 6,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 3
+            },
+            {
+              "function": "new::KEYS::{K#0}::call_once",
+              "samples": 1
+            }
+          ],
+          "samples": 102466,
+          "samples_no_debug": 173,
+          "samples_other_dso": 9852,
+          "shared_callees": [],
+          "std_leaf_samples": 4,
+          "unsymbolised_bench_samples": 86
+        },
+        "arrow_array_reader/Int32Array/binary packed skip stepped increasing value": {
+          "bench_samples_with_frames": 96539,
+          "bench_samples_with_tree_frames": 94333,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 15,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 14
+          },
+          "kernel_samples_dropped": 34,
+          "libc_compare_samples": 6,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 1
+            }
+          ],
+          "samples": 100967,
+          "samples_no_debug": 80,
+          "samples_other_dso": 4276,
+          "shared_callees": [],
+          "std_leaf_samples": 4,
+          "unsymbolised_bench_samples": 72
+        },
+        "arrow_array_reader/Int32Array/binary packed skip, mandatory, no NULLs": {
+          "bench_samples_with_frames": 97216,
+          "bench_samples_with_tree_frames": 95439,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 25,
+            "hash_samples_no_caller": 2,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 21
+          },
+          "kernel_samples_dropped": 46,
+          "libc_compare_samples": 14,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 2
+            }
+          ],
+          "samples": 100825,
+          "samples_no_debug": 48,
+          "samples_other_dso": 3517,
+          "shared_callees": [],
+          "std_leaf_samples": 2,
+          "unsymbolised_bench_samples": 44
+        },
+        "arrow_array_reader/Int32Array/binary packed skip, optional, half NULLs": {
+          "bench_samples_with_frames": 97005,
+          "bench_samples_with_tree_frames": 94839,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 23,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 22
+          },
+          "kernel_samples_dropped": 62,
+          "libc_compare_samples": 14,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            }
+          ],
+          "samples": 102071,
+          "samples_no_debug": 75,
+          "samples_other_dso": 4946,
+          "shared_callees": [],
+          "std_leaf_samples": 8,
+          "unsymbolised_bench_samples": 45
+        },
+        "arrow_array_reader/Int32Array/binary packed skip, optional, no NULLs": {
+          "bench_samples_with_frames": 100864,
+          "bench_samples_with_tree_frames": 98738,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 31,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 30
+          },
+          "kernel_samples_dropped": 55,
+          "libc_compare_samples": 6,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            }
+          ],
+          "samples": 105089,
+          "samples_no_debug": 71,
+          "samples_other_dso": 4080,
+          "shared_callees": [],
+          "std_leaf_samples": 8,
+          "unsymbolised_bench_samples": 74
+        },
+        "arrow_array_reader/Int32Array/binary packed stepped increasing value": {
+          "bench_samples_with_frames": 95208,
+          "bench_samples_with_tree_frames": 93023,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 23,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 20
+          },
+          "kernel_samples_dropped": 47,
+          "libc_compare_samples": 12,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 2
+            }
+          ],
+          "samples": 100142,
+          "samples_no_debug": 76,
+          "samples_other_dso": 4798,
+          "shared_callees": [],
+          "std_leaf_samples": 8,
+          "unsymbolised_bench_samples": 60
+        },
+        "arrow_array_reader/Int32Array/binary packed, mandatory, no NULLs": {
+          "bench_samples_with_frames": 93638,
+          "bench_samples_with_tree_frames": 91874,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 23,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 0,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 23
+          },
+          "kernel_samples_dropped": 56,
+          "libc_compare_samples": 13,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [],
+          "samples": 97605,
+          "samples_no_debug": 38,
+          "samples_other_dso": 3878,
+          "shared_callees": [],
+          "std_leaf_samples": 7,
+          "unsymbolised_bench_samples": 51
+        },
+        "arrow_array_reader/Int32Array/binary packed, optional, half NULLs": {
+          "bench_samples_with_frames": 97195,
+          "bench_samples_with_tree_frames": 95203,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 15,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 12
+          },
+          "kernel_samples_dropped": 57,
+          "libc_compare_samples": 6,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            },
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 1
+            }
+          ],
+          "samples": 102294,
+          "samples_no_debug": 54,
+          "samples_other_dso": 4997,
+          "shared_callees": [],
+          "std_leaf_samples": 4,
+          "unsymbolised_bench_samples": 48
+        },
+        "arrow_array_reader/Int32Array/binary packed, optional, no NULLs": {
+          "bench_samples_with_frames": 97638,
+          "bench_samples_with_tree_frames": 95526,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 19,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 0,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 18
+          },
+          "kernel_samples_dropped": 64,
+          "libc_compare_samples": 9,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [],
+          "samples": 102177,
+          "samples_no_debug": 63,
+          "samples_other_dso": 4433,
+          "shared_callees": [],
+          "std_leaf_samples": 6,
+          "unsymbolised_bench_samples": 43
+        },
+        "arrow_array_reader/Int32Array/byte_stream_split encoded, mandatory, no NULLs": {
+          "bench_samples_with_frames": 98291,
+          "bench_samples_with_tree_frames": 96190,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 23,
+            "hash_samples_no_caller": 2,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 19
+          },
+          "kernel_samples_dropped": 58,
+          "libc_compare_samples": 15,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 1
+            },
+            {
+              "function": "criterion::report::BenchmarkId::ensure_directory_name_unique",
+              "samples": 1
+            }
+          ],
+          "samples": 103275,
+          "samples_no_debug": 79,
+          "samples_other_dso": 4835,
+          "shared_callees": [],
+          "std_leaf_samples": 4,
+          "unsymbolised_bench_samples": 70
+        },
+        "arrow_array_reader/Int32Array/byte_stream_split encoded, optional, half NULLs": {
+          "bench_samples_with_frames": 97133,
+          "bench_samples_with_tree_frames": 95125,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 19,
+            "hash_samples_no_caller": 2,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 0,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 17
+          },
+          "kernel_samples_dropped": 68,
+          "libc_compare_samples": 8,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [],
+          "samples": 102552,
+          "samples_no_debug": 88,
+          "samples_other_dso": 5265,
+          "shared_callees": [],
+          "std_leaf_samples": 4,
+          "unsymbolised_bench_samples": 66
+        },
+        "arrow_array_reader/Int32Array/byte_stream_split encoded, optional, no NULLs": {
+          "bench_samples_with_frames": 96866,
+          "bench_samples_with_tree_frames": 94423,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 22,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 3,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 19
+          },
+          "kernel_samples_dropped": 47,
+          "libc_compare_samples": 8,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 3
+            }
+          ],
+          "samples": 102354,
+          "samples_no_debug": 84,
+          "samples_other_dso": 5347,
+          "shared_callees": [],
+          "std_leaf_samples": 9,
+          "unsymbolised_bench_samples": 57
+        },
+        "arrow_array_reader/Int32Array/dictionary encoded, mandatory, no NULLs": {
+          "bench_samples_with_frames": 96960,
+          "bench_samples_with_tree_frames": 93931,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 16,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 14
+          },
+          "kernel_samples_dropped": 65,
+          "libc_compare_samples": 4,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            },
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 1
+            }
+          ],
+          "samples": 102796,
+          "samples_no_debug": 89,
+          "samples_other_dso": 5666,
+          "shared_callees": [],
+          "std_leaf_samples": 4,
+          "unsymbolised_bench_samples": 81
+        },
+        "arrow_array_reader/Int32Array/dictionary encoded, optional, half NULLs": {
+          "bench_samples_with_frames": 97890,
+          "bench_samples_with_tree_frames": 95240,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 32,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 30
+          },
+          "kernel_samples_dropped": 71,
+          "libc_compare_samples": 10,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            },
+            {
+              "function": "new::KEYS::{K#0}::call_once",
+              "samples": 1
+            }
+          ],
+          "samples": 103467,
+          "samples_no_debug": 124,
+          "samples_other_dso": 5384,
+          "shared_callees": [],
+          "std_leaf_samples": 9,
+          "unsymbolised_bench_samples": 69
+        },
+        "arrow_array_reader/Int32Array/dictionary encoded, optional, no NULLs": {
+          "bench_samples_with_frames": 96615,
+          "bench_samples_with_tree_frames": 93301,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 32,
+            "hash_samples_no_caller": 2,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 6,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 24
+          },
+          "kernel_samples_dropped": 65,
+          "libc_compare_samples": 9,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "new::KEYS::{K#0}::call_once",
+              "samples": 3
+            },
+            {
+              "function": "[u8]::get_hash",
+              "samples": 2
+            },
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 1
+            }
+          ],
+          "samples": 103196,
+          "samples_no_debug": 153,
+          "samples_other_dso": 6316,
+          "shared_callees": [],
+          "std_leaf_samples": 9,
+          "unsymbolised_bench_samples": 112
+        },
+        "arrow_array_reader/Int32Array/plain encoded, mandatory, no NULLs": {
+          "bench_samples_with_frames": 38851,
+          "bench_samples_with_tree_frames": 16641,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 27,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 0,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 26
+          },
+          "kernel_samples_dropped": 47,
+          "libc_compare_samples": 10,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [],
+          "samples": 91675,
+          "samples_no_debug": 94,
+          "samples_other_dso": 52074,
+          "shared_callees": [],
+          "std_leaf_samples": 11,
+          "unsymbolised_bench_samples": 656
+        },
+        "arrow_array_reader/Int32Array/plain encoded, optional, half NULLs": {
+          "bench_samples_with_frames": 94359,
+          "bench_samples_with_tree_frames": 90561,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 16,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 0,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 15
+          },
+          "kernel_samples_dropped": 63,
+          "libc_compare_samples": 2,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [],
+          "samples": 102603,
+          "samples_no_debug": 97,
+          "samples_other_dso": 8020,
+          "shared_callees": [],
+          "std_leaf_samples": 5,
+          "unsymbolised_bench_samples": 127
+        },
+        "arrow_array_reader/Int32Array/plain encoded, optional, no NULLs": {
+          "bench_samples_with_frames": 48250,
+          "bench_samples_with_tree_frames": 26158,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 16,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 15
+          },
+          "kernel_samples_dropped": 44,
+          "libc_compare_samples": 11,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            }
+          ],
+          "samples": 101528,
+          "samples_no_debug": 151,
+          "samples_other_dso": 52606,
+          "shared_callees": [],
+          "std_leaf_samples": 7,
+          "unsymbolised_bench_samples": 521
+        },
+        "arrow_array_reader/ListArray/StringList/90pct NULLs": {
+          "bench_samples_with_frames": 95060,
+          "bench_samples_with_tree_frames": 92150,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 20,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 3,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 17
+          },
+          "kernel_samples_dropped": 56,
+          "libc_compare_samples": 8,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 2
+            },
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 1
+            }
+          ],
+          "samples": 101684,
+          "samples_no_debug": 60,
+          "samples_other_dso": 6460,
+          "shared_callees": [],
+          "std_leaf_samples": 6,
+          "unsymbolised_bench_samples": 104
+        },
+        "arrow_array_reader/ListArray/StringList/99pct NULLs": {
+          "bench_samples_with_frames": 92344,
+          "bench_samples_with_tree_frames": 87640,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 20,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 18
+          },
+          "kernel_samples_dropped": 55,
+          "libc_compare_samples": 8,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            }
+          ],
+          "samples": 101322,
+          "samples_no_debug": 115,
+          "samples_other_dso": 8632,
+          "shared_callees": [],
+          "std_leaf_samples": 7,
+          "unsymbolised_bench_samples": 231
+        },
+        "arrow_array_reader/ListArray/StringList/half NULLs": {
+          "bench_samples_with_frames": 95849,
+          "bench_samples_with_tree_frames": 91873,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 27,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 25
+          },
+          "kernel_samples_dropped": 68,
+          "libc_compare_samples": 13,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            },
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 1
+            }
+          ],
+          "samples": 104225,
+          "samples_no_debug": 49,
+          "samples_other_dso": 8242,
+          "shared_callees": [],
+          "std_leaf_samples": 6,
+          "unsymbolised_bench_samples": 85
+        },
+        "arrow_array_reader/ListArray/StringList/no NULLs": {
+          "bench_samples_with_frames": 87590,
+          "bench_samples_with_tree_frames": 79842,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 18,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 17
+          },
+          "kernel_samples_dropped": 48,
+          "libc_compare_samples": 6,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "new::KEYS::{K#0}::call_once",
+              "samples": 1
+            }
+          ],
+          "samples": 102550,
+          "samples_no_debug": 25,
+          "samples_other_dso": 14875,
+          "shared_callees": [],
+          "std_leaf_samples": 5,
+          "unsymbolised_bench_samples": 60
+        },
+        "arrow_array_reader/StringArray/const delta byte array encoded, mandatory, no NULLs": {
+          "bench_samples_with_frames": 80170,
+          "bench_samples_with_tree_frames": 70339,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 16,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 15
+          },
+          "kernel_samples_dropped": 49,
+          "libc_compare_samples": 13,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            }
+          ],
+          "samples": 102264,
+          "samples_no_debug": 71,
+          "samples_other_dso": 21935,
+          "shared_callees": [],
+          "std_leaf_samples": 1,
+          "unsymbolised_bench_samples": 88
+        },
+        "arrow_array_reader/StringArray/const delta length byte array encoded, mandatory, no NULLs": {
+          "bench_samples_with_frames": 86459,
+          "bench_samples_with_tree_frames": 48036,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 18,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 16
+          },
+          "kernel_samples_dropped": 82,
+          "libc_compare_samples": 5,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            }
+          ],
+          "samples": 111038,
+          "samples_no_debug": 67,
+          "samples_other_dso": 24394,
+          "shared_callees": [],
+          "std_leaf_samples": 3,
+          "unsymbolised_bench_samples": 118
+        },
+        "arrow_array_reader/StringArray/const prefix delta byte array encoded, mandatory, no NULLs": {
+          "bench_samples_with_frames": 18982,
+          "bench_samples_with_tree_frames": 10840,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 31,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 28
+          },
+          "kernel_samples_dropped": 46,
+          "libc_compare_samples": 6,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 2
+            }
+          ],
+          "samples": 101950,
+          "samples_no_debug": 38,
+          "samples_other_dso": 82855,
+          "shared_callees": [],
+          "std_leaf_samples": 4,
+          "unsymbolised_bench_samples": 75
+        },
+        "arrow_array_reader/StringArray/dictionary encoded, mandatory, no NULLs": {
+          "bench_samples_with_frames": 50037,
+          "bench_samples_with_tree_frames": 47478,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 18,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 16
+          },
+          "kernel_samples_dropped": 42,
+          "libc_compare_samples": 7,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 2
+            }
+          ],
+          "samples": 101748,
+          "samples_no_debug": 75,
+          "samples_other_dso": 51546,
+          "shared_callees": [],
+          "std_leaf_samples": 5,
+          "unsymbolised_bench_samples": 90
+        },
+        "arrow_array_reader/StringArray/dictionary encoded, optional, half NULLs": {
+          "bench_samples_with_frames": 83199,
+          "bench_samples_with_tree_frames": 81402,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 15,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 0,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 15
+          },
+          "kernel_samples_dropped": 44,
+          "libc_compare_samples": 6,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [],
+          "samples": 101211,
+          "samples_no_debug": 71,
+          "samples_other_dso": 17817,
+          "shared_callees": [],
+          "std_leaf_samples": 5,
+          "unsymbolised_bench_samples": 124
+        },
+        "arrow_array_reader/StringArray/dictionary encoded, optional, no NULLs": {
+          "bench_samples_with_frames": 46290,
+          "bench_samples_with_tree_frames": 43979,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 18,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 16
+          },
+          "kernel_samples_dropped": 50,
+          "libc_compare_samples": 14,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            },
+            {
+              "function": "new::KEYS::{K#0}::call_once",
+              "samples": 1
+            }
+          ],
+          "samples": 91757,
+          "samples_no_debug": 94,
+          "samples_other_dso": 45289,
+          "shared_callees": [],
+          "std_leaf_samples": 4,
+          "unsymbolised_bench_samples": 84
+        },
+        "arrow_array_reader/StringArray/plain encoded, mandatory, no NULLs": {
+          "bench_samples_with_frames": 72770,
+          "bench_samples_with_tree_frames": 57593,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 25,
+            "hash_samples_no_caller": 4,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 20
+          },
+          "kernel_samples_dropped": 52,
+          "libc_compare_samples": 13,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            }
+          ],
+          "samples": 103048,
+          "samples_no_debug": 28,
+          "samples_other_dso": 30171,
+          "shared_callees": [],
+          "std_leaf_samples": 2,
+          "unsymbolised_bench_samples": 79
+        },
+        "arrow_array_reader/StringArray/plain encoded, optional, half NULLs": {
+          "bench_samples_with_frames": 83652,
+          "bench_samples_with_tree_frames": 77399,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 30,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 28
+          },
+          "kernel_samples_dropped": 46,
+          "libc_compare_samples": 5,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 2
+            }
+          ],
+          "samples": 98314,
+          "samples_no_debug": 76,
+          "samples_other_dso": 14493,
+          "shared_callees": [],
+          "std_leaf_samples": 10,
+          "unsymbolised_bench_samples": 93
+        },
+        "arrow_array_reader/StringArray/plain encoded, optional, no NULLs": {
+          "bench_samples_with_frames": 72844,
+          "bench_samples_with_tree_frames": 58264,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 19,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 17
+          },
+          "kernel_samples_dropped": 58,
+          "libc_compare_samples": 7,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            },
+            {
+              "function": "new::KEYS::{K#0}::call_once",
+              "samples": 1
+            }
+          ],
+          "samples": 102011,
+          "samples_no_debug": 54,
+          "samples_other_dso": 29038,
+          "shared_callees": [],
+          "std_leaf_samples": 6,
+          "unsymbolised_bench_samples": 75
+        },
+        "arrow_array_reader/struct/Int32Array/plain encoded, mandatory struct, optional data, half NULLs": {
+          "bench_samples_with_frames": 92077,
+          "bench_samples_with_tree_frames": 88320,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 19,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 17
+          },
+          "kernel_samples_dropped": 55,
+          "libc_compare_samples": 12,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 2
+            }
+          ],
+          "samples": 100202,
+          "samples_no_debug": 114,
+          "samples_other_dso": 7894,
+          "shared_callees": [],
+          "std_leaf_samples": 4,
+          "unsymbolised_bench_samples": 117
+        },
+        "arrow_array_reader/struct/Int32Array/plain encoded, mandatory struct, optional data, no NULLs": {
+          "bench_samples_with_frames": 45076,
+          "bench_samples_with_tree_frames": 25278,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 30,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 4,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 26
+          },
+          "kernel_samples_dropped": 62,
+          "libc_compare_samples": 16,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            },
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 1
+            },
+            {
+              "function": "criterion::benchmark_group::BenchmarkGroup::run_bench",
+              "samples": 1
+            },
+            {
+              "function": "std::thread::local::LocalKey::try_with",
+              "samples": 1
+            }
+          ],
+          "samples": 100822,
+          "samples_no_debug": 301,
+          "samples_other_dso": 54848,
+          "shared_callees": [],
+          "std_leaf_samples": 10,
+          "unsymbolised_bench_samples": 597
+        },
+        "arrow_array_reader/struct/Int32Array/plain encoded, optional struct, optional data, half NULLs": {
+          "bench_samples_with_frames": 96911,
+          "bench_samples_with_tree_frames": 94286,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 28,
+            "hash_samples_no_caller": 2,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 25
+          },
+          "kernel_samples_dropped": 59,
+          "libc_compare_samples": 19,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            }
+          ],
+          "samples": 102189,
+          "samples_no_debug": 83,
+          "samples_other_dso": 5105,
+          "shared_callees": [],
+          "std_leaf_samples": 13,
+          "unsymbolised_bench_samples": 90
+        },
+        "arrow_array_reader/struct/Int32Array/plain encoded, optional struct, optional data, no NULLs": {
+          "bench_samples_with_frames": 87062,
+          "bench_samples_with_tree_frames": 82260,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 23,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 21
+          },
+          "kernel_samples_dropped": 60,
+          "libc_compare_samples": 8,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            },
+            {
+              "function": "std::thread::local::LocalKey::try_with",
+              "samples": 1
+            }
+          ],
+          "samples": 101379,
+          "samples_no_debug": 158,
+          "samples_other_dso": 13946,
+          "shared_callees": [],
+          "std_leaf_samples": 6,
+          "unsymbolised_bench_samples": 213
+        }
+      },
+      "dir": "work/r3-profile/arrow-rs/A/arrow_reader",
+      "kernel_samples_dropped": 2550,
+      "libc_compare_available": true,
+      "lines_unparsed": 0,
+      "samples": 4791814
+    },
+    {
+      "cases": {
+        "arrow_array_reader/BooleanArray/plain encoded, mandatory, no NULLs": {
+          "bench_samples_with_frames": 94962,
+          "bench_samples_with_tree_frames": 93761,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 23,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 21
+          },
+          "kernel_samples_dropped": 55,
+          "libc_compare_samples": 8,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            },
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 1
+            }
+          ],
+          "samples": 96132,
+          "samples_no_debug": 56,
+          "samples_other_dso": 1038,
+          "shared_callees": [],
+          "std_leaf_samples": 7,
+          "unsymbolised_bench_samples": 76
+        },
+        "arrow_array_reader/BooleanArray/plain encoded, optional, half NULLs": {
+          "bench_samples_with_frames": 101641,
+          "bench_samples_with_tree_frames": 100298,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 30,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 4,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 26
+          },
+          "kernel_samples_dropped": 53,
+          "libc_compare_samples": 7,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 2
+            },
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            },
+            {
+              "function": "regex_automata::hybrid::dfa::Lazy::add_state",
+              "samples": 1
+            }
+          ],
+          "samples": 104110,
+          "samples_no_debug": 73,
+          "samples_other_dso": 2292,
+          "shared_callees": [],
+          "std_leaf_samples": 5,
+          "unsymbolised_bench_samples": 104
+        },
+        "arrow_array_reader/BooleanArray/plain encoded, optional, no NULLs": {
+          "bench_samples_with_frames": 97024,
+          "bench_samples_with_tree_frames": 95725,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 20,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 18
+          },
+          "kernel_samples_dropped": 48,
+          "libc_compare_samples": 6,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            }
+          ],
+          "samples": 98538,
+          "samples_no_debug": 64,
+          "samples_other_dso": 1361,
+          "shared_callees": [],
+          "std_leaf_samples": 7,
+          "unsymbolised_bench_samples": 89
+        },
+        "arrow_array_reader/FixedLenByteArray(2)/byte_stream_split encoded, mandatory, no NULLs": {
+          "bench_samples_with_frames": 97897,
+          "bench_samples_with_tree_frames": 96122,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 24,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 22
+          },
+          "kernel_samples_dropped": 72,
+          "libc_compare_samples": 4,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 2
+            }
+          ],
+          "samples": 102388,
+          "samples_no_debug": 99,
+          "samples_other_dso": 4246,
+          "shared_callees": [],
+          "std_leaf_samples": 4,
+          "unsymbolised_bench_samples": 146
+        },
+        "arrow_array_reader/FixedLenByteArray(2)/byte_stream_split encoded, optional, half NULLs": {
+          "bench_samples_with_frames": 98454,
+          "bench_samples_with_tree_frames": 96804,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 22,
+            "hash_samples_no_caller": 3,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 17
+          },
+          "kernel_samples_dropped": 52,
+          "libc_compare_samples": 7,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 2
+            }
+          ],
+          "samples": 102968,
+          "samples_no_debug": 78,
+          "samples_other_dso": 4280,
+          "shared_callees": [],
+          "std_leaf_samples": 7,
+          "unsymbolised_bench_samples": 156
+        },
+        "arrow_array_reader/FixedLenByteArray(2)/byte_stream_split encoded, optional, no NULLs": {
+          "bench_samples_with_frames": 107613,
+          "bench_samples_with_tree_frames": 105183,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 33,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 7,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 25
+          },
+          "kernel_samples_dropped": 60,
+          "libc_compare_samples": 11,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 4
+            },
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 3
+            }
+          ],
+          "samples": 112664,
+          "samples_no_debug": 109,
+          "samples_other_dso": 4805,
+          "shared_callees": [],
+          "std_leaf_samples": 10,
+          "unsymbolised_bench_samples": 137
+        },
+        "arrow_array_reader/FixedLenByteArray(2)/plain encoded, mandatory, no NULLs": {
+          "bench_samples_with_frames": 49470,
+          "bench_samples_with_tree_frames": 35190,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 62,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 37,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 25
+          },
+          "kernel_samples_dropped": 55,
+          "libc_compare_samples": 8,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 34
+            },
+            {
+              "function": "new::KEYS::{K#0}::call_once",
+              "samples": 3
+            }
+          ],
+          "samples": 99499,
+          "samples_no_debug": 714,
+          "samples_other_dso": 47757,
+          "shared_callees": [],
+          "std_leaf_samples": 11,
+          "unsymbolised_bench_samples": 1558
+        },
+        "arrow_array_reader/FixedLenByteArray(2)/plain encoded, optional, half NULLs": {
+          "bench_samples_with_frames": 96469,
+          "bench_samples_with_tree_frames": 94663,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 29,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 4,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 24
+          },
+          "kernel_samples_dropped": 48,
+          "libc_compare_samples": 9,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 2
+            },
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            },
+            {
+              "function": "new::KEYS::{K#0}::call_once",
+              "samples": 1
+            }
+          ],
+          "samples": 102515,
+          "samples_no_debug": 82,
+          "samples_other_dso": 5762,
+          "shared_callees": [],
+          "std_leaf_samples": 9,
+          "unsymbolised_bench_samples": 202
+        },
+        "arrow_array_reader/FixedLenByteArray(2)/plain encoded, optional, no NULLs": {
+          "bench_samples_with_frames": 57085,
+          "bench_samples_with_tree_frames": 42298,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 35,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 16,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 18
+          },
+          "kernel_samples_dropped": 62,
+          "libc_compare_samples": 8,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 12
+            },
+            {
+              "function": "new::KEYS::{K#0}::call_once",
+              "samples": 2
+            },
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            },
+            {
+              "function": "std::thread::local::LocalKey::try_with",
+              "samples": 1
+            }
+          ],
+          "samples": 101986,
+          "samples_no_debug": 458,
+          "samples_other_dso": 43384,
+          "shared_callees": [],
+          "std_leaf_samples": 6,
+          "unsymbolised_bench_samples": 1059
+        },
+        "arrow_array_reader/Int32Array/binary packed increasing value": {
+          "bench_samples_with_frames": 95079,
+          "bench_samples_with_tree_frames": 92040,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 15,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 3,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 12
+          },
+          "kernel_samples_dropped": 46,
+          "libc_compare_samples": 6,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            },
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 1
+            },
+            {
+              "function": "new::KEYS::{K#0}::call_once",
+              "samples": 1
+            }
+          ],
+          "samples": 103840,
+          "samples_no_debug": 82,
+          "samples_other_dso": 8611,
+          "shared_callees": [],
+          "std_leaf_samples": 5,
+          "unsymbolised_bench_samples": 68
+        },
+        "arrow_array_reader/Int32Array/binary packed single value": {
+          "bench_samples_with_frames": 92382,
+          "bench_samples_with_tree_frames": 89308,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 26,
+            "hash_samples_no_caller": 2,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 4,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 20
+          },
+          "kernel_samples_dropped": 57,
+          "libc_compare_samples": 7,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 3
+            },
+            {
+              "function": "new::KEYS::{K#0}::call_once",
+              "samples": 1
+            }
+          ],
+          "samples": 101399,
+          "samples_no_debug": 72,
+          "samples_other_dso": 8847,
+          "shared_callees": [],
+          "std_leaf_samples": 9,
+          "unsymbolised_bench_samples": 98
+        },
+        "arrow_array_reader/Int32Array/binary packed skip increasing value": {
+          "bench_samples_with_frames": 92697,
+          "bench_samples_with_tree_frames": 88794,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 19,
+            "hash_samples_no_caller": 4,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 0,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 15
+          },
+          "kernel_samples_dropped": 50,
+          "libc_compare_samples": 7,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [],
+          "samples": 101737,
+          "samples_no_debug": 157,
+          "samples_other_dso": 8814,
+          "shared_callees": [],
+          "std_leaf_samples": 5,
+          "unsymbolised_bench_samples": 69
+        },
+        "arrow_array_reader/Int32Array/binary packed skip single value": {
+          "bench_samples_with_frames": 91960,
+          "bench_samples_with_tree_frames": 87913,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 23,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 4,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 19
+          },
+          "kernel_samples_dropped": 64,
+          "libc_compare_samples": 11,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 2
+            },
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            },
+            {
+              "function": "criterion::report::BenchmarkId::ensure_directory_name_unique",
+              "samples": 1
+            }
+          ],
+          "samples": 102402,
+          "samples_no_debug": 169,
+          "samples_other_dso": 10175,
+          "shared_callees": [],
+          "std_leaf_samples": 7,
+          "unsymbolised_bench_samples": 98
+        },
+        "arrow_array_reader/Int32Array/binary packed skip stepped increasing value": {
+          "bench_samples_with_frames": 96539,
+          "bench_samples_with_tree_frames": 94332,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 22,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 19
+          },
+          "kernel_samples_dropped": 60,
+          "libc_compare_samples": 15,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            },
+            {
+              "function": "std::thread::local::LocalKey::try_with",
+              "samples": 1
+            }
+          ],
+          "samples": 100853,
+          "samples_no_debug": 71,
+          "samples_other_dso": 4197,
+          "shared_callees": [],
+          "std_leaf_samples": 10,
+          "unsymbolised_bench_samples": 46
+        },
+        "arrow_array_reader/Int32Array/binary packed skip, mandatory, no NULLs": {
+          "bench_samples_with_frames": 96755,
+          "bench_samples_with_tree_frames": 94939,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 16,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 14
+          },
+          "kernel_samples_dropped": 57,
+          "libc_compare_samples": 22,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 1
+            }
+          ],
+          "samples": 100725,
+          "samples_no_debug": 52,
+          "samples_other_dso": 3870,
+          "shared_callees": [],
+          "std_leaf_samples": 3,
+          "unsymbolised_bench_samples": 48
+        },
+        "arrow_array_reader/Int32Array/binary packed skip, optional, half NULLs": {
+          "bench_samples_with_frames": 96566,
+          "bench_samples_with_tree_frames": 94364,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 21,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 19
+          },
+          "kernel_samples_dropped": 46,
+          "libc_compare_samples": 3,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 2
+            }
+          ],
+          "samples": 101646,
+          "samples_no_debug": 93,
+          "samples_other_dso": 4929,
+          "shared_callees": [],
+          "std_leaf_samples": 7,
+          "unsymbolised_bench_samples": 58
+        },
+        "arrow_array_reader/Int32Array/binary packed skip, optional, no NULLs": {
+          "bench_samples_with_frames": 97058,
+          "bench_samples_with_tree_frames": 94747,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 21,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 18
+          },
+          "kernel_samples_dropped": 65,
+          "libc_compare_samples": 12,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            },
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 1
+            }
+          ],
+          "samples": 101461,
+          "samples_no_debug": 109,
+          "samples_other_dso": 4235,
+          "shared_callees": [],
+          "std_leaf_samples": 4,
+          "unsymbolised_bench_samples": 59
+        },
+        "arrow_array_reader/Int32Array/binary packed stepped increasing value": {
+          "bench_samples_with_frames": 96472,
+          "bench_samples_with_tree_frames": 94373,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 21,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 20
+          },
+          "kernel_samples_dropped": 46,
+          "libc_compare_samples": 5,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            }
+          ],
+          "samples": 101653,
+          "samples_no_debug": 72,
+          "samples_other_dso": 5042,
+          "shared_callees": [],
+          "std_leaf_samples": 7,
+          "unsymbolised_bench_samples": 67
+        },
+        "arrow_array_reader/Int32Array/binary packed, mandatory, no NULLs": {
+          "bench_samples_with_frames": 96240,
+          "bench_samples_with_tree_frames": 94463,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 17,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 0,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 17
+          },
+          "kernel_samples_dropped": 55,
+          "libc_compare_samples": 6,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [],
+          "samples": 100271,
+          "samples_no_debug": 44,
+          "samples_other_dso": 3939,
+          "shared_callees": [],
+          "std_leaf_samples": 9,
+          "unsymbolised_bench_samples": 48
+        },
+        "arrow_array_reader/Int32Array/binary packed, optional, half NULLs": {
+          "bench_samples_with_frames": 97409,
+          "bench_samples_with_tree_frames": 95485,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 26,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 0,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 25
+          },
+          "kernel_samples_dropped": 44,
+          "libc_compare_samples": 8,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [],
+          "samples": 102490,
+          "samples_no_debug": 70,
+          "samples_other_dso": 4957,
+          "shared_callees": [],
+          "std_leaf_samples": 6,
+          "unsymbolised_bench_samples": 54
+        },
+        "arrow_array_reader/Int32Array/binary packed, optional, no NULLs": {
+          "bench_samples_with_frames": 98040,
+          "bench_samples_with_tree_frames": 95888,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 26,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 23
+          },
+          "kernel_samples_dropped": 59,
+          "libc_compare_samples": 12,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 2
+            }
+          ],
+          "samples": 103175,
+          "samples_no_debug": 91,
+          "samples_other_dso": 4990,
+          "shared_callees": [],
+          "std_leaf_samples": 6,
+          "unsymbolised_bench_samples": 54
+        },
+        "arrow_array_reader/Int32Array/byte_stream_split encoded, mandatory, no NULLs": {
+          "bench_samples_with_frames": 99102,
+          "bench_samples_with_tree_frames": 96870,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 26,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 4,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 22
+          },
+          "kernel_samples_dropped": 47,
+          "libc_compare_samples": 6,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 2
+            },
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 2
+            }
+          ],
+          "samples": 103917,
+          "samples_no_debug": 105,
+          "samples_other_dso": 4577,
+          "shared_callees": [],
+          "std_leaf_samples": 8,
+          "unsymbolised_bench_samples": 133
+        },
+        "arrow_array_reader/Int32Array/byte_stream_split encoded, optional, half NULLs": {
+          "bench_samples_with_frames": 95963,
+          "bench_samples_with_tree_frames": 93838,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 22,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 20
+          },
+          "kernel_samples_dropped": 50,
+          "libc_compare_samples": 8,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            },
+            {
+              "function": "new::KEYS::{K#0}::call_once",
+              "samples": 1
+            }
+          ],
+          "samples": 101633,
+          "samples_no_debug": 111,
+          "samples_other_dso": 5461,
+          "shared_callees": [],
+          "std_leaf_samples": 12,
+          "unsymbolised_bench_samples": 98
+        },
+        "arrow_array_reader/Int32Array/byte_stream_split encoded, optional, no NULLs": {
+          "bench_samples_with_frames": 97655,
+          "bench_samples_with_tree_frames": 95290,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 28,
+            "hash_samples_no_caller": 2,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 6,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 20
+          },
+          "kernel_samples_dropped": 80,
+          "libc_compare_samples": 9,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 4
+            },
+            {
+              "function": "[u8]::get_hash",
+              "samples": 2
+            }
+          ],
+          "samples": 103500,
+          "samples_no_debug": 166,
+          "samples_other_dso": 5533,
+          "shared_callees": [],
+          "std_leaf_samples": 6,
+          "unsymbolised_bench_samples": 146
+        },
+        "arrow_array_reader/Int32Array/dictionary encoded, mandatory, no NULLs": {
+          "bench_samples_with_frames": 96705,
+          "bench_samples_with_tree_frames": 93671,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 15,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 0,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 14
+          },
+          "kernel_samples_dropped": 57,
+          "libc_compare_samples": 10,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [],
+          "samples": 102643,
+          "samples_no_debug": 114,
+          "samples_other_dso": 5747,
+          "shared_callees": [],
+          "std_leaf_samples": 5,
+          "unsymbolised_bench_samples": 77
+        },
+        "arrow_array_reader/Int32Array/dictionary encoded, optional, half NULLs": {
+          "bench_samples_with_frames": 90687,
+          "bench_samples_with_tree_frames": 88181,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 18,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 0,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 18
+          },
+          "kernel_samples_dropped": 49,
+          "libc_compare_samples": 8,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [],
+          "samples": 96384,
+          "samples_no_debug": 187,
+          "samples_other_dso": 5368,
+          "shared_callees": [],
+          "std_leaf_samples": 4,
+          "unsymbolised_bench_samples": 142
+        },
+        "arrow_array_reader/Int32Array/dictionary encoded, optional, no NULLs": {
+          "bench_samples_with_frames": 94731,
+          "bench_samples_with_tree_frames": 91517,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 24,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 6,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 18
+          },
+          "kernel_samples_dropped": 44,
+          "libc_compare_samples": 12,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 3
+            },
+            {
+              "function": "new::KEYS::{K#0}::call_once",
+              "samples": 3
+            }
+          ],
+          "samples": 101486,
+          "samples_no_debug": 188,
+          "samples_other_dso": 6459,
+          "shared_callees": [],
+          "std_leaf_samples": 10,
+          "unsymbolised_bench_samples": 108
+        },
+        "arrow_array_reader/Int32Array/plain encoded, mandatory, no NULLs": {
+          "bench_samples_with_frames": 34492,
+          "bench_samples_with_tree_frames": 14999,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 20,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 0,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 19
+          },
+          "kernel_samples_dropped": 31,
+          "libc_compare_samples": 3,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [],
+          "samples": 81475,
+          "samples_no_debug": 117,
+          "samples_other_dso": 46279,
+          "shared_callees": [],
+          "std_leaf_samples": 4,
+          "unsymbolised_bench_samples": 587
+        },
+        "arrow_array_reader/Int32Array/plain encoded, optional, half NULLs": {
+          "bench_samples_with_frames": 94283,
+          "bench_samples_with_tree_frames": 90532,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 20,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 19
+          },
+          "kernel_samples_dropped": 49,
+          "libc_compare_samples": 6,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            }
+          ],
+          "samples": 102512,
+          "samples_no_debug": 82,
+          "samples_other_dso": 8028,
+          "shared_callees": [],
+          "std_leaf_samples": 4,
+          "unsymbolised_bench_samples": 119
+        },
+        "arrow_array_reader/Int32Array/plain encoded, optional, no NULLs": {
+          "bench_samples_with_frames": 49752,
+          "bench_samples_with_tree_frames": 26652,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 27,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 4,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 22
+          },
+          "kernel_samples_dropped": 47,
+          "libc_compare_samples": 18,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 3
+            },
+            {
+              "function": "new::KEYS::{K#0}::call_once",
+              "samples": 1
+            }
+          ],
+          "samples": 102434,
+          "samples_no_debug": 211,
+          "samples_other_dso": 51906,
+          "shared_callees": [],
+          "std_leaf_samples": 10,
+          "unsymbolised_bench_samples": 565
+        },
+        "arrow_array_reader/ListArray/StringList/90pct NULLs": {
+          "bench_samples_with_frames": 95940,
+          "bench_samples_with_tree_frames": 92853,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 18,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 3,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 15
+          },
+          "kernel_samples_dropped": 81,
+          "libc_compare_samples": 6,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 3
+            }
+          ],
+          "samples": 102641,
+          "samples_no_debug": 72,
+          "samples_other_dso": 6497,
+          "shared_callees": [],
+          "std_leaf_samples": 7,
+          "unsymbolised_bench_samples": 132
+        },
+        "arrow_array_reader/ListArray/StringList/99pct NULLs": {
+          "bench_samples_with_frames": 93532,
+          "bench_samples_with_tree_frames": 88858,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 19,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 17
+          },
+          "kernel_samples_dropped": 54,
+          "libc_compare_samples": 7,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "std::thread::local::LocalKey::try_with",
+              "samples": 1
+            }
+          ],
+          "samples": 102645,
+          "samples_no_debug": 127,
+          "samples_other_dso": 8714,
+          "shared_callees": [],
+          "std_leaf_samples": 6,
+          "unsymbolised_bench_samples": 272
+        },
+        "arrow_array_reader/ListArray/StringList/half NULLs": {
+          "bench_samples_with_frames": 96067,
+          "bench_samples_with_tree_frames": 92134,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 26,
+            "hash_samples_no_caller": 2,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 22
+          },
+          "kernel_samples_dropped": 43,
+          "libc_compare_samples": 10,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 2
+            }
+          ],
+          "samples": 103835,
+          "samples_no_debug": 54,
+          "samples_other_dso": 7642,
+          "shared_callees": [],
+          "std_leaf_samples": 5,
+          "unsymbolised_bench_samples": 72
+        },
+        "arrow_array_reader/ListArray/StringList/no NULLs": {
+          "bench_samples_with_frames": 88174,
+          "bench_samples_with_tree_frames": 81141,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 22,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 3,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 18
+          },
+          "kernel_samples_dropped": 58,
+          "libc_compare_samples": 9,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 3
+            }
+          ],
+          "samples": 102977,
+          "samples_no_debug": 31,
+          "samples_other_dso": 14707,
+          "shared_callees": [],
+          "std_leaf_samples": 6,
+          "unsymbolised_bench_samples": 65
+        },
+        "arrow_array_reader/StringArray/const delta byte array encoded, mandatory, no NULLs": {
+          "bench_samples_with_frames": 80748,
+          "bench_samples_with_tree_frames": 71038,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 27,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 26
+          },
+          "kernel_samples_dropped": 45,
+          "libc_compare_samples": 12,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "new::KEYS::{K#0}::call_once",
+              "samples": 1
+            }
+          ],
+          "samples": 102585,
+          "samples_no_debug": 61,
+          "samples_other_dso": 21692,
+          "shared_callees": [],
+          "std_leaf_samples": 7,
+          "unsymbolised_bench_samples": 84
+        },
+        "arrow_array_reader/StringArray/const delta length byte array encoded, mandatory, no NULLs": {
+          "bench_samples_with_frames": 76936,
+          "bench_samples_with_tree_frames": 52099,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 20,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 19
+          },
+          "kernel_samples_dropped": 56,
+          "libc_compare_samples": 5,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            }
+          ],
+          "samples": 102886,
+          "samples_no_debug": 68,
+          "samples_other_dso": 25720,
+          "shared_callees": [],
+          "std_leaf_samples": 6,
+          "unsymbolised_bench_samples": 162
+        },
+        "arrow_array_reader/StringArray/const prefix delta byte array encoded, mandatory, no NULLs": {
+          "bench_samples_with_frames": 20825,
+          "bench_samples_with_tree_frames": 12296,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 20,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 18
+          },
+          "kernel_samples_dropped": 59,
+          "libc_compare_samples": 8,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            },
+            {
+              "function": "new::KEYS::{K#0}::call_once",
+              "samples": 1
+            }
+          ],
+          "samples": 100855,
+          "samples_no_debug": 41,
+          "samples_other_dso": 79922,
+          "shared_callees": [],
+          "std_leaf_samples": 5,
+          "unsymbolised_bench_samples": 67
+        },
+        "arrow_array_reader/StringArray/dictionary encoded, mandatory, no NULLs": {
+          "bench_samples_with_frames": 50280,
+          "bench_samples_with_tree_frames": 47800,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 15,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 14
+          },
+          "kernel_samples_dropped": 53,
+          "libc_compare_samples": 9,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 1
+            }
+          ],
+          "samples": 101142,
+          "samples_no_debug": 59,
+          "samples_other_dso": 50698,
+          "shared_callees": [],
+          "std_leaf_samples": 3,
+          "unsymbolised_bench_samples": 105
+        },
+        "arrow_array_reader/StringArray/dictionary encoded, optional, half NULLs": {
+          "bench_samples_with_frames": 82749,
+          "bench_samples_with_tree_frames": 81076,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 28,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 26
+          },
+          "kernel_samples_dropped": 56,
+          "libc_compare_samples": 12,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            }
+          ],
+          "samples": 100762,
+          "samples_no_debug": 77,
+          "samples_other_dso": 17839,
+          "shared_callees": [],
+          "std_leaf_samples": 7,
+          "unsymbolised_bench_samples": 97
+        },
+        "arrow_array_reader/StringArray/dictionary encoded, optional, no NULLs": {
+          "bench_samples_with_frames": 51014,
+          "bench_samples_with_tree_frames": 48564,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 27,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 24
+          },
+          "kernel_samples_dropped": 46,
+          "libc_compare_samples": 15,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            },
+            {
+              "function": "new::KEYS::{K#0}::call_once",
+              "samples": 1
+            }
+          ],
+          "samples": 101634,
+          "samples_no_debug": 91,
+          "samples_other_dso": 50429,
+          "shared_callees": [],
+          "std_leaf_samples": 4,
+          "unsymbolised_bench_samples": 100
+        },
+        "arrow_array_reader/StringArray/plain encoded, mandatory, no NULLs": {
+          "bench_samples_with_frames": 71947,
+          "bench_samples_with_tree_frames": 56136,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 17,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 14
+          },
+          "kernel_samples_dropped": 69,
+          "libc_compare_samples": 11,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 2
+            }
+          ],
+          "samples": 102885,
+          "samples_no_debug": 34,
+          "samples_other_dso": 30805,
+          "shared_callees": [],
+          "std_leaf_samples": 5,
+          "unsymbolised_bench_samples": 99
+        },
+        "arrow_array_reader/StringArray/plain encoded, optional, half NULLs": {
+          "bench_samples_with_frames": 86449,
+          "bench_samples_with_tree_frames": 80081,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 19,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 0,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 19
+          },
+          "kernel_samples_dropped": 49,
+          "libc_compare_samples": 6,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [],
+          "samples": 101990,
+          "samples_no_debug": 65,
+          "samples_other_dso": 15399,
+          "shared_callees": [],
+          "std_leaf_samples": 2,
+          "unsymbolised_bench_samples": 77
+        },
+        "arrow_array_reader/StringArray/plain encoded, optional, no NULLs": {
+          "bench_samples_with_frames": 71702,
+          "bench_samples_with_tree_frames": 57117,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 23,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 20
+          },
+          "kernel_samples_dropped": 58,
+          "libc_compare_samples": 12,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            },
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 1
+            }
+          ],
+          "samples": 102367,
+          "samples_no_debug": 79,
+          "samples_other_dso": 30514,
+          "shared_callees": [],
+          "std_leaf_samples": 7,
+          "unsymbolised_bench_samples": 72
+        },
+        "arrow_array_reader/struct/Int32Array/plain encoded, mandatory struct, optional data, half NULLs": {
+          "bench_samples_with_frames": 92178,
+          "bench_samples_with_tree_frames": 88355,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 30,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 29
+          },
+          "kernel_samples_dropped": 47,
+          "libc_compare_samples": 6,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "new::KEYS::{K#0}::call_once",
+              "samples": 1
+            }
+          ],
+          "samples": 100699,
+          "samples_no_debug": 81,
+          "samples_other_dso": 8317,
+          "shared_callees": [],
+          "std_leaf_samples": 6,
+          "unsymbolised_bench_samples": 123
+        },
+        "arrow_array_reader/struct/Int32Array/plain encoded, mandatory struct, optional data, no NULLs": {
+          "bench_samples_with_frames": 42894,
+          "bench_samples_with_tree_frames": 25208,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 27,
+            "hash_samples_no_caller": 2,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 6,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 19
+          },
+          "kernel_samples_dropped": 63,
+          "libc_compare_samples": 9,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 5
+            },
+            {
+              "function": "std::thread::local::LocalKey::try_with",
+              "samples": 1
+            }
+          ],
+          "samples": 101832,
+          "samples_no_debug": 520,
+          "samples_other_dso": 57585,
+          "shared_callees": [],
+          "std_leaf_samples": 10,
+          "unsymbolised_bench_samples": 833
+        },
+        "arrow_array_reader/struct/Int32Array/plain encoded, optional struct, optional data, half NULLs": {
+          "bench_samples_with_frames": 96469,
+          "bench_samples_with_tree_frames": 93985,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 17,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 0,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 17
+          },
+          "kernel_samples_dropped": 51,
+          "libc_compare_samples": 7,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [],
+          "samples": 102043,
+          "samples_no_debug": 107,
+          "samples_other_dso": 5382,
+          "shared_callees": [],
+          "std_leaf_samples": 7,
+          "unsymbolised_bench_samples": 85
+        },
+        "arrow_array_reader/struct/Int32Array/plain encoded, optional struct, optional data, no NULLs": {
+          "bench_samples_with_frames": 81436,
+          "bench_samples_with_tree_frames": 77323,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 18,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 16
+          },
+          "kernel_samples_dropped": 56,
+          "libc_compare_samples": 5,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            },
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 1
+            }
+          ],
+          "samples": 95090,
+          "samples_no_debug": 174,
+          "samples_other_dso": 13284,
+          "shared_callees": [],
+          "std_leaf_samples": 2,
+          "unsymbolised_bench_samples": 196
+        }
+      },
+      "dir": "work/r3-profile/arrow-rs/B/arrow_reader",
+      "kernel_samples_dropped": 2552,
+      "libc_compare_available": true,
+      "lines_unparsed": 0,
+      "samples": 4767304
+    },
+    {
+      "cases": {
+        "arrow_array_reader/BooleanArray/plain encoded, mandatory, no NULLs": {
+          "bench_samples_with_frames": 98144,
+          "bench_samples_with_tree_frames": 97167,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 22,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 19
+          },
+          "kernel_samples_dropped": 65,
+          "libc_compare_samples": 15,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            },
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 1
+            }
+          ],
+          "samples": 99222,
+          "samples_no_debug": 37,
+          "samples_other_dso": 963,
+          "shared_callees": [],
+          "std_leaf_samples": 7,
+          "unsymbolised_bench_samples": 78
+        },
+        "arrow_array_reader/BooleanArray/plain encoded, optional, half NULLs": {
+          "bench_samples_with_frames": 103813,
+          "bench_samples_with_tree_frames": 102568,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 15,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 0,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 15
+          },
+          "kernel_samples_dropped": 35,
+          "libc_compare_samples": 9,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [],
+          "samples": 106148,
+          "samples_no_debug": 64,
+          "samples_other_dso": 2214,
+          "shared_callees": [],
+          "std_leaf_samples": 7,
+          "unsymbolised_bench_samples": 57
+        },
+        "arrow_array_reader/BooleanArray/plain encoded, optional, no NULLs": {
+          "bench_samples_with_frames": 98477,
+          "bench_samples_with_tree_frames": 97299,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 24,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 0,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 23
+          },
+          "kernel_samples_dropped": 55,
+          "libc_compare_samples": 8,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [],
+          "samples": 99804,
+          "samples_no_debug": 49,
+          "samples_other_dso": 1202,
+          "shared_callees": [],
+          "std_leaf_samples": 10,
+          "unsymbolised_bench_samples": 76
+        },
+        "arrow_array_reader/FixedLenByteArray(2)/byte_stream_split encoded, mandatory, no NULLs": {
+          "bench_samples_with_frames": 100847,
+          "bench_samples_with_tree_frames": 98878,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 26,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 23
+          },
+          "kernel_samples_dropped": 58,
+          "libc_compare_samples": 8,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 1
+            },
+            {
+              "function": "new::KEYS::{K#0}::call_once",
+              "samples": 1
+            }
+          ],
+          "samples": 105167,
+          "samples_no_debug": 73,
+          "samples_other_dso": 4039,
+          "shared_callees": [],
+          "std_leaf_samples": 11,
+          "unsymbolised_bench_samples": 208
+        },
+        "arrow_array_reader/FixedLenByteArray(2)/byte_stream_split encoded, optional, half NULLs": {
+          "bench_samples_with_frames": 99518,
+          "bench_samples_with_tree_frames": 97718,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 16,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 0,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 15
+          },
+          "kernel_samples_dropped": 65,
+          "libc_compare_samples": 3,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [],
+          "samples": 103822,
+          "samples_no_debug": 88,
+          "samples_other_dso": 4071,
+          "shared_callees": [],
+          "std_leaf_samples": 7,
+          "unsymbolised_bench_samples": 145
+        },
+        "arrow_array_reader/FixedLenByteArray(2)/byte_stream_split encoded, optional, no NULLs": {
+          "bench_samples_with_frames": 109638,
+          "bench_samples_with_tree_frames": 107178,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 17,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 3,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 14
+          },
+          "kernel_samples_dropped": 46,
+          "libc_compare_samples": 10,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 2
+            },
+            {
+              "function": "new::KEYS::{K#0}::call_once",
+              "samples": 1
+            }
+          ],
+          "samples": 114702,
+          "samples_no_debug": 93,
+          "samples_other_dso": 4809,
+          "shared_callees": [],
+          "std_leaf_samples": 2,
+          "unsymbolised_bench_samples": 162
+        },
+        "arrow_array_reader/FixedLenByteArray(2)/plain encoded, mandatory, no NULLs": {
+          "bench_samples_with_frames": 51678,
+          "bench_samples_with_tree_frames": 36443,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 47,
+            "hash_samples_no_caller": 2,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 26,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 19
+          },
+          "kernel_samples_dropped": 63,
+          "libc_compare_samples": 6,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 18
+            },
+            {
+              "function": "new::KEYS::{K#0}::call_once",
+              "samples": 5
+            },
+            {
+              "function": "[u8]::get_hash",
+              "samples": 3
+            }
+          ],
+          "samples": 103416,
+          "samples_no_debug": 437,
+          "samples_other_dso": 49742,
+          "shared_callees": [],
+          "std_leaf_samples": 9,
+          "unsymbolised_bench_samples": 1559
+        },
+        "arrow_array_reader/FixedLenByteArray(2)/plain encoded, optional, half NULLs": {
+          "bench_samples_with_frames": 96931,
+          "bench_samples_with_tree_frames": 95093,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 18,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 16
+          },
+          "kernel_samples_dropped": 60,
+          "libc_compare_samples": 8,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            },
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 1
+            }
+          ],
+          "samples": 102658,
+          "samples_no_debug": 87,
+          "samples_other_dso": 5442,
+          "shared_callees": [],
+          "std_leaf_samples": 2,
+          "unsymbolised_bench_samples": 198
+        },
+        "arrow_array_reader/FixedLenByteArray(2)/plain encoded, optional, no NULLs": {
+          "bench_samples_with_frames": 56122,
+          "bench_samples_with_tree_frames": 41290,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 34,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 23,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 11
+          },
+          "kernel_samples_dropped": 58,
+          "libc_compare_samples": 11,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 19
+            },
+            {
+              "function": "new::KEYS::{K#0}::call_once",
+              "samples": 3
+            },
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            }
+          ],
+          "samples": 101658,
+          "samples_no_debug": 446,
+          "samples_other_dso": 44051,
+          "shared_callees": [],
+          "std_leaf_samples": 9,
+          "unsymbolised_bench_samples": 1039
+        },
+        "arrow_array_reader/Int32Array/binary packed increasing value": {
+          "bench_samples_with_frames": 91948,
+          "bench_samples_with_tree_frames": 88929,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 33,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 4,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 29
+          },
+          "kernel_samples_dropped": 47,
+          "libc_compare_samples": 9,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "criterion::benchmark_group::BenchmarkGroup::run_bench",
+              "samples": 2
+            },
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            },
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 1
+            }
+          ],
+          "samples": 100120,
+          "samples_no_debug": 92,
+          "samples_other_dso": 8011,
+          "shared_callees": [],
+          "std_leaf_samples": 7,
+          "unsymbolised_bench_samples": 69
+        },
+        "arrow_array_reader/Int32Array/binary packed single value": {
+          "bench_samples_with_frames": 88489,
+          "bench_samples_with_tree_frames": 85363,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 20,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 5,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 14
+          },
+          "kernel_samples_dropped": 56,
+          "libc_compare_samples": 11,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 4
+            },
+            {
+              "function": "new::KEYS::{K#0}::call_once",
+              "samples": 1
+            }
+          ],
+          "samples": 97352,
+          "samples_no_debug": 86,
+          "samples_other_dso": 8692,
+          "shared_callees": [],
+          "std_leaf_samples": 3,
+          "unsymbolised_bench_samples": 85
+        },
+        "arrow_array_reader/Int32Array/binary packed skip increasing value": {
+          "bench_samples_with_frames": 92131,
+          "bench_samples_with_tree_frames": 88438,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 14,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 13
+          },
+          "kernel_samples_dropped": 56,
+          "libc_compare_samples": 9,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            }
+          ],
+          "samples": 101943,
+          "samples_no_debug": 154,
+          "samples_other_dso": 9564,
+          "shared_callees": [],
+          "std_leaf_samples": 3,
+          "unsymbolised_bench_samples": 94
+        },
+        "arrow_array_reader/Int32Array/binary packed skip single value": {
+          "bench_samples_with_frames": 90435,
+          "bench_samples_with_tree_frames": 86521,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 23,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 0,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 23
+          },
+          "kernel_samples_dropped": 46,
+          "libc_compare_samples": 12,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [],
+          "samples": 100984,
+          "samples_no_debug": 205,
+          "samples_other_dso": 10238,
+          "shared_callees": [],
+          "std_leaf_samples": 9,
+          "unsymbolised_bench_samples": 106
+        },
+        "arrow_array_reader/Int32Array/binary packed skip stepped increasing value": {
+          "bench_samples_with_frames": 96804,
+          "bench_samples_with_tree_frames": 94652,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 17,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 15
+          },
+          "kernel_samples_dropped": 70,
+          "libc_compare_samples": 7,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 2
+            }
+          ],
+          "samples": 101271,
+          "samples_no_debug": 77,
+          "samples_other_dso": 4321,
+          "shared_callees": [],
+          "std_leaf_samples": 5,
+          "unsymbolised_bench_samples": 69
+        },
+        "arrow_array_reader/Int32Array/binary packed skip, mandatory, no NULLs": {
+          "bench_samples_with_frames": 99413,
+          "bench_samples_with_tree_frames": 97432,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 19,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 5,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 14
+          },
+          "kernel_samples_dropped": 90,
+          "libc_compare_samples": 13,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 3
+            },
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            },
+            {
+              "function": "criterion::report::BenchmarkId::ensure_directory_name_unique",
+              "samples": 1
+            }
+          ],
+          "samples": 104134,
+          "samples_no_debug": 103,
+          "samples_other_dso": 4532,
+          "shared_callees": [],
+          "std_leaf_samples": 2,
+          "unsymbolised_bench_samples": 86
+        },
+        "arrow_array_reader/Int32Array/binary packed skip, optional, half NULLs": {
+          "bench_samples_with_frames": 89820,
+          "bench_samples_with_tree_frames": 87711,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 25,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 24
+          },
+          "kernel_samples_dropped": 60,
+          "libc_compare_samples": 7,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "new::KEYS::{K#0}::call_once",
+              "samples": 1
+            }
+          ],
+          "samples": 95304,
+          "samples_no_debug": 151,
+          "samples_other_dso": 5248,
+          "shared_callees": [],
+          "std_leaf_samples": 6,
+          "unsymbolised_bench_samples": 85
+        },
+        "arrow_array_reader/Int32Array/binary packed skip, optional, no NULLs": {
+          "bench_samples_with_frames": 95568,
+          "bench_samples_with_tree_frames": 93320,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 18,
+            "hash_samples_no_caller": 2,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 0,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 16
+          },
+          "kernel_samples_dropped": 49,
+          "libc_compare_samples": 7,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [],
+          "samples": 100797,
+          "samples_no_debug": 96,
+          "samples_other_dso": 5030,
+          "shared_callees": [],
+          "std_leaf_samples": 6,
+          "unsymbolised_bench_samples": 103
+        },
+        "arrow_array_reader/Int32Array/binary packed stepped increasing value": {
+          "bench_samples_with_frames": 98025,
+          "bench_samples_with_tree_frames": 95765,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 24,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 0,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 24
+          },
+          "kernel_samples_dropped": 55,
+          "libc_compare_samples": 3,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [],
+          "samples": 102945,
+          "samples_no_debug": 62,
+          "samples_other_dso": 4805,
+          "shared_callees": [],
+          "std_leaf_samples": 5,
+          "unsymbolised_bench_samples": 53
+        },
+        "arrow_array_reader/Int32Array/binary packed, mandatory, no NULLs": {
+          "bench_samples_with_frames": 96506,
+          "bench_samples_with_tree_frames": 94617,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 20,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 3,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 16
+          },
+          "kernel_samples_dropped": 77,
+          "libc_compare_samples": 11,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 2
+            },
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 1
+            }
+          ],
+          "samples": 101741,
+          "samples_no_debug": 112,
+          "samples_other_dso": 4969,
+          "shared_callees": [],
+          "std_leaf_samples": 4,
+          "unsymbolised_bench_samples": 154
+        },
+        "arrow_array_reader/Int32Array/binary packed, optional, half NULLs": {
+          "bench_samples_with_frames": 83546,
+          "bench_samples_with_tree_frames": 81618,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 16,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 15
+          },
+          "kernel_samples_dropped": 52,
+          "libc_compare_samples": 9,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            }
+          ],
+          "samples": 88641,
+          "samples_no_debug": 134,
+          "samples_other_dso": 4886,
+          "shared_callees": [],
+          "std_leaf_samples": 6,
+          "unsymbolised_bench_samples": 75
+        },
+        "arrow_array_reader/Int32Array/binary packed, optional, no NULLs": {
+          "bench_samples_with_frames": 97415,
+          "bench_samples_with_tree_frames": 95126,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 33,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 8,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 25
+          },
+          "kernel_samples_dropped": 49,
+          "libc_compare_samples": 7,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 6
+            },
+            {
+              "function": "[u8]::get_hash",
+              "samples": 2
+            }
+          ],
+          "samples": 103854,
+          "samples_no_debug": 174,
+          "samples_other_dso": 6136,
+          "shared_callees": [],
+          "std_leaf_samples": 7,
+          "unsymbolised_bench_samples": 129
+        },
+        "arrow_array_reader/Int32Array/byte_stream_split encoded, mandatory, no NULLs": {
+          "bench_samples_with_frames": 97377,
+          "bench_samples_with_tree_frames": 95323,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 24,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 23
+          },
+          "kernel_samples_dropped": 61,
+          "libc_compare_samples": 11,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            }
+          ],
+          "samples": 102073,
+          "samples_no_debug": 64,
+          "samples_other_dso": 4571,
+          "shared_callees": [],
+          "std_leaf_samples": 4,
+          "unsymbolised_bench_samples": 61
+        },
+        "arrow_array_reader/Int32Array/byte_stream_split encoded, optional, half NULLs": {
+          "bench_samples_with_frames": 96849,
+          "bench_samples_with_tree_frames": 94857,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 20,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 19
+          },
+          "kernel_samples_dropped": 51,
+          "libc_compare_samples": 7,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            }
+          ],
+          "samples": 102207,
+          "samples_no_debug": 86,
+          "samples_other_dso": 5217,
+          "shared_callees": [],
+          "std_leaf_samples": 7,
+          "unsymbolised_bench_samples": 55
+        },
+        "arrow_array_reader/Int32Array/byte_stream_split encoded, optional, no NULLs": {
+          "bench_samples_with_frames": 96608,
+          "bench_samples_with_tree_frames": 94212,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 20,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 0,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 20
+          },
+          "kernel_samples_dropped": 51,
+          "libc_compare_samples": 7,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [],
+          "samples": 102082,
+          "samples_no_debug": 99,
+          "samples_other_dso": 5316,
+          "shared_callees": [],
+          "std_leaf_samples": 5,
+          "unsymbolised_bench_samples": 59
+        },
+        "arrow_array_reader/Int32Array/dictionary encoded, mandatory, no NULLs": {
+          "bench_samples_with_frames": 97178,
+          "bench_samples_with_tree_frames": 94142,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 25,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 22
+          },
+          "kernel_samples_dropped": 59,
+          "libc_compare_samples": 10,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 2
+            }
+          ],
+          "samples": 103056,
+          "samples_no_debug": 100,
+          "samples_other_dso": 5672,
+          "shared_callees": [],
+          "std_leaf_samples": 5,
+          "unsymbolised_bench_samples": 106
+        },
+        "arrow_array_reader/Int32Array/dictionary encoded, optional, half NULLs": {
+          "bench_samples_with_frames": 94215,
+          "bench_samples_with_tree_frames": 91787,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 22,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 21
+          },
+          "kernel_samples_dropped": 52,
+          "libc_compare_samples": 10,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            }
+          ],
+          "samples": 99536,
+          "samples_no_debug": 85,
+          "samples_other_dso": 5170,
+          "shared_callees": [],
+          "std_leaf_samples": 6,
+          "unsymbolised_bench_samples": 66
+        },
+        "arrow_array_reader/Int32Array/dictionary encoded, optional, no NULLs": {
+          "bench_samples_with_frames": 96632,
+          "bench_samples_with_tree_frames": 93322,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 23,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 0,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 23
+          },
+          "kernel_samples_dropped": 74,
+          "libc_compare_samples": 9,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [],
+          "samples": 103241,
+          "samples_no_debug": 142,
+          "samples_other_dso": 6380,
+          "shared_callees": [],
+          "std_leaf_samples": 4,
+          "unsymbolised_bench_samples": 87
+        },
+        "arrow_array_reader/Int32Array/plain encoded, mandatory, no NULLs": {
+          "bench_samples_with_frames": 34039,
+          "bench_samples_with_tree_frames": 15171,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 33,
+            "hash_samples_no_caller": 2,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 4,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 27
+          },
+          "kernel_samples_dropped": 43,
+          "libc_compare_samples": 7,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 3
+            },
+            {
+              "function": "new::KEYS::{K#0}::call_once",
+              "samples": 1
+            }
+          ],
+          "samples": 84999,
+          "samples_no_debug": 203,
+          "samples_other_dso": 50023,
+          "shared_callees": [],
+          "std_leaf_samples": 7,
+          "unsymbolised_bench_samples": 734
+        },
+        "arrow_array_reader/Int32Array/plain encoded, optional, half NULLs": {
+          "bench_samples_with_frames": 94280,
+          "bench_samples_with_tree_frames": 90628,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 22,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 21
+          },
+          "kernel_samples_dropped": 50,
+          "libc_compare_samples": 11,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            }
+          ],
+          "samples": 103295,
+          "samples_no_debug": 158,
+          "samples_other_dso": 8699,
+          "shared_callees": [],
+          "std_leaf_samples": 10,
+          "unsymbolised_bench_samples": 158
+        },
+        "arrow_array_reader/Int32Array/plain encoded, optional, no NULLs": {
+          "bench_samples_with_frames": 45603,
+          "bench_samples_with_tree_frames": 26614,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 21,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 4,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 17
+          },
+          "kernel_samples_dropped": 80,
+          "libc_compare_samples": 11,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 3
+            },
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            }
+          ],
+          "samples": 103306,
+          "samples_no_debug": 560,
+          "samples_other_dso": 56294,
+          "shared_callees": [],
+          "std_leaf_samples": 8,
+          "unsymbolised_bench_samples": 849
+        },
+        "arrow_array_reader/ListArray/StringList/90pct NULLs": {
+          "bench_samples_with_frames": 94904,
+          "bench_samples_with_tree_frames": 91908,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 14,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 0,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 14
+          },
+          "kernel_samples_dropped": 66,
+          "libc_compare_samples": 6,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [],
+          "samples": 101621,
+          "samples_no_debug": 71,
+          "samples_other_dso": 6532,
+          "shared_callees": [],
+          "std_leaf_samples": 4,
+          "unsymbolised_bench_samples": 114
+        },
+        "arrow_array_reader/ListArray/StringList/99pct NULLs": {
+          "bench_samples_with_frames": 93443,
+          "bench_samples_with_tree_frames": 89095,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 24,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 3,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 21
+          },
+          "kernel_samples_dropped": 55,
+          "libc_compare_samples": 9,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 3
+            }
+          ],
+          "samples": 102556,
+          "samples_no_debug": 112,
+          "samples_other_dso": 8711,
+          "shared_callees": [],
+          "std_leaf_samples": 5,
+          "unsymbolised_bench_samples": 290
+        },
+        "arrow_array_reader/ListArray/StringList/half NULLs": {
+          "bench_samples_with_frames": 95193,
+          "bench_samples_with_tree_frames": 91009,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 25,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 23
+          },
+          "kernel_samples_dropped": 67,
+          "libc_compare_samples": 7,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            },
+            {
+              "function": "criterion::report::BenchmarkId::ensure_directory_name_unique",
+              "samples": 1
+            }
+          ],
+          "samples": 102901,
+          "samples_no_debug": 39,
+          "samples_other_dso": 7593,
+          "shared_callees": [],
+          "std_leaf_samples": 10,
+          "unsymbolised_bench_samples": 76
+        },
+        "arrow_array_reader/ListArray/StringList/no NULLs": {
+          "bench_samples_with_frames": 87040,
+          "bench_samples_with_tree_frames": 79459,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 23,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 20
+          },
+          "kernel_samples_dropped": 70,
+          "libc_compare_samples": 5,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 2
+            }
+          ],
+          "samples": 101990,
+          "samples_no_debug": 28,
+          "samples_other_dso": 14852,
+          "shared_callees": [],
+          "std_leaf_samples": 3,
+          "unsymbolised_bench_samples": 70
+        },
+        "arrow_array_reader/StringArray/const delta byte array encoded, mandatory, no NULLs": {
+          "bench_samples_with_frames": 80142,
+          "bench_samples_with_tree_frames": 70279,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 21,
+            "hash_samples_no_caller": 3,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 16
+          },
+          "kernel_samples_dropped": 60,
+          "libc_compare_samples": 3,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            },
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 1
+            }
+          ],
+          "samples": 103361,
+          "samples_no_debug": 67,
+          "samples_other_dso": 23039,
+          "shared_callees": [],
+          "std_leaf_samples": 7,
+          "unsymbolised_bench_samples": 113
+        },
+        "arrow_array_reader/StringArray/const delta length byte array encoded, mandatory, no NULLs": {
+          "bench_samples_with_frames": 74881,
+          "bench_samples_with_tree_frames": 50013,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 20,
+            "hash_samples_no_caller": 2,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 3,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 15
+          },
+          "kernel_samples_dropped": 68,
+          "libc_compare_samples": 11,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 2
+            },
+            {
+              "function": "new::KEYS::{K#0}::call_once",
+              "samples": 1
+            }
+          ],
+          "samples": 100691,
+          "samples_no_debug": 59,
+          "samples_other_dso": 25612,
+          "shared_callees": [],
+          "std_leaf_samples": 4,
+          "unsymbolised_bench_samples": 139
+        },
+        "arrow_array_reader/StringArray/const prefix delta byte array encoded, mandatory, no NULLs": {
+          "bench_samples_with_frames": 20824,
+          "bench_samples_with_tree_frames": 12545,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 21,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 19
+          },
+          "kernel_samples_dropped": 61,
+          "libc_compare_samples": 10,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            }
+          ],
+          "samples": 103581,
+          "samples_no_debug": 42,
+          "samples_other_dso": 82645,
+          "shared_callees": [],
+          "std_leaf_samples": 8,
+          "unsymbolised_bench_samples": 70
+        },
+        "arrow_array_reader/StringArray/dictionary encoded, mandatory, no NULLs": {
+          "bench_samples_with_frames": 52419,
+          "bench_samples_with_tree_frames": 49520,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 26,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 4,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 22
+          },
+          "kernel_samples_dropped": 65,
+          "libc_compare_samples": 11,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 3
+            },
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 1
+            }
+          ],
+          "samples": 107761,
+          "samples_no_debug": 68,
+          "samples_other_dso": 55162,
+          "shared_callees": [],
+          "std_leaf_samples": 6,
+          "unsymbolised_bench_samples": 112
+        },
+        "arrow_array_reader/StringArray/dictionary encoded, optional, half NULLs": {
+          "bench_samples_with_frames": 82994,
+          "bench_samples_with_tree_frames": 81216,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 24,
+            "hash_samples_no_caller": 2,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 3,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 19
+          },
+          "kernel_samples_dropped": 54,
+          "libc_compare_samples": 16,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 2
+            },
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 1
+            }
+          ],
+          "samples": 100889,
+          "samples_no_debug": 79,
+          "samples_other_dso": 17710,
+          "shared_callees": [],
+          "std_leaf_samples": 8,
+          "unsymbolised_bench_samples": 106
+        },
+        "arrow_array_reader/StringArray/dictionary encoded, optional, no NULLs": {
+          "bench_samples_with_frames": 50483,
+          "bench_samples_with_tree_frames": 47933,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 20,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 0,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 19
+          },
+          "kernel_samples_dropped": 52,
+          "libc_compare_samples": 12,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [],
+          "samples": 102294,
+          "samples_no_debug": 89,
+          "samples_other_dso": 51636,
+          "shared_callees": [],
+          "std_leaf_samples": 4,
+          "unsymbolised_bench_samples": 86
+        },
+        "arrow_array_reader/StringArray/plain encoded, mandatory, no NULLs": {
+          "bench_samples_with_frames": 72264,
+          "bench_samples_with_tree_frames": 57882,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 21,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 20
+          },
+          "kernel_samples_dropped": 44,
+          "libc_compare_samples": 5,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            }
+          ],
+          "samples": 102564,
+          "samples_no_debug": 44,
+          "samples_other_dso": 30169,
+          "shared_callees": [],
+          "std_leaf_samples": 6,
+          "unsymbolised_bench_samples": 87
+        },
+        "arrow_array_reader/StringArray/plain encoded, optional, half NULLs": {
+          "bench_samples_with_frames": 85461,
+          "bench_samples_with_tree_frames": 78665,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 17,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 14
+          },
+          "kernel_samples_dropped": 62,
+          "libc_compare_samples": 8,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            },
+            {
+              "function": "new::KEYS::{K#0}::call_once",
+              "samples": 1
+            }
+          ],
+          "samples": 100713,
+          "samples_no_debug": 79,
+          "samples_other_dso": 15092,
+          "shared_callees": [],
+          "std_leaf_samples": 6,
+          "unsymbolised_bench_samples": 81
+        },
+        "arrow_array_reader/StringArray/plain encoded, optional, no NULLs": {
+          "bench_samples_with_frames": 69903,
+          "bench_samples_with_tree_frames": 55699,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 20,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 1,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 18
+          },
+          "kernel_samples_dropped": 51,
+          "libc_compare_samples": 13,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            }
+          ],
+          "samples": 99483,
+          "samples_no_debug": 45,
+          "samples_other_dso": 29460,
+          "shared_callees": [],
+          "std_leaf_samples": 10,
+          "unsymbolised_bench_samples": 75
+        },
+        "arrow_array_reader/struct/Int32Array/plain encoded, mandatory struct, optional data, half NULLs": {
+          "bench_samples_with_frames": 94025,
+          "bench_samples_with_tree_frames": 90199,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 23,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 2,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 20
+          },
+          "kernel_samples_dropped": 42,
+          "libc_compare_samples": 7,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 2
+            }
+          ],
+          "samples": 102086,
+          "samples_no_debug": 99,
+          "samples_other_dso": 7833,
+          "shared_callees": [],
+          "std_leaf_samples": 6,
+          "unsymbolised_bench_samples": 129
+        },
+        "arrow_array_reader/struct/Int32Array/plain encoded, mandatory struct, optional data, no NULLs": {
+          "bench_samples_with_frames": 44288,
+          "bench_samples_with_tree_frames": 24716,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 26,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 5,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 21
+          },
+          "kernel_samples_dropped": 51,
+          "libc_compare_samples": 5,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "[u8]::get_hash",
+              "samples": 2
+            },
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 1
+            },
+            {
+              "function": "new::KEYS::{K#0}::call_once",
+              "samples": 1
+            },
+            {
+              "function": "std::thread::local::LocalKey::try_with",
+              "samples": 1
+            }
+          ],
+          "samples": 101310,
+          "samples_no_debug": 274,
+          "samples_other_dso": 56117,
+          "shared_callees": [],
+          "std_leaf_samples": 9,
+          "unsymbolised_bench_samples": 631
+        },
+        "arrow_array_reader/struct/Int32Array/plain encoded, optional struct, optional data, half NULLs": {
+          "bench_samples_with_frames": 97225,
+          "bench_samples_with_tree_frames": 94636,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 21,
+            "hash_samples_no_caller": 1,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 3,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 17
+          },
+          "kernel_samples_dropped": 47,
+          "libc_compare_samples": 9,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [
+            {
+              "function": "core::ptr::drop_glue",
+              "samples": 2
+            },
+            {
+              "function": "[u8]::get_hash",
+              "samples": 1
+            }
+          ],
+          "samples": 102745,
+          "samples_no_debug": 113,
+          "samples_other_dso": 5307,
+          "shared_callees": [],
+          "std_leaf_samples": 6,
+          "unsymbolised_bench_samples": 100
+        },
+        "arrow_array_reader/struct/Int32Array/plain encoded, optional struct, optional data, no NULLs": {
+          "bench_samples_with_frames": 87869,
+          "bench_samples_with_tree_frames": 83077,
+          "buckets": {
+            "attributed_to_sites": 0,
+            "group_samples": 25,
+            "hash_samples_no_caller": 0,
+            "hash_samples_no_line": 0,
+            "hash_samples_no_site": 0,
+            "hash_samples_outside_tree": 0,
+            "hash_samples_shared_callee": 0,
+            "hash_samples_unattributed": 0,
+            "hash_samples_unresolved": 25
+          },
+          "kernel_samples_dropped": 36,
+          "libc_compare_samples": 14,
+          "lines_unparsed": 0,
+          "no_site_locations": [],
+          "outside_tree_callers": [],
+          "samples": 102182,
+          "samples_no_debug": 131,
+          "samples_other_dso": 14024,
+          "shared_callees": [],
+          "std_leaf_samples": 4,
+          "unsymbolised_bench_samples": 158
+        }
+      },
+      "dir": "work/r3-profile/arrow-rs/C/arrow_reader",
+      "kernel_samples_dropped": 2684,
+      "libc_compare_available": true,
+      "lines_unparsed": 0,
+      "samples": 4778206
+    }
+  ],
+  "static_tool_version": "machsmith-detector 0.1.0",
+  "threshold_percent": 3.0,
+  "tool_version": "machsmith-hotjoin 3"
+}
