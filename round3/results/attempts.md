@@ -20,3 +20,9 @@
   own rule forbids (review finding, D3-33).
 - R3-000019 replaced 2 sessions on the noise gate; R3-000018 replaced none.
 - The new tests in both attempts have still not been compiled or run.
+
+## Slot 4 attempts
+
+| rule id | attempt | branch sha | binary sha256 | description |
+|---|---|---|---|---|
+| out-of-line-bcmp-on-short-key-map-hit | 1 | 6cb668ba71c7c592510467673daaca5446d249e0 | 8539d4680f4a601f6614f3dba76f8c2ccf438be0f03830ae44b188d77c14f809 | private `fast_lookup` split in two (`index_reader/lazy.rs` only): keys of at most 16 bytes held by value in the table as `(len, first word, last word)` (lossless; derived equality, three integer compares in line), longer keys keep `FxHashMap<Arc<[u8]>, usize>` and slice equality; no `unsafe`, no new dependency; built 2026-12-03, not screened, new tests not run; `objdump`: no `bcmp` on the path for keys of at most 16 bytes in `lookup_partition`, and `lookup_throughput`'s closure now calls `lookup_partition` instead of holding an inlined copy |
