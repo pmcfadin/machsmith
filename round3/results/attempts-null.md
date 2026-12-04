@@ -20,3 +20,12 @@ Appended 2026-12-04:
 | id | codebase | workload | started (UTC) | status | valid / replaced | b | first-20 b | note |
 |---|---|---|---|---|---|---|---|---|
 | R3-000035 | cqlite | partition_lookup | 2026-12-04 00:52 | aborted (signal) | 0 / 0 | - | - | the controller's session ended and took the night script with it; no session completed. Not a noise-gate failure, so it does not count toward the cap of 3 (R21). Relaunched detached at 01:28. |
+| R3-000036 | cqlite | partition_lookup | 2026-12-04 03:56 (launched 01:28; the quiet wait took 2 h 28 min) | NOISE_GATE_FAILED | 33 / 4 | - | - | second gate-failed null of this workload (cap 3, R21); backs nothing. One try is left. |
+
+Why the two `partition_lookup` nulls failed (from the session records, no measurement read):
+all 8 rejected attempts in R3-000021 and R3-000036 were rejected on host load (1-minute load 4.02
+to 5.77 against the limit of 4), none on the benchmark's own spread. A `partition_lookup` session
+lasts about one minute, so one load burst of a few minutes on the shared host rejects three or
+four attempts in a row (attempts 20 to 23 in R3-000021; 16 to 18 in R3-000036) and uses up the 3
+replacements. The `decode` and `read` nulls met the same bursts (2 and 3 rejections) but their
+sessions are longer, so a burst cost them fewer attempts.
