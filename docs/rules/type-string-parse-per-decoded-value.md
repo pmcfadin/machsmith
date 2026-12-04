@@ -349,3 +349,25 @@ stated in advance:
 - Attempt 2 (`1d5bb6174f19`): 0.6070 (0.6054 to 0.6087), R3-000019. Chosen under D3-33.
 - These are 5-session screens, not the verdict. No confirmation has run: the branch has not passed
   the test gate.
+
+### Confirmation (appended 2026-12-04; R3-000033, null R3-000016, T 0.0549)
+
+- Kind `confirm`, 20 sessions, none rejected, candidate `01446a09faf1` (attempt 2 plus the
+  formatting-only commit the owner allowed in D3-39; gate PASS R3-000032) against the base.
+- **Verdict on the 30 target cases: WON, ratio 0.6151 (0.6043 to 0.6278).** Whole workload
+  (31 cases): WON, 0.6253 (0.6148 to 0.6379). Per target case the point ratio runs from 0.3828
+  (`decode/type_udt`) to 0.7689 (`decode/type_json`). No case is flagged REGRESSION; the one
+  non-target case, `decode/vint_decode`, read 1.0273 (1.0101 to 1.0499), inside T.
+- **P-share (0.35 to 0.59): did not hold.** The confirmed point is above 0.59, and so is the whole
+  interval. The fix removed less than the share predicted; the entry's first suspect (per-value
+  work on the string that the fix keeps) applies.
+- **P-probe (0.35 to 0.59): did not hold**, for the same reason; the probe read `h` = 1.0, so it
+  made the same prediction and missed by the same amount.
+- **Paid off: yes** (a confirmed win beyond T), with the gain smaller than either predictor said.
+- Cross-check on `read` (R3-000034, 10 sessions, null R3-000020, T 0.05): workload ratio 0.9935
+  (0.9877 to 1.0001), no REGRESSION flag in any of the 9 cases. The `partition_lookup` cross-check
+  has not run yet (that workload has no passing null).
+- The verdict is provisional until the ruler calibration on `decode` has passed (planted slowdown
+  LOST, planted no-op TIED); neither calibration run has been made yet.
+- The screened binary (`1d5bb6174f19`, R3-000019) and the confirmed binary (`01446a09faf1`) differ
+  by the formatting-only commit, allowed by the owner after the gate failure R3-000030.

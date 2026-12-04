@@ -14,3 +14,9 @@ Target-set bands from R3-000016:
 | target set | cases | sessions a confirmation uses | b targets | T |
 |---|---|---|---|---|
 | `targets/type-string-parse-per-decoded-value.json` | 30 | 20 | 0.0273 | 0.0549 |
+
+Appended 2026-12-04:
+
+| id | codebase | workload | started (UTC) | status | valid / replaced | b | first-20 b | note |
+|---|---|---|---|---|---|---|---|---|
+| R3-000035 | cqlite | partition_lookup | 2026-12-04 00:52 | aborted (signal) | 0 / 0 | - | - | the controller's session ended and took the night script with it; no session completed. Not a noise-gate failure, so it does not count toward the cap of 3 (R21). Relaunched detached at 01:28. |

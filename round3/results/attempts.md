@@ -26,3 +26,8 @@
 | rule id | attempt | branch sha | binary sha256 | description |
 |---|---|---|---|---|
 | out-of-line-bcmp-on-short-key-map-hit | 1 | 6cb668ba71c7c592510467673daaca5446d249e0 | 8539d4680f4a601f6614f3dba76f8c2ccf438be0f03830ae44b188d77c14f809 | private `fast_lookup` split in two (`index_reader/lazy.rs` only): keys of at most 16 bytes held by value in the table as `(len, first word, last word)` (lossless; derived equality, three integer compares in line), longer keys keep `FxHashMap<Arc<[u8]>, usize>` and slice equality; no `unsafe`, no new dependency; built 2026-12-03, not screened, new tests not run; `objdump`: no `bcmp` on the path for keys of at most 16 bytes in `lookup_partition`, and `lookup_throughput`'s closure now calls `lookup_partition` instead of holding an inlined copy |
+
+## Slot 1 confirmation (appended 2026-12-04)
+
+- R3-000033, `confirm`, 20 sessions, `01446a09faf1` against the base: targets WON 0.6151 (0.6043 to 0.6278); workload WON 0.6253 (0.6148 to 0.6379).
+- R3-000034, `crosscheck` on `read`, 10 sessions: 0.9935 (0.9877 to 1.0001), no REGRESSION flag.
