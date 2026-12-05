@@ -371,3 +371,9 @@ stated in advance:
   LOST, planted no-op TIED); neither calibration run has been made yet.
 - The screened binary (`1d5bb6174f19`, R3-000019) and the confirmed binary (`01446a09faf1`) differ
   by the formatting-only commit, allowed by the owner after the gate failure R3-000030.
+
+### Ruler calibration (appended 2026-12-05; R3-000037, R3-000038)
+
+- On `decode` against the same null, the planted slowdown read LOST, 1.1677 (1.1617 to 1.1727),
+  and the planted no-op read TIED, 0.9993 (0.9863 to 1.0108). The ruler passes, so the WON verdict
+  of R3-000033 is no longer provisional.
