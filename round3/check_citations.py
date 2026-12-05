@@ -44,7 +44,7 @@ MEASUREMENT_KINDS = ("null", "calibration", "screen", "confirm", "crosscheck", "
 SHA_RX = re.compile(r"^[0-9a-f]{64}$")
 DEFAULT_LEDGER_R2 = os.path.join(ROOT, "round2", "results", "ledger.jsonl")
 # Placeholder until the write-up has its slug: pass --writeup, or update this when it is named.
-DEFAULT_WRITEUP = os.path.join(ROOT, "docs", "results", "2026-12-round-3-writeup.md")
+DEFAULT_WRITEUP = os.path.join(ROOT, "docs", "results", "2026-12-round-3-rules-that-generalise.md")
 
 
 def load_ledger(path, prefix):
