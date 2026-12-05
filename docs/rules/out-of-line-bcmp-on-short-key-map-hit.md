@@ -355,7 +355,7 @@ same low and high `f`. Limits, stated in advance:
   made the same prediction.
 - **Paid off: yes** (a confirmed win beyond T).
 - What the gain can and cannot be put down to: removing the whole group (`f` = 1, lowest shares)
-  would give a geometric mean of 0.645; the confirmed 0.6606 corresponds to `f` of about 0.95,
+  would give a geometric mean of 0.645; the confirmed 0.6606 corresponds to `f` of about 0.96,
   which the entry called out of reach for the compare alone. In two cases the gain is larger than
   the group's share at its highest: `index_lookup_cold/position_0` 0.6539 against 1 − 0.3341 =
   0.666, and `cache_operations/borrow_trait_lookup` 0.6722 against 1 − 0.3251 = 0.675. The fix
@@ -365,3 +365,8 @@ same low and high `f`. Limits, stated in advance:
   rule is paid for as "hold short keys inline in the table", not as "the compare alone".
 - Cross-check on `read` (R3-000044, 10 sessions, null R3-000020, T 0.05): workload ratio 1.0012
   (0.9932 to 1.0091), no REGRESSION flag in any of the 9 cases.
+- Cross-check on `decode` (R3-000045, 10 sessions, 2 replaced on host load, null R3-000016,
+  T 0.0549): workload ratio 0.9776 (0.9563 to 0.9957), no REGRESSION flag in any of the 31 cases.
+- The ruler was calibrated on `decode` only (R3-000037 LOST, R3-000038 TIED), as the plan sets it
+  (one calibration per codebase, on its busiest workload); `partition_lookup` has its own null
+  (R3-000039) but no planted-change run.

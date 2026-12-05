@@ -38,3 +38,5 @@
 - R3-000042, `screen` of attempt 1, 5 sessions: 0.6583 (0.6506 to 0.6667). Only one attempt was made.
 - R3-000043, `confirm`, 20 sessions: targets and workload WON 0.6606 (0.6533 to 0.6675).
 - R3-000044, `crosscheck` on `read`, 10 sessions: 1.0012 (0.9932 to 1.0091), no REGRESSION flag.
+- R3-000045, `crosscheck` of slot 4 on `decode`, 10 sessions: 0.9776 (0.9563 to 0.9957), no REGRESSION flag.
+- R3-000040, `crosscheck` of slot 1 on `partition_lookup`: NOISE_GATE_FAILED (host load). R3-000046, second try, 10 sessions: 1.0027 (0.9657 to 1.0443), no REGRESSION flag.

@@ -377,3 +377,9 @@ stated in advance:
 - On `decode` against the same null, the planted slowdown read LOST, 1.1677 (1.1617 to 1.1727),
   and the planted no-op read TIED, 0.9993 (0.9863 to 1.0108). The ruler passes, so the WON verdict
   of R3-000033 is no longer provisional.
+
+### Cross-check on `partition_lookup` (appended 2026-12-05; R3-000046, null R3-000039, T 0.05)
+
+- First try R3-000040 failed the noise gate (four attempts in a row rejected on host load). Second
+  try R3-000046, 10 sessions, none rejected: workload ratio 1.0027 (0.9657 to 1.0443), no
+  REGRESSION flag in any of the 6 cases. Both cross-checks of this rule are now clean.
