@@ -327,3 +327,41 @@ same low and high `f`. Limits, stated in advance:
 ## Outcome
 
 (appended after the confirmation run)
+
+### Probe timing run (appended 2026-12-05; R3-000041)
+
+- Kind `probe`, 5 sessions, probe binary `8c9915f6eccc` against the base. In every session every
+  lookup was a hit, `key_eq_calls / lookups` read exactly 1, every compared key was at most 16
+  bytes long and every compare returned true. Neither "pattern is misdescribed" condition is met.
+  P-probe stays 0.73 to 0.93.
+- The probe binary was slower than the base in every case (workload ratio 5.51, per case 4.33 to
+  8.38), so it removed no work and is not a fix attempt.
+
+### Screen (appended 2026-12-05; null R3-000039, T 0.05)
+
+- Attempt 1 (`6cb668ba71c7`, gate PASS R3-000031): 0.6583 (0.6506 to 0.6667), R3-000042, 5
+  sessions. Wholly below 1 − T, so under D3-40 this attempt went to confirmation. No second
+  attempt was made.
+
+### Confirmation (appended 2026-12-05; R3-000043, null R3-000039, T 0.05)
+
+- Kind `confirm`, 20 sessions, none rejected, candidate `6cb668ba71c7` against the base.
+- **Verdict on the 6 target cases (the whole workload): WON, ratio 0.6606 (0.6533 to 0.6675).**
+  Per case the point ratio runs from 0.6113 (`lookup_throughput/1000_lookups`) to 0.6806
+  (`lookup_distribution/random_access`). No case is flagged REGRESSION.
+- **P-share (0.73 to 0.93): did not hold.** The confirmed point and the whole interval are below
+  0.73: the gain is larger than the share of the compare predicted.
+- **P-probe (0.73 to 0.93): did not hold**, for the same reason; the probe read `h` = 1.0 and so
+  made the same prediction.
+- **Paid off: yes** (a confirmed win beyond T).
+- What the gain can and cannot be put down to: removing the whole group (`f` = 1, lowest shares)
+  would give a geometric mean of 0.645; the confirmed 0.6606 corresponds to `f` of about 0.95,
+  which the entry called out of reach for the compare alone. In two cases the gain is larger than
+  the group's share at its highest: `index_lookup_cold/position_0` 0.6539 against 1 − 0.3341 =
+  0.666, and `cache_operations/borrow_trait_lookup` 0.6722 against 1 − 0.3251 = 0.675. The fix
+  also changed how keys of at most 16 bytes are hashed (two words fed to the hasher instead of a
+  length-prefixed byte write), noted before any measurement (D3-37), and it removes the load of
+  the key bytes through the `Arc`. This round has no run that separates these effects, so the
+  rule is paid for as "hold short keys inline in the table", not as "the compare alone".
+- Cross-check on `read` (R3-000044, 10 sessions, null R3-000020, T 0.05): workload ratio 1.0012
+  (0.9932 to 1.0091), no REGRESSION flag in any of the 9 cases.

@@ -31,3 +31,10 @@
 
 - R3-000033, `confirm`, 20 sessions, `01446a09faf1` against the base: targets WON 0.6151 (0.6043 to 0.6278); workload WON 0.6253 (0.6148 to 0.6379).
 - R3-000034, `crosscheck` on `read`, 10 sessions: 0.9935 (0.9877 to 1.0001), no REGRESSION flag.
+
+## Slot 4 runs (appended 2026-12-05)
+
+- R3-000041, `probe`, 5 sessions: probe binary 5.51 times slower than the base; counters as predicted.
+- R3-000042, `screen` of attempt 1, 5 sessions: 0.6583 (0.6506 to 0.6667). Only one attempt was made.
+- R3-000043, `confirm`, 20 sessions: targets and workload WON 0.6606 (0.6533 to 0.6675).
+- R3-000044, `crosscheck` on `read`, 10 sessions: 1.0012 (0.9932 to 1.0091), no REGRESSION flag.
