@@ -370,3 +370,10 @@ same low and high `f`. Limits, stated in advance:
 - The ruler was calibrated on `decode` only (R3-000037 LOST, R3-000038 TIED), as the plan sets it
   (one calibration per codebase, on its busiest workload); `partition_lookup` has its own null
   (R3-000039) but no planted-change run.
+
+### Corrections (appended 2026-12-05, from the final review)
+
+- The outcome above says "two words fed to the hasher". The fix feeds three fixed-width values
+  (the length and two words), as D3-37 and the diff say.
+- "Paid off: yes" was written before the `decode` cross-check had finished; R3-000045 has since
+  completed it with no REGRESSION flag.

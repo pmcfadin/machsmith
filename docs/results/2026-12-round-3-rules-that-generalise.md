@@ -1,12 +1,12 @@
 # Round 3: do the rules generalise, and can their gain be predicted? Results
 
-5 December 2026. Every ratio, interval, band and threshold below is taken from the ledger record named beside it (`round3/results/ledger.jsonl`, ids `R3-NNNNNN`); profile shares, detector counts and probe readings come from the committed files named beside them; rulings are `D3-n` in `round3/DECISIONS.md`. `round3/check_citations.py` checks that every id exists, that every cited measurement was written by the one pinned referee build, and that every number printed to three or more decimals in the verdict tables appears in a record its row cites. A ratio is candidate time / base time on the project's own Criterion benchmark, so below 1 is faster. Correctness statements mean "tested by CQLite's own gate", never proved. Round 2 numbers appear only where they are labelled as context; they come from another base and are never put in a comparison with round 3's. The two fix branches are local branches in `work/cqlite-r3`; neither has been pushed or merged.
+5 December 2026. Every ratio, interval, band and threshold below is taken from the ledger record named beside it (`round3/results/ledger.jsonl`, ids `R3-NNNNNN`); profile shares, detector counts and probe readings come from the committed files named beside them; rulings are `D3-n` in `round3/DECISIONS.md`. `round3/check_citations.py` checks that every id exists, that every cited measurement was written by the one pinned referee build, and that every number printed to three or more decimals in the verdict tables appears in a record its row cites. A ratio is candidate time / base time on the project's own Criterion benchmark, so below 1 is faster. Correctness statements mean "tested by CQLite's own test gate", never proved. Round 2 numbers appear only where they are labelled as context; they come from another base and are never put in a comparison with round 3's. The two fix branches are local branches in `work/cqlite-r3`; neither has been pushed or merged.
 
 ## 1. Answer
 
 The round asked three questions (`docs/specs/2026-11-26-round-3-design.md`, section 1).
 
-1. **Does the one paid rule generalise through a detector? Not shown.** The detector for `default-siphash-on-hot-map` found the site round 2 fixed when run on round 2's base (the recall check, `round3/results/detector/recall-check.md`). Run on the round 3 bases it showed **no hot site in either codebase**: 0 of 48 access sites in arrow-rs `parquet` and 0 of 1241 in CQLite (`round3/results/detector/arrow-rs-f90e0613/SUMMARY.md`, `round3/results/detector/cqlite-d2ae6d8d/SUMMARY.md`). Slots 2 and 3, reserved for the best detector finding in each codebase, stayed empty (D3-35, D3-32). The rule did not find a second paying site. In one arrow-rs workload a large amount of hashing could not be tied to any site or ruled out (section 3), so "no hot site shown" is weaker there than "no hot site".
+1. **Does the one paid rule generalise through a detector? Not shown.** The detector for `default-siphash-on-hot-map` found the site round 2 fixed when run on round 2's base (the recall check, `round3/results/detector/recall-check.md`). Run on the round 3 bases it showed **no hot site in either codebase**: 0 of 48 access sites in arrow-rs `parquet` and 0 of 1241 in CQLite (`round3/results/detector/arrow-rs-f90e0613/SUMMARY.md`, `round3/results/detector/cqlite-d2ae6d8d/SUMMARY.md`). The round had four places ("slots") for fix attempts; slots 2 and 3, reserved for the best detector finding in each codebase, stayed empty (D3-35, D3-32). The rule did not find a second paying site. In one arrow-rs workload a large amount of hashing could not be tied to any site or ruled out (section 3), so "no hot site shown" is weaker there than "no hot site".
 2. **Can the gain be predicted? Not in this round, by either predictor.** Two rules were attempted. In both, the counting probe read 1.0 (the precondition held on every call) and so gave exactly the range that profile share gave; **the probe added no predictive power**. Both predictions missed in both slots: once the gain was smaller than predicted (confirmed 0.6151 against 0.35 to 0.59, R3-000033) and once larger (confirmed 0.6606 against 0.73 to 0.93, R3-000043).
 3. **Does CQLite's largest hot spot pay? Yes.** Memoising the per-value type-string parse (`type-string-parse-per-decoded-value`, hot spot H2) ran the 30 target cases of `decode` at ratio 0.6151, 95% interval 0.6043 to 0.6278, against a threshold T of 0.0549: **WON** (R3-000033). `read` and `partition_lookup` showed no regression (R3-000034, R3-000046).
 
@@ -14,9 +14,9 @@ A second fix also won. Holding short keys by value in the partition-index lookup
 
 What a reader should hold beside these:
 
-- **The binary that was screened for slot 1 is not the binary that was confirmed.** The screened commit (`1d5bb6174f19`, R3-000019) failed CQLite's gate on formatting only (R3-000030). The owner allowed one formatting-only commit after that failure (D3-39); the confirmed commit is `01446a09faf1` (gate PASS R3-000032, confirmation R3-000033). It was not screened again. This is an exception made after the failure it concerns.
+- **The binary that was screened for slot 1 is not the binary that was confirmed.** The screened commit (`1d5bb6174f19`, R3-000019) failed CQLite's test gate on formatting only (R3-000030). The owner allowed one formatting-only commit after that failure (D3-39); the confirmed commit is `01446a09faf1` (test gate PASS R3-000032, confirmation R3-000033). It was not screened again. This is an exception made after the failure it concerns.
 - Both wins are results for benchmark entry points on small fixtures, not claims about CQLite's read speed (section 5).
-- H3 (allocator in `read`) was regrouped once and closed with no rule. **H6 was not re-measured and is open**: its round 2 fix does not apply to the round 3 base, and the owner has not ruled on whether the re-measurement is dropped (D3-28, D3-45).
+- H3 (the allocator's share of `read`, a round 2 hot spot) was regrouped once, by the type being built, and closed with no rule. **H6 (a round 2 rule left inconclusive) was not re-measured and is open**: its round 2 fix does not apply to the round 3 base, and the owner has not ruled on whether the re-measurement is dropped (D3-28, D3-45).
 - The measuring instrument was checked with planted changes on `decode` only (R3-000037, R3-000038). `partition_lookup`'s verdict rests on its own null (R3-000039) but on no planted-change run, and that null passed only after two noise-gate failures (R3-000021, R3-000036). arrow-rs has no null and no calibration, because no rule was attempted there.
 - No public-API proposal was made or sized in this round: no decision row records one and `docs/rules/proposals/` holds only round 2's two entries.
 
@@ -24,6 +24,9 @@ What a reader should hold beside these:
 
 **Terms, once.**
 
+- **H2, H3, H6**: round 2's labels for CQLite hot spots (`docs/results/2026-11-round-2-cqlite-hotspots.md`). H2 is the type string parsed for every decoded value, H3 the allocator's share of `read`, H6 a type-name match made per clustering value. **Regrouping** H3 means sorting its allocator samples once more, by the type being built, to see whether one type holds enough of them to carry a rule.
+- **Slot**: one of at most four fix attempts, in an order fixed in advance (design section 7). An empty slot is a result and is not refilled.
+- **Test gate** and **noise gate** are different things: the test gate is CQLite's own full check suite, which a fix branch must pass; the noise gate is the referee's rule that rejects sessions measured on a busy host (below).
 - **Null**: a run of the base binary against a byte-identical copy of itself. Whatever ratio it shows is noise. Its **band** `b` is how far that ratio strayed from 1.
 - **T**: the threshold a result must clear, `T = max(0.05, 2b)`, with `b` the larger of the band on the rule's target cases and the band on the whole workload (`round3/referee/src/verdicts.rs`, `t_of`). No claim smaller than T is made.
 - **Session**: one run of the base binary and the candidate binary, each in a fresh process pinned to one core, in seeded random order.
@@ -35,7 +38,6 @@ What a reader should hold beside these:
 - **P-share**: the gain predicted from profile share, as round 2 did: per case `1 − s·f`, with `s` the hot spot's lowest share of the case over three profiles and `f` the fraction of it the author expects the fix to remove.
 - **P-probe**: the same, with `f` multiplied by `h`, the fraction of calls on which the rule's precondition holds, measured by counters on a throwaway branch before any fix code exists. A probe counts; it removes no work.
 - **Held**: the confirmed point ratio is inside the predicted range. **Paid off**: the verdict is WON and no cross-check flagged a REGRESSION.
-- **Slot**: one of at most four fix attempts, in an order fixed in advance (design section 7). An empty slot is a result and is not refilled.
 
 **Codebases.**
 
@@ -61,14 +63,14 @@ Outside the four: H3 regrouped once (closed, section 6); H6 re-measurement (not 
 
 - **Referee built once.** One binary, sha256 `d0fc0bde…2c02` (`round3/results/referee.sha256`), built before the first null and not rebuilt (D3-22). Every record names the binary that wrote it.
 - **Nulls** run 40 sessions; a 20-session run takes its band from the null's first 20 valid sessions (D3-13). A completed null whose 40-session whole-workload band is above 0.05 counts as a failed try (D3-18); none was.
-- **Noise gate.** A run starts only after the host's load has been under 2.0 for 10 minutes; a session is rejected when the 1-minute load passes 4.0 (`round3/referee/src/host.rs`). A fourth rejected session ends the run as `NOISE_GATE_FAILED` with no numbers. At most three gate-failed tries per run.
+- **Noise gate.** A run starts only after the host's load has been under 2.0 for 10 minutes; a session is rejected when the 1-minute load passes 4.0 (`round3/referee/src/host.rs`). A fourth rejected session ends the run as `NOISE_GATE_FAILED` with no numbers. At most three noise-gate-failed tries per run.
 - **Quiet window.** All measurement and profiling started inside 22:00 to 08:00 UTC, the nightly block the owner reserved (D3-2, D3-23).
 - **Profiles.** Three flat profiles per workload on one core at different times (`perf record -e cycles:u`); a hot spot is a group of frames named before the second profile and confirmed when it is at least 3% in all three (D3-3). Records: CQLite R3-000009, R3-000010, R3-000011; arrow-rs R3-000022, R3-000023, R3-000024; branch-stack profiles of `read` R3-000012, R3-000013, R3-000014.
-- **Rules first.** Each rule entry, its target set and P-share were committed before any usable null of its workload (slot 4's after the failed null R3-000021 and before the usable one, D3-36), and P-probe before any fix code: slot 1 at `904051f` and `2708429`, slot 4 at `4148c00` and `c3d8ac0` (`git log -- docs/rules/`). The design asked for both predictions in one commit; they were committed in two, both before fix code.
-- **Tests.** The base suite of each codebase was run five times before any branch was tested; a branch is blocked by any failure outside the lists those runs give. Both lists are empty for both codebases (`round3/results/base-tests-cqlite.md`, `round3/results/intermittent-cqlite.md`, `round3/results/base-tests-arrow-rs.md`, `round3/results/intermittent-arrow-rs.md`). For CQLite the suite is its own full gate, which certified in the clone (R3-000025 to R3-000029); round 2's weaker fallback was not needed.
+- **Rules first.** Each rule entry, its target set and P-share were committed before any usable null of its workload (slot 4's after the failed null R3-000021 and before the usable one, D3-36), and P-probe before any fix code: slot 1 at `904051f` and `2708429`, slot 4 at `4148c00` and `c3d8ac0` (`git log -- docs/rules/`). The design asked for both predictions in one commit; they were committed in two, both before fix code. The margins are short: slot 1's P-probe commit is 3 minutes before the first fix commit `8687c54d7` and slot 4's is under 3 minutes before `6cb668ba7` (commit times in `git log` here and in `work/cqlite-r3`), because each fix agent was dispatched right after the prediction was committed (22 and 17 seconds after, by the controller's session log, which is not a committed record). Git cannot show that nothing was drafted earlier; what it does show is that both P-probe ranges equal the P-share ranges committed hours before.
+- **Tests.** The base suite of each codebase was run five times before any branch was tested; a branch is blocked by any failure outside the lists those runs give. Both lists are empty for both codebases (`round3/results/base-tests-cqlite.md`, `round3/results/intermittent-cqlite.md`, `round3/results/base-tests-arrow-rs.md`, `round3/results/intermittent-arrow-rs.md`). For CQLite the suite is its own full test gate, which certified in the clone (R3-000025 to R3-000029); round 2's weaker fallback was not needed.
 - **Ruler check.** On `decode`, a planted slowdown came out LOST (R3-000037) and a planted no-op TIED (R3-000038); `round3/results/ruler-check.md`.
 
-**Who wrote what.** The controller ran the referee and owns the rule entries (`docs/plans/2026-11-27-round-3/README.md`, "How it is executed"); slot 4's was drafted by a fresh agent and edited by the controller before it was committed (D3-36). Fresh agents wrote the probes, the fixes and the two planted-change branches, and another fresh agent reviewed each fix diff read-only (D3-33, D3-37, D3-38). The detector's authors and reviewers did not open arrow-rs (D3-21).
+**Who wrote what.** The controller ran the referee and owns the rule entries (`docs/plans/2026-11-27-round-3/README.md`, "How it is executed"); slot 4's was drafted by a fresh agent and edited by the controller before it was committed (D3-36). Fresh agents wrote the probes, the fixes and the two planted-change branches, and another fresh agent reviewed slot 1's attempt 1 and slot 4's attempt read-only (D3-33, D3-37). Slot 1's attempt 2, the code that was confirmed, differs from attempt 1 by the map type and comments; it and the formatting-only commit, which the controller made itself (D3-39), were first read by an independent reviewer in the final review of this round, which found both clean. The detector's authors and reviewers did not open arrow-rs (D3-21).
 
 **Machine and dates.** The shared host of rounds 1 and 2, kernel 7.0.0-43, perf 7.0.14, rustc 1.97.1 (`host` in R3-000009; `base.rev.rustc` in R3-000033). arrow-rs pins toolchain 1.96.1 and was built with 1.97.1 (D3-16). The profiles used for results were taken 1 and 2 December (D3-29 to D3-34); nulls 2 to 5 December; screens 3 and 5 December; confirmations 4 and 5 December 2026 (`at` in each record).
 
@@ -81,6 +83,7 @@ Outside the four: H3 regrouped once (closed, section 6); H6 re-measurement (not 
 - The arrow-rs binaries were rebuilt with debug info and re-profiled after the controller had seen the first hot-spot tables (D3-31). The measured arrow-rs code is therefore not bit-for-bit what upstream's bench profile builds.
 - For slot 4 the controller changed the drafting agent's far end of P-share (0.71, from highest shares) to 0.73 (lowest shares, as the design says) before the entry was committed (D3-36).
 - The five CQLite base suites ran back to back in one hour, not spread over the day as the plan asked (`round3/results/base-tests-cqlite.md`).
+- The aborted null R3-000035 (killed by a signal when the controller's session ended, no session completed) was not counted toward the three-try cap on nulls (D3-41). Had it been counted, R3-000036 would have been the third try and R3-000039, which backs slot 4's screen and confirmation and slot 1's `partition_lookup` cross-check, would not have been allowed.
 - PR #4660 was merged by the controller on the owner's written instruction, behind `main`, without roborev or `premerge-assert`, and with one unrelated smoke check red; the owner was told before the instruction (D3-28).
 
 ## 3. What the detector found
@@ -109,10 +112,11 @@ One detector, for `default-siphash-on-hot-map`: a static half (a `syn` parser wi
 
 **Misses, and what the detector could not place.** The round has no independent list of hot default-hasher sites in either codebase, so false negatives cannot be counted. What can be counted is hashing the join saw and could not put on a site. The per-case figures in this paragraph were computed for this write-up from `profiles[].cases[].buckets` in the `hot-<workload>.json` files (bucket samples over the case's samples, lowest of A, B, C); the totals are in each `SUMMARY.md`.
 
-- **arrow-rs `arrow_writer`.** Hashing-group samples are 220,764 to 222,960 per profile, 6.14 to 6.23% of the workload's samples, and at least 3% of the case in all three profiles in 12 of 29 cases (highest: 38.21% of `struct_non_null/default`). Of them the join attributed 136 to 174 to detector sites. The rest went to: lines of access calls whose receiver type the static half could not resolve (105,295 to 106,484 per profile; at least 3% in 9 cases, up to 19.76% of one), out-of-line hashing functions with no direct call site in the binary (89,466 to 90,792; at least 3% in 6 cases, up to 17.36%), callers outside the scanned tree (22,901 to 23,386), and tree lines with no detector call (2,453 to 2,728) (`round3/results/detector/arrow-rs-f90e0613/hot-arrow_writer.json`). **The detector cannot say whether those maps use the default hasher.** Slot 2 is empty because no finding was shown hot, not because `arrow_writer` was shown to have no hot hash-map work. D3-35 reports these totals "not interpreted"; this write-up does not interpret them either, and nobody read the arrow-rs source to settle it.
+- **arrow-rs `arrow_writer`.** Hashing-group samples are 220,764 to 222,960 per profile, 6.14 to 6.23% of the workload's samples, and at least 3% of the case in all three profiles in 12 of 29 cases (highest: 38.21% of `struct_non_null/default`). Of them the join attributed 136 to 174 to detector sites. The rest went to: lines of access calls whose receiver type the static half could not resolve (105,295 to 106,484 per profile; at least 3% in 9 cases, up to 19.76% of one), out-of-line hashing functions with no direct call site in the binary (89,466 to 90,792; at least 3% in 6 cases, up to 17.36%), callers outside the scanned tree (22,901 to 23,386; at least 3% in one case, 8.46% of `large_string_non_null/default`), and tree lines with no detector call (2,453 to 2,728) (`round3/results/detector/arrow-rs-f90e0613/hot-arrow_writer.json`). **The detector cannot say whether those maps use the default hasher.** Slot 2 is empty because no finding was shown hot, not because `arrow_writer` was shown to have no hot hash-map work. D3-35 reports these totals "not interpreted"; this write-up does not interpret them either, and nobody read the arrow-rs source to settle it.
 - **arrow-rs `arrow_reader` and `metadata`.** Hashing-group samples are about 0.02% and under 0.001% of the workload's samples; there is little for any site to hold (`SUMMARY.md`).
-- **CQLite `partition_lookup`.** Hashing-group samples are 40.88 to 43.50% of the workload and all of them fall in one bucket, a tree line with no detector call: `index_reader/lazy.rs:74`. That is the private Fx-hasher map round 2's fix added (`docs/rules/out-of-line-bcmp-on-short-key-map-hit.md`, "Pattern"), which this rule does not cover; the site round 2 fixed is no longer hot under the default hasher.
+- **CQLite `partition_lookup`.** Hashing-group samples are 40.88 to 43.50% of the workload and all but 28 to 37 per profile fall in one bucket, a tree line with no detector call: `index_reader/lazy.rs:74`. That is the private Fx-hasher map round 2's fix added (`docs/rules/out-of-line-bcmp-on-short-key-map-hit.md`, "Pattern"), which this rule does not cover; the site round 2 fixed is no longer hot under the default hasher.
 - **CQLite `read`.** Hashing-group samples are 5.65 to 7.37% of the workload. One case has at least 3% in out-of-line hashing functions shared by several callers (4.32% of `scan_partition_dense_stream`) and one has at least 3% under callers outside the tree (6.81% of `full_scan`); neither amount is credited to any finding.
+- **arrow-rs details.** Of the 34 maps, 32 are default-hasher by declaration and 2 by inference (`maps_by_hasher` in `static.json`). In `arrow_writer`, libc `memcmp`/`bcmp` holds 205,809 to 207,506 samples per profile, nearly as much as the hashing group, and is in no bucket (next point).
 - **By construction** the static half does not see macro-generated code or maps behind generic parameters it does not model, and libc `memcmp`/`bcmp` samples are in no finding's share (D3-21; `round3/detector/README.md`, "Known blind spots" and "Limits of the hot half").
 
 ## 4. Results
@@ -176,7 +180,7 @@ Per case in slot 1's confirmation (R3-000033): the three lowest and three highes
 | `decode/type_json` | 0.7689 | 0.7437 to 0.7985 | R3-000033 |
 | `decode/vint_decode` (not a target; never calls the decode entry) | 1.0273 | 1.0101 to 1.0499 | R3-000033 |
 
-`decode/vint_decode`'s interval lies above 1 and inside T; it is not flagged as a regression, and nothing is claimed from it. The other 24 target cases lie between 0.5616 and 0.7063 (`results` in R3-000033).
+`decode/vint_decode`'s interval lies above 1 and inside T; it is not flagged as a regression, and nothing is claimed from it. The 5-session screen of the same code read 1.0011 (0.9997 to 1.0024) for that case (R3-000019). The other 24 target cases lie between 0.5616 and 0.7063 (`results` in R3-000033).
 
 Per case in slot 4's confirmation (R3-000043):
 
@@ -223,33 +227,33 @@ All four are inside T and nothing is claimed from them. Two things are reported 
 |---|---|---|
 | `decode` null, first launch | `refused` before any session: both arms were given at one path (controller error) | R3-000015 |
 | `partition_lookup` null, first try | `NOISE_GATE_FAILED` after 20 valid sessions; 4 rejected on host load | R3-000021 |
-| `partition_lookup` null, relaunch | `aborted` by a signal with no session completed: the controller's session ended and took the night script with it (D3-41). Not a gate failure, so it does not count toward the cap of three | R3-000035 |
-| `partition_lookup` null, second gate-counted try | `NOISE_GATE_FAILED` after 33 valid sessions; 4 rejected on host load | R3-000036 |
+| `partition_lookup` null, relaunch | `aborted` by a signal with no session completed: the controller's session ended and took the night script with it (D3-41). Not a noise-gate failure, so the controller did not count it toward the cap of three | R3-000035 |
+| `partition_lookup` null, second noise-gate-counted try | `NOISE_GATE_FAILED` after 33 valid sessions; 4 rejected on host load | R3-000036 |
 | slot 1 probe timing run | kind `probe`, never a result: the probe binary was slower than the base, target ratio 1.4552 | R3-000017 |
 | slot 1 screens, attempts 1 and 2 | provisional: 0.5276 (0.5147 to 0.5449) and 0.6070 (0.6054 to 0.6087) | R3-000018, R3-000019 |
 | slot 1 `partition_lookup` cross-check, first try | `NOISE_GATE_FAILED` after 7 valid sessions; 4 in a row rejected on host load | R3-000040 |
 | slot 4 probe timing run | kind `probe`, never a result: the probe binary was 5.5065 times slower than the base | R3-000041 |
 | slot 4 screen, attempt 1 | provisional: 0.6583 (0.6506 to 0.6667) | R3-000042 |
 
-A failed, refused or aborted run issues no numbers, and the branch under test did not change between tries, so a retry could not select a result. `partition_lookup`'s usable null (R3-000039) is the third gate-counted try, the last the protocol allows, and the fourth launch. Every rejection in R3-000021, R3-000036 and R3-000040 was a host-load rejection, 1-minute load 4.02 to 5.77 against the limit of 4 (`sessions[].rejection` in those records; `round3/results/attempts-null.md`).
+A failed, refused or aborted run issues no ratio, band or verdict (the two failed nulls do hold per-case times for their 20 and 33 valid sessions), and the branch under test did not change between tries, so a retry could not select a result. `partition_lookup`'s usable null (R3-000039) is the third noise-gate-counted try, the last the protocol allows, and the fourth launch. Every rejection in R3-000021, R3-000036 and R3-000040 was a host-load rejection, 1-minute load 4.02 to 5.77 against the limit of 4 (`sessions[].rejection` in those records; `round3/results/attempts-null.md`).
 
 ### Tests
 
 | what | commit | result | record |
 |---|---|---|---|
 | arrow-rs base, five runs | `f90e0613` | 3136 passed, 0 failed, each run | R3-000001 to R3-000005 |
-| CQLite base, five full-gate runs | `d2ae6d8d` | `RESULT: PASS`, each run | R3-000025 to R3-000029 |
+| CQLite base, five full test-gate runs | `d2ae6d8d` | `RESULT: PASS`, each run | R3-000025 to R3-000029 |
 | slot 1, attempt 2 as screened | `1d5bb6174f19` | **`RESULT: FAIL`: the `fmt` component only**; every test component passed | R3-000030 |
 | slot 1, attempt 2 plus the formatting-only commit | `01446a09faf1` | `RESULT: PASS` | R3-000032 |
 | slot 4, attempt 1 | `6cb668ba71c7` | `RESULT: PASS` | R3-000031 |
 
-In every CQLite gate run the gate's own `tooling-tests` component was SKIP and it declared 14 or 15 components as census gaps (`summary` in each record). No arrow-rs branch exists, so its suite gated nothing.
+In every CQLite test-gate run the gate's own `tooling-tests` component was SKIP and it declared 14 or 15 components as census gaps (`summary` in each record). No arrow-rs branch exists, so its suite gated nothing.
 
 ## 5. What the two winners did
 
 **Slot 1, `type-string-parse-per-decoded-value`, branch `r3/type-string-parse-per-decoded-value` at `01446a09faf1`: 0.6151, WON (R3-000033).**
 
-CQLite's block-path value decoder, `SSTableReader::parse_value_with_schema_type`, is handed the column's CQL type as a string with every value, parses it into a type tree, converts that into a second tree, decodes, and drops both. The fix puts a small per-thread memo in front of the parse: the exact type-string bytes map to the already-resolved comparator, successful results only, capped at 256 entries (`round3/results/attempts.md`; D3-33). No signature on the path changes.
+CQLite's block-path value decoder, `SSTableReader::parse_value_with_schema_type`, is handed the column's CQL type as a string with every value, parses it into a type tree, converts that into a second tree, decodes, and drops both. The fix puts a small per-thread memo in front of the parse: the exact type-string bytes map to the already-resolved comparator, successful results only; it stops inserting at 256 entries (no eviction) and does not store keys longer than 256 bytes (`round3/results/attempts.md`; D3-33). The branch adds four unit tests and one integration test; the integration test returns early when its reader fixture is absent. No signature on the path changes.
 
 - **Two attempts, one rule fixed before either screen.** Attempt 1 used a fast non-keyed hash map for the memo and screened at 0.5276 (R3-000018); attempt 2 is the same code with the standard library's default map and screened at 0.6070 (R3-000019). A reviewer found that CQLite's own policy forbids the non-keyed map on untrusted string keys. The choice rule, written before either screen, was: take attempt 2 if its screen is below 1 − T, otherwise attempt 1 with the finding reported (D3-33). Attempt 2 was taken. Screens are 5 sessions and are not results, so this round does not show how much the policy costs.
 - **The fix that won keeps SipHash on the hot path**, on a memo keyed by short strings. The rule this round's detector looks for says to replace SipHash on a hot map. That tension is recorded in D3-33 and is not resolved here.
@@ -279,8 +283,8 @@ Each hit in the partition-index lookup map ended with a call to libc's `bcmp` on
 
 - **Neither predictor held in either slot.** In both, the confirmed interval lies wholly outside the range, not only the point: slot 1's lower end (0.6043) is above 0.59 and slot 4's upper end (0.6675) is below 0.73.
 - **The probe never differed from share.** In both benches the precondition holds on every call by the bench's construction, which both entries said in advance. The probe timing runs agreed with the by-hand counts: 0.99999998 of decoded values repeated a type string (R3-000017), and every lookup was a hit on a key of at most 16 bytes with exactly one compare (R3-000041). So this round has **no case in which the two predictors disagree**, and it cannot say which is better. It can say that a counting probe did not help where the uncertainty was in what the replacement costs, not in how often the pattern occurs; both entries named that limit before the fix (`docs/rules/type-string-parse-per-decoded-value.md` and `docs/rules/out-of-line-bcmp-on-short-key-map-hit.md`, "P-probe").
-- **The misses went in opposite directions**, so no single correction to the method follows from two data points. For slot 1 the entry's pre-named suspect for a high miss is per-value work on the string that the fix keeps; for slot 4 the pre-named suspects for a low miss were effects outside the compare group, and the fix's change to hashing was added to them before measurement (D3-37). Neither was tested. Why each prediction missed is not established.
-- **The range was still usable as a go/no-go filter**: both ranges lay below 1 − T and both fixes won. That is two cases.
+- **The misses went in opposite directions**, so no single correction to the method follows from two data points. For slot 1 the entry's pre-named suspect for a miss above 0.59 is the replacement lookup costing more than the 15% of the parse it was assumed to cost (or the fix serving only primitive type names); for slot 4 the pre-named suspects for a low miss were effects outside the compare group, and the fix's change to hashing was added to them before measurement (D3-37). Neither was tested. Why each prediction missed is not established.
+- **As a go/no-go filter the ranges were not tested**: neither range would have skipped a fix that won, and the round has no case where a range said "skip".
 - **Thin evidence.** Two rules, one codebase, one host. For context only, from round 2's own records and not combined with the above: round 2 registered one share-based prediction per rule or proposal, and one of five held (`docs/specs/2026-11-26-round-3-design.md`, section 1).
 
 ### What stayed empty
@@ -291,19 +295,19 @@ Each hit in the partition-index lookup map ended with a call to libc's `bcmp` on
 
 ### What was closed, skipped or left open
 
-- **H3 (allocator in `read`): regrouped once, closed with no rule.** Grouping allocator samples by the type being built, the largest group (`Column`) holds 11.05 / 10.87 / 10.79% of the bucket against the 25% needed (R3-000012, R3-000013, R3-000014; `round3/results/profile/cqlite/H3-regroup.md`). 56.80 to 60.96% of the bucket could not be credited to any type, so the data fails to show a 25% group and cannot rule one out; that file says so itself.
+- **H3 (allocator in `read`): regrouped once, closed with no rule.** Grouping allocator samples by the type being built, the largest group (`Column`) holds 11.05 / 10.87 / 10.79% of the bucket against the 25% needed (R3-000012, R3-000013, R3-000014; `round3/results/profile/cqlite/H3-regroup.md`). 56.80 to 60.96% of the bucket could not be credited to any type, so the data fails to show a 25% group and cannot rule one out; that file says so itself. It also records one lead the closure leaves behind: in a single case, `get_partition_big`, `Column` holds 39.92 / 39.36 / 39.33% of the allocator samples. The criterion was fixed at workload level, so H3 stays closed.
 - **H6 (`type-name-match-per-clustering-value`): not re-measured; open.** The design gave it one confirmation at the new session count. Its round 2 branch does not apply to the round 3 base: the cherry-pick conflicts in `row_framing.rs`, because CQLite #4558 rewrote the parser the fix changed. By the rule agreed at approval the branch was not adapted (D3-7 c, D3-28). Whether the re-measurement is dropped is the owner's decision and **has not been made** (D3-45). For context only: round 2 left H6 INCONCLUSIVE at 0.9110 with T 0.0881 (R2-000042 in `round2/results/ledger.jsonl`). The design's goal of "a resolved verdict for H6, or a statement that this host cannot resolve it" is not met either way.
 - **The 40-session protocol for small target sets was never used.** It was added because of H6 (D3-4); both attempted rules had 6 or more target cases, so whether 40 sessions narrow a small set's band enough is still unknown.
-- **Slot 1, attempt 1** (non-keyed map) was screened and not taken (above). It was never gated or confirmed.
+- **Slot 1, attempt 1** (non-keyed map) was screened and not taken (above). It was never put through the test gate or confirmed.
 - **Proposals: none.** Neither fix needed a public-API change, and no `r3-proposal/` sizing run is in the ledger.
 - **The round 2 hasher fix** was rebased and merged into CQLite as PR #4660 before the base was taken (D3-12, D3-24, D3-28). The merged commit is not the commit round 2 measured, and round 3 did not measure it (D3-6).
 
 ## 7. Limitations
 
 - **One shared host; a measurement window that was often not quiet.** In the first two nights the host was quiet for under two of the ten hours (D3-30). Two nulls and one cross-check failed the noise gate on host load (R3-000021, R3-000036, R3-000040), one null was lost to a session end (R3-000035), and six of the completed runs replaced sessions rejected on host load (R3-000016, R3-000019, R3-000020, R3-000037, R3-000038, R3-000045); neither confirmation did (R3-000033, R3-000043). The gate rejects busy sessions; it cannot prove the kept ones were undisturbed.
-- **The ruler was checked on `decode` only.** `partition_lookup`'s WON rests on its null (R3-000039) and on no planted-change run on that workload. That null is the last allowed try after two gate failures, and round 3 has only that one completed band for the workload.
+- **The ruler was checked on `decode` only.** `partition_lookup`'s WON rests on its null (R3-000039) and on no planted-change run on that workload. That null is the last allowed try after two noise-gate failures, and round 3 has only that one completed band for the workload.
 - **arrow-rs has no null, no calibration and no fix**, because no rule was attempted there (D3-37). Nothing in this round says the referee works on arrow-rs benches.
-- **The screened and confirmed binaries of slot 1 differ** by a formatting-only commit allowed by the owner after the gate failure (D3-39). The confirmed commit was not screened.
+- **The screened and confirmed binaries of slot 1 differ** by a formatting-only commit allowed by the owner after the test-gate failure (D3-39). The confirmed commit was not screened.
 - **Slot 4's gain is confounded** with a hashing change and a change in inlining (D3-37); the rule's stated mechanism is not isolated.
 - **Detector.** Tuned on CQLite; one rule; shares are lower bounds; frozen before arrow-rs, so defects found later could not be fixed (D3-21). In `arrow_writer` it left hashing worth up to 38.21% of a case unplaced (section 3). The arrow-rs case filters hide whatever only the dropped cases reach (D3-17). arrow-rs was measured with debug info in the bench profile and on a newer compiler than it pins (D3-31, D3-16).
 - **The probe was uninformative by construction.** Both benches exercise the pattern on every call, so the predictor question was not really tested (section 6).
@@ -311,12 +315,12 @@ Each hit in the partition-index lookup map ended with a call to libc's `bcmp` on
 - **Small, cache-resident data.** `partition_lookup` is 10 keys in a 10-entry map; `decode` decodes fixed buffers with a fixed type string. Costs can differ on large or varied data. Slot 4's benchmark is close to a microbenchmark of the fixed code.
 - **Wall time is the metric**, Criterion's median on a pinned core; `perf stat` counters are recorded and not used for verdicts.
 - **`bench` profile**, not CQLite's release profile; inlining can differ.
-- **Correctness is tested by CQLite's gate only.** It passed on both confirmed commits (R3-000032, R3-000031), with its own declared gaps (section 4, Tests).
+- **Correctness is tested by CQLite's test gate only.** It passed on both confirmed commits (R3-000032, R3-000031), with its own declared gaps (section 4, Tests).
 - **Target sets come from the profiles that motivated the fix**, as in round 2.
 - **One model, one budget**: one fix agent per slot, at most two attempts.
 - **Base-suite runs were close together**: five arrow-rs runs within four minutes and five CQLite runs within an hour, so a test that fails with load or time of day would not show (D3-25, `round3/results/base-tests-cqlite.md`).
-- **Controller calls and process errors** are listed in section 2 and in D3-8, D3-15 and D3-25 (a stray gate run before any measurement, a mixed commit, work dispatched inside the window before measurement existed). None touches a ledger record.
-- **No whole-round review yet.** The plan's final review by a fresh agent has not been run on this document.
+- **Controller calls and process errors** are listed in section 2 and in D3-8, D3-15 and D3-25 (a stray test-gate run before any measurement, a mixed commit, work dispatched inside the window before measurement existed). None touches a ledger record.
+- **Final review.** A fresh agent on the most capable model reviewed this document, the catalogue, both entries and both fix diffs read-only on 5 December. It found no number that disagrees with its record and no must-fix item; its should-fix items and notes are applied in this text, and its two corrections to the rule entries are appended to them.
 
 ## 8. Reproducing this
 
@@ -328,7 +332,7 @@ cd /home/dev/projects/machsmith
 round3/build.sh cqlite r3/base decode
 round3/build.sh cqlite r3/type-string-parse-per-decoded-value decode
 
-# the gate for a branch (appends a kind "tests" record)
+# the test gate for a branch (appends a kind "tests" record)
 round3/test.sh cqlite r3/type-string-parse-per-decoded-value
 
 # one confirmation run (takes the lock, waits for a quiet host)

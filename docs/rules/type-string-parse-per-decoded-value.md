@@ -383,3 +383,12 @@ stated in advance:
 - First try R3-000040 failed the noise gate (four attempts in a row rejected on host load). Second
   try R3-000046, 10 sessions, none rejected: workload ratio 1.0027 (0.9657 to 1.0443), no
   REGRESSION flag in any of the 6 cases. Both cross-checks of this rule are now clean.
+
+### Correction to the confirmation note (appended 2026-12-05, from the final review)
+
+- The line above that says the entry's "first suspect … applies" is wrong on two counts. The
+  entry's first suspect (the allocator) was named for a miss below 0.35. For a miss above 0.59 the
+  Falsifier names the replacement lookup costing more than 15% of what it replaces, or the fix
+  serving only primitive names. Neither was tested, so the cause of the miss is not established.
+- "Paid off: yes" was written before the `partition_lookup` cross-check had run; R3-000046 has
+  since completed it with no REGRESSION flag.
