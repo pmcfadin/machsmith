@@ -29,3 +29,8 @@ lasts about one minute, so one load burst of a few minutes on the shared host re
 four attempts in a row (attempts 20 to 23 in R3-000021; 16 to 18 in R3-000036) and uses up the 3
 replacements. The `decode` and `read` nulls met the same bursts (2 and 3 rejections) but their
 sessions are longer, so a burst cost them fewer attempts.
+| R3-000039 | cqlite | partition_lookup | 2026-12-05 00:01 | OK | 40 / 0 | 0.0103 | 0.0192 | third try; second arm `partition_lookup.copy` |
+
+| target set | cases | sessions a confirmation uses | b targets | T |
+|---|---|---|---|---|
+| `targets/out-of-line-bcmp-on-short-key-map-hit.json` (from R3-000039) | 6 | 20 | 0.0192 | 0.05 |
