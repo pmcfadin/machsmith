@@ -16,8 +16,10 @@ in speed-ups merged into CQLite.
 - **Direction (decided 18 December, D3-47):** machsmith becomes a tool an agent runs on request:
   profile → fix → referee verdict. Rules become hints for the agent rather than a detector. A fast mode
   for daily use; the full research protocol only for results we'd publish.
-- **Next decision:** how to build round 4: a CQLite-specific skill on top of round 3's tooling
-  (recommended), a general CLI first, or a nightly loop that runs on its own.
+- **Round 4 is designed** ([design](specs/2026-12-19-round-4-design.md),
+  [agent prompt](prompts/2026-12-19-round-4-cqlite-speedup-loop.md)): a CQLite skill built on round 3's
+  tooling, a fast instruction-count screen by day, confirmations queued overnight, PRs prepared to the
+  point of merge. A fresh agent starts it by landing #4731 and #4732.
 
 ## Speed-ups
 
@@ -74,7 +76,8 @@ the table above. [Write-up](results/2026-12-round-3-rules-that-generalise.md).
 | 5 Dec | Round 3 results | `docs/results/2026-12-round-3-rules-that-generalise.md` |
 | 18 Dec | Direction set for round 4; H6 (round 2's inconclusive type-name fix) dropped | D3-47 |
 | 18 Dec | Round 3's two wins opened as CQLite PRs #4731 and #4732; full gate passed on both | D3-48 |
-| 19 Dec | This progress page and a new README | this commit |
+| 19 Dec | This progress page and a new README | `267fac1` |
+| 19 Dec | Round 4 design approved and agent prompt written | `docs/specs/2026-12-19-round-4-design.md` |
 
 ## Where things are
 
