@@ -27,6 +27,10 @@ in speed-ups merged into CQLite.
   - **Test 2A done:** replaying rounds 2 and 3 through an anytime-valid sequential stopping rule saves
     59% of sessions (565 → 231) and changes none of 37 verdicts
     ([write-up](../round4/results/test2a-sequential-stopping.md)).
+  - **Test 3A done (part A):** an allocation tracer names the allocator wall's sites. A third of the
+    `ws0` scan's allocations (18% of `read`'s) are throwaway lowercase copies of type strings made per
+    value, a small internal fix; whether removing them saves time is tonight's Test 1 question
+    ([write-up](../round4/results/test3a-heapscope.md)).
 - **Landing #4731 and #4732:** #4731 passed roborev and `premerge-assert` and its merge is armed. Both
   are held by a break on CQLite `main` (#4724: a fuzz target that no longer compiles fails every
   `cqlite-core` PR's smoke check). The owner approved fixing it; the fix is in CQLite's gate.
@@ -89,6 +93,7 @@ the table above. [Write-up](results/2026-12-round-3-rules-that-generalise.md).
 | 19 Dec | This progress page and a new README | `267fac1` |
 | 19 Dec | Round 4 design approved and agent prompt written | `docs/specs/2026-12-19-round-4-design.md` |
 | 19 Dec | Round 4 reordered: three experiments first (D4-1); Test 2A done, 59% of sessions saved, no verdict changed | `round4/results/test2a-sequential-stopping.md` |
+| 19 Dec | Test 3A: heapscope traces `ws0` and `read`; per-value `to_lowercase()` is 32% of `ws0` allocations | `round4/results/test3a-heapscope.md` |
 | 19 Dec | #4731 roborev PASS, `premerge-assert` OK, merge armed; CQLite `main`'s #4724 break being fixed (D4-2) | `round4/DECISIONS.md` |
 
 ## Where things are
