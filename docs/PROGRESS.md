@@ -19,7 +19,17 @@ in speed-ups merged into CQLite.
 - **Round 4 is designed** ([design](specs/2026-12-19-round-4-design.md),
   [agent prompt](prompts/2026-12-19-round-4-cqlite-speedup-loop.md)): a CQLite skill built on round 3's
   tooling, a fast instruction-count screen by day, confirmations queued overnight, PRs prepared to the
-  point of merge. A fresh agent starts it by landing #4731 and #4732.
+  point of merge.
+- **Round 4 now starts with three cheap experiments** (owner, 19 December, D4-1;
+  [round4/README.md](../round4/README.md)) before the skill and queue are built: an allocator
+  counterfactual on `read` and the `ws0` end-to-end scan; sequential stopping and code-layout noise for
+  the referee; an allocation-lifetime tracer, and the loop on a second Rust repo.
+  - **Test 2A done:** replaying rounds 2 and 3 through an anytime-valid sequential stopping rule saves
+    59% of sessions (565 → 231) and changes none of 37 verdicts
+    ([write-up](../round4/results/test2a-sequential-stopping.md)).
+- **Landing #4731 and #4732:** #4731 passed roborev and `premerge-assert` and its merge is armed. Both
+  are held by a break on CQLite `main` (#4724: a fuzz target that no longer compiles fails every
+  `cqlite-core` PR's smoke check). The owner approved fixing it; the fix is in CQLite's gate.
 
 ## Speed-ups
 
@@ -78,6 +88,8 @@ the table above. [Write-up](results/2026-12-round-3-rules-that-generalise.md).
 | 18 Dec | Round 3's two wins opened as CQLite PRs #4731 and #4732; full gate passed on both | D3-48 |
 | 19 Dec | This progress page and a new README | `267fac1` |
 | 19 Dec | Round 4 design approved and agent prompt written | `docs/specs/2026-12-19-round-4-design.md` |
+| 19 Dec | Round 4 reordered: three experiments first (D4-1); Test 2A done, 59% of sessions saved, no verdict changed | `round4/results/test2a-sequential-stopping.md` |
+| 19 Dec | #4731 roborev PASS, `premerge-assert` OK, merge armed; CQLite `main`'s #4724 break being fixed (D4-2) | `round4/DECISIONS.md` |
 
 ## Where things are
 

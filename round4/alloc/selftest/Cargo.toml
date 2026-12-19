@@ -1,0 +1,22 @@
+[package]
+name = "r4_alloc_selftest"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "bump_selftest"
+path = "src/bin/bump_selftest.rs"
+
+[[bin]]
+name = "heapscope_selftest"
+path = "src/bin/heapscope_selftest.rs"
+
+[profile.release]
+debug = 1
+
+[[bin]]
+name = "system_selftest"
+path = "src/bin/system_selftest.rs"
+
+[workspace]

@@ -1,0 +1,45 @@
+| record | kind | workload | N | T | point | fixed-N verdict | stop at | sequential verdict | agrees | oracle-sd stop |
+|---|---|---|---|---|---|---|---|---|---|---|
+| R2-000016 | null | read | 20 | 0.0500 | 0.9917 | TIED | 5 | TIED | yes | 5 TIED |
+| R2-000018 | null | partition_lookup | 20 | 0.0500 | 0.9638 | INCONCLUSIVE | 20 | (ran to N) | yes | 20 (ran to N) |
+| R2-000021 | null | decode | 20 | 0.0500 | 1.0082 | TIED | 5 | TIED | yes | 5 TIED |
+| R2-000022 | null | partition_lookup | 20 | 0.0500 | 0.9860 | TIED | 5 | TIED | yes | 14 TIED |
+| R2-000023 | screen | read | 5 | 0.0500 | 1.0057 | TIED | 5 | TIED | yes | 5 TIED |
+| R2-000024 | screen | read | 5 | 0.0500 | 1.1015 | LOST | 5 | (ran to N) | yes | 5 (ran to N) |
+| R2-000025 | screen | read | 5 | 0.0500 | 1.1875 | LOST | 5 | LOST | yes | 5 LOST |
+| R2-000026 | screen | read | 5 | 0.0500 | 1.1706 | LOST | 5 | LOST | yes | 5 LOST |
+| R2-000027 | calibration | read | 20 | 0.0500 | 1.1665 | LOST | 5 | LOST | yes | 5 LOST |
+| R2-000028 | calibration | read | 20 | 0.0500 | 1.0031 | TIED | 5 | TIED | yes | 5 TIED |
+| R2-000031 | confirm | partition_lookup | 20 | 0.0832 | 0.4419 | WON | 5 | WON | yes | 5 WON |
+| R2-000032 | crosscheck | read | 10 | 0.0500 | 0.9895 | TIED | 5 | TIED | yes | 5 TIED |
+| R2-000033 | crosscheck | decode | 10 | 0.0500 | 0.9905 | TIED | 5 | TIED | yes | 5 TIED |
+| R2-000034 | screen | read | 5 | 0.0881 | 1.0008 | TIED | 5 | (ran to N) | yes | 5 (ran to N) |
+| R2-000037 | screen | read | 5 | 0.0881 | 0.9883 | TIED | 5 | TIED | yes | 5 TIED |
+| R2-000041 | confirm | read | 20 | 0.0881 | 1.0132 | TIED | 5 | TIED | yes | 5 TIED |
+| R2-000042 | confirm | read | 20 | 0.0881 | 0.9110 | INCONCLUSIVE | 20 | (ran to N) | yes | 20 (ran to N) |
+| R2-000044 | crosscheck | partition_lookup | 10 | 0.0832 | 0.9985 | TIED | 5 | TIED | yes | 5 TIED |
+| R2-000045 | crosscheck | decode | 10 | 0.0500 | 1.0027 | TIED | 5 | TIED | yes | 5 TIED |
+| R2-000046 | crosscheck | decode | 10 | 0.0500 | 1.0001 | TIED | 5 | TIED | yes | 5 TIED |
+| R2-000047 | crosscheck | partition_lookup | 10 | 0.0832 | 0.9990 | TIED | 5 | TIED | yes | 5 TIED |
+| R2-000049 | proposal | partition_lookup | 20 | 0.0832 | 0.4459 | WON | 5 | WON | yes | 5 WON |
+| R2-000052 | proposal | read | 20 | 0.0500 | 0.9826 | TIED | 6 | TIED | yes | 7 TIED |
+| R3-000016 | null | decode | 40 | 0.0500 | 1.0028 | TIED | 5 | TIED | yes | 7 TIED |
+| R3-000018 | screen | decode | 5 | 0.0549 | 0.5276 | WON | 5 | WON | yes | 5 WON |
+| R3-000019 | screen | decode | 5 | 0.0549 | 0.6070 | WON | 5 | WON | yes | 5 WON |
+| R3-000020 | null | read | 40 | 0.0500 | 0.9993 | TIED | 5 | TIED | yes | 5 TIED |
+| R3-000033 | confirm | decode | 20 | 0.0549 | 0.6151 | WON | 5 | WON | yes | 5 WON |
+| R3-000034 | crosscheck | read | 10 | 0.0500 | 0.9935 | TIED | 5 | TIED | yes | 5 TIED |
+| R3-000037 | calibration | decode | 20 | 0.0549 | 1.1677 | LOST | 5 | LOST | yes | 5 LOST |
+| R3-000038 | calibration | decode | 20 | 0.0549 | 0.9993 | TIED | 6 | TIED | yes | 7 TIED |
+| R3-000039 | null | partition_lookup | 40 | 0.0500 | 0.9968 | TIED | 9 | TIED | yes | 7 TIED |
+| R3-000042 | screen | partition_lookup | 5 | 0.0500 | 0.6583 | WON | 5 | WON | yes | 5 WON |
+| R3-000043 | confirm | partition_lookup | 20 | 0.0500 | 0.6606 | WON | 5 | WON | yes | 5 WON |
+| R3-000044 | crosscheck | read | 10 | 0.0500 | 1.0012 | TIED | 5 | TIED | yes | 5 TIED |
+| R3-000045 | crosscheck | decode | 10 | 0.0549 | 0.9776 | TIED | 10 | TIED | yes | 10 TIED |
+| R3-000046 | crosscheck | partition_lookup | 10 | 0.0500 | 1.0027 | TIED | 10 | (ran to N) | yes | 10 (ran to N) |
+
+records: 37; sessions run: 565; sessions the stop would have saved: 334 (59%); verdicts that differ from fixed-N: 0
+- fixed-N WON: 7 records, mean stop 5.0 of mean N 13.6
+- fixed-N LOST: 5 records, mean stop 5.0 of mean N 11.0
+- fixed-N TIED: 23 records, mean stop 5.7 of mean N 16.3
+- fixed-N INCONCLUSIVE: 2 records, mean stop 20.0 of mean N 20.0
