@@ -5,8 +5,15 @@
 #   r4/alloc-jemalloc   #[global_allocator] jemalloc   (tikv-jemallocator)
 #   r4/alloc-bump       round4/alloc/r4_bump.rs        (the bounded bump counterfactual)
 #   r4/heapscope        round4/alloc/r4_heapscope.rs   (test 3A tracer; built with symbols)
+#   r4/alloc-slab       round4/alloc/r4_slab.rs        (the near-free allocator counterfactual, D4-7)
+# make-variants.sh <worktree on r4/base> [variant...]: only the named variants (default: the first
+# four, as made on 2026-12-19). An existing branch is recreated, which changes its commit and so its
+# pinned binaries' directory: name only variants that do not exist yet.
 set -euo pipefail
-WT=${1:?usage: make-variants.sh <worktree on r4/base>}
+WT=${1:?usage: make-variants.sh <worktree on r4/base> [variant...]}
+shift
+want=${*:-"mimalloc jemalloc bump heapscope"}
+on() { case " $want " in *" $1 "*) return 0 ;; esac; return 1; }
 A=/home/dev/projects/machsmith/round4/alloc
 cd "$WT"
 git diff --quiet && git diff --cached --quiet || { echo "worktree not clean" >&2; exit 1; }
@@ -48,8 +55,9 @@ variant() { # variant <branch> <static item, or "file:<path in round4/alloc>:<mo
     echo "$br $(git rev-parse HEAD)"
 }
 
-variant r4/alloc-mimalloc 'static R4_GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;' 'mimalloc = { version = "0.1", default-features = false }'
-variant r4/alloc-jemalloc 'static R4_GLOBAL: tikv_jemallocator::Jemalloc = tikv_jemallocator::Jemalloc;' 'tikv-jemallocator = "0.6"'
-variant r4/alloc-bump "file:r4_bump.rs:r4_bump:Bump" ""
-variant r4/heapscope "file:r4_heapscope.rs:r4_heapscope:HeapScope" ""
+on mimalloc && variant r4/alloc-mimalloc 'static R4_GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;' 'mimalloc = { version = "0.1", default-features = false }'
+on jemalloc && variant r4/alloc-jemalloc 'static R4_GLOBAL: tikv_jemallocator::Jemalloc = tikv_jemallocator::Jemalloc;' 'tikv-jemallocator = "0.6"'
+on bump && variant r4/alloc-bump "file:r4_bump.rs:r4_bump:Bump" ""
+on heapscope && variant r4/heapscope "file:r4_heapscope.rs:r4_heapscope:HeapScope" ""
+on slab && variant r4/alloc-slab "file:r4_slab.rs:r4_slab:Slab" ""
 git checkout -q r4/base

@@ -19,4 +19,9 @@ debug = 1
 name = "system_selftest"
 path = "src/bin/system_selftest.rs"
 
+
+[[bin]]
+name = "slab_selftest"
+path = "src/bin/slab_selftest.rs"
+
 [workspace]

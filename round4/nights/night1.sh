@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Round 4, night 1 (2026-12-19 22:00 UTC): Test 1, the allocator counterfactual.
-#   ws0  (end to end, round4/ws0ab.py): null on base, then base vs mimalloc, jemalloc, bump
-#   read (Criterion, r4 referee):        null on base, then proposals mimalloc, jemalloc (no bump arm, D4-6)
+#   ws0  (end to end, round4/ws0ab.py): null on base, then base vs mimalloc, jemalloc, slab
+#   read (Criterion, r4 referee):        null on base, then proposals mimalloc, jemalloc, slab
+# slab is the near-free allocator counterfactual that replaced the bump arm (D4-7).
 # Every arm is a pinned binary from round4/build.sh. Nothing starts that cannot end by 07:50 (D3-23).
 # Launch detached:  setsid nohup round4/nights/night1.sh >/dev/null 2>&1 &
 cd /home/dev/projects/machsmith || exit 1
@@ -11,8 +12,7 @@ log=work/r4/night1.log
 R=work/target/r4-tool/debug/r4
 C=$R4_BINS/cqlite
 B=$C/${R4_BASE:?R4_BASE (sha12 of r4/base) must be set}
-M=$C/${R4_MIMALLOC:?}; J=$C/${R4_JEMALLOC:?}; P=$C/${R4_BUMP:?}
-export R4_BUMP_GIB=${R4_BUMP_GIB:-40}
+M=$C/${R4_MIMALLOC:?}; J=$C/${R4_JEMALLOC:?}; S=$C/${R4_SLAB:?}
 left() { if [ "$(date -u +%H)" -lt 8 ]; then echo $(( $(date -u -d 'today 07:50' +%s) - $(date -u +%s) )); else echo $(( $(date -u -d 'tomorrow 07:50' +%s) - $(date -u +%s) )); fi; }
 step() { # step <min-seconds-needed> <label> <command...>
   local need=$1 label=$2; shift 2
@@ -26,7 +26,7 @@ step() { # step <min-seconds-needed> <label> <command...>
 for f in $B/ws0-scan-bench $B/read; do
   [ -e $f.copy ] || { cp $f $f.copy && cp $f.meta.json $f.copy.meta.json; }
 done
-echo "== night1 begins $(date -u +%H:%M); bump arena ${R4_BUMP_GIB} GiB" >>$log
+echo "== night1 begins $(date -u +%H:%M)" >>$log
 $R quiet-wait >>$log 2>&1
 
 # ws0: null first, then the three allocators against it
@@ -35,7 +35,7 @@ wnull=$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["id"] if json
 if [ -n "$wnull" ]; then
   step 2400 ws0-mimalloc python3 round4/ws0ab.py --kind compare --null $wnull --base $B/ws0-scan-bench --cand $M/ws0-scan-bench --note "test 1 mimalloc"
   step 2400 ws0-jemalloc python3 round4/ws0ab.py --kind compare --null $wnull --base $B/ws0-scan-bench --cand $J/ws0-scan-bench --note "test 1 jemalloc"
-  step 2700 ws0-bump python3 round4/ws0ab.py --kind compare --null $wnull --base $B/ws0-scan-bench --cand $P/ws0-scan-bench --cand-mem 48G --note "test 1 bump counterfactual (arena ${R4_BUMP_GIB} GiB)"
+  step 2400 ws0-slab python3 round4/ws0ab.py --kind compare --null $wnull --base $B/ws0-scan-bench --cand $S/ws0-scan-bench --note "test 1 slab counterfactual"
 fi
 
 # read: the referee's protocol (null 40 sessions, proposals 20)
@@ -44,5 +44,6 @@ rnull=$(awk '{print $1}' <<<"$last"); rst=$(awk '{print $2}' <<<"$last")
 if [ "$rst" = OK ]; then
   step 2400 read-mimalloc $R run --kind proposal --codebase cqlite --workload read --base $B/read --cand $M/read --null $rnull --rule alloc-mimalloc
   step 2400 read-jemalloc $R run --kind proposal --codebase cqlite --workload read --base $B/read --cand $J/read --null $rnull --rule alloc-jemalloc
+  step 2400 read-slab     $R run --kind proposal --codebase cqlite --workload read --base $B/read --cand $S/read --null $rnull --rule alloc-slab
 fi
 echo "== night1 ends $(date -u +%H:%M)" >>$log

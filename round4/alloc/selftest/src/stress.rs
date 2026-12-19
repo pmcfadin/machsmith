@@ -42,3 +42,29 @@ pub fn run() -> u64 {
     let s = std::thread::spawn(move || b.iter().map(|&x| x as u64).sum::<u64>()).join().unwrap();
     total.wrapping_add(s)
 }
+
+/// Producer threads allocate, a consumer frees: the cross-thread pattern of CQLite's scan. Checks
+/// the values survive and returns their sum; the slab's memory must stay bounded meanwhile.
+pub fn cross_thread(rounds: usize) -> u64 {
+    let (tx, rx) = std::sync::mpsc::sync_channel::<Vec<String>>(64);
+    let producers: Vec<_> = (0..4u64)
+        .map(|t| {
+            let tx = tx.clone();
+            std::thread::spawn(move || {
+                for i in 0..rounds as u64 {
+                    let row: Vec<String> = (0..12).map(|c| format!("{t}:{i}:{c}")).collect();
+                    tx.send(row).unwrap();
+                }
+            })
+        })
+        .collect();
+    drop(tx);
+    let mut sum = 0u64;
+    for row in rx {
+        sum = sum.wrapping_add(row.iter().map(|s| s.len() as u64).sum::<u64>());
+    }
+    for p in producers {
+        p.join().unwrap();
+    }
+    sum
+}
