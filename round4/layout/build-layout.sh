@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # build-layout.sh <bench> <seed>...: the same CQLite source (r4/base) linked with shuffled section
 # order, one pinned binary per seed: work/r4-bins/cqlite/layout-<seed>/<bench> plus .meta.json
-# (the manifest round4/build.sh writes, with "layout_seed" added). Seed "none" links with mold unshuffled.
+# (the manifest round4/build.sh writes, with "layout_seed" added). Seed "none" links unshuffled.
 # Test 2B measures these against each other: same code, different layout.
 set -euo pipefail
 . /home/dev/projects/machsmith/round4/env.sh
@@ -15,7 +15,7 @@ wt=$MSX_WORK/cqlite-r3-wt/$sha12
 tdir=$MSX_WORK/target/r4-layout-cqlite/$sha12
 features=$(r3_cb cqlite .features)
 rustc_v=$(cd "$wt" && rustc -V)
-export RUSTFLAGS="-C linker=$R4_ROOT/layout/link.sh"
+export RUSTFLAGS="-C linker=$R4_ROOT/layout/link.sh -C linker-flavor=gcc"
 for seed in "$@"; do
     if [ "$seed" = none ]; then unset R4_SHUFFLE_SEED; else export R4_SHUFFLE_SEED=$seed; fi
     # force the relink: remove the bench executable(s) cargo would otherwise reuse
@@ -30,7 +30,7 @@ for seed in "$@"; do
     jq -n --arg c "$sha" --arg b "$bench" --arg f "$features" --arg s "$s" --arg rv "$rustc_v" --arg seed "$seed" \
         --arg t "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
         '{codebase:"cqlite", commit:$c, branch:"r4/base", bench:$b, package:"cqlite-core", features:$f, sha256:$s,
-          built_at:$t, rustc:$rv, linker:"mold via round4/layout/link.sh", layout_seed:$seed}' > "$out/$bench.meta.json"
+          built_at:$t, rustc:$rv, linker:"rust-lld via round4/layout/link.sh", layout_seed:$seed}' > "$out/$bench.meta.json"
     echo "$out/$bench $s"
 done
 [ -z "$(git -C "$wt" status --porcelain --ignored)" ] || { echo "build-layout.sh: the build changed $wt" >&2; exit 1; }
