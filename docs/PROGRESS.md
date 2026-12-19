@@ -12,7 +12,7 @@ in speed-ups merged into CQLite.
 
 ## Where we are
 
-- **Speed-ups produced:** three, all in CQLite. One merged, two awaiting review (table below).
+- **Speed-ups produced:** three, all merged into CQLite (table below).
 - **Direction (decided 18 December, D3-47):** machsmith becomes a tool an agent runs on request:
   profile → fix → referee verdict. Rules become hints for the agent rather than a detector. A fast mode
   for daily use; the full research protocol only for results we'd publish.
@@ -31,9 +31,13 @@ in speed-ups merged into CQLite.
     `ws0` scan's allocations (18% of `read`'s) are throwaway lowercase copies of type strings made per
     value, a small internal fix; whether removing them saves time is tonight's Test 1 question
     ([write-up](../round4/results/test3a-heapscope.md)).
-- **Landing #4731 and #4732:** #4731 passed roborev and `premerge-assert` and its merge is armed. Both
-  are held by a break on CQLite `main` (#4724: a fuzz target that no longer compiles fails every
-  `cqlite-core` PR's smoke check). The owner approved fixing it; the fix is in CQLite's gate.
+- **#4731 and #4732 merged (19 December).** First a break on CQLite `main` had to be fixed: a fuzz
+  target that no longer compiled (#4724) failed every PR's smoke check. The owner approved the fix
+  (#4733, merged). Each PR was then rebased, re-gated and re-reviewed before merging. Round 4's
+  benchmark base matches the new `main` in the code under test.
+- **Test 1 (allocator counterfactual) and Test 2B (code-layout noise) are built and queued** for the
+  nights of 19 and 20 December. Test 1's "no allocator cost" arm is now a near-free slab allocator
+  (D4-7): a bump allocator needed more memory than this shared host can safely give.
 
 ## Speed-ups
 
@@ -43,8 +47,8 @@ confirmation run. Each is a result for that benchmark, not a claim about CQLite'
 | change | benchmark | ratio | found in | upstream |
 |---|---|---|---|---|
 | Faster hash for the partition-index lookup map | `partition_lookup` | 0.4419 (R2-000031) | round 2 | [#4660](https://github.com/pmcfadin/cqlite/pull/4660), merged 30 November |
-| Remember the parsed column type instead of re-parsing it for every value | `decode` (30 of 31 cases) | 0.6151 (R3-000033) | round 3 | [#4731](https://github.com/pmcfadin/cqlite/pull/4731), open |
-| Hold short partition keys inline in that lookup map | `partition_lookup` | 0.6606 (R3-000043) | round 3 | [#4732](https://github.com/pmcfadin/cqlite/pull/4732), open |
+| Remember the parsed column type instead of re-parsing it for every value | `decode` (30 of 31 cases) | 0.6151 (R3-000033) | round 3 | [#4731](https://github.com/pmcfadin/cqlite/pull/4731), merged 19 December |
+| Hold short partition keys inline in that lookup map | `partition_lookup` | 0.6606 (R3-000043) | round 3 | [#4732](https://github.com/pmcfadin/cqlite/pull/4732), merged 19 December |
 
 ## What each round asked and found
 
@@ -95,6 +99,8 @@ the table above. [Write-up](results/2026-12-round-3-rules-that-generalise.md).
 | 19 Dec | Round 4 reordered: three experiments first (D4-1); Test 2A done, 59% of sessions saved, no verdict changed | `round4/results/test2a-sequential-stopping.md` |
 | 19 Dec | Test 3A: heapscope traces `ws0` and `read`; per-value `to_lowercase()` is 32% of `ws0` allocations | `round4/results/test3a-heapscope.md` |
 | 19 Dec | #4731 roborev PASS, `premerge-assert` OK, merge armed; CQLite `main`'s #4724 break being fixed (D4-2) | `round4/DECISIONS.md` |
+| 19 Dec | #4733 (#4724 fix), #4731 and #4732 merged into CQLite; `main` at `4a77fee71` | D3-49 |
+| 19 Dec | Test 1 rebuilt around a slab allocator (D4-7); Test 2B's four layout builds and night script ready | `round4/nights/` |
 
 ## Where things are
 
