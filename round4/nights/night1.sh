@@ -29,9 +29,10 @@ done
 echo "== night1 begins $(date -u +%H:%M)" >>$log
 $R quiet-wait >>$log 2>&1
 
-# ws0: null first, then the three allocators against it
-step 2400 ws0-null python3 round4/ws0ab.py --kind null --base $B/ws0-scan-bench --cand $B/ws0-scan-bench.copy --note "test 1 ws0 null"
-wnull=$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["id"] if json.loads(sys.argv[1])["status"]=="OK" else "")' "$last" 2>/dev/null)
+# ws0: null first, then the three allocators against it (R4_SKIP_WS0=1: read only, a rerun)
+wnull=
+[ -z "$R4_SKIP_WS0" ] && step 2400 ws0-null python3 round4/ws0ab.py --kind null --base $B/ws0-scan-bench --cand $B/ws0-scan-bench.copy --note "test 1 ws0 null"
+[ -z "$R4_SKIP_WS0" ] && wnull=$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["id"] if json.loads(sys.argv[1])["status"]=="OK" else "")' "$last" 2>/dev/null)
 if [ -n "$wnull" ]; then
   step 2400 ws0-mimalloc python3 round4/ws0ab.py --kind compare --null $wnull --base $B/ws0-scan-bench --cand $M/ws0-scan-bench --note "test 1 mimalloc"
   step 2400 ws0-jemalloc python3 round4/ws0ab.py --kind compare --null $wnull --base $B/ws0-scan-bench --cand $J/ws0-scan-bench --note "test 1 jemalloc"
@@ -43,7 +44,7 @@ step 4500 read-null $R run --kind null --codebase cqlite --workload read --base 
 rnull=$(awk '{print $1}' <<<"$last"); rst=$(awk '{print $2}' <<<"$last")
 if [ "$rst" = OK ]; then
   step 2400 read-mimalloc $R run --kind proposal --codebase cqlite --workload read --base $B/read --cand $M/read --null $rnull --rule alloc-mimalloc
-  step 2400 read-jemalloc $R run --kind proposal --codebase cqlite --workload read --base $B/read --cand $J/read --null $rnull --rule alloc-jemalloc
   step 2400 read-slab     $R run --kind proposal --codebase cqlite --workload read --base $B/read --cand $S/read --null $rnull --rule alloc-slab
+  step 2400 read-jemalloc $R run --kind proposal --codebase cqlite --workload read --base $B/read --cand $J/read --null $rnull --rule alloc-jemalloc
 fi
 echo "== night1 ends $(date -u +%H:%M)" >>$log

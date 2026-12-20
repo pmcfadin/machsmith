@@ -35,9 +35,14 @@ in speed-ups merged into CQLite.
   target that no longer compiled (#4724) failed every PR's smoke check. The owner approved the fix
   (#4733, merged). Each PR was then rebased, re-gated and re-reviewed before merging. Round 4's
   benchmark base matches the new `main` in the code under test.
-- **Test 1 (allocator counterfactual) and Test 2B (code-layout noise) are built and queued** for the
-  nights of 19 and 20 December. Test 1's "no allocator cost" arm is now a near-free slab allocator
-  (D4-7): a bump allocator needed more memory than this shared host can safely give.
+- **Test 1, first result (night of 19 December):** on the `ws0` end-to-end scan, switching the
+  allocator to mimalloc takes 0.848 of glibc's time (WON); jemalloc ties (0.987); a near-free slab
+  allocator, the upper bound, reaches 0.832. The null band is ±0.01. So nearly all of what any allocator
+  could save on `ws0` is available from mimalloc alone, about 15%. The `read` half was refused by a stale
+  base commit and is rerunning (D4-9).
+- **Test 2B (code-layout noise)** is built and runs on the night of 20 December.
+- **Test 3B (second repo) started:** arrow-rs, `arrow_writer` `struct_non_null/default`. Builds and tests
+  run on a freeside cluster, a separate machine, so they don't disturb measurements here (D4-10).
 
 ## Speed-ups
 
@@ -101,6 +106,8 @@ the table above. [Write-up](results/2026-12-round-3-rules-that-generalise.md).
 | 19 Dec | #4731 roborev PASS, `premerge-assert` OK, merge armed; CQLite `main`'s #4724 break being fixed (D4-2) | `round4/DECISIONS.md` |
 | 19 Dec | #4733 (#4724 fix), #4731 and #4732 merged into CQLite; `main` at `4a77fee71` | D3-49 |
 | 19 Dec | Test 1 rebuilt around a slab allocator (D4-7); Test 2B's four layout builds and night script ready | `round4/nights/` |
+| 20 Dec | Test 1 `ws0`: mimalloc 0.848 WON, jemalloc 0.987 TIED, slab bound 0.832 WON; `read` rerunning | `round4/results/ledger.jsonl` L4-000001 to L4-000004 |
+| 20 Dec | Builds move to freeside cluster `claude-r4-build`; Test 3B begins on arrow-rs | D4-10 |
 
 ## Where things are
 
