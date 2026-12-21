@@ -40,7 +40,10 @@ in speed-ups merged into CQLite.
   allocator, the upper bound, reaches 0.832. The null band is ±0.01. So nearly all of what any allocator
   could save on `ws0` is available from mimalloc alone, about 15%. The `read` half was refused by a stale
   base commit and is rerunning (D4-9).
-- **Test 2B (code-layout noise)** is built and runs on the night of 20 December.
+- **Test 2B (code-layout noise)** is built; it moved to the night of 22 December after its launcher died
+  with the agent session and night 2 was lost (D4-11).
+- **Test 1, `read`:** the null is done (L4-000006); the three allocator proposals failed the noise gate
+  when the host got busy in the morning and rerun first thing on the night of 21 December.
 - **Test 3B (second repo) started:** arrow-rs, `arrow_writer` `struct_non_null/default`. Builds and tests
   run on a freeside cluster, a separate machine, so they don't disturb measurements here (D4-10).
 
@@ -108,6 +111,8 @@ the table above. [Write-up](results/2026-12-round-3-rules-that-generalise.md).
 | 19 Dec | Test 1 rebuilt around a slab allocator (D4-7); Test 2B's four layout builds and night script ready | `round4/nights/` |
 | 20 Dec | Test 1 `ws0`: mimalloc 0.848 WON, jemalloc 0.987 TIED, slab bound 0.832 WON; `read` rerunning | `round4/results/ledger.jsonl` L4-000001 to L4-000004 |
 | 20 Dec | Builds move to freeside cluster `claude-r4-build`; Test 3B begins on arrow-rs | D4-10 |
+| 20 Dec | Test 3B: Fixer's change (32-bit dictionary keys, about 5% on freeside) approved by the Reviewer; referee on 21 Dec | `r4/t3b-fix` `5804619d4` |
+| 21 Dec | Night 2 lost (launcher died with the session); `read` proposals failed the morning noise gate; nights re-sequenced as systemd units | D4-11 |
 
 ## Where things are
 

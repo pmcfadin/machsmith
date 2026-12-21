@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Round 4, night 2 (2026-12-20 22:00 UTC): Test 2B, code-layout noise on `decode`.
+# Round 4, night 2 (moved to 2026-12-22 22:00 UTC, D4-11): Test 2B, code-layout noise on `decode`.
 # The same source (r4/base) linked with lld's --shuffle-sections=*=<seed>, seeds 1 to 4
 # (round4/layout/build-layout.sh). A byte-identical null on seed 1 gives the usual band b and T;
 # then seeds 2, 3 and 4 run against seed 1 as proposals (20 sessions each). Same code, so every
