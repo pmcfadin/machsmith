@@ -35,15 +35,19 @@ in speed-ups merged into CQLite.
   target that no longer compiled (#4724) failed every PR's smoke check. The owner approved the fix
   (#4733, merged). Each PR was then rebased, re-gated and re-reviewed before merging. Round 4's
   benchmark base matches the new `main` in the code under test.
-- **Test 1, first result (night of 19 December):** on the `ws0` end-to-end scan, switching the
-  allocator to mimalloc takes 0.848 of glibc's time (WON); jemalloc ties (0.987); a near-free slab
-  allocator, the upper bound, reaches 0.832. The null band is ±0.01. So nearly all of what any allocator
-  could save on `ws0` is available from mimalloc alone, about 15%. The `read` half was refused by a stale
-  base commit and is rerunning (D4-9).
-- **Test 2B (code-layout noise)** is built; it moved to the night of 22 December after its launcher died
-  with the agent session and night 2 was lost (D4-11).
-- **Test 1, `read`:** the null is done (L4-000006); the three allocator proposals failed the noise gate
-  when the host got busy in the morning and rerun first thing on the night of 21 December.
+- **Test 1 done: mimalloc clears the 5–15% bar on both workloads.** Ratios against glibc (null bands
+  about ±0.01; lower is faster):
+
+  | Workload | mimalloc | jemalloc | slab (upper bound) |
+  |---|---|---|---|
+  | `ws0` | 0.848 WON | 0.987 TIED | 0.832 WON |
+  | `read` | 0.841 WON | 0.836 WON | 0.781 WON |
+
+  mimalloc reaches nearly all of the `ws0` headroom and about three quarters of `read`'s. One `read` case,
+  `clustering_point_bti`, is slower under mimalloc. Adopting it in CQLite is the owner's call (D4-12).
+- **Test 2B done: code layout moves `decode` by under 1%.** Relinking the same code with shuffled sections
+  (seeds 3 and 4 against seed 1) gives 1.002 and 1.004, both TIED inside a ±0.009 band. Seed 2 failed the
+  noise gate once (L4-000013). Layout noise is smaller than the 5% threshold by a wide margin.
 - **Test 3B (second repo) started:** arrow-rs, `arrow_writer` `struct_non_null/default`. Builds and tests
   run on a freeside cluster, a separate machine, so they don't disturb measurements here (D4-10).
 
@@ -113,6 +117,8 @@ the table above. [Write-up](results/2026-12-round-3-rules-that-generalise.md).
 | 20 Dec | Builds move to freeside cluster `claude-r4-build`; Test 3B begins on arrow-rs | D4-10 |
 | 20 Dec | Test 3B: Fixer's change (32-bit dictionary keys, about 5% on freeside) approved by the Reviewer; referee on 21 Dec | `r4/t3b-fix` `5804619d4` |
 | 21 Dec | Night 2 lost (launcher died with the session); `read` proposals failed the morning noise gate; nights re-sequenced as systemd units | D4-11 |
+| 22 Dec | Test 1 `read`: mimalloc 0.841, jemalloc 0.836, slab 0.781, all WON; Test 3B's arrow-rs builds failed (no toolchain on the unit's PATH) | L4-000009 to L4-000011, D4-12 |
+| 23 Dec | Test 2B: layout seeds 3 and 4 TIED at 1.002 and 1.004; seed 2 failed the noise gate | L4-000012 to L4-000015 |
 
 ## Where things are
 
