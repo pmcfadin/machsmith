@@ -120,6 +120,7 @@ the table above. [Write-up](results/2026-12-round-3-rules-that-generalise.md).
 | 22 Dec | Test 1 `read`: mimalloc 0.841, jemalloc 0.836, slab 0.781, all WON; Test 3B's arrow-rs builds failed (no toolchain on the unit's PATH) | L4-000009 to L4-000011, D4-12 |
 | 23 Dec | Test 2B: layout seeds 3 and 4 TIED at 1.002 and 1.004; seed 2 failed the noise gate | L4-000012 to L4-000015 |
 | 27 Dec | Night 4: Test 3B arrow-rs null and seed-2 retry both refused by the host-load rule; the refused sessions measured normally; retry tonight | L4-000016, L4-000017, D4-13 |
+| 27 Dec | Owner raises the session load limit from 4.0 to 8.0 for the rest of round 4 | D4-14 |
 
 ## Where things are
 
