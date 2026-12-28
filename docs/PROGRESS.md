@@ -48,8 +48,11 @@ in speed-ups merged into CQLite.
 - **Test 2B done: code layout moves `decode` by under 1%.** Relinking the same code with shuffled sections
   (seeds 3 and 4 against seed 1) gives 1.002 and 1.004, both TIED inside a ±0.009 band. Seed 2 failed the
   noise gate once (L4-000013). Layout noise is smaller than the 5% threshold by a wide margin.
-- **Test 3B (second repo) started:** arrow-rs, `arrow_writer` `struct_non_null/default`. Builds and tests
-  run on a freeside cluster, a separate machine, so they don't disturb measurements here (D4-10).
+- **Test 3B done: INCONCLUSIVE.** The Fixer's change to arrow-rs (32-bit dictionary keys) makes the
+  target `struct_non_null/default` 0.943 (0.935 to 0.954), short of the 0.059 threshold. Cases the change
+  never runs moved as much: boolean `ree` 5% slower, `bool_non_null` 11% faster. So the gain can't be told
+  apart from code-layout effects, and the change is not going upstream (D4-15). Builds and tests ran on a
+  freeside cluster (D4-10).
 
 ## Speed-ups
 
@@ -121,6 +124,7 @@ the table above. [Write-up](results/2026-12-round-3-rules-that-generalise.md).
 | 23 Dec | Test 2B: layout seeds 3 and 4 TIED at 1.002 and 1.004; seed 2 failed the noise gate | L4-000012 to L4-000015 |
 | 27 Dec | Night 4: Test 3B arrow-rs null and seed-2 retry both refused by the host-load rule; the refused sessions measured normally; retry tonight | L4-000016, L4-000017, D4-13 |
 | 27 Dec | Owner raises the session load limit from 4.0 to 8.0 for the rest of round 4 | D4-14 |
+| 28 Dec | Test 3B INCONCLUSIVE: target 0.943 but below T 0.059; untouched boolean and string cases moved ±5–11%, so the gain is not separable from codegen effects. Seed 2 failed a third time (another process compiling) | L4-000018 to L4-000020, D4-15 |
 
 ## Where things are
 
