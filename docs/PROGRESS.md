@@ -1,7 +1,7 @@
 # machsmith progress
 
 A living summary. Each round's full write-up is the evidence; this page is the short version. Update the
-status and the log whenever something lands. Last updated 19 December 2026.
+status and the log whenever something lands. Last updated 29 December 2026.
 
 ## What machsmith is for
 
@@ -47,7 +47,7 @@ in speed-ups merged into CQLite.
   `clustering_point_bti`, is slower under mimalloc. Adopting it in CQLite is the owner's call (D4-12).
 - **Test 2B done: code layout moves `decode` by under 1%.** Relinking the same code with shuffled sections
   (seeds 3 and 4 against seed 1) gives 1.002 and 1.004, both TIED inside a ±0.009 band. Seed 2 failed the
-  noise gate once (L4-000013). Layout noise is smaller than the 5% threshold by a wide margin.
+  noise gate three times and was dropped (D4-16). Layout noise is smaller than the 5% threshold by a wide margin.
 - **Test 3B done: INCONCLUSIVE.** The Fixer's change to arrow-rs (32-bit dictionary keys) makes the
   target `struct_non_null/default` 0.943 (0.935 to 0.954), short of the 0.059 threshold. Cases the change
   never runs moved as much: boolean `ree` 5% slower, `bool_non_null` 11% faster. So the gain can't be told
@@ -91,7 +91,7 @@ the table above. [Write-up](results/2026-12-round-3-rules-that-generalise.md).
   none of its wins has failed CQLite's checks since.
 - **Gain predictions aren't usable yet:** 1 of 9 held across rounds 2 and 3, and the misses went
   both ways.
-- **The shared host's noise is the main cost.** Measurements only run in a 22:00 to 08:00 window, and
+- **The shared host's noise is the main cost.** Measurements only run in a 22:00 to 08:00 Pacific window, and
   whole nights were lost to noise checks. Round 4's fast mode screens on instruction counts, which barely
   change with host load, and keeps wall-clock confirmation for the final verdict. Instruction counts can
   miss fixes whose gain is in memory behaviour, so they screen but don't decide.
@@ -125,6 +125,12 @@ the table above. [Write-up](results/2026-12-round-3-rules-that-generalise.md).
 | 27 Dec | Night 4: Test 3B arrow-rs null and seed-2 retry both refused by the host-load rule; the refused sessions measured normally; retry tonight | L4-000016, L4-000017, D4-13 |
 | 27 Dec | Owner raises the session load limit from 4.0 to 8.0 for the rest of round 4 | D4-14 |
 | 28 Dec | Test 3B INCONCLUSIVE: target 0.943 but below T 0.059; untouched boolean and string cases moved ±5–11%, so the gain is not separable from codegen effects. Seed 2 failed a third time (another process compiling) | L4-000018 to L4-000020, D4-15 |
+| 28 Dec | Seed 2 dropped by the owner; Test 2B closed on seeds 3 and 4; the three experiments are complete | D4-16 |
+| 29 Dec | Owner starts the loop on the per-value `to_lowercase()` copies; Test 1's allocator numbers posted on CQLite #3997 | D4-17 |
+| 29 Dec | Loop run 1: lowercase fix reviewed and approved; screen shows 10.6% fewer instructions on `ws0`; timed run started | D4-18 |
+| 29 Dec | Quiet window corrected to 22:00 to 08:00 Pacific (it had been read as UTC); `ws0` load limit raised to 8.0 | D4-19, D4-21 |
+| 29 Dec | Night 6: the lowercase fix is WON on the end-to-end `ws0` scan, 0.915; `partition_lookup` inconclusive with no regression; `read` and `decode` still to run | L4-000021 to L4-000025, D4-22 |
+| 29 Dec | `read` null refused on host load just after 07:00 Pacific; night 8 set for 22:00 Pacific: planted-change check on `ws0`, `decode`, `read` null and `read` | L4-000026, D4-23 |
 
 ## Where things are
 

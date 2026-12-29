@@ -5,11 +5,11 @@ the owner asked for first (D4-1). Each answers a make-or-break question cheaply:
 
 | test | question | status |
 |---|---|---|
-| 1 | Does an allocator swap (mimalloc, jemalloc) or a bump-allocator counterfactual move `read` and the `ws0` end-to-end scan under CQLite's shipped profile (fat LTO, codegen-units 1)? | binaries built; measured in the quiet window |
+| 1 | Does an allocator swap (mimalloc, jemalloc) or a bump-allocator counterfactual move `read` and the `ws0` end-to-end scan under CQLite's shipped profile (fat LTO, codegen-units 1)? | **done**: mimalloc WON on both (`ws0` 0.848, `read` 0.841); jemalloc WON on `read` only (D4-12) |
 | 2A | Would an anytime-valid sequential stopping rule have shortened rounds 2 and 3 without changing a verdict? | **done**: 59% of sessions saved, 0 of 37 verdicts changed ([write-up](results/test2a-sequential-stopping.md)) |
-| 2B | How large is code-layout noise (`-Wl,--shuffle-sections=<seed>`) next to the byte-identical null band? | to do |
+| 2B | How large is code-layout noise (`-Wl,--shuffle-sections=<seed>`) next to the byte-identical null band? | **done**: under 1% on `decode`, TIED for seeds 3 and 4; seed 2 not measured (D4-12, D4-16) |
 | 3A | Does an allocation-lifetime tracer (heapscope) turn the untyped allocator share into one scoped refactor? | **part A done**: per-value `to_lowercase()` temporaries are 32% of `ws0` allocations, 18% of `read` ([write-up](results/test3a-heapscope.md)) |
-| 3B | Does the profile → fix → review → referee loop win on a second Rust repo (arrow-rs) with little configuration? | to do |
+| 3B | Does the profile → fix → review → referee loop win on a second Rust repo (arrow-rs) with little configuration? | **done**: the loop ran end to end, verdict INCONCLUSIVE (D4-15) |
 
 Decisions: `DECISIONS.md` (D4-n). Ledger: `results/ledger.jsonl` (L4- ids).
 

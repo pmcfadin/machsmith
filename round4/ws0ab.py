@@ -10,7 +10,7 @@ both arms once, in a seeded random order, each as one process inside round4/cont
 one core: `ws0-scan-bench --passes 2` over work/ws0-corpus; pass 0 is a warm-up and the arm's
 statistic is pass 1 (the median of passes 1..P-1 in general). The session's ratio is cand / base.
 
-Noise gate per session, the referee's rules (round3/referee/src/host.rs): host load1 <= 4.0 at every
+Noise gate per session, the referee's rules (round4/referee/src/host.rs): host load1 <= 8.0 at every
 sample, the core's SMT sibling <= 20% busy, foreign CPU on the pinned core <= 2% of each arm's wall
 time, and no cargo or rustc process running. A rejected session is replaced, at most 3 times in a row;
 the 4th rejection ends the run as NOISE_GATE_FAILED.
@@ -42,7 +42,7 @@ CONTAINED = f"{ROOT}/round4/contained.sh"
 PERF = os.environ.get("R3_PERF", "/usr/lib/linux-tools/7.0.0-42-generic/perf")
 PASSES = 2  # pass 0 warms, pass 1 is timed (D4-6: a bump arena must cover the whole process)
 SIBLING_OFFSET = 16
-MAX_LOAD = 4.0
+MAX_LOAD = 8.0  # owner, D4-19 (was 4.0)
 MAX_SIBLING = 0.20
 MAX_FOREIGN = 0.02
 MAX_REPLACEMENTS = 3
