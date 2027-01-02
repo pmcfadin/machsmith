@@ -1,7 +1,7 @@
 # machsmith progress
 
 A living summary. Each round's full write-up is the evidence; this page is the short version. Update the
-status and the log whenever something lands. Last updated 29 December 2026.
+status and the log whenever something lands. Last updated 2 January 2027.
 
 ## What machsmith is for
 
@@ -131,6 +131,8 @@ the table above. [Write-up](results/2026-12-round-3-rules-that-generalise.md).
 | 29 Dec | Quiet window corrected to 22:00 to 08:00 Pacific (it had been read as UTC); `ws0` load limit raised to 8.0 | D4-19, D4-21 |
 | 29 Dec | Night 6: the lowercase fix is WON on the end-to-end `ws0` scan, 0.915; `partition_lookup` inconclusive with no regression; `read` and `decode` still to run | L4-000021 to L4-000025, D4-22 |
 | 29 Dec | `read` null refused on host load just after 07:00 Pacific; night 8 set for 22:00 Pacific: planted-change check on `ws0`, `decode`, `read` null and `read` | L4-000026, D4-23 |
+| 30 Dec | Night 8: the `ws0` planted-change check passes, so the lowercase fix's 0.915 stands; `decode` TIED, `read` INCONCLUSIVE at 0.947, no regressions | L4-000027 to L4-000031, D4-24 |
+| 2 Jan | CQLite issue [#4795](https://github.com/pmcfadin/cqlite/issues/4795) opened for the lowercase fix; full gate started on current `main` | D4-24 |
 
 ## Where things are
 
